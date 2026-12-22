@@ -13,7 +13,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "definition": "The data about core business entities \u2014 such as parties, products, locations and assets \u2014 that is shared across processes and systems and provides context to transactions.",
   "path": "12-master-data/Master Data.md",
   "relationships": [
@@ -22,6 +21,12 @@
       "direction": "out",
       "target": "DA-CON-0027",
       "title": "Reference Data"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0008",
+      "title": "Select Master Data Hub Style"
     },
     {
       "type": "applicable-to",
@@ -38,8 +43,20 @@
     {
       "type": "realized-by",
       "direction": "in",
+      "target": "DA-RAR-0002",
+      "title": "Master Data Management Reference Architecture"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
       "target": "DA-PAT-0012",
       "title": "Master Data Hub"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-ACR-0009",
+      "title": "Authoritative Sources Are Designated"
     },
     {
       "type": "applicable-to",

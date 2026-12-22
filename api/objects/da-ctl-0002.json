@@ -1,0 +1,48 @@
+{
+  "id": "DA-CTL-0002",
+  "type": "control",
+  "title": "Naming Standard Control",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Names of concepts, model elements and objects conform to the naming standard and controlled terminology.",
+  "path": "06-data-governance/controls/Naming Standard Control.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-CON-0015",
+      "title": "Controlled Vocabulary"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-GOV-0008",
+      "title": "Terminology Governance"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Naming Standard Control\n\n## Control\n\nNames of concepts, model elements and objects conform to the naming standard and controlled terminology.\n\n## Purpose\n\nConsistent, unambiguous naming across layers.\n\n## Scope\n\nConcept terms; model element names; knowledge object titles.\n\n## Owner\n\n[[Data Steward]] (terms); [[Platform Architect]] (physical naming).\n\n## Trigger\n\nModel check-in; pull request.\n\n## Evidence\n\nValidator terminology warnings (W050, W011); model naming check output.\n\n## Validation\n\nAutomated terminology scan; physical naming linters (organisation-specific).\n\n## Exception Process\n\nException recorded on the object with rationale.\n\n## Consequences\n\nWarning (knowledge); blocking for physical naming if the organisation decides so.\n"
+}

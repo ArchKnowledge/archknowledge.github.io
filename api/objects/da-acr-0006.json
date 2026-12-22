@@ -1,0 +1,51 @@
+{
+  "id": "DA-ACR-0006",
+  "type": "assessment-criterion",
+  "title": "Data Quality Rules Are Defined and Measured",
+  "domain": "Data Quality",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Are data quality requirements defined as owned, measurable rules and measured continuously?",
+  "path": "21-assessments/criteria/Data Quality Rules Are Defined and Measured.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0005",
+      "title": "Quality Is Managed at the Source"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0021",
+      "title": "Data Quality"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-TPL-0001",
+      "title": "Data Quality Rule Specification"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Quality Rules Are Defined and Measured\n\n## Question\n\nAre data quality requirements defined as owned, measurable rules and measured continuously?\n\n## Criterion\n\nKey data has owned quality rules per dimension, measured at gates, with issue follow-up to the source.\n\n## Evidence\n\nRule catalog; measurement dashboards; issue logs.\n\n## Scoring Mechanism\n\n1 none \u00b7 2 ad hoc checks \u00b7 3 rules for key data \u00b7 4 measured at gates with ownership \u00b7 5 rules generated/validated from metadata\n\n## Interpretation\n\nLow scores mean quality is managed downstream, if at all.\n\n## Recommended Actions\n\nApply [[Quality Is Managed at the Source]]; implement [[Data Quality Gate]]; specify rules with [[Data Quality Rule Specification]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

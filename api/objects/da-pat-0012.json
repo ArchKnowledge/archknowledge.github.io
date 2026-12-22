@@ -13,7 +13,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
   "aliases": [
     "MDM Hub"
@@ -39,6 +38,12 @@
       "title": "Golden Record"
     },
     {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-RAR-0002",
+      "title": "Master Data Management Reference Architecture"
+    },
+    {
       "type": "mitigates",
       "direction": "out",
       "target": "DA-APT-0003",
@@ -49,6 +54,12 @@
       "direction": "in",
       "target": "DA-PAT-0013",
       "title": "Reference Data Hub"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0003",
+      "title": "Master Data Architecture Decision Tree"
     }
   ],
   "sources": [],

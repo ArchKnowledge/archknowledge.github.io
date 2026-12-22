@@ -1,0 +1,39 @@
+{
+  "id": "DA-TPL-0002",
+  "type": "template",
+  "title": "Governance RACI Matrix",
+  "domain": "Architecture Governance",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "RACI template mapping governance decisions per layer to the roles defined in this knowledge base.",
+  "path": "22-templates/Governance RACI Matrix.md",
+  "relationships": [
+    {
+      "type": "derived-from",
+      "direction": "out",
+      "target": "DA-GOV-0002",
+      "title": "Decision Rights Model"
+    },
+    {
+      "type": "derived-from",
+      "direction": "out",
+      "target": "DA-GOV-0003",
+      "title": "Governance Roles"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Governance RACI Matrix\n\n## Purpose\n\nTailor the [[Decision Rights Model]] to an organisation as a Responsible / Accountable / Consulted / Informed matrix.\n\n## Template\n\n| Decision (layer) | [[Data Owner]] | [[Data Steward]] | [[Semantic Architect]] | [[Information Architect]] | [[Data Architect]] | [[Solution Architect]] | [[Platform Architect]] | [[Architecture Board]] |\n|---|---|---|---|---|---|---|---|---|\n| Concept definition (semantic) | A | R | C | I | I | I | \u2013 | \u2013 |\n| Information model change (information) | C | C | C | A/R | C | I | \u2013 | \u2013 |\n| History mechanism (data architecture) | I | I | \u2013 | C | A/R | C | C | (A above threshold) |\n| Integration style (data architecture) | I | \u2013 | \u2013 | \u2013 | A | R | C | (A above threshold) |\n| Physical design (technical) | \u2013 | \u2013 | \u2013 | \u2013 | C | R | A | \u2013 |\n| Principle exception | C | \u2013 | C | C | C | C | C | A |\n\nDefault values follow the [[Decision Rights Model]]; adjust per organisation and record deviations as governance decisions.\n\n## Usage Guidance\n\nExactly one A per row. If the A is unclear, the decision right is missing \u2014 escalate to the [[Enterprise Architect]].\n"
+}

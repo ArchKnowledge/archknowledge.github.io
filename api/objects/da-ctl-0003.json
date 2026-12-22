@@ -1,0 +1,54 @@
+{
+  "id": "DA-CTL-0003",
+  "type": "control",
+  "title": "Model Validation Control",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Data and semantic models pass formal validation (well-formedness, constraints, consistency) before approval.",
+  "path": "06-data-governance/controls/Model Validation Control.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-TPL-0003",
+      "title": "Data Model Review Checklist"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-CON-0005",
+      "title": "Data Model"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-CON-0013",
+      "title": "Ontology"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Model Validation Control\n\n## Control\n\nData and semantic models pass formal validation (well-formedness, constraints, consistency) before approval.\n\n## Purpose\n\nDetect formal defects before they propagate to implementation.\n\n## Scope\n\nInformation, logical and physical models; ontologies.\n\n## Owner\n\n[[Information Architect]] / [[Data Architect]]; [[Ontology Engineer]] for ontologies.\n\n## Trigger\n\nModel version submitted for review.\n\n## Evidence\n\nValidation report attached to the review.\n\n## Validation\n\nAutomated where tooling allows (schema checks, reasoner consistency); manual review otherwise.\n\n## Exception Process\n\nKnown defects accepted with owner approval and remediation date.\n\n## Consequences\n\nBlocking for approval.\n"
+}

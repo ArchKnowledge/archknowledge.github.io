@@ -1,0 +1,60 @@
+{
+  "id": "DA-CTL-0005",
+  "type": "control",
+  "title": "Decision Approval Control",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Architecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.",
+  "path": "06-data-governance/controls/Decision Approval Control.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0007",
+      "title": "Architecture Decisions Are Traceable"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-CAP-0002",
+      "title": "Architecture Decision Management Capability"
+    },
+    {
+      "type": "governs",
+      "direction": "in",
+      "target": "DA-CON-0004",
+      "title": "Architecture Decision"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-GOV-0005",
+      "title": "Architecture Change Process"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Decision Approval Control\n\n## Control\n\nArchitecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.\n\n## Purpose\n\nEnsure legitimacy and traceability of decisions.\n\n## Scope\n\nADRs and governance decisions.\n\n## Owner\n\n[[Enterprise Architect]] (defines thresholds).\n\n## Trigger\n\nDecision status changes to accepted; object status to approved.\n\n## Evidence\n\nApprover identity and date recorded (PR approval, governance decision object).\n\n## Validation\n\nValidator: approved objects must have owner and reviewer (E060). Manual: approver matches [[Decision Rights Model]].\n\n## Exception Process\n\nNone \u2014 an unapproved decision is a proposal.\n\n## Consequences\n\nBlocking: implementation without approval is non-compliant.\n"
+}

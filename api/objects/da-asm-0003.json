@@ -1,0 +1,72 @@
+{
+  "id": "DA-ASM-0003",
+  "type": "assessment",
+  "title": "Architecture Capability Maturity Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Five-level maturity model - fragmented, documented, structured, governed, executable - applied to an organisation's architecture capabilities, mirroring the maturity model of this knowledge base.",
+  "path": "25-decision-intelligence/assessment-models/Architecture Capability Maturity Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CAP-0001",
+      "title": "Historical Data Reconstruction Capability"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CAP-0002",
+      "title": "Architecture Decision Management Capability"
+    },
+    {
+      "type": "derived-from",
+      "direction": "out",
+      "target": "DA-ASM-0001",
+      "title": "Knowledge Base Maturity Model"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Architecture Capability Maturity Model\n\n## Purpose\n\nUse one maturity scale for both the knowledge base itself ([[Knowledge Base Maturity Model]]) and the architecture capabilities of organisations that use it.\n\n## Scope\n\nAny capability object (type `capability`), e.g. [[Historical Data Reconstruction Capability]].\n\n## Structure\n\n<!-- BEGIN GENERATED -->\n| Level | Name | Description |\n|---|---|---|\n| 1 | **Fragmented** | The capability exists informally; knowledge is in people and scattered documents. |\n| 2 | **Documented** | The capability is described; artifacts exist but are not connected. |\n| 3 | **Structured** | Artifacts are structured objects with explicit relationships (models, decisions, rules). |\n| 4 | **Governed** | Ownership, decision rights, lifecycle and evidence are managed; changes are approved and auditable. |\n| 5 | **Executable** | Knowledge drives decisions, validation and automation of the capability. |\n<!-- END GENERATED -->\n\n## Scoring Mechanism\n\nOrdinal: the highest level whose description is fully met, per capability, with evidence. Capability objects list observable indicators per level in their \"Maturity Indicators\" section.\n\n## Interpretation\n\nLevel 3 is the threshold for decision support; level 4 for auditable governance; level 5 for automation.\n\n## Recommended Actions\n\nMove one level at a time; the indicators of the next level are the backlog.\n",
+  "levels": [
+    {
+      "level": 1,
+      "name": "Fragmented",
+      "description": "The capability exists informally; knowledge is in people and scattered documents."
+    },
+    {
+      "level": 2,
+      "name": "Documented",
+      "description": "The capability is described; artifacts exist but are not connected."
+    },
+    {
+      "level": 3,
+      "name": "Structured",
+      "description": "Artifacts are structured objects with explicit relationships (models, decisions, rules)."
+    },
+    {
+      "level": 4,
+      "name": "Governed",
+      "description": "Ownership, decision rights, lifecycle and evidence are managed; changes are approved and auditable."
+    },
+    {
+      "level": 5,
+      "name": "Executable",
+      "description": "Knowledge drives decisions, validation and automation of the capability."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "DA-TPL-0004",
+  "type": "template",
+  "title": "Metadata Specification",
+  "domain": "Metadata Management",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Template specifying the mandatory and optional metadata for a data asset type across the nine metadata categories.",
+  "path": "22-templates/Metadata Specification.md",
+  "relationships": [
+    {
+      "type": "derived-from",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-CTL-0001",
+      "title": "Mandatory Metadata Control"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metadata Specification\n\n## Purpose\n\nDefine, per asset type (data set, data element, report, pipeline), which metadata is mandatory \u2014 the data-asset equivalent of this repository's `00-system/metadata/metadata-schema.yaml`.\n\n## Template\n\n| Category | Metadata element | Mandatory? | Source (harvested / curated) | Owner | Validation |\n|---|---|---|---|---|---|\n| Business | definition, business owner | yes | curated | [[Data Owner]] | non-empty |\n| Semantic | concept link | yes for governed data | curated | [[Semantic Architect]] | resolves |\n| Technical | schema, data types, keys | yes | harvested | [[Data Custodian]] | harvested < 24h |\n| Operational | refresh time, volume | yes | harvested | platform | \u2014 |\n| Process | producing process | yes | curated | process owner | \u2014 |\n| Governance | status, steward | yes | curated | [[Data Steward]] | lifecycle value |\n| Quality | rules, last score | for critical data | harvested | [[Data Steward]] | \u2014 |\n| Security | classification | yes | curated | [[Data Owner]] | allowed class |\n| Lineage | upstream sources | yes | harvested | [[Data Architect]] | resolves |\n\n## Usage Guidance\n\nKeep mandatory metadata minimal and automatable; see [[Metadata Is Captured by Design]].\n"
+}

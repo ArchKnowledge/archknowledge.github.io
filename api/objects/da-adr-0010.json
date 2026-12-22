@@ -1,0 +1,54 @@
+{
+  "id": "DA-ADR-0010",
+  "type": "decision",
+  "title": "Select Semantic Modeling Formalism",
+  "domain": "Semantic Architecture",
+  "layer": [
+    "semantic"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Reusable decision record for choosing the formality of a semantic model \u2014 controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology \u2014 and its link to information models.",
+  "path": "20-architecture-decisions/records/Select Semantic Modeling Formalism.md",
+  "relationships": [
+    {
+      "type": "addresses",
+      "direction": "out",
+      "target": "DA-CON-0012",
+      "title": "Semantic Model"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0005",
+      "title": "Semantic Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0005",
+      "title": "Semantic Modeling Approach Decision Tree"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0003",
+      "title": "Metadata Management Reference Architecture"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Semantic Modeling Formalism\n\n## Context\n\nMeaning must be made explicit for a domain. Decision archetype.\n\n## Problem\n\nHow formal should the semantic model be?\n\n## Options\n\n1. [[Controlled Vocabulary]]\n2. [[Taxonomy]] / thesaurus in [[SKOS]]\n3. [[Ontology]] in [[OWL 2]]\nCross-cutting: [[Concept-to-Model Traceability]] to information and data models.\n\n## Evaluation Criteria\n\nNeed for machine reasoning; need for hierarchy and synonyms; interoperability with external vocabularies; available skills; tooling.\n\n## Trade-offs\n\nFormality increases expressiveness and automation potential, and also cost and required skills.\n\n## Decision\n\nPending \u2014 per context; decided by [[Semantic Architect]] with domain [[Data Owner|data owners]].\n\n## Consequences\n\nOWL ontologies require an [[Ontology Engineer]] and an open-world mindset; SKOS models are easier to govern by business stewards.\n\n## Assumptions\n\n- Business concepts have owners.\n\n## Constraints\n\n- Tooling available in the organisation.\n\n## Related Architecture\n\n- [[Metadata Management Reference Architecture]]\n"
+}

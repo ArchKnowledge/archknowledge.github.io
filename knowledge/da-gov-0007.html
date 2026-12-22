@@ -33,11 +33,10 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
-<li><a href="../products.html">Products</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
-        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub <span class="nav-note">private</span></a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
       </ul>
     </nav>
   </div>
@@ -88,7 +87,7 @@
 </tr>
 <tr>
 <td>Publisher</td>
-<td>releases, products</td>
+<td>releases</td>
 <td>set published, tag releases</td>
 </tr>
 <tr>
@@ -108,7 +107,7 @@
 <pre><code class="language-text">Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
 </code></pre>
 <ul>
-<li>Four workflows run on every pull request: validate-schema, validate-knowledge, validate-links and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.</li>
+<li>Two workflows run on every pull request: ci (jobs schema, knowledge, links, build) and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.</li>
 <li>Approval is established by an append-only governance record (<code>00-system/governance/records/</code>) with one decision per required governance level — see <a class="ref t-gov" href="../knowledge/da-grl-0001.html">Status Change Requires Governance Record</a> and <a class="ref t-gov" href="../knowledge/da-prc-0001.html">Knowledge Change Review Process</a>.</li>
 <li>Status transitions are checked against the lifecycle; ID changes are rejected.</li>
 <li>Changes to objects with quality <code>authoritative</code> raise a warning that explicit approval must be recorded in the pull request.</li>
@@ -124,9 +123,9 @@ Human architect: review · decide · approve
 <h2>LLM Build Workflow (spec §32)</h2>
 <p>Inspect taxonomy → inspect existing concepts → identify gaps → propose objects → check duplicates (validator label-collision warnings) → create objects → create relationships → validate metadata → validate governance → identify conflicts → propose changes (pull request) → human approval → publish.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0007</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Content tier</dt><dd>Community</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><code>16-architecture-governance/Knowledge Repository Governance.md</code></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0007</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/Knowledge%20Repository%20Governance.md">16-architecture-governance/Knowledge Repository Governance.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>validated-by</code></td><td><span class="ref-locked" title="Professional tier — not published on this site">Mandatory Metadata Control <span class="tier-tag">Professional</span></span></td><td class="muted">Control</td></tr><tr><td><code>validated-by</code></td><td><span class="ref-locked" title="Professional tier — not published on this site">Traceability Control <span class="tier-tag">Professional</span></span></td><td class="muted">Control</td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0003.html">Separation of Duties in Approval</a></td><td class="muted">Governance rule</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-asm-0001.html">Knowledge Base Maturity Model</a></td><td class="muted">Assessment</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-gov" href="../knowledge/da-prc-0001.html">Knowledge Change Review Process</a></td><td class="muted">Process</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0001.html">Mandatory Metadata Control</a></td><td class="muted">Control</td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0006.html">Traceability Control</a></td><td class="muted">Control</td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0003.html">Separation of Duties in Approval</a></td><td class="muted">Governance rule</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-asm-0001.html">Knowledge Base Maturity Model</a></td><td class="muted">Assessment</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-gov" href="../knowledge/da-prc-0001.html">Knowledge Change Review Process</a></td><td class="muted">Process</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-GOV-0007%20-%20Knowledge%20Repository%20Governance">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -140,9 +139,10 @@ Human architect: review · decide · approve
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-09-30: 155 objects, 388 typed relationships.</p>
-      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a> <span class="muted">(private during phase 1)</span> · No products are currently for sale.</p>
-      <p class="muted">© 2026 Architecture Knowledge Graph project. Content licence to be decided; all rights reserved until then. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-22: 155 objects, 388 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
     </div>
   </div>
 </footer>

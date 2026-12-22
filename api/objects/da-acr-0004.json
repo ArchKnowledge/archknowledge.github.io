@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0004",
+  "type": "assessment-criterion",
+  "title": "Architecture Decisions Are Recorded",
+  "domain": "Architecture Governance",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Are significant architecture decisions recorded with context, options and rationale, and approved by the right role?",
+  "path": "21-assessments/criteria/Architecture Decisions Are Recorded.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0007",
+      "title": "Architecture Decisions Are Traceable"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0004",
+      "title": "Architecture Decision"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Architecture Decisions Are Recorded\n\n## Question\n\nAre significant architecture decisions recorded with context, options and rationale, and approved by the right role?\n\n## Criterion\n\nADRs exist for significant decisions, are approved per decision rights, and are linked to affected architecture.\n\n## Evidence\n\nADR repository; approval records; links from architecture to ADRs.\n\n## Scoring Mechanism\n\n1 none \u00b7 2 ad hoc \u00b7 3 ADRs for most significant decisions \u00b7 4 approved and linked \u00b7 5 decisions validated against implementations\n\n## Interpretation\n\nLow scores mean decisions will be re-debated or silently reversed.\n\n## Recommended Actions\n\nUse the ADR template; implement [[Decision Approval Control]] and [[Traceability Control]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "DA-CTL-0006",
+  "type": "control",
+  "title": "Traceability Control",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Important knowledge and decisions are linked along Source \u2192 Knowledge \u2192 Decision \u2192 Architecture \u2192 Implementation.",
+  "path": "06-data-governance/controls/Traceability Control.md",
+  "relationships": [
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-CON-0017",
+      "title": "Data Lineage"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-ARL-0002",
+      "title": "Pattern Realizes a Concept or Principle"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-CON-0004",
+      "title": "Architecture Decision"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-GOV-0007",
+      "title": "Knowledge Repository Governance"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-PRI-0007",
+      "title": "Architecture Decisions Are Traceable"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0014",
+      "title": "Concept-to-Model Traceability"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ASM-0001",
+      "title": "Knowledge Base Maturity Model"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Traceability Control\n\n## Control\n\nImportant knowledge and decisions are linked along Source \u2192 Knowledge \u2192 Decision \u2192 Architecture \u2192 Implementation.\n\n## Purpose\n\nEnable impact analysis and defensibility.\n\n## Scope\n\nKnowledge objects, decisions, architectures, implementations.\n\n## Owner\n\nMaintainer (repository); [[Data Architect]] (architecture).\n\n## Trigger\n\nPull request; decision approval.\n\n## Evidence\n\nResolved relationships; sources; decision links in architecture objects.\n\n## Validation\n\nAutomated: broken links (E041/E046), orphans (W041), untraced standards (W070). Manual: completeness of chain.\n\n## Exception Process\n\nGaps recorded as open questions.\n\n## Consequences\n\nBlocking for broken links; warning for gaps.\n"
+}

@@ -14,7 +14,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "definition": "The controlled, one-time or phased transfer of data from source systems to target systems, including mapping, transformation, cleansing, validation and reconciliation, with preserved meaning and traceability.",
   "path": "11-data-migration/Data Migration.md",
   "relationships": [
@@ -31,6 +30,12 @@
       "title": "Data Quality"
     },
     {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0009",
+      "title": "Select Data Migration Approach"
+    },
+    {
       "type": "realized-by",
       "direction": "in",
       "target": "DA-PAT-0016",
@@ -41,6 +46,12 @@
       "direction": "in",
       "target": "DA-PAT-0015",
       "title": "Phased Data Migration"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-ACR-0010",
+      "title": "Migration Is Reconciled"
     }
   ],
   "sources": [],

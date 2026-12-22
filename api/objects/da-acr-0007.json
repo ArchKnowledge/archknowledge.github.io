@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0007",
+  "type": "assessment-criterion",
+  "title": "Metadata Is Captured and Maintained",
+  "domain": "Metadata Management",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Is mandatory metadata captured as part of delivery and kept current?",
+  "path": "21-assessments/criteria/Metadata Is Captured and Maintained.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0006",
+      "title": "Metadata Is Captured by Design"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metadata Is Captured and Maintained\n\n## Question\n\nIs mandatory metadata captured as part of delivery and kept current?\n\n## Criterion\n\nMandatory metadata is defined per asset type, captured in the delivery flow and largely harvested automatically.\n\n## Evidence\n\nCatalog completeness metrics; Definition of Done; harvesting configuration.\n\n## Scoring Mechanism\n\n1 none \u00b7 2 manual documentation \u00b7 3 mandatory metadata defined \u00b7 4 enforced in delivery \u00b7 5 automated harvesting and validation\n\n## Interpretation\n\nLow scores make lineage, impact analysis and governance unreliable.\n\n## Recommended Actions\n\nApply [[Metadata Is Captured by Design]]; implement [[Mandatory Metadata Control]] and [[Metadata Harvesting]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

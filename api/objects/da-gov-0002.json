@@ -1,0 +1,78 @@
+{
+  "id": "DA-GOV-0002",
+  "type": "governance",
+  "title": "Decision Rights Model",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Defines the governance decision hierarchy \u2014 semantic, information model, data architecture, technical/formal governance \u2014 and the decision rights, approvers and evidence per level.",
+  "path": "06-data-governance/decision-rights/Decision Rights Model.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0018",
+      "title": "Data Governance"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0003",
+      "title": "Decisions Belong to Their Layer"
+    },
+    {
+      "type": "governs",
+      "direction": "in",
+      "target": "DA-CON-0003",
+      "title": "Architecture Layer"
+    },
+    {
+      "type": "governs",
+      "direction": "in",
+      "target": "DA-CON-0004",
+      "title": "Architecture Decision"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-GOV-0005",
+      "title": "Architecture Change Process"
+    },
+    {
+      "type": "applicable-to",
+      "direction": "in",
+      "target": "DA-GRL-0002",
+      "title": "Separate Decision per Governance Level"
+    },
+    {
+      "type": "source-of",
+      "direction": "in",
+      "target": "DA-TPL-0002",
+      "title": "Governance RACI Matrix"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Decision Rights Model\n\n## Purpose\n\nMake explicit **who may decide what at which layer**, so that meaning, representation, realization and implementation are decided by the right roles and in the right order.\n\n## Scope\n\nAll architecture and data decisions; applies equally to knowledge objects in this repository.\n\n## Governance Decision Hierarchy\n\n```text\nSEMANTIC GOVERNANCE              defines meaning\n        \u25bc\nINFORMATION MODEL GOVERNANCE     defines representation in an information model\n        \u25bc\nDATA ARCHITECTURE GOVERNANCE     defines architectural realization\n        \u25bc\nTECHNICAL / FORMAL GOVERNANCE    defines implementation\n        \u25bc\nIMPLEMENTATION\n```\n\nA lower level may not change a decision of a higher level. If it cannot comply, it escalates through the [[Architecture Change Process]].\n\nMachine-readable in `00-system/governance/decision-rights.yaml`: the levels an object needs are derived from its layers, and an approval must contain one decision per level ([[Separate Decision per Governance Level]]).\n\n## Decision Rights per Level\n\n| Level | Layers | Decides | Proposes | Approves | Consulted | Evidence required |\n|---|---|---|---|---|---|---|\n| Semantic | business, conceptual, semantic | definitions, identity criteria, specialization, equivalence, preferred terms | [[Semantic Architect]], [[Data Steward]] | [[Data Owner]] | [[Domain Expert]], [[Ontology Engineer]] | definition per [[Terminology Governance]], source/rationale, impact on existing concepts |\n| Information model | information | classes/entities, attributes, cardinalities, information-level history and quality requirements | [[Information Architect]] | [[Information Architect]] (lead) with [[Data Owner]] sign-off for governed concepts | [[Semantic Architect]], [[Data Steward]] | [[Concept-to-Model Traceability]] links, validation report |\n| Data architecture | logical, cross-system | paradigms, authoritative sources, integration style, history mechanism, MDM style | [[Data Architect]] | [[Architecture Board]] (above threshold) or [[Data Architect]] (below) | [[Solution Architect]], [[Security Architect]], [[Privacy Specialist]] | ADR, option analysis, principle compliance |\n| Technical / formal | physical, technical | data types, partitioning, products, pipelines, naming conformance | [[Solution Architect]], [[Platform Architect]] | [[Platform Architect]] / technical design authority | [[Data Custodian]], [[Security Architect]] | design review, automated checks ([[Model Validation Control]], [[Naming Standard Control]]) |\n\n\"Threshold\" (e.g. cross-domain impact, regulatory impact, cost) is organisation-specific and must be set by the [[Enterprise Architect]].\n\n## Escalation\n\nConflicts between levels escalate upward; conflicts between domains at the same level escalate to the [[Architecture Board]]. Contradictions are flagged and recorded, never silently resolved.\n\n## Human Decision Rights\n\nAutomated tools and LLM assistants have **no** decision rights. They may propose, classify, link and validate; approval is always by a human role ([[Knowledge Repository Governance]]).\n"
+}

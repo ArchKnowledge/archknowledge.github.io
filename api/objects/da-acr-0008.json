@@ -1,0 +1,39 @@
+{
+  "id": "DA-ACR-0008",
+  "type": "assessment-criterion",
+  "title": "Data Lineage Is Available",
+  "domain": "Metadata Management",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Can the origin and transformations of key reported figures be traced to their sources?",
+  "path": "21-assessments/criteria/Data Lineage Is Available.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0017",
+      "title": "Data Lineage"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Lineage Is Available\n\n## Question\n\nCan the origin and transformations of key reported figures be traced to their sources?\n\n## Criterion\n\nLineage is available at least at data set level for key flows, and at column level for regulatory figures.\n\n## Evidence\n\nLineage graph; sample trace of a KPI to its sources.\n\n## Scoring Mechanism\n\n1 none \u00b7 2 tribal knowledge \u00b7 3 documented for key flows \u00b7 4 harvested and maintained \u00b7 5 used for automated impact analysis\n\n## Interpretation\n\nLow scores impede root-cause analysis, migration reconciliation and audits.\n\n## Recommended Actions\n\nImplement [[Metadata Harvesting]]; see [[Metadata Management Reference Architecture]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

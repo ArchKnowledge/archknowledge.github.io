@@ -12,7 +12,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "definition": "Metadata describing the origin of data and the path, transformations and dependencies through which it flows from source to consumption.",
   "aliases": [
     "Lineage"
@@ -26,16 +25,40 @@
       "title": "Metadata"
     },
     {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-RAR-0003",
+      "title": "Metadata Management Reference Architecture"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-CTL-0006",
+      "title": "Traceability Control"
+    },
+    {
       "type": "dependency-of",
       "direction": "in",
       "target": "DA-CON-0024",
       "title": "Data Migration"
     },
     {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-GOV-0005",
+      "title": "Architecture Change Process"
+    },
+    {
       "type": "produced-by",
       "direction": "in",
       "target": "DA-PAT-0011",
       "title": "Metadata Harvesting"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-ACR-0008",
+      "title": "Data Lineage Is Available"
     }
   ],
   "sources": [],

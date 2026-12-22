@@ -1,0 +1,62 @@
+{
+  "id": "DA-RAR-0002",
+  "type": "reference-architecture",
+  "title": "Master Data Management Reference Architecture",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.",
+  "path": "18-reference-architectures/Master Data Management Reference Architecture.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0025",
+      "title": "Master Data"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-ROL-0001",
+      "title": "Data Owner"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0008",
+      "title": "Select Master Data Hub Style"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-PAT-0013",
+      "title": "Reference Data Hub"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-PAT-0012",
+      "title": "Master Data Hub"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Master Data Management Reference Architecture\n\n## Purpose\n\nReusable structure for consistent, governed master and reference data.\n\n## Scope\n\nMaster data entities (party, product, location) and reference data code lists.\n\n## Context\n\nEntities maintained in several systems with inconsistent identifiers and values.\n\n## Architecture\n\n```text\nSource systems \u21c4 integration \u21c4 MDM hub (match \u00b7 merge \u00b7 survivorship \u00b7 cross-reference \u00b7 golden record)\n                                   \u2502            \u25b2\n                                   \u25bc            \u2502 stewardship workflow (Data Steward)\n                           distribution (API / events / batch) \u2192 consumers & analytical platform\nReference Data Hub (code lists, mappings, validity) \u2500\u25b6 hub, sources, consumers\n```\n\n## Components\n\n[[Master Data Hub]] (style per [[Select Master Data Hub Style]]); [[Reference Data Hub]]; stewardship workflow; data quality services; distribution services.\n\n## Interfaces\n\nInbound from sources (CDC/batch/API); outbound APIs and events; steward UI.\n\n## Data Flows\n\nSource records \u2192 match/merge \u2192 [[Golden Record]] \u2192 distribution; steward decisions \u2192 hub \u2192 sources (coexistence/centralized styles).\n\n## Governance\n\nOwners per entity; stewards resolve match exceptions; survivorship rules approved by owners.\n\n## Security\n\nParty data is typically personal data ([[GDPR]]): minimisation, purpose limitation, access control.\n\n## Operational Considerations\n\nMatch tuning, backlog of steward tasks, hub availability as critical service.\n\n## Variants\n\nRegistry, consolidation, coexistence, centralized (see [[Master Data Architecture Decision Tree]]).\n\n## Trade-offs\n\nControl and consistency vs. invasiveness and organisational change.\n\n## Implementation Considerations\n\nStart with one entity and a consolidation style; evolve when ownership is established.\n"
+}

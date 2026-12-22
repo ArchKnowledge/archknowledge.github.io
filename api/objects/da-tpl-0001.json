@@ -1,0 +1,45 @@
+{
+  "id": "DA-TPL-0001",
+  "type": "template",
+  "title": "Data Quality Rule Specification",
+  "domain": "Data Quality",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Specification template for a single data quality rule, including dimension, owner, severity, gate and remediation route.",
+  "path": "22-templates/Data Quality Rule Specification.md",
+  "relationships": [
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0010",
+      "title": "Data Quality Gate"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ACR-0006",
+      "title": "Data Quality Rules Are Defined and Measured"
+    },
+    {
+      "type": "measures",
+      "direction": "in",
+      "target": "DA-CON-0021",
+      "title": "Data Quality"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Quality Rule Specification\n\n## Purpose\n\nSpecify a data quality rule so that it is owned, testable and enforceable at a [[Data Quality Gate]].\n\n## Template\n\n| Field | Value |\n|---|---|\n| Rule ID | |\n| Rule name | |\n| Data set / element | |\n| Concept (link) | |\n| [[Data Quality Dimension]] | completeness / validity / accuracy / consistency / timeliness / uniqueness |\n| Rule statement (business) | |\n| Rule logic (technical) | |\n| Threshold | |\n| Severity | blocking / warning / info |\n| Gate(s) | ingestion / conformed / consumption / migration load |\n| Rule owner | ([[Data Owner]]) |\n| Steward | ([[Data Steward]]) |\n| Remediation route | source fix / quarantine / flag |\n| Status | draft / approved / deprecated |\n| Source of requirement | (regulation, contract, business need \u2014 never invented) |\n\n## Usage Guidance\n\nOne rule per specification. Link the rule to the concept it protects. Prefer fixing at the source ([[Quality Is Managed at the Source]]).\n"
+}

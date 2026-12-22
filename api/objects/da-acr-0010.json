@@ -1,0 +1,39 @@
+{
+  "id": "DA-ACR-0010",
+  "type": "assessment-criterion",
+  "title": "Migration Is Reconciled",
+  "domain": "Data Migration",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Are migrations reconciled (completeness and correctness) with evidence before go-live?",
+  "path": "21-assessments/criteria/Migration Is Reconciled.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0024",
+      "title": "Data Migration"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Migration Is Reconciled\n\n## Question\n\nAre migrations reconciled (completeness and correctness) with evidence before go-live?\n\n## Criterion\n\nEach migration load has reconciliation evidence (counts, amounts, business checks) signed off by the owner.\n\n## Evidence\n\nReconciliation reports; sign-off records.\n\n## Scoring Mechanism\n\nBinary: yes / no, per migration.\n\n## Interpretation\n\n'No' is a go-live blocker.\n\n## Recommended Actions\n\nUse [[Data Migration Approach Decision Tree]]; apply [[Data Quality Gate]]; avoid [[Migration Without Data Profiling]].\n\n## Related Maturity Level\n\nEvidences level 3 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

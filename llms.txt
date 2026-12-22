@@ -2,6 +2,8 @@
 
 > A structured and governed knowledge graph for data, information and enterprise architecture. All content is draft (status proposed) unless stated otherwise; check `status` and `authority` before relying on it.
 
+Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the Architecture Knowledge Graph and link to the source.
+
 ## Machine-readable
 
 - [Graph (published objects and typed relationships)](api/graph.json)
@@ -36,6 +38,15 @@
 - [Data Governance](api/objects/da-con-0018.json): concept, proposed
 - [Data Ownership](api/objects/da-con-0019.json): concept, proposed
 - [Data Stewardship](api/objects/da-con-0020.json): concept, proposed
+- [Architecture Review Control](api/objects/da-ctl-0004.json): control, proposed
+- [Decision Approval Control](api/objects/da-ctl-0005.json): control, proposed
+- [Mandatory Metadata Control](api/objects/da-ctl-0001.json): control, proposed
+- [Model Validation Control](api/objects/da-ctl-0003.json): control, proposed
+- [Naming Standard Control](api/objects/da-ctl-0002.json): control, proposed
+- [Ownership Control](api/objects/da-ctl-0007.json): control, proposed
+- [Security Classification Control](api/objects/da-ctl-0008.json): control, proposed
+- [Traceability Control](api/objects/da-ctl-0006.json): control, proposed
+- [Decision Rights Model](api/objects/da-gov-0002.json): governance, proposed
 - [Data Has an Accountable Owner](api/objects/da-pri-0001.json): principle, proposed
 - [Architecture Board](api/objects/da-rol-0015.json): role, proposed
 - [Data Architect](api/objects/da-rol-0008.json): role, proposed
@@ -69,6 +80,7 @@
 - [Knowledge Quality Model](api/objects/da-gov-0006.json): governance, proposed
 - [Knowledge Repository Governance](api/objects/da-gov-0007.json): governance, proposed
 - [Terminology Governance](api/objects/da-gov-0008.json): governance, proposed
+- [Architecture Change Process](api/objects/da-gov-0005.json): governance, proposed
 - [Knowledge Change Review Process](api/objects/da-prc-0001.json): process, proposed
 - [Separate Decision per Governance Level](api/objects/da-grl-0002.json): governance-rule, proposed
 - [Separation of Duties in Approval](api/objects/da-grl-0003.json): governance-rule, proposed
@@ -79,6 +91,8 @@
 - [SQL Server Temporal Tables](api/objects/da-tec-0001.json): technology, proposed
 - [Debezium](api/objects/da-tec-0003.json): technology, proposed
 - [Governed Analytical Data Platform](api/objects/da-rar-0001.json): reference-architecture, proposed
+- [Master Data Management Reference Architecture](api/objects/da-rar-0002.json): reference-architecture, proposed
+- [Metadata Management Reference Architecture](api/objects/da-rar-0003.json): reference-architecture, proposed
 - [Batch Extract-Transform-Load](api/objects/da-pat-0006.json): pattern, proposed
 - [Big Bang Data Migration](api/objects/da-pat-0016.json): pattern, proposed
 - [Bitemporal Data Model](api/objects/da-pat-0001.json): pattern, proposed
@@ -102,12 +116,31 @@
 - [Physical-Model-First Design](api/objects/da-apt-0006.json): anti-pattern, proposed
 - [Point-to-Point Integration Sprawl](api/objects/da-apt-0003.json): anti-pattern, proposed
 - [Declare Epistemic Status on Every Object](api/objects/da-adr-0005.json): decision, proposed
+- [Select Data Integration Style](api/objects/da-adr-0007.json): decision, proposed
+- [Select Data Migration Approach](api/objects/da-adr-0009.json): decision, proposed
+- [Select Historical Data Strategy](api/objects/da-adr-0006.json): decision, proposed
+- [Select Master Data Hub Style](api/objects/da-adr-0008.json): decision, proposed
+- [Select Semantic Modeling Formalism](api/objects/da-adr-0010.json): decision, proposed
 - [Separate Lifecycle Status from Knowledge Quality](api/objects/da-adr-0004.json): decision, proposed
 - [Store Typed Relationships as Front-Matter Keys](api/objects/da-adr-0003.json): decision, proposed
 - [Use Markdown and Git as the Initial Knowledge Store](api/objects/da-adr-0001.json): decision, proposed
 - [Use Title-Based File Names for Knowledge Objects](api/objects/da-adr-0002.json): decision, proposed
+- [Data Architecture Practice Assessment](api/objects/da-asm-0002.json): assessment, proposed
 - [Knowledge Base Maturity Model](api/objects/da-asm-0001.json): assessment, proposed
+- [Architecture Decisions Are Recorded](api/objects/da-acr-0004.json): assessment-criterion, proposed
+- [Architecture Layers Are Separated](api/objects/da-acr-0003.json): assessment-criterion, proposed
+- [Authoritative Sources Are Designated](api/objects/da-acr-0009.json): assessment-criterion, proposed
+- [Business Concepts Are Governed](api/objects/da-acr-0002.json): assessment-criterion, proposed
+- [Data Lineage Is Available](api/objects/da-acr-0008.json): assessment-criterion, proposed
+- [Data Ownership Is Assigned](api/objects/da-acr-0001.json): assessment-criterion, proposed
+- [Data Quality Rules Are Defined and Measured](api/objects/da-acr-0006.json): assessment-criterion, proposed
+- [History Requirements Are Specified](api/objects/da-acr-0005.json): assessment-criterion, proposed
+- [Metadata Is Captured and Maintained](api/objects/da-acr-0007.json): assessment-criterion, proposed
+- [Migration Is Reconciled](api/objects/da-acr-0010.json): assessment-criterion, proposed
 - [Data Model Review Checklist](api/objects/da-tpl-0003.json): template, proposed
+- [Data Quality Rule Specification](api/objects/da-tpl-0001.json): template, proposed
+- [Governance RACI Matrix](api/objects/da-tpl-0002.json): template, proposed
+- [Metadata Specification](api/objects/da-tpl-0004.json): template, proposed
 - [Insurance Policy History Example](api/objects/da-exa-0001.json): example, proposed
 - [Policy State Is Reproducible As Known At Any Past Date](api/objects/da-req-0001.json): requirement, proposed
 - [ArchiMate](api/objects/da-std-0009.json): standard, proposed
@@ -122,7 +155,13 @@
 - [SQL Standard Temporal Support](api/objects/da-std-0010.json): standard, proposed
 - [Pattern Realizes a Concept or Principle](api/objects/da-arl-0002.json): architecture-rule, proposed
 - [Technology Implements a Generic Pattern](api/objects/da-arl-0001.json): architecture-rule, proposed
+- [Architecture Capability Maturity Model](api/objects/da-asm-0003.json): assessment, proposed
 - [Architecture Decision Framework](api/objects/da-fwk-0001.json): framework, proposed
+- [Data Integration Pattern Decision Tree](api/objects/da-dtr-0002.json): decision-tree, proposed
+- [Data Migration Approach Decision Tree](api/objects/da-dtr-0004.json): decision-tree, proposed
 - [Database History Pattern Decision Tree](api/objects/da-dtr-0001.json): decision-tree, proposed
+- [Master Data Architecture Decision Tree](api/objects/da-dtr-0003.json): decision-tree, proposed
 - [Semantic Modeling Approach Decision Tree](api/objects/da-dtr-0005.json): decision-tree, proposed
+- [Cross-Team Interfaces Need a Data Contract](api/objects/da-rrl-0002.json): recommendation-rule, proposed
 - [Retroactive Corrections Call for Bitemporal History](api/objects/da-rrl-0001.json): recommendation-rule, proposed
+- [History Strategy Scoring Model](api/objects/da-scm-0001.json): scoring-model, proposed

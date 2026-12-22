@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0005",
+  "type": "assessment-criterion",
+  "title": "History Requirements Are Specified",
+  "domain": "Data Lifecycle",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "For data with history needs, are the required time dimensions and reconstruction questions specified before choosing a mechanism?",
+  "path": "21-assessments/criteria/History Requirements Are Specified.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0010",
+      "title": "Historical Requirements Are Explicit"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0010",
+      "title": "Temporal Data Management"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# History Requirements Are Specified\n\n## Question\n\nFor data with history needs, are the required time dimensions and reconstruction questions specified before choosing a mechanism?\n\n## Criterion\n\nHistory requirements (valid time, transaction time, reconstruction questions, retention) are documented at the information layer.\n\n## Evidence\n\nInformation models or requirement documents with explicit history annotations.\n\n## Scoring Mechanism\n\nBinary: yes / no, per assessed data domain.\n\n## Interpretation\n\n'No' predicts costly redesign of history mechanisms.\n\n## Recommended Actions\n\nApply [[Historical Requirements Are Explicit]]; use [[Database History Pattern Decision Tree]].\n\n## Related Maturity Level\n\nEvidences level 3 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

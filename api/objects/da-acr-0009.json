@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0009",
+  "type": "assessment-criterion",
+  "title": "Authoritative Sources Are Designated",
+  "domain": "Architecture",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Is exactly one authoritative source designated for each shared data element?",
+  "path": "21-assessments/criteria/Authoritative Sources Are Designated.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0008",
+      "title": "Each Data Element Has an Authoritative Source"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0025",
+      "title": "Master Data"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Authoritative Sources Are Designated\n\n## Question\n\nIs exactly one authoritative source designated for each shared data element?\n\n## Criterion\n\nAuthoritative sources are registered for shared data; copies are derived and traceable.\n\n## Evidence\n\nRegister of authoritative sources; integration inventory.\n\n## Scoring Mechanism\n\n1 unknown \u00b7 2 known informally \u00b7 3 registered for master/reference data \u00b7 4 enforced in integration design \u00b7 5 validated automatically\n\n## Interpretation\n\nLow scores coincide with [[Point-to-Point Integration Sprawl]] and conflicting reports.\n\n## Recommended Actions\n\nApply [[Each Data Element Has an Authoritative Source]]; evaluate [[Master Data Hub]] / [[Reference Data Hub]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

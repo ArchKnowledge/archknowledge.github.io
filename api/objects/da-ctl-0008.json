@@ -1,0 +1,54 @@
+{
+  "id": "DA-CTL-0008",
+  "type": "control",
+  "title": "Security Classification Control",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.",
+  "path": "06-data-governance/controls/Security Classification Control.md",
+  "relationships": [
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "owned-by",
+      "direction": "out",
+      "target": "DA-ROL-0013",
+      "title": "Security Architect"
+    },
+    {
+      "type": "governs",
+      "direction": "in",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Security Classification Control\n\n## Control\n\nEvery governed data set carries a security classification that drives access, storage and sharing controls.\n\n## Purpose\n\nProtect data proportional to its sensitivity.\n\n## Scope\n\nGoverned data sets and data elements.\n\n## Owner\n\n[[Security Architect]] (scheme); [[Data Owner]] (classification).\n\n## Trigger\n\nRegistration of a data set; design review.\n\n## Evidence\n\nClassification metadata in catalog; access policy mapping.\n\n## Validation\n\nCatalog completeness check; design review.\n\n## Exception Process\n\nTemporary default to the most restrictive class.\n\n## Consequences\n\nBlocking for production use.\n"
+}

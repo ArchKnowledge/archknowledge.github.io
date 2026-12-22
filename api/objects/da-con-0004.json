@@ -12,7 +12,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "definition": "A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently of the architecture documentation it shapes.",
   "aliases": [
     "Architecture Decision Record",
@@ -21,10 +20,28 @@
   "path": "02-architecture/concepts/Architecture Decision.md",
   "relationships": [
     {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-CTL-0005",
+      "title": "Decision Approval Control"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-GOV-0002",
+      "title": "Decision Rights Model"
+    },
+    {
       "type": "constrained-by",
       "direction": "out",
       "target": "DA-PRI-0007",
       "title": "Architecture Decisions Are Traceable"
+    },
+    {
+      "type": "validated-by",
+      "direction": "out",
+      "target": "DA-CTL-0006",
+      "title": "Traceability Control"
     },
     {
       "type": "decided-by",
@@ -49,6 +66,12 @@
       "direction": "in",
       "target": "DA-PRI-0003",
       "title": "Decisions Belong to Their Layer"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-ACR-0004",
+      "title": "Architecture Decisions Are Recorded"
     }
   ],
   "sources": [],

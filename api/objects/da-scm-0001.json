@@ -1,0 +1,144 @@
+{
+  "id": "DA-SCM-0001",
+  "type": "scoring-model",
+  "title": "History Strategy Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.",
+  "path": "25-decision-intelligence/scoring-models/History Strategy Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0001",
+      "title": "Bitemporal Data Model"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0002",
+      "title": "System-Versioned History Table"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0003",
+      "title": "Slowly Changing Dimension Type 2"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0004",
+      "title": "Event Sourcing"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0001",
+      "title": "Insurance Policy History Example"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0006",
+      "title": "Select Historical Data Strategy"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# History Strategy Scoring Model\n\n## Purpose\n\nCompare history patterns once the [[Database History Pattern Decision Tree]] has narrowed the options, making the trade-offs explicit and adjustable.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Retroactive corrections (w3) | Query simplicity (w2) | Change intent captured (w1) | Low implementation effort (w2) | Tool and platform support (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Bitemporal Data Model]] | 5 | 2 | 2 | 1 | 2 | 55.6% |\n| [[System-Versioned History Table]] | 2 | 4 | 1 | 5 | 4 | 64.4% |\n| [[Slowly Changing Dimension Type 2]] | 2 | 4 | 1 | 4 | 5 | 62.2% |\n| [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 55.6% |\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nThe options are the history patterns; each score is a judgement on a 1\u20135 scale, flagged as expert interpretation with low confidence until reviewed.\n\n## How to Use\n\n`python 00-system/validation/dakb.py score \"History Strategy Scoring Model\" --weight retroactive=5 --weight effort=1` re-ranks the options with weights for your context. Record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. The model does not replace the requirement analysis in [[Historical Requirements Are Explicit]]; it helps compare options that already satisfy it.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "retroactive",
+        "name": "Retroactive corrections",
+        "weight": 3
+      },
+      {
+        "id": "query",
+        "name": "Query simplicity",
+        "weight": 2
+      },
+      {
+        "id": "intent",
+        "name": "Change intent captured",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low implementation effort",
+        "weight": 2
+      },
+      {
+        "id": "tooling",
+        "name": "Tool and platform support",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Bitemporal Data Model]]",
+        "scores": {
+          "retroactive": 5,
+          "query": 2,
+          "intent": 2,
+          "effort": 1,
+          "tooling": 2
+        }
+      },
+      {
+        "option": "[[System-Versioned History Table]]",
+        "scores": {
+          "retroactive": 2,
+          "query": 4,
+          "intent": 1,
+          "effort": 5,
+          "tooling": 4
+        }
+      },
+      {
+        "option": "[[Slowly Changing Dimension Type 2]]",
+        "scores": {
+          "retroactive": 2,
+          "query": 4,
+          "intent": 1,
+          "effort": 4,
+          "tooling": 5
+        }
+      },
+      {
+        "option": "[[Event Sourcing]]",
+        "scores": {
+          "retroactive": 4,
+          "query": 2,
+          "intent": 5,
+          "effort": 1,
+          "tooling": 2
+        }
+      }
+    ]
+  }
+}

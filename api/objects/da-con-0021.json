@@ -12,7 +12,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "definition": "The degree to which data is fit for its intended uses, assessed against explicit requirements along defined quality dimensions.",
   "aliases": [
     "DQ"
@@ -62,10 +61,22 @@
       "title": "Data Quality Gate"
     },
     {
+      "type": "measured-by",
+      "direction": "out",
+      "target": "DA-TPL-0001",
+      "title": "Data Quality Rule Specification"
+    },
+    {
       "type": "dependency-of",
       "direction": "in",
       "target": "DA-CON-0024",
       "title": "Data Migration"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-ACR-0006",
+      "title": "Data Quality Rules Are Defined and Measured"
     }
   ],
   "sources": [],

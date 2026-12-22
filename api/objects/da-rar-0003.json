@@ -1,0 +1,74 @@
+{
+  "id": "DA-RAR-0003",
+  "type": "reference-architecture",
+  "title": "Metadata Management Reference Architecture",
+  "domain": "Metadata Management",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Reference architecture for managing business, technical, operational, semantic, governance, quality, security and lineage metadata in a governed repository with APIs and automation.",
+  "path": "18-reference-architectures/Metadata Management Reference Architecture.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0006",
+      "title": "Metadata Is Captured by Design"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0004",
+      "title": "ISO IEC 11179 Metadata Registries"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0010",
+      "title": "Select Semantic Modeling Formalism"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-CON-0017",
+      "title": "Data Lineage"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0014",
+      "title": "Concept-to-Model Traceability"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-PAT-0011",
+      "title": "Metadata Harvesting"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metadata Management Reference Architecture\n\n## Purpose\n\nReusable structure for metadata repositories, catalogs and metadata automation.\n\n## Scope\n\nAll nine metadata categories listed in [[Metadata]].\n\n## Context\n\nGrowing landscapes where manual documentation cannot keep up.\n\n## Architecture\n\n```text\nHarvesters (DBs, pipelines, BI) \u2500\u25b6 \u2510\nModeling tools (models, concepts) \u2500\u25b6\u251c\u2500\u25b6 Metadata repository (metamodel, versioning, lifecycle) \u2500\u25b6 Catalog UI\nStewardship (definitions, owners) \u2500\u25b6\u2518            \u2502                                               \u2500\u25b6 Metadata API\nSemantic layer (SKOS/OWL vocabularies) \u25c0\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                                                \u2500\u25b6 Automation (validation, generation)\n```\n\n## Components\n\nMetamodel; repository; harvesters ([[Metadata Harvesting]]); curation workflow; semantic vocabulary store ([[SKOS]]); lineage graph; API; policy/quality/security metadata stores.\n\n## Interfaces\n\nHarvest connectors; metadata API (read/write); events for metadata changes.\n\n## Data Flows\n\nHarvested technical metadata linked to curated business metadata and concepts; lineage assembled from design and runtime sources.\n\n## Governance\n\nMetadata has owners and a lifecycle (draft \u2192 approved \u2192 deprecated); mandatory metadata per asset type ([[Mandatory Metadata Control]]).\n\n## Security\n\nMetadata can itself be sensitive (e.g. revealing personal data locations); role-based access.\n\n## Operational Considerations\n\nConnector maintenance; metamodel evolution; metadata quality monitoring.\n\n## Variants\n\nSingle enterprise catalog; federated catalogs with a shared metamodel; knowledge-graph-based metadata (RDF).\n\n## Trade-offs\n\nAutomation breadth vs. curation depth; central vs. federated ownership.\n\n## Implementation Considerations\n\nThis knowledge base is itself a small metadata repository: schemas = metamodel, validator = controls, export = API precursor.\n"
+}

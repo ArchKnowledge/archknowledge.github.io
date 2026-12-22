@@ -13,7 +13,6 @@
   "epistemic_status": "common-practice",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
   "path": "19-architecture-patterns/Event Sourcing.md",
   "relationships": [
@@ -50,8 +49,20 @@
     {
       "type": "recommended-by",
       "direction": "in",
+      "target": "DA-DTR-0002",
+      "title": "Data Integration Pattern Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
       "target": "DA-DTR-0001",
       "title": "Database History Pattern Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0001",
+      "title": "History Strategy Scoring Model"
     }
   ],
   "sources": [],

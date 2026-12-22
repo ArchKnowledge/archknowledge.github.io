@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0003",
+  "type": "assessment-criterion",
+  "title": "Architecture Layers Are Separated",
+  "domain": "Architecture",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Are semantic, information, logical and physical decisions taken and documented at their own layer by the right roles?",
+  "path": "21-assessments/criteria/Architecture Layers Are Separated.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0003",
+      "title": "Decisions Belong to Their Layer"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0003",
+      "title": "Architecture Layer"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Architecture Layers Are Separated\n\n## Question\n\nAre semantic, information, logical and physical decisions taken and documented at their own layer by the right roles?\n\n## Criterion\n\nArtifacts exist per layer; decisions state their layer; roles per layer are defined.\n\n## Evidence\n\nModel inventory per layer; ADR layer fields; role descriptions.\n\n## Scoring Mechanism\n\nQualitative: absent / partial / established, with evidence narrative.\n\n## Interpretation\n\n'Absent' indicates [[Physical-Model-First Design]].\n\n## Recommended Actions\n\nAdopt the [[Architecture Layer]] model and [[Decision Rights Model]].\n\n## Related Maturity Level\n\nEvidences level 3 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

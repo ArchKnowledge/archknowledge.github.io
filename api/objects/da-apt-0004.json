@@ -12,7 +12,6 @@
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "summary": "Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.",
   "path": "19-architecture-patterns/anti-patterns/Governance as Afterthought.md",
   "relationships": [
@@ -21,6 +20,18 @@
       "direction": "out",
       "target": "DA-PRI-0009",
       "title": "Governance Is Embedded in Delivery"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-CTL-0004",
+      "title": "Architecture Review Control"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-GOV-0005",
+      "title": "Architecture Change Process"
     }
   ],
   "sources": [],

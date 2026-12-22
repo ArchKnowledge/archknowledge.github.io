@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0001",
+  "type": "assessment-criterion",
+  "title": "Data Ownership Is Assigned",
+  "domain": "Data Governance",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Do all governed data sets and key concepts have an accountable owner with real decision authority?",
+  "path": "21-assessments/criteria/Data Ownership Is Assigned.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0001",
+      "title": "Data Has an Accountable Owner"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0019",
+      "title": "Data Ownership"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Ownership Is Assigned\n\n## Question\n\nDo all governed data sets and key concepts have an accountable owner with real decision authority?\n\n## Criterion\n\nEvery governed data set and key business concept has exactly one named owner who actively takes decisions.\n\n## Evidence\n\nOwnership register; examples of decisions taken by owners; catalog owner fields.\n\n## Scoring Mechanism\n\n1 none \u00b7 2 listed on paper \u00b7 3 registered for key data \u00b7 4 owners actively decide, recorded \u00b7 5 ownership checked automatically\n\n## Interpretation\n\nBelow 3: governance lacks a decider; most other criteria will stall.\n\n## Recommended Actions\n\nApply [[Data Has an Accountable Owner]]; implement [[Ownership Control]]; define roles from [[Data Owner]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

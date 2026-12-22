@@ -1,0 +1,93 @@
+{
+  "id": "DA-ASM-0002",
+  "type": "assessment",
+  "title": "Data Architecture Practice Assessment",
+  "domain": "Assessments & Maturity",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Assessment of an organisation's data architecture practice, with criteria derived from the principles, patterns and controls in this knowledge base.",
+  "path": "21-assessments/Data Architecture Practice Assessment.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0001",
+      "title": "Data Architecture"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0004",
+      "title": "Architecture Decisions Are Recorded"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0003",
+      "title": "Architecture Layers Are Separated"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0009",
+      "title": "Authoritative Sources Are Designated"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0002",
+      "title": "Business Concepts Are Governed"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0008",
+      "title": "Data Lineage Is Available"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0001",
+      "title": "Data Ownership Is Assigned"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0006",
+      "title": "Data Quality Rules Are Defined and Measured"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0005",
+      "title": "History Requirements Are Specified"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0007",
+      "title": "Metadata Is Captured and Maintained"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-ACR-0010",
+      "title": "Migration Is Reconciled"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Architecture Practice Assessment\n\n## Purpose\n\nAssess a data architecture practice and derive gaps and actions linked to knowledge objects (spec \u00a726: Assessment \u2192 Domain \u2192 Criteria \u2192 Questions \u2192 Evidence \u2192 Maturity \u2192 Gap \u2192 Recommended Action).\n\n## Scope\n\nOne organisation or one domain.\n\n## Structure\n\n| Criterion | Domain | Derived from | Scoring |\n|---|---|---|---|\n| [[Data Ownership Is Assigned]] | Data Governance | [[Data Has an Accountable Owner]] | ordinal |\n| [[Business Concepts Are Governed]] | Semantic Architecture | [[Meaning Before Representation]] | ordinal |\n| [[Architecture Layers Are Separated]] | Architecture | [[Decisions Belong to Their Layer]] | qualitative |\n| [[Architecture Decisions Are Recorded]] | Architecture Governance | [[Architecture Decisions Are Traceable]] | ordinal |\n| [[History Requirements Are Specified]] | Data Lifecycle | [[Historical Requirements Are Explicit]] | binary |\n| [[Data Quality Rules Are Defined and Measured]] | Data Quality | [[Quality Is Managed at the Source]] | ordinal |\n| [[Metadata Is Captured and Maintained]] | Metadata Management | [[Metadata Is Captured by Design]] | ordinal |\n| [[Data Lineage Is Available]] | Metadata Management | [[Data Lineage]] | ordinal |\n| [[Authoritative Sources Are Designated]] | Architecture | [[Each Data Element Has an Authoritative Source]] | ordinal |\n| [[Migration Is Reconciled]] | Data Migration | [[Data Migration]] | binary |\n\nMaturity levels used by ordinal criteria: 1 Initial \u00b7 2 Documented \u00b7 3 Structured \u00b7 4 Governed \u00b7 5 Executable (aligned with [[Knowledge Base Maturity Model]]).\n\n## Scoring Mechanism\n\nEach criterion uses the simplest adequate scoring (binary, qualitative or ordinal 1\u20135). No overall weighted score: results are reported per criterion with evidence, because averaging hides critical gaps.\n\n## Interpretation\n\nA criterion below level 3 (or \"no\" for binary) is a gap. Gaps on ownership and authoritative sources are prioritised because other capabilities depend on them.\n\n## Recommended Actions\n\nEach criterion lists actions that link to patterns, controls and principles.\n"
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Change Process · Architecture Knowledge Graph</title>
+<meta name="description" content="The governed process for architecture changes from change request through impact analysis, validation, governance decision, approval, artifact generation, implementation, verification and closure, with distinct change statuses.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-gov-0005.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Architecture Change Process">
+<meta property="og:description" content="The governed process for architecture changes from change request through impact analysis, validation, governance decision, approval, artifact generation, implementation, verification and closure, with distinct change statuses.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-gov-0005.html">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-gov"></span>Governance model · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
+  <h1>Architecture Change Process</h1>
+  <p class="lead">The governed process for architecture changes from change request through impact analysis, validation, governance decision, approval, artifact generation, implementation, verification and closure, with distinct change statuses.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Govern changes to architecture (models, definitions, standards, decisions, knowledge objects) so that each change is analysed, validated at the right layer, decided by the right role, and verifiably implemented.</p>
+<h2>Scope</h2>
+<p>Any change to governed architecture artifacts. For this repository, the process is implemented with Git branches and pull requests (<a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a>).</p>
+<h2>Steps</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Output</th>
+<th>Role</th>
+<th>Git realization (this repo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Change Request</td>
+<td>request with rationale, affected objects, layer</td>
+<td>requester</td>
+<td>issue / branch</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Impact Analysis</td>
+<td>affected objects via relationships and <a class="ref t-concept" href="../knowledge/da-con-0017.html">Data Lineage</a></td>
+<td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a></td>
+<td>graph export, backlinks</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Architecture Validation</td>
+<td>technical and architectural validity</td>
+<td>reviewer</td>
+<td>CI validation + review</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Governance Decision</td>
+<td>decision per <a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a></td>
+<td>approver</td>
+<td>PR approval</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Approval</td>
+<td>recorded approval, conditions</td>
+<td>approver</td>
+<td>status → approved</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Artifact Generation</td>
+<td>regenerated models, docs, indexes, exports</td>
+<td>maintainer / automation</td>
+<td><code>dakb.py index</code>, <code>export</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Implementation</td>
+<td>change realized</td>
+<td>delivery team</td>
+<td>merge</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Verification</td>
+<td>evidence that implementation matches decision</td>
+<td>reviewer</td>
+<td>post-merge validation</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Closure</td>
+<td>change closed, lifecycle updated</td>
+<td>owner</td>
+<td>release tag</td>
+</tr>
+</tbody>
+</table>
+<h2>Distinct Change Statuses</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Established by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>change proposed</td>
+<td>request exists</td>
+<td>step 1</td>
+</tr>
+<tr>
+<td>change technically valid</td>
+<td>passes automated/formal checks (schema, naming, links)</td>
+<td>step 3, automated</td>
+</tr>
+<tr>
+<td>change architecturally valid</td>
+<td>consistent with principles, layers, patterns</td>
+<td>step 3, review</td>
+</tr>
+<tr>
+<td>change governance approved</td>
+<td>approved by role with decision rights</td>
+<td>steps 4–5</td>
+</tr>
+<tr>
+<td>change implemented</td>
+<td>realized and verified</td>
+<td>steps 7–8</td>
+</tr>
+</tbody>
+</table>
+<p>A change can be technically valid but architecturally invalid (e.g. a well-formed model violating <a class="ref t-principle" href="../knowledge/da-pri-0003.html">Decisions Belong to Their Layer</a>); or approved but not yet implemented. Reporting must not conflate these.</p>
+<h2>Anti-pattern Avoided</h2>
+<p><a class="ref t-anti" href="../knowledge/da-apt-0004.html">Governance as Afterthought</a>.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0005</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/decision-making/Architecture%20Change%20Process.md">16-architecture-governance/decision-making/Architecture Change Process.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0017.html">Data Lineage</a></td><td class="muted">Concept</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0004.html">Governance as Afterthought</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0009.html">Governance Is Embedded in Delivery</a></td><td class="muted">Principle</td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0004.html">Architecture Review Control</a></td><td class="muted">Control</td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0005.html">Decision Approval Control</a></td><td class="muted">Control</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-GOV-0005%20-%20Architecture%20Change%20Process">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-22: 155 objects, 388 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

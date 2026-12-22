@@ -1,0 +1,45 @@
+{
+  "id": "DA-ACR-0002",
+  "type": "assessment-criterion",
+  "title": "Business Concepts Are Governed",
+  "domain": "Semantic Architecture",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Are key business concepts defined, owned and approved independently of data models?",
+  "path": "21-assessments/criteria/Business Concepts Are Governed.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PRI-0002",
+      "title": "Meaning Before Representation"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-CON-0011",
+      "title": "Business Concept"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-ASM-0002",
+      "title": "Data Architecture Practice Assessment"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Business Concepts Are Governed\n\n## Question\n\nAre key business concepts defined, owned and approved independently of data models?\n\n## Criterion\n\nKey concepts have preferred terms, definitions, owners and lifecycle status; models link to them.\n\n## Evidence\n\nGlossary/vocabulary with statuses; sample of model elements with concept links.\n\n## Scoring Mechanism\n\n1 implicit \u00b7 2 glossary exists \u00b7 3 governed definitions for key concepts \u00b7 4 models traced to concepts \u00b7 5 traceability validated automatically\n\n## Interpretation\n\nLow scores predict integration and migration problems ([[Implicit Semantics]]).\n\n## Recommended Actions\n\nIntroduce [[Terminology Governance]]; apply [[Concept-to-Model Traceability]]; choose formalism via [[Semantic Modeling Approach Decision Tree]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+}

@@ -12,15 +12,32 @@
   "epistemic_status": "recommendation",
   "owner": "unassigned",
   "version": "0.1.0",
-  "publication_tier": "community",
   "summary": "Significant architecture decisions are recorded with their context, options and rationale, and are traceable from source knowledge to implementation.",
   "path": "16-architecture-governance/principles/Architecture Decisions Are Traceable.md",
   "relationships": [
+    {
+      "type": "validated-by",
+      "direction": "out",
+      "target": "DA-CTL-0006",
+      "title": "Traceability Control"
+    },
     {
       "type": "constrains",
       "direction": "in",
       "target": "DA-CON-0004",
       "title": "Architecture Decision"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-CTL-0005",
+      "title": "Decision Approval Control"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-ACR-0004",
+      "title": "Architecture Decisions Are Recorded"
     },
     {
       "type": "constrains",

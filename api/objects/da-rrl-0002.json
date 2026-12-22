@@ -1,0 +1,59 @@
+{
+  "id": "DA-RRL-0002",
+  "type": "recommendation-rule",
+  "title": "Cross-Team Interfaces Need a Data Contract",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "If a data interface is used across teams or by several consumers, recommend governing it with a data contract.",
+  "path": "25-decision-intelligence/recommendation-rules/Cross-Team Interfaces Need a Data Contract.md",
+  "relationships": [
+    {
+      "type": "recommends",
+      "direction": "out",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "derived-from",
+      "direction": "out",
+      "target": "DA-PRI-0005",
+      "title": "Quality Is Managed at the Source"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Cross-Team Interfaces Need a Data Contract\n\n## Rule\n\n<!-- BEGIN GENERATED -->\n- **IF** all of:\n  - `integration.cross_team` equals `True`\n- **THEN** recommend: [[Data Contract]]\n- **BECAUSE**: [[Quality Is Managed at the Source]]\n<!-- END GENERATED -->\n\n## Rationale\n\nCross-team interfaces change without notice unless producer obligations are explicit and enforced.\n\n## Evidence\n\nCommon practice; no verified source attached yet.\n\n## Limitations\n\nContracts covering schema only, without semantics, give false assurance.\n",
+  "rule": {
+    "when": [
+      {
+        "fact": "integration.cross_team",
+        "equals": true
+      }
+    ],
+    "recommend": [
+      "[[Data Contract]]"
+    ],
+    "because": [
+      "[[Quality Is Managed at the Source]]"
+    ]
+  }
+}

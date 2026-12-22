@@ -1,0 +1,72 @@
+{
+  "id": "DA-GOV-0005",
+  "type": "governance",
+  "title": "Architecture Change Process",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "The governed process for architecture changes from change request through impact analysis, validation, governance decision, approval, artifact generation, implementation, verification and closure, with distinct change statuses.",
+  "path": "16-architecture-governance/decision-making/Architecture Change Process.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0009",
+      "title": "Governance Is Embedded in Delivery"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0017",
+      "title": "Data Lineage"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-GOV-0002",
+      "title": "Decision Rights Model"
+    },
+    {
+      "type": "validated-by",
+      "direction": "out",
+      "target": "DA-CTL-0004",
+      "title": "Architecture Review Control"
+    },
+    {
+      "type": "validated-by",
+      "direction": "out",
+      "target": "DA-CTL-0005",
+      "title": "Decision Approval Control"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0004",
+      "title": "Governance as Afterthought"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Architecture Change Process\n\n## Purpose\n\nGovern changes to architecture (models, definitions, standards, decisions, knowledge objects) so that each change is analysed, validated at the right layer, decided by the right role, and verifiably implemented.\n\n## Scope\n\nAny change to governed architecture artifacts. For this repository, the process is implemented with Git branches and pull requests ([[Knowledge Repository Governance]]).\n\n## Steps\n\n| # | Step | Output | Role | Git realization (this repo) |\n|---|---|---|---|---|\n| 1 | Change Request | request with rationale, affected objects, layer | requester | issue / branch |\n| 2 | Impact Analysis | affected objects via relationships and [[Data Lineage]] | [[Data Architect]] | graph export, backlinks |\n| 3 | Architecture Validation | technical and architectural validity | reviewer | CI validation + review |\n| 4 | Governance Decision | decision per [[Decision Rights Model]] | approver | PR approval |\n| 5 | Approval | recorded approval, conditions | approver | status \u2192 approved |\n| 6 | Artifact Generation | regenerated models, docs, indexes, exports | maintainer / automation | `dakb.py index`, `export` |\n| 7 | Implementation | change realized | delivery team | merge |\n| 8 | Verification | evidence that implementation matches decision | reviewer | post-merge validation |\n| 9 | Closure | change closed, lifecycle updated | owner | release tag |\n\n## Distinct Change Statuses\n\n| Status | Meaning | Established by |\n|---|---|---|\n| change proposed | request exists | step 1 |\n| change technically valid | passes automated/formal checks (schema, naming, links) | step 3, automated |\n| change architecturally valid | consistent with principles, layers, patterns | step 3, review |\n| change governance approved | approved by role with decision rights | steps 4\u20135 |\n| change implemented | realized and verified | steps 7\u20138 |\n\nA change can be technically valid but architecturally invalid (e.g. a well-formed model violating [[Decisions Belong to Their Layer]]); or approved but not yet implemented. Reporting must not conflate these.\n\n## Anti-pattern Avoided\n\n[[Governance as Afterthought]].\n"
+}

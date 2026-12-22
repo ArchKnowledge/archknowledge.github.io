@@ -1,0 +1,48 @@
+{
+  "id": "DA-CTL-0007",
+  "type": "control",
+  "title": "Ownership Control",
+  "domain": "Architecture Governance",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "summary": "Governed objects and data sets have an assigned owner and reviewer before entering review.",
+  "path": "06-data-governance/controls/Ownership Control.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0001",
+      "title": "Data Has an Accountable Owner"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0001",
+      "title": "Architecture Governance Model"
+    },
+    {
+      "type": "validates",
+      "direction": "in",
+      "target": "DA-CON-0019",
+      "title": "Data Ownership"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Ownership Control\n\n## Control\n\nGoverned objects and data sets have an assigned owner and reviewer before entering review.\n\n## Purpose\n\nImplement [[Data Has an Accountable Owner]].\n\n## Scope\n\nKnowledge objects from `under-review`; governed data sets.\n\n## Owner\n\nDomain owner.\n\n## Trigger\n\nStatus transition to under-review or later.\n\n## Evidence\n\nOwner/reviewer fields populated with a real role or person.\n\n## Validation\n\nAutomated: E060 in validator.\n\n## Exception Process\n\nNone for approved objects.\n\n## Consequences\n\nBlocking.\n"
+}
