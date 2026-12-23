@@ -12,8 +12,8 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
-  "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, in an associated history table.",
+  "version": "0.2.0",
+  "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
   "aliases": [
     "Transaction-Time Table",
     "History Database"
@@ -69,8 +69,24 @@
       "title": "History Strategy Scoring Model"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786",
+    "Microsoft, Temporal tables, SQL Server documentation, page dated 2026-08-18, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Kulkarni & Michels 2012, section 2.3",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: the system keeps each earlier row version and sets its period; users cannot change historical rows; current and historical rows are in the same table. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Temporal tables",
+      "date": "2026-12-23",
+      "note": "Grade A for SQL Server, C for the pattern. Supports: SQL Server stores earlier versions in a separate history table. No archived copy saved yet. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -80,5 +96,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# System-Versioned History Table\n\n## Problem\n\nOperational data is updated in place, but users or auditors need to see what the data looked like at a past point in (system) time.\n\n## Context\n\nOperational databases where history of *recorded* state is needed and valid-time corrections are rare or not required.\n\n## Forces\n\n- Applications should not have to write history themselves.\n- History must be tamper-resistant.\n- Current-state queries must remain fast.\n\n## Solution\n\nEach row carries a system-maintained period (`sys_start`, `sys_end`). On update/delete, the DBMS moves the prior version to a history table. Queries use \"as of\" syntax to read past states.\n\n## Architecture\n\n```text\nCurrent table (period open) \u2500\u2500on update/delete\u2500\u2500\u25b6 History table (closed periods)\n                  \u25b2                                       \u2502\n                  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 FOR SYSTEM_TIME AS OF \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Transparent to applications.\n- Consistent, DBMS-enforced transaction time.\n- Standardized in SQL ([[SQL Standard Temporal Support]]).\n\n## Disadvantages\n\n- Captures transaction time only; backdated business corrections are not represented as such.\n- History growth needs retention management.\n\n## Risks\n\n- Mistaking system time for business validity leads to wrong reconstructions.\n- Schema changes on temporal tables can be constrained by the DBMS.\n\n## When to Use\n\n- \"What did the database say at time T?\" is the key question.\n\n## When Not to Use\n\n- Retroactive valid-time corrections must be reconstructable \u2192 [[Bitemporal Data Model]].\n\n## Alternatives\n\n[[Bitemporal Data Model]], [[Event Sourcing]], application-maintained audit tables.\n\n## Examples\n\n- Reconstructing a customer's contact details as stored at the moment a letter was sent.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
+  "body_markdown": "# System-Versioned History Table\n\n## Problem\n\nOperational data is updated in place, but users or auditors need to see what the data looked like at a past point in (system) time.\n\n## Context\n\nOperational databases where history of *recorded* state is needed and valid-time corrections are rare or not required.\n\n## Forces\n\n- Applications should not have to write history themselves.\n- History must be tamper-resistant.\n- Current-state queries must remain fast.\n\n## Solution\n\nEach row carries a system-maintained period (`sys_start`, `sys_end`). On update/delete, the DBMS keeps the prior version as a historical row that users cannot change. Where it is stored differs: in the SQL standard, current and historical rows belong to the same table; [[SQL Server Temporal Tables|SQL Server]] uses a separate history table. Queries use \"as of\" syntax to read past states.\n\n## Architecture\n\nWith a separate history table, as in SQL Server:\n\n```text\nCurrent table (period open) \u2500\u2500on update/delete\u2500\u2500\u25b6 History table (closed periods)\n                  \u25b2                                       \u2502\n                  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 FOR SYSTEM_TIME AS OF \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Transparent to applications.\n- Consistent, DBMS-enforced transaction time.\n- Standardized in SQL ([[SQL Standard Temporal Support]]).\n\n## Disadvantages\n\n- Captures transaction time only; backdated business corrections are not represented as such.\n- History growth needs retention management.\n\n## Risks\n\n- Mistaking system time for business validity leads to wrong reconstructions.\n- Schema changes on temporal tables can be constrained by the DBMS.\n\n## When to Use\n\n- \"What did the database say at time T?\" is the key question.\n\n## When Not to Use\n\n- Retroactive valid-time corrections must be reconstructable \u2192 [[Bitemporal Data Model]].\n\n## Alternatives\n\n[[Bitemporal Data Model]], [[Event Sourcing]], application-maintained audit tables.\n\n## Examples\n\n- Reconstructing a customer's contact details as stored at the moment a letter was sent.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
 }

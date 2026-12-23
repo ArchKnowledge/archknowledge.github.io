@@ -11,7 +11,7 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "definition": "An explicit, governed representation of meaning \u2014 concepts, their definitions, identity criteria and semantic relationships such as specialization, generalization, part-whole and equivalence.",
   "path": "04-semantic-architecture/concepts/Semantic Model.md",
   "relationships": [
@@ -76,8 +76,24 @@
       "title": "Select Semantic Modeling Formalism"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "W3C, SKOS Primer, Working Group Note, 2009, https://www.w3.org/TR/2009/NOTE-skos-primer-20090818/",
+    "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), Recommendation, 2012, https://www.w3.org/TR/2012/REC-owl2-overview-20121211/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "SKOS Primer, abstract",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports the table of forms: SKOS covers taxonomies and thesauri. Does not support the definition. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OWL 2 Overview, abstract",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports the table of forms: ontologies in OWL 2, exchanged as RDF. Does not support the definition. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -86,5 +102,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Semantic Model\n\n## Definition\n\nA Semantic Model is an explicit, governed representation of meaning: concepts, their definitions and identity criteria, and semantic relationships such as specialization, generalization, part-whole and equivalence.\n\n## Explanation\n\nThe semantic model answers **\"what does something mean?\"** \u2014 deliberately separated from **\"how is that meaning represented in an information model?\"** ([[Information Model]]) and **\"how is it technically implemented?\"** (physical and technical layers).\n\nSemantic models range in formality:\n\n| Form | Formality | Typical standard |\n|---|---|---|\n| [[Controlled Vocabulary]] | list of approved terms | \u2014 |\n| [[Taxonomy]] | hierarchy (broader/narrower) | [[SKOS]] |\n| Thesaurus | hierarchy + associative relations + synonyms | [[SKOS]] |\n| [[Ontology]] | classes, properties, axioms, reasoning | [[OWL 2]] on [[RDF 1.1]] |\n\nChoosing the formality is supported by [[Semantic Modeling Approach Decision Tree]].\n\n## Distinctions\n\n- Versus [[Conceptual Data Model]]: the conceptual model scopes data; the semantic model defines meaning, including concepts that never become data.\n- Semantic relationships (specializes, equivalent-to) are different from data relationships (foreign keys).\n\n## Examples\n\n- \"Natural Person\" specializes \"Party\"; \"Client\" is equivalent to \"Customer\" in the sales vocabulary.\n"
+  "body_markdown": "# Semantic Model\n\n## Definition\n\nA Semantic Model is an explicit, governed representation of meaning: concepts, their definitions and identity criteria, and semantic relationships such as specialization, generalization, part-whole and equivalence.\n\n## Explanation\n\nThe semantic model answers **\"what does something mean?\"** \u2014 deliberately separated from **\"how is that meaning represented in an information model?\"** ([[Information Model]]) and **\"how is it technically implemented?\"** (physical and technical layers).\n\nSemantic models range in formality:\n\n| Form | Formality | Typical standard |\n|---|---|---|\n| [[Controlled Vocabulary]] | list of approved terms | \u2014 |\n| [[Taxonomy]] | hierarchy (broader/narrower) | [[SKOS]] |\n| Thesaurus | hierarchy + associative relations + synonyms | [[SKOS]] |\n| [[Ontology]] | classes, properties, axioms, reasoning | [[OWL 2]] on [[RDF 1.1]] |\n\nChoosing the formality is supported by [[Semantic Modeling Approach Decision Tree]].\n\n## Distinctions\n\n- Versus [[Conceptual Data Model]]: the conceptual model scopes data; the semantic model defines meaning, including concepts that never become data.\n- Semantic relationships (specializes, equivalent-to) are different from data relationships (foreign keys).\n\n## Examples\n\n- \"Natural Person\" specializes \"Party\"; \"Client\" is equivalent to \"Customer\" in the sales vocabulary.\n\n## Open Questions\n\n- Database research uses \"semantic model\" for something else: a data model with richer constructs than the relational model, used to specify database schemas (Hull & King, *Semantic Database Modeling*, ACM Computing Surveys 19(3), 1987, https://doi.org/10.1145/45072.45073). That is closer to what this knowledge base calls a [[Conceptual Data Model]]. No source for the definition used here has been verified.\n"
 }
