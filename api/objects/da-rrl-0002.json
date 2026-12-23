@@ -4,11 +4,12 @@
   "title": "Cross-Team Interfaces Need a Data Contract",
   "domain": "Decision Intelligence",
   "status": "proposed",
+  "authority": "unreviewed",
   "quality": "draft",
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "summary": "If a data interface is used across teams or by several consumers, recommend governing it with a data contract.",
   "path": "25-decision-intelligence/recommendation-rules/Cross-Team Interfaces Need a Data Contract.md",
   "relationships": [
@@ -29,6 +30,12 @@
       "direction": "out",
       "target": "DA-FWK-0001",
       "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0007",
+      "title": "Select Data Integration Style"
     }
   ],
   "sources": [],
