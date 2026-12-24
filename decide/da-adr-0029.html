@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Record Matching Approach — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number, with rules, with a score, and with or without people who check.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0029.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Record Matching Approach — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number, with rules, with a score, and with or without people who check.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0029.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Record Matching Approach</h1>
+  <p class="lead">Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number, with rules, with a score, and with or without people who check.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?</strong> <code>matching.shared_identifier</code><ul>
+<li><strong>YES</strong> → Match on the shared number, and compare the name as a check: <a class="ref t-pattern" href="../knowledge/da-pat-0077.html">Matching on a Shared Identifier</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Does a test with real records show that a few written rules find enough of the matches?</strong> <code>matching.rules_are_enough</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Does a false match do real harm, such as showing the data of one person to another?</strong> <code>matching.false_match_harmful</code><ul>
+<li><strong>YES</strong> → Match with strict rules, and let a person decide about the rest: <a class="ref t-pattern" href="../knowledge/da-pat-0078.html">Matching with Fixed Rules</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0080.html">Human Review of Doubtful Matches</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a></li>
+<li><strong>NO</strong> → Match with a few written rules: <a class="ref t-pattern" href="../knowledge/da-pat-0078.html">Matching with Fixed Rules</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Does a false match do real harm, such as showing the data of one person to another?</strong> <code>matching.false_match_harmful</code><ul>
+<li><strong>YES</strong> → Match by score with two limits, and let a person decide in between: <a class="ref t-pattern" href="../knowledge/da-pat-0079.html">Matching by Score</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0080.html">Human Review of Doubtful Matches</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a></li>
+<li><strong>NO</strong> → Match by score with one limit: <a class="ref t-pattern" href="../knowledge/da-pat-0079.html">Matching by Score</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0029.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0021.html">Record Matching Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0029", "title": "Select Record Matching Approach"}, "tree": {"id": "DA-DTR-0021", "title": "Record Matching Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Owner", "start": "q1", "facts": {"matching.shared_identifier": {"fact": "matching.shared_identifier", "question": "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "matching.rules_are_enough": {"fact": "matching.rules_are_enough", "question": "Does a test with real records show that a few written rules find enough of the matches?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "matching.false_match_harmful": {"fact": "matching.false_match_harmful", "question": "Does a false match do real harm, such as showing the data of one person to another?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "matching.shared_identifier", "question": "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "number"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "matching.rules_are_enough", "question": "Does a test with real records show that a few written rules find enough of the matches?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "next": "q4"}}}, "q3": {"fact": "matching.false_match_harmful", "question": "Does a false match do real harm, such as showing the data of one person to another?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "rulesreview"}, "no": {"label": "no", "outcome": "rules"}}}, "q4": {"fact": "matching.false_match_harmful", "question": "Does a false match do real harm, such as showing the data of one person to another?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "scorereview"}, "no": {"label": "no", "outcome": "score"}}}}, "outcomes": {"number": {"label": "Match on the shared number, and compare the name as a check", "next": null, "options": [{"id": "DA-PAT-0077", "title": "Matching on a Shared Identifier", "status": "proposed", "href": "knowledge/da-pat-0077.html", "summary": "Link records that carry the same number from a recognised body, such as a company registration number.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Finds nothing where the number is missing."], "risks": ["People fill in a made-up number, such as 999999999, because the field is mandatory. All those records then become one customer.", "The number belongs to something else than you think, such as a whole company instead of one branch.", "For people, the law may forbid you to use a national number."]}], "avoid": [{"id": "DA-APT-0017", "title": "Merging Without a Way Back", "status": "proposed", "href": "knowledge/da-apt-0017.html", "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["Data of one person is shown to another, which may be a data breach.", "Wrong data cannot be put right, while the GDPR requires that for personal data.", "One wrong link can pull many other records along."], "remediation": ["Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.", "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.", "Remember which records are *not* the same, so that they are not merged again tomorrow."]}]}, "rulesreview": {"label": "Match with strict rules, and let a person decide about the rest", "next": null, "options": [{"id": "DA-PAT-0078", "title": "Matching with Fixed Rules", "status": "proposed", "href": "knowledge/da-pat-0078.html", "summary": "Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["One typing mistake is enough to miss a match.", "Each rule that is added makes the whole harder to understand."], "risks": ["A family shares an e-mail address, and becomes one person.", "Rules grow over the years, until nobody dares to change them."]}, {"id": "DA-PAT-0080", "title": "Human Review of Doubtful Matches", "status": "proposed", "href": "knowledge/da-pat-0080.html", "summary": "Let a person decide about the pairs that a program is not sure of, with enough information to do it well.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Costs time every week.", "Shows false matches, but hardly ever the missed ones."], "risks": ["The list grows faster than people can work, and is then approved without looking.", "Two people judge the same pair differently. Let some pairs be judged twice."]}], "avoid": [{"id": "DA-APT-0017", "title": "Merging Without a Way Back", "status": "proposed", "href": "knowledge/da-apt-0017.html", "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["Data of one person is shown to another, which may be a data breach.", "Wrong data cannot be put right, while the GDPR requires that for personal data.", "One wrong link can pull many other records along."], "remediation": ["Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.", "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.", "Remember which records are *not* the same, so that they are not merged again tomorrow."]}]}, "rules": {"label": "Match with a few written rules", "next": null, "options": [{"id": "DA-PAT-0078", "title": "Matching with Fixed Rules", "status": "proposed", "href": "knowledge/da-pat-0078.html", "summary": "Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["One typing mistake is enough to miss a match.", "Each rule that is added makes the whole harder to understand."], "risks": ["A family shares an e-mail address, and becomes one person.", "Rules grow over the years, until nobody dares to change them."]}], "avoid": [{"id": "DA-APT-0017", "title": "Merging Without a Way Back", "status": "proposed", "href": "knowledge/da-apt-0017.html", "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["Data of one person is shown to another, which may be a data breach.", "Wrong data cannot be put right, while the GDPR requires that for personal data.", "One wrong link can pull many other records along."], "remediation": ["Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.", "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.", "Remember which records are *not* the same, so that they are not merged again tomorrow."]}]}, "scorereview": {"label": "Match by score with two limits, and let a person decide in between", "next": null, "options": [{"id": "DA-PAT-0079", "title": "Matching by Score", "status": "proposed", "href": "knowledge/da-pat-0079.html", "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.", "trust": "Pattern, medium confidence, not reviewed yet, 4 sources", "disadvantages": ["Harder to explain than a rule.", "Needs somebody who understands it, and regular tests."], "risks": ["Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.", "A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.", "Names from some languages are matched less well than others. Measure this per group."]}, {"id": "DA-PAT-0080", "title": "Human Review of Doubtful Matches", "status": "proposed", "href": "knowledge/da-pat-0080.html", "summary": "Let a person decide about the pairs that a program is not sure of, with enough information to do it well.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Costs time every week.", "Shows false matches, but hardly ever the missed ones."], "risks": ["The list grows faster than people can work, and is then approved without looking.", "Two people judge the same pair differently. Let some pairs be judged twice."]}], "avoid": [{"id": "DA-APT-0017", "title": "Merging Without a Way Back", "status": "proposed", "href": "knowledge/da-apt-0017.html", "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["Data of one person is shown to another, which may be a data breach.", "Wrong data cannot be put right, while the GDPR requires that for personal data.", "One wrong link can pull many other records along."], "remediation": ["Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.", "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.", "Remember which records are *not* the same, so that they are not merged again tomorrow."]}]}, "score": {"label": "Match by score with one limit", "next": null, "options": [{"id": "DA-PAT-0079", "title": "Matching by Score", "status": "proposed", "href": "knowledge/da-pat-0079.html", "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.", "trust": "Pattern, medium confidence, not reviewed yet, 4 sources", "disadvantages": ["Harder to explain than a rule.", "Needs somebody who understands it, and regular tests."], "risks": ["Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.", "A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.", "Names from some languages are matched less well than others. Measure this per group."]}], "avoid": [{"id": "DA-APT-0017", "title": "Merging Without a Way Back", "status": "proposed", "href": "knowledge/da-apt-0017.html", "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["Data of one person is shown to another, which may be a data breach.", "Wrong data cannot be put right, while the GDPR requires that for personal data.", "One wrong link can pull many other records along."], "remediation": ["Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.", "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.", "Remember which records are *not* the same, so that they are not merged again tomorrow."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

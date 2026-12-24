@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0077",
+  "type": "pattern",
+  "title": "Matching on a Shared Identifier",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Link records that carry the same number from a recognised body, such as a company registration number.",
+  "aliases": [
+    "Exact Matching",
+    "Identifier Matching"
+  ],
+  "path": "19-architecture-patterns/Matching on a Shared Identifier.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0042",
+      "title": "Record Matching"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PAT-0045",
+      "title": "Natural Identifier"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0021",
+      "title": "Record Matching Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0021",
+      "title": "Record Matching Scoring Model"
+    }
+  ],
+  "sources": [
+    "GLEIF, Introducing the Legal Entity Identifier (LEI), https://www.gleif.org/en/about-lei/introducing-the-legal-entity-identifier-lei",
+    "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GLEIF, Introducing the LEI",
+      "date": "2026-12-24",
+      "note": "Grade A for the LEI. Supports: a recognised code exists for legal entities in which each code stands for one entity only. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Doidge, Christen & Harron 2021",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a number such as the NHS number is used in matching, but numbers can contain errors too, and the records that have one may differ from the rest. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Matching on a Shared Identifier\n\n## Problem\n\nNames are written in many ways, while a number for the same thing may already be in both records.\n\n## Context\n\nCompanies, products, books, vehicles and patients often have a number from a recognised body.\n\n## Forces\n\n- A number is clear vs. it can be missing or wrong.\n\n## Solution\n\nCompare the numbers after removing spaces, dots and leading zeros. Test the check digit if there is one. Compare one other field as well, such as the name, and set the pair aside when that is completely different. Records without a number need another method.\n\n## Architecture\n\n```text\nRecord A (number) \u2500\u2510\n                   \u251c\u2500 same number? \u2192 does the name fit too? \u2192 yes \u2192 link\nRecord B (number) \u2500\u2518                                       \u2192 no  \u2192 a person looks at it\n```\n\n## Advantages\n\n- Simple, quick and easy to explain.\n- Hardly any false matches, if the number is good.\n\n## Disadvantages\n\n- Finds nothing where the number is missing.\n\n## Risks\n\n- People fill in a made-up number, such as 999999999, because the field is mandatory. All those records then become one customer.\n- The number belongs to something else than you think, such as a whole company instead of one branch.\n- For people, the law may forbid you to use a national number.\n\n## When to Use\n\n- Nearly every record has the number, and you have checked how often it is wrong.\n\n## When Not to Use\n\n- The number is your own, and each system gives out a different one.\n\n## Alternatives\n\n[[Matching with Fixed Rules]], also for the records without a number.\n\n## Examples\n\n- Two departments compare their suppliers by the number in the trade register.\n\n## Related Decisions\n\n- [[Select Record Matching Approach]]\n"
+}

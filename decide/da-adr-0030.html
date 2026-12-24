@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Reference Data Management Style — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0030.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Reference Data Management Style — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0030.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Reference Data Management Style</h1>
+  <p class="lead">Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Does more than one system, report or organisation use the codes?</strong> <code>refdata.used_by_several</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Is there a list from a recognised body that fits, apart from a few missing values?</strong> <code>refdata.standard_fits</code><ul>
+<li><strong>YES</strong> → Take over the standard list as it is, and publish it from one place: <a class="ref t-pattern" href="../knowledge/da-pat-0082.html">Adopted Standard Code List</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0083.html">Published Code List</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0018.html">Own Code List in Every System</a><ul>
+<li>then:<ul>
+<li><strong>q4. Can all systems that use the list take over the shared codes?</strong> <code>refdata.systems_can_switch</code><ul>
+<li><strong>YES</strong> → All systems use the shared codes, so no translation is needed: —</li>
+<li><strong>NO</strong> → Keep one table that translates the codes for the systems that cannot change: <a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Are there so many lists, changes or translations that keeping them up to date by hand goes wrong?</strong> <code>refdata.too_much_by_hand</code><ul>
+<li><strong>YES</strong> → Manage the lists in a reference data hub: <a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0018.html">Own Code List in Every System</a><ul>
+<li>then:<ul>
+<li><strong>q4. Can all systems that use the list take over the shared codes?</strong> <code>refdata.systems_can_switch</code><ul>
+<li><strong>YES</strong> → All systems use the shared codes, so no translation is needed: —</li>
+<li><strong>NO</strong> → Keep one table that translates the codes for the systems that cannot change: <a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Appoint an owner who publishes the list in one known place: <a class="ref t-pattern" href="../knowledge/da-pat-0083.html">Published Code List</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0018.html">Own Code List in Every System</a><ul>
+<li>then:<ul>
+<li><strong>q4. Can all systems that use the list take over the shared codes?</strong> <code>refdata.systems_can_switch</code><ul>
+<li><strong>YES</strong> → All systems use the shared codes, so no translation is needed: —</li>
+<li><strong>NO</strong> → Keep one table that translates the codes for the systems that cannot change: <a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Keep the list in the application: <a class="ref t-pattern" href="../knowledge/da-pat-0081.html">Code List Inside One Application</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0030.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0022.html">Reference Data Management Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0030.html">Select Reference Data Management Style</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0030", "title": "Select Reference Data Management Style"}, "tree": {"id": "DA-DTR-0022", "title": "Reference Data Management Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Owner", "start": "q1", "facts": {"refdata.used_by_several": {"fact": "refdata.used_by_several", "question": "Does more than one system, report or organisation use the codes?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "refdata.standard_fits": {"fact": "refdata.standard_fits", "question": "Is there a list from a recognised body that fits, apart from a few missing values?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "refdata.too_much_by_hand": {"fact": "refdata.too_much_by_hand", "question": "Are there so many lists, changes or translations that keeping them up to date by hand goes wrong?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "refdata.systems_can_switch": {"fact": "refdata.systems_can_switch", "question": "Can all systems that use the list take over the shared codes?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "refdata.used_by_several", "question": "Does more than one system, report or organisation use the codes?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "local"}}}, "q2": {"fact": "refdata.standard_fits", "question": "Is there a list from a recognised body that fits, apart from a few missing values?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "standard"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "refdata.too_much_by_hand", "question": "Are there so many lists, changes or translations that keeping them up to date by hand goes wrong?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "hub"}, "no": {"label": "no", "outcome": "published"}}}, "q4": {"fact": "refdata.systems_can_switch", "question": "Can all systems that use the list take over the shared codes?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "same"}, "no": {"label": "no", "outcome": "translate"}}}}, "outcomes": {"local": {"label": "Keep the list in the application", "next": null, "options": [{"id": "DA-PAT-0081", "title": "Code List Inside One Application", "status": "proposed", "href": "knowledge/da-pat-0081.html", "summary": "Keep a short list of values inside the only application that uses it, without a separate process.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Nobody else knows the list, or its meaning."], "risks": ["The values end up in a report or an interface after all, and others begin to depend on them.", "A fixed type is hard to change later."]}], "avoid": []}, "standard": {"label": "Take over the standard list as it is, and publish it from one place", "next": "q4", "options": [{"id": "DA-PAT-0082", "title": "Adopted Standard Code List", "status": "proposed", "href": "knowledge/da-pat-0082.html", "summary": "Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["You wait for others when something is missing.", "The list is often longer than you need."], "risks": ["Nobody follows the changes, and after five years you use an old list.", "Own codes are mixed with the standard, and clash with a later version.", "A code gets another meaning; see Retired Code.", "The licence does not allow what you do with it."]}, {"id": "DA-PAT-0083", "title": "Published Code List", "status": "proposed", "href": "knowledge/da-pat-0083.html", "summary": "One owner keeps the list, and publishes it in one known place, from which the systems take a copy.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Copies are not all replaced on the same day.", "Nobody sees by itself which system is behind."], "risks": ["Somebody changes the copy instead of the source.", "The steward leaves, and the list stands still."]}], "avoid": [{"id": "DA-APT-0018", "title": "Own Code List in Every System", "status": "proposed", "href": "knowledge/da-apt-0018.html", "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Every report and interface contains its own translation.", "Codes are guessed, and wrong guesses are not noticed.", "A change takes weeks and is never complete."], "remediation": ["Begin with the list that costs the most time now.", "Look for a standard first: Adopted Standard Code List.", "Appoint an owner, and publish one list: Published Code List.", "Give systems that cannot change a translation: Code List Mapping."]}]}, "hub": {"label": "Manage the lists in a reference data hub", "next": "q4", "options": [{"id": "DA-PAT-0013", "title": "Reference Data Hub", "status": "proposed", "href": "knowledge/da-pat-0013.html", "summary": "Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Additional component; synchronisation latency."], "risks": ["Retiring a code without validity periods breaks historical data."]}], "avoid": [{"id": "DA-APT-0018", "title": "Own Code List in Every System", "status": "proposed", "href": "knowledge/da-apt-0018.html", "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Every report and interface contains its own translation.", "Codes are guessed, and wrong guesses are not noticed.", "A change takes weeks and is never complete."], "remediation": ["Begin with the list that costs the most time now.", "Look for a standard first: Adopted Standard Code List.", "Appoint an owner, and publish one list: Published Code List.", "Give systems that cannot change a translation: Code List Mapping."]}]}, "published": {"label": "Appoint an owner who publishes the list in one known place", "next": "q4", "options": [{"id": "DA-PAT-0083", "title": "Published Code List", "status": "proposed", "href": "knowledge/da-pat-0083.html", "summary": "One owner keeps the list, and publishes it in one known place, from which the systems take a copy.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Copies are not all replaced on the same day.", "Nobody sees by itself which system is behind."], "risks": ["Somebody changes the copy instead of the source.", "The steward leaves, and the list stands still."]}], "avoid": [{"id": "DA-APT-0018", "title": "Own Code List in Every System", "status": "proposed", "href": "knowledge/da-apt-0018.html", "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Every report and interface contains its own translation.", "Codes are guessed, and wrong guesses are not noticed.", "A change takes weeks and is never complete."], "remediation": ["Begin with the list that costs the most time now.", "Look for a standard first: Adopted Standard Code List.", "Appoint an owner, and publish one list: Published Code List.", "Give systems that cannot change a translation: Code List Mapping."]}]}, "same": {"label": "All systems use the shared codes, so no translation is needed", "next": null, "options": [], "avoid": []}, "translate": {"label": "Keep one table that translates the codes for the systems that cannot change", "next": null, "options": [{"id": "DA-PAT-0084", "title": "Code List Mapping", "status": "proposed", "href": "knowledge/da-pat-0084.html", "summary": "Keep a table that says which code in one list stands for which code in the other, and how well they match.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Each new code asks for work in the table too.", "Detail is lost when several codes become one."], "risks": ["A table is used the other way round, where it is not correct.", "A table that was made for reports is used for payments.", "With five lists and no common list in the middle, you need twenty tables."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

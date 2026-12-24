@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "definition": "The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.",
   "aliases": [
     "Best Version of the Truth"
@@ -27,6 +27,12 @@
       "direction": "out",
       "target": "DA-CON-0025",
       "title": "Master Data"
+    },
+    {
+      "type": "distinct-from",
+      "direction": "in",
+      "target": "DA-CON-0042",
+      "title": "Record Matching"
     },
     {
       "type": "produced-by",
@@ -55,5 +61,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Golden Record\n\n## Definition\n\nA Golden Record is the consolidated, best-known version of a master data entity, assembled from one or more source records according to matching and survivorship rules.\n\n## Explanation\n\nCreating a golden record requires: identity resolution (match), linking source records (cross-reference), survivorship rules per attribute (which source wins, recency, completeness), and lineage back to contributing records. It is *best-known*, not *true*: its quality depends on sources and rules.\n\n## Distinctions\n\n- A golden record is not necessarily physically stored: in a registry-style hub it can be virtual.\n\n## Examples\n\n- One customer record combining the address from the CRM (most recent) and the birth date from the policy system (most trusted).\n"
+  "body_markdown": "# Golden Record\n\n## Definition\n\nA Golden Record is the consolidated, best-known version of a master data entity, assembled from one or more source records according to matching and survivorship rules.\n\n## Explanation\n\nCreating a golden record requires: identity resolution (see [[Record Matching]]), linking source records (cross-reference), survivorship rules per attribute (which source wins, recency, completeness), and lineage back to contributing records. It is *best-known*, not *true*: its quality depends on sources and rules.\n\n## Distinctions\n\n- A golden record is not necessarily physically stored: in a registry-style hub it can be virtual.\n\n## Examples\n\n- One customer record combining the address from the CRM (most recent) and the birth date from the policy system (most trusted).\n"
 }

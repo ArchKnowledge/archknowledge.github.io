@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Use a number or code that already exists outside your systems, such as a country code.",
   "aliases": [
     "Natural Key",
@@ -28,6 +28,18 @@
       "direction": "out",
       "target": "DA-CON-0036",
       "title": "Identifier"
+    },
+    {
+      "type": "related-to",
+      "direction": "in",
+      "target": "DA-PAT-0082",
+      "title": "Adopted Standard Code List"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-PAT-0077",
+      "title": "Matching on a Shared Identifier"
     },
     {
       "type": "recommended-by",
@@ -69,5 +81,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Natural Identifier\n\n## Problem\n\nA thing already has a recognised code. A second number of your own would only need translating.\n\n## Context\n\nCode lists and things that a recognised body numbers.\n\n## Forces\n\n- Everybody understands it vs. somebody else controls it.\n\n## Solution\n\nUse the existing code as the identifier, after checking three things: every item has one, it never changes, and it is never used again for something else.\n\n## Architecture\n\n```text\nRecognised body \u2192 code \u2192 your records and those of others\n```\n\n## Advantages\n\n- Data from different organisations fits together without translation.\n- People can read it.\n\n## Disadvantages\n\n- You depend on the body that gives out the codes.\n\n## Risks\n\n- \"Never changes\" turns out to be wrong. Employee numbers, e-mail addresses and phone numbers all change.\n- The code is personal data, such as a national identity number. Its use may be restricted by law.\n\n## When to Use\n\n- Country codes, currency codes and similar lists.\n\n## When Not to Use\n\n- The number can change, be missing or be reused. Keep it as an ordinary field, and use a [[Sequence Number]] or a [[Time-Ordered UUID]].\n\n## Alternatives\n\n[[Sequence Number]], [[Time-Ordered UUID]].\n\n## Examples\n\n- A table of countries uses the two-letter ISO code.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+  "body_markdown": "# Natural Identifier\n\n## Problem\n\nA thing already has a recognised code. A second number of your own would only need translating.\n\n## Context\n\nCode lists and things that a recognised body numbers.\n\n## Forces\n\n- Everybody understands it vs. somebody else controls it.\n\n## Solution\n\nUse the existing code as the identifier, after checking three things: every item has one, it never changes, and it is never used again for something else.\n\n## Architecture\n\n```text\nRecognised body \u2192 code \u2192 your records and those of others\n```\n\n## Advantages\n\n- Data from different organisations fits together without translation.\n- People can read it.\n\n## Disadvantages\n\n- You depend on the body that gives out the codes.\n\n## Risks\n\n- \"Never changes\" turns out to be wrong. Employee numbers, e-mail addresses and phone numbers all change.\n- The code is personal data, such as a national identity number. Its use may be restricted by law.\n\n## When to Use\n\n- Country codes, currency codes and similar lists.\n\n## When Not to Use\n\n- The number can change, be missing or be reused. Keep it as an ordinary field, and use a [[Sequence Number]] or a [[Time-Ordered UUID]].\n\n## Alternatives\n\n[[Sequence Number]], [[Time-Ordered UUID]].\n\n## Examples\n\n- A table of countries uses the two-letter ISO code.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n- [[Select Reference Data Management Style]]\n"
 }

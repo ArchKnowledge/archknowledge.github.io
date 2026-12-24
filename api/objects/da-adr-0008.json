@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-24",
   "summary": "Reusable decision record for choosing a master data implementation style \u2014 registry, consolidation, coexistence or centralized.",
   "path": "20-architecture-decisions/records/Select Master Data Hub Style.md",
   "relationships": [
@@ -61,5 +61,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Master Data Hub Style\n\n## Context\n\nShared business entities are inconsistent across systems. Decision archetype.\n\n## Problem\n\nWhich [[Master Data Hub]] style fits the organisation's authoring model and ambition?\n\n## Options\n\nRegistry, consolidation, coexistence, centralized \u2014 see [[Master Data Hub]]. For code lists: [[Reference Data Hub]].\n\n## Evaluation Criteria\n\nWhere authoring must happen; need for operational (vs analytical) consistency; tolerance for source changes; latency; organisational readiness for ownership.\n\n## Trade-offs\n\nInvasiveness and cost increase from registry to centralized; so do consistency and control.\n\n## Decision\n\nPending \u2014 per context; decided by [[Enterprise Architect]] with the [[Data Owner|data owners]] of the entity.\n\n## Consequences\n\nChosen style determines distribution interfaces and stewardship workload.\n\n## Assumptions\n\n- Entity definitions are governed ([[Business Concept]]).\n\n## Constraints\n\n- Package applications that cannot consume external master data.\n\n## Related Architecture\n\n- [[Master Data Management Reference Architecture]]\n"
+  "body_markdown": "# Select Master Data Hub Style\n\n## Context\n\nShared business entities are inconsistent across systems. Decision archetype.\n\n## Problem\n\nWhich [[Master Data Hub]] style fits the organisation's authoring model and ambition?\n\n## Options\n\nRegistry, consolidation, coexistence, centralized \u2014 see [[Master Data Hub]]. For code lists: [[Reference Data Hub]] or something simpler, see [[Select Reference Data Management Style]].\n\n## Evaluation Criteria\n\nWhere authoring must happen; need for operational (vs analytical) consistency; tolerance for source changes; latency; organisational readiness for ownership.\n\n## Trade-offs\n\nInvasiveness and cost increase from registry to centralized; so do consistency and control.\n\n## Decision\n\nPending \u2014 per context; decided by [[Enterprise Architect]] with the [[Data Owner|data owners]] of the entity.\n\n## Consequences\n\nChosen style determines distribution interfaces and stewardship workload.\n\n## Assumptions\n\n- Entity definitions are governed ([[Business Concept]]).\n\n## Constraints\n\n- Package applications that cannot consume external master data.\n\n## Related Architecture\n\n- [[Master Data Management Reference Architecture]]\n- [[Select Record Matching Approach]]\n"
 }

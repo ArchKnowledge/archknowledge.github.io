@@ -1,0 +1,363 @@
+{
+  "decision": {
+    "id": "DA-ADR-0029",
+    "title": "Select Record Matching Approach"
+  },
+  "tree": {
+    "id": "DA-DTR-0021",
+    "title": "Record Matching Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Owner",
+  "start": "q1",
+  "facts": {
+    "matching.shared_identifier": {
+      "fact": "matching.shared_identifier",
+      "question": "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "matching.rules_are_enough": {
+      "fact": "matching.rules_are_enough",
+      "question": "Does a test with real records show that a few written rules find enough of the matches?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "matching.false_match_harmful": {
+      "fact": "matching.false_match_harmful",
+      "question": "Does a false match do real harm, such as showing the data of one person to another?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "matching.shared_identifier",
+      "question": "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "number"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q2": {
+      "fact": "matching.rules_are_enough",
+      "question": "Does a test with real records show that a few written rules find enough of the matches?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q3": {
+      "fact": "matching.false_match_harmful",
+      "question": "Does a false match do real harm, such as showing the data of one person to another?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "rulesreview"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "rules"
+        }
+      }
+    },
+    "q4": {
+      "fact": "matching.false_match_harmful",
+      "question": "Does a false match do real harm, such as showing the data of one person to another?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "scorereview"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "score"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "number": {
+      "label": "Match on the shared number, and compare the name as a check",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0077",
+          "title": "Matching on a Shared Identifier",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0077.html",
+          "summary": "Link records that carry the same number from a recognised body, such as a company registration number.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Finds nothing where the number is missing."
+          ],
+          "risks": [
+            "People fill in a made-up number, such as 999999999, because the field is mandatory. All those records then become one customer.",
+            "The number belongs to something else than you think, such as a whole company instead of one branch.",
+            "For people, the law may forbid you to use a national number."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0017",
+          "title": "Merging Without a Way Back",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0017.html",
+          "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "Data of one person is shown to another, which may be a data breach.",
+            "Wrong data cannot be put right, while the GDPR requires that for personal data.",
+            "One wrong link can pull many other records along."
+          ],
+          "remediation": [
+            "Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.",
+            "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.",
+            "Remember which records are *not* the same, so that they are not merged again tomorrow."
+          ]
+        }
+      ]
+    },
+    "rulesreview": {
+      "label": "Match with strict rules, and let a person decide about the rest",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0078",
+          "title": "Matching with Fixed Rules",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0078.html",
+          "summary": "Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "One typing mistake is enough to miss a match.",
+            "Each rule that is added makes the whole harder to understand."
+          ],
+          "risks": [
+            "A family shares an e-mail address, and becomes one person.",
+            "Rules grow over the years, until nobody dares to change them."
+          ]
+        },
+        {
+          "id": "DA-PAT-0080",
+          "title": "Human Review of Doubtful Matches",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0080.html",
+          "summary": "Let a person decide about the pairs that a program is not sure of, with enough information to do it well.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Costs time every week.",
+            "Shows false matches, but hardly ever the missed ones."
+          ],
+          "risks": [
+            "The list grows faster than people can work, and is then approved without looking.",
+            "Two people judge the same pair differently. Let some pairs be judged twice."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0017",
+          "title": "Merging Without a Way Back",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0017.html",
+          "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "Data of one person is shown to another, which may be a data breach.",
+            "Wrong data cannot be put right, while the GDPR requires that for personal data.",
+            "One wrong link can pull many other records along."
+          ],
+          "remediation": [
+            "Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.",
+            "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.",
+            "Remember which records are *not* the same, so that they are not merged again tomorrow."
+          ]
+        }
+      ]
+    },
+    "rules": {
+      "label": "Match with a few written rules",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0078",
+          "title": "Matching with Fixed Rules",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0078.html",
+          "summary": "Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "One typing mistake is enough to miss a match.",
+            "Each rule that is added makes the whole harder to understand."
+          ],
+          "risks": [
+            "A family shares an e-mail address, and becomes one person.",
+            "Rules grow over the years, until nobody dares to change them."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0017",
+          "title": "Merging Without a Way Back",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0017.html",
+          "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "Data of one person is shown to another, which may be a data breach.",
+            "Wrong data cannot be put right, while the GDPR requires that for personal data.",
+            "One wrong link can pull many other records along."
+          ],
+          "remediation": [
+            "Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.",
+            "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.",
+            "Remember which records are *not* the same, so that they are not merged again tomorrow."
+          ]
+        }
+      ]
+    },
+    "scorereview": {
+      "label": "Match by score with two limits, and let a person decide in between",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0079",
+          "title": "Matching by Score",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0079.html",
+          "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
+          "disadvantages": [
+            "Harder to explain than a rule.",
+            "Needs somebody who understands it, and regular tests."
+          ],
+          "risks": [
+            "Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.",
+            "A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.",
+            "Names from some languages are matched less well than others. Measure this per group."
+          ]
+        },
+        {
+          "id": "DA-PAT-0080",
+          "title": "Human Review of Doubtful Matches",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0080.html",
+          "summary": "Let a person decide about the pairs that a program is not sure of, with enough information to do it well.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Costs time every week.",
+            "Shows false matches, but hardly ever the missed ones."
+          ],
+          "risks": [
+            "The list grows faster than people can work, and is then approved without looking.",
+            "Two people judge the same pair differently. Let some pairs be judged twice."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0017",
+          "title": "Merging Without a Way Back",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0017.html",
+          "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "Data of one person is shown to another, which may be a data breach.",
+            "Wrong data cannot be put right, while the GDPR requires that for personal data.",
+            "One wrong link can pull many other records along."
+          ],
+          "remediation": [
+            "Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.",
+            "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.",
+            "Remember which records are *not* the same, so that they are not merged again tomorrow."
+          ]
+        }
+      ]
+    },
+    "score": {
+      "label": "Match by score with one limit",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0079",
+          "title": "Matching by Score",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0079.html",
+          "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
+          "disadvantages": [
+            "Harder to explain than a rule.",
+            "Needs somebody who understands it, and regular tests."
+          ],
+          "risks": [
+            "Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.",
+            "A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.",
+            "Names from some languages are matched less well than others. Measure this per group."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0017",
+          "title": "Merging Without a Way Back",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0017.html",
+          "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "Data of one person is shown to another, which may be a data breach.",
+            "Wrong data cannot be put right, while the GDPR requires that for personal data.",
+            "One wrong link can pull many other records along."
+          ],
+          "remediation": [
+            "Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.",
+            "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.",
+            "Remember which records are *not* the same, so that they are not merged again tomorrow."
+          ]
+        }
+      ]
+    }
+  }
+}

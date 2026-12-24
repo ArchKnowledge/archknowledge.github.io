@@ -1,0 +1,88 @@
+{
+  "id": "DA-PAT-0079",
+  "type": "pattern",
+  "title": "Matching by Score",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.",
+  "aliases": [
+    "Probabilistic Matching",
+    "Fuzzy Matching",
+    "Machine-Learned Matching"
+  ],
+  "path": "19-architecture-patterns/Matching by Score.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0042",
+      "title": "Record Matching"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0021",
+      "title": "Record Matching Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0021",
+      "title": "Record Matching Scoring Model"
+    }
+  ],
+  "sources": [
+    "Splink documentation, Probabilistic vs Deterministic linkage, https://moj-analytical-services.github.io/splink/topic_guides/theory/probabilistic_vs_deterministic.html",
+    "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+    "Winkler, Overview of Record Linkage and Current Research Directions, U.S. Census Bureau, Research Report Series, Statistics 2006-2, https://www.census.gov/content/dam/Census/library/working-papers/2006/adrm/rrs2006-02.pdf",
+    "Splink documentation, What are Blocking Rules?, https://moj-analytical-services.github.io/splink/topic_guides/blocking/blocking_rules.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Splink, Probabilistic vs Deterministic linkage",
+      "date": "2026-12-24",
+      "note": "Grade A for Splink, grade C in general. Supports: all fields together give a probability, and you choose the limit yourself: a high limit for few false matches, a low limit for few missed matches. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Doidge, Christen & Harron 2021",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: score-based methods and machine learning; good examples for learning are rare and may not represent the rest; the quality of the data matters more than the method. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Winkler 2006",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: two limits divide pairs into matches, no matches, and a middle group for people to judge. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Splink, What are Blocking Rules?",
+      "date": "2026-12-24",
+      "note": "Grade A for Splink, grade C in general. Supports: a million records give about 500 billion pairs, so you compare only pairs that already have something in common. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Matching by Score\n\n## Problem\n\nThe records are full of typing mistakes, old addresses and empty fields. No simple rule finds them all.\n\n## Context\n\nLarge lists of people or companies from different sources, without a shared number.\n\n## Forces\n\n- Finding more matches vs. explaining each one.\n\n## Solution\n\nCompare several fields. Agreement on something rare, such as an unusual last name, counts for more than agreement on something common, such as the city. Add up the points. Choose two limits: above the high one is a match, below the low one is not, and in between a person decides. The points can be set by statistics, or learned from pairs that people have judged. Compare only pairs that share something, such as the postcode or the first letters of the name. Otherwise there are far too many pairs.\n\n## Architecture\n\n```text\nPairs that share something \u2192 compare each field \u2192 add up points\n   above the high limit \u2192 link\n   in between           \u2192 a person decides\n   below the low limit  \u2192 no link\n```\n\n## Advantages\n\n- Still finds a match when one field is wrong or empty.\n- You can move the limit when the use changes.\n\n## Disadvantages\n\n- Harder to explain than a rule.\n- Needs somebody who understands it, and regular tests.\n\n## Risks\n\n- Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.\n- A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.\n- Names from some languages are matched less well than others. Measure this per group.\n\n## When to Use\n\n- Rules miss too many matches in a test with real records.\n\n## When Not to Use\n\n- The list is small enough for people to go through.\n- Every link must be explained by one simple rule.\n\n## Alternatives\n\n[[Matching with Fixed Rules]].\n\n## Examples\n\n- A statistics office links two surveys without a shared number.\n\n## Related Decisions\n\n- [[Select Record Matching Approach]]\n"
+}

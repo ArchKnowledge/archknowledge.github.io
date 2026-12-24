@@ -1494,9 +1494,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "definition": "The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.",
       "aliases": [
         "Best Version of the Truth"
@@ -1525,6 +1525,33 @@
       "path": "12-master-data/Master Data.md"
     },
     {
+      "id": "DA-CON-0042",
+      "type": "concept",
+      "title": "Record Matching",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "Deciding whether two or more records are about the same person, organisation or thing.",
+      "aliases": [
+        "Entity Resolution",
+        "Record Linkage",
+        "Identity Resolution",
+        "Deduplication"
+      ],
+      "path": "12-master-data/Record Matching.md"
+    },
+    {
       "id": "DA-CON-0027",
       "type": "concept",
       "title": "Reference Data",
@@ -1540,15 +1567,40 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "definition": "Sets of permissible values \u2014 codes and their meanings \u2014 used to classify or categorise other data, often defined by external bodies and shared across systems.",
       "aliases": [
         "Code List",
         "Code Table"
       ],
       "path": "13-reference-data/Reference Data.md"
+    },
+    {
+      "id": "DA-CON-0043",
+      "type": "concept",
+      "title": "Retired Code",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "A code that is no longer used for new data, but keeps its meaning for the data that already has it.",
+      "aliases": [
+        "Deprecated Code",
+        "Expired Code"
+      ],
+      "path": "13-reference-data/Retired Code.md"
     },
     {
       "id": "DA-CON-0033",
@@ -2020,6 +2072,32 @@
       "path": "18-reference-architectures/Metadata Management Reference Architecture.md"
     },
     {
+      "id": "DA-PAT-0082",
+      "type": "pattern",
+      "title": "Adopted Standard Code List",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.",
+      "aliases": [
+        "External Code List",
+        "Standard Code List",
+        "ISO Codes"
+      ],
+      "path": "19-architecture-patterns/Adopted Standard Code List.md"
+    },
+    {
       "id": "DA-PAT-0043",
       "type": "pattern",
       "title": "All Sources in the Prompt",
@@ -2314,6 +2392,57 @@
         "Validation at Entry"
       ],
       "path": "19-architecture-patterns/Check at Entry.md"
+    },
+    {
+      "id": "DA-PAT-0081",
+      "type": "pattern",
+      "title": "Code List Inside One Application",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep a short list of values inside the only application that uses it, without a separate process.",
+      "aliases": [
+        "Local Code List",
+        "Enumeration"
+      ],
+      "path": "19-architecture-patterns/Code List Inside One Application.md"
+    },
+    {
+      "id": "DA-PAT-0084",
+      "type": "pattern",
+      "title": "Code List Mapping",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep a table that says which code in one list stands for which code in the other, and how well they match.",
+      "aliases": [
+        "Code Translation",
+        "Crosswalk",
+        "Code Conversion Table"
+      ],
+      "path": "19-architecture-patterns/Code List Mapping.md"
     },
     {
       "id": "DA-PAT-0053",
@@ -2925,6 +3054,32 @@
       "path": "19-architecture-patterns/Graph Database.md"
     },
     {
+      "id": "DA-PAT-0080",
+      "type": "pattern",
+      "title": "Human Review of Doubtful Matches",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Let a person decide about the pairs that a program is not sure of, with enough information to do it well.",
+      "aliases": [
+        "Clerical Review",
+        "Match Review",
+        "Manual Matching"
+      ],
+      "path": "19-architecture-patterns/Human Review of Doubtful Matches.md"
+    },
+    {
       "id": "DA-PAT-0060",
       "type": "pattern",
       "title": "Idempotent Receiver",
@@ -3041,14 +3196,90 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
       "aliases": [
         "MDM Hub"
       ],
       "path": "19-architecture-patterns/Master Data Hub.md"
+    },
+    {
+      "id": "DA-PAT-0079",
+      "type": "pattern",
+      "title": "Matching by Score",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.",
+      "aliases": [
+        "Probabilistic Matching",
+        "Fuzzy Matching",
+        "Machine-Learned Matching"
+      ],
+      "path": "19-architecture-patterns/Matching by Score.md"
+    },
+    {
+      "id": "DA-PAT-0077",
+      "type": "pattern",
+      "title": "Matching on a Shared Identifier",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Link records that carry the same number from a recognised body, such as a company registration number.",
+      "aliases": [
+        "Exact Matching",
+        "Identifier Matching"
+      ],
+      "path": "19-architecture-patterns/Matching on a Shared Identifier.md"
+    },
+    {
+      "id": "DA-PAT-0078",
+      "type": "pattern",
+      "title": "Matching with Fixed Rules",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.",
+      "aliases": [
+        "Deterministic Matching",
+        "Rule-Based Matching"
+      ],
+      "path": "19-architecture-patterns/Matching with Fixed Rules.md"
     },
     {
       "id": "DA-PAT-0058",
@@ -3208,9 +3439,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Use a number or code that already exists outside your systems, such as a country code.",
       "aliases": [
         "Natural Key",
@@ -3393,6 +3624,31 @@
       "path": "19-architecture-patterns/Pseudonymisation.md"
     },
     {
+      "id": "DA-PAT-0083",
+      "type": "pattern",
+      "title": "Published Code List",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "One owner keeps the list, and publishes it in one known place, from which the systems take a copy.",
+      "aliases": [
+        "Shared Code List File",
+        "Reference Data as Files"
+      ],
+      "path": "19-architecture-patterns/Published Code List.md"
+    },
+    {
       "id": "DA-PAT-0042",
       "type": "pattern",
       "title": "Questions Turned into Queries",
@@ -3458,9 +3714,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.",
       "path": "19-architecture-patterns/Reference Data Hub.md"
     },
@@ -4049,6 +4305,31 @@
       "path": "19-architecture-patterns/anti-patterns/Keep Everything Forever.md"
     },
     {
+      "id": "DA-APT-0017",
+      "type": "anti-pattern",
+      "title": "Merging Without a Way Back",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+      "aliases": [
+        "Irreversible Merge",
+        "Destructive Deduplication"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Merging Without a Way Back.md"
+    },
+    {
       "id": "DA-APT-0005",
       "type": "anti-pattern",
       "title": "Migration Without Data Profiling",
@@ -4090,6 +4371,31 @@
       "updated": "2026-09-29",
       "summary": "One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.",
       "path": "19-architecture-patterns/anti-patterns/Overloaded Attribute.md"
+    },
+    {
+      "id": "DA-APT-0018",
+      "type": "anti-pattern",
+      "title": "Own Code List in Every System",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.",
+      "aliases": [
+        "Duplicated Code Lists",
+        "Code List Sprawl"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Own Code List in Every System.md"
     },
     {
       "id": "DA-APT-0008",
@@ -4604,9 +4910,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.",
       "aliases": [
         "Primary Key Strategy",
@@ -4654,9 +4960,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "created": "2026-09-29",
-      "updated": "2026-09-29",
+      "updated": "2026-12-24",
       "summary": "Reusable decision record for choosing a master data implementation style \u2014 registry, consolidation, coexistence or centralized.",
       "path": "20-architecture-decisions/records/Select Master Data Hub Style.md"
     },
@@ -4680,6 +4986,57 @@
       "updated": "2026-12-23",
       "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.",
       "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md"
+    },
+    {
+      "id": "DA-ADR-0029",
+      "type": "decision",
+      "title": "Select Record Matching Approach",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing how to find out which records are about the same person, organisation or thing \u2014 by a shared number, with rules, with a score, and with or without people who check.",
+      "aliases": [
+        "Entity Resolution Strategy",
+        "Deduplication Approach",
+        "Customer Matching"
+      ],
+      "path": "20-architecture-decisions/records/Select Record Matching Approach.md"
+    },
+    {
+      "id": "DA-ADR-0030",
+      "type": "decision",
+      "title": "Select Reference Data Management Style",
+      "domain": "Reference Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems \u2014 inside one application, from a standard, as a published list or from a hub.",
+      "aliases": [
+        "Code List Management",
+        "Reference Data Strategy"
+      ],
+      "path": "20-architecture-decisions/records/Select Reference Data Management Style.md"
     },
     {
       "id": "DA-ADR-0028",
@@ -5819,6 +6176,48 @@
       "path": "25-decision-intelligence/decision-trees/Personal Data Protection Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0021",
+      "type": "decision-tree",
+      "title": "Record Matching Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between matching on a shared number, with fixed rules or by score, and whether people check the doubtful pairs.",
+      "path": "25-decision-intelligence/decision-trees/Record Matching Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0022",
+      "type": "decision-tree",
+      "title": "Reference Data Management Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between a list inside one application, a standard list, a published list and a reference data hub, and shows when a translation table is needed.",
+      "path": "25-decision-intelligence/decision-trees/Reference Data Management Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0020",
       "type": "decision-tree",
       "title": "Retention and Archiving Decision Tree",
@@ -6202,6 +6601,40 @@
       "updated": "2026-12-23",
       "summary": "Comparison of anonymisation, pseudonymisation and masking on harm after a leak, usefulness, identity, duties and effort.",
       "path": "25-decision-intelligence/scoring-models/Personal Data Protection Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0021",
+      "type": "scoring-model",
+      "title": "Record Matching Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of three ways to match records on false matches, missed matches, explanation, dirty data and work.",
+      "path": "25-decision-intelligence/scoring-models/Record Matching Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0022",
+      "type": "scoring-model",
+      "title": "Reference Data Management Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of four ways to manage a list of codes on consistency, own say, fit with others, speed of change and work.",
+      "path": "25-decision-intelligence/scoring-models/Reference Data Management Scoring Model.md"
     },
     {
       "id": "DA-SCM-0020",
@@ -7102,6 +7535,16 @@
       "target": "DA-ADR-0008"
     },
     {
+      "source": "DA-CON-0042",
+      "type": "distinct-from",
+      "target": "DA-CON-0026"
+    },
+    {
+      "source": "DA-CON-0042",
+      "type": "related-to",
+      "target": "DA-CON-0025"
+    },
+    {
       "source": "DA-CON-0015",
       "type": "represented-by",
       "target": "DA-CON-0027"
@@ -7115,6 +7558,11 @@
       "source": "DA-CON-0027",
       "type": "governed-by",
       "target": "DA-ROL-0002"
+    },
+    {
+      "source": "DA-CON-0043",
+      "type": "part-of",
+      "target": "DA-CON-0027"
     },
     {
       "source": "DA-CON-0033",
@@ -7402,6 +7850,16 @@
       "target": "DA-RAR-0003"
     },
     {
+      "source": "DA-PAT-0082",
+      "type": "realizes",
+      "target": "DA-CON-0027"
+    },
+    {
+      "source": "DA-PAT-0082",
+      "type": "related-to",
+      "target": "DA-PAT-0045"
+    },
+    {
       "source": "DA-PAT-0043",
       "type": "realizes",
       "target": "DA-CON-0035"
@@ -7510,6 +7968,21 @@
       "source": "DA-PAT-0066",
       "type": "mitigates",
       "target": "DA-APT-0014"
+    },
+    {
+      "source": "DA-PAT-0081",
+      "type": "realizes",
+      "target": "DA-CON-0027"
+    },
+    {
+      "source": "DA-PAT-0084",
+      "type": "realizes",
+      "target": "DA-CON-0027"
+    },
+    {
+      "source": "DA-PAT-0084",
+      "type": "supported-by",
+      "target": "DA-STD-0001"
     },
     {
       "source": "DA-PAT-0053",
@@ -7752,6 +8225,16 @@
       "target": "DA-PAT-0033"
     },
     {
+      "source": "DA-PAT-0080",
+      "type": "realizes",
+      "target": "DA-CON-0042"
+    },
+    {
+      "source": "DA-PAT-0080",
+      "type": "supported-by",
+      "target": "DA-ROL-0002"
+    },
+    {
       "source": "DA-PAT-0060",
       "type": "realizes",
       "target": "DA-CON-0029"
@@ -7825,6 +8308,26 @@
       "source": "DA-PAT-0012",
       "type": "part-of",
       "target": "DA-RAR-0002"
+    },
+    {
+      "source": "DA-PAT-0079",
+      "type": "realizes",
+      "target": "DA-CON-0042"
+    },
+    {
+      "source": "DA-PAT-0077",
+      "type": "realizes",
+      "target": "DA-CON-0042"
+    },
+    {
+      "source": "DA-PAT-0077",
+      "type": "depends-on",
+      "target": "DA-PAT-0045"
+    },
+    {
+      "source": "DA-PAT-0078",
+      "type": "realizes",
+      "target": "DA-CON-0042"
     },
     {
       "source": "DA-PAT-0058",
@@ -7945,6 +8448,21 @@
       "source": "DA-PAT-0022",
       "type": "realizes",
       "target": "DA-CON-0031"
+    },
+    {
+      "source": "DA-PAT-0083",
+      "type": "realizes",
+      "target": "DA-CON-0027"
+    },
+    {
+      "source": "DA-PAT-0083",
+      "type": "alternative-to",
+      "target": "DA-PAT-0013"
+    },
+    {
+      "source": "DA-PAT-0083",
+      "type": "governed-by",
+      "target": "DA-ROL-0001"
     },
     {
       "source": "DA-PAT-0042",
@@ -8495,6 +9013,36 @@
       "source": "DA-RAR-0001",
       "type": "decided-by",
       "target": "DA-ADR-0014"
+    },
+    {
+      "source": "DA-ADR-0029",
+      "type": "decided-by",
+      "target": "DA-ROL-0001"
+    },
+    {
+      "source": "DA-ADR-0029",
+      "type": "supported-by",
+      "target": "DA-DTR-0021"
+    },
+    {
+      "source": "DA-CON-0042",
+      "type": "decided-by",
+      "target": "DA-ADR-0029"
+    },
+    {
+      "source": "DA-ADR-0030",
+      "type": "decided-by",
+      "target": "DA-ROL-0001"
+    },
+    {
+      "source": "DA-ADR-0030",
+      "type": "supported-by",
+      "target": "DA-DTR-0022"
+    },
+    {
+      "source": "DA-CON-0027",
+      "type": "decided-by",
+      "target": "DA-ADR-0030"
     },
     {
       "source": "DA-ADR-0028",
@@ -9357,6 +9905,61 @@
       "target": "DA-PAT-0025"
     },
     {
+      "source": "DA-DTR-0021",
+      "type": "recommends",
+      "target": "DA-PAT-0077"
+    },
+    {
+      "source": "DA-DTR-0021",
+      "type": "recommends",
+      "target": "DA-PAT-0078"
+    },
+    {
+      "source": "DA-DTR-0021",
+      "type": "recommends",
+      "target": "DA-PAT-0080"
+    },
+    {
+      "source": "DA-DTR-0021",
+      "type": "recommends",
+      "target": "DA-PAT-0079"
+    },
+    {
+      "source": "DA-DTR-0021",
+      "type": "warns-against",
+      "target": "DA-APT-0017"
+    },
+    {
+      "source": "DA-DTR-0022",
+      "type": "recommends",
+      "target": "DA-PAT-0081"
+    },
+    {
+      "source": "DA-DTR-0022",
+      "type": "recommends",
+      "target": "DA-PAT-0082"
+    },
+    {
+      "source": "DA-DTR-0022",
+      "type": "recommends",
+      "target": "DA-PAT-0083"
+    },
+    {
+      "source": "DA-DTR-0022",
+      "type": "recommends",
+      "target": "DA-PAT-0013"
+    },
+    {
+      "source": "DA-DTR-0022",
+      "type": "recommends",
+      "target": "DA-PAT-0084"
+    },
+    {
+      "source": "DA-DTR-0022",
+      "type": "warns-against",
+      "target": "DA-APT-0018"
+    },
+    {
       "source": "DA-DTR-0020",
       "type": "recommends",
       "target": "DA-PAT-0076"
@@ -9958,6 +10561,61 @@
     },
     {
       "source": "DA-SCM-0008",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0021",
+      "type": "assesses",
+      "target": "DA-PAT-0077"
+    },
+    {
+      "source": "DA-SCM-0021",
+      "type": "assesses",
+      "target": "DA-PAT-0078"
+    },
+    {
+      "source": "DA-SCM-0021",
+      "type": "assesses",
+      "target": "DA-PAT-0079"
+    },
+    {
+      "source": "DA-ADR-0029",
+      "type": "supported-by",
+      "target": "DA-SCM-0021"
+    },
+    {
+      "source": "DA-SCM-0021",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0022",
+      "type": "assesses",
+      "target": "DA-PAT-0081"
+    },
+    {
+      "source": "DA-SCM-0022",
+      "type": "assesses",
+      "target": "DA-PAT-0082"
+    },
+    {
+      "source": "DA-SCM-0022",
+      "type": "assesses",
+      "target": "DA-PAT-0083"
+    },
+    {
+      "source": "DA-SCM-0022",
+      "type": "assesses",
+      "target": "DA-PAT-0013"
+    },
+    {
+      "source": "DA-ADR-0030",
+      "type": "supported-by",
+      "target": "DA-SCM-0022"
+    },
+    {
+      "source": "DA-SCM-0022",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

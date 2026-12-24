@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0022",
+  "type": "scoring-model",
+  "title": "Reference Data Management Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four ways to manage a list of codes on consistency, own say, fit with others, speed of change and work.",
+  "path": "25-decision-intelligence/scoring-models/Reference Data Management Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0081",
+      "title": "Code List Inside One Application"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0082",
+      "title": "Adopted Standard Code List"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0083",
+      "title": "Published Code List"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0013",
+      "title": "Reference Data Hub"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0030",
+      "title": "Select Reference Data Management Style"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Reference Data Management Scoring Model\n\n## Purpose\n\nMake the trade-offs between four ways to keep a list of codes explicit. The [[Reference Data Management Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Same codes in all systems (w1) | Own say in the content (w1) | Fits with other organisations (w1) | Changes arrive quickly (w1) | Little work (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Code List Inside One Application]] | 1 | 5 | 1 | 4 | 5 | 64.0% |\n| [[Adopted Standard Code List]] | 4 | 1 | 5 | 2 | 4 | 64.0% |\n| [[Published Code List]] | 3 | 4 | 2 | 3 | 4 | 64.0% |\n| [[Reference Data Hub]] | 5 | 4 | 3 | 4 | 1 | 68.0% |\n\nWhy these scores:\n\n- **[[Code List Inside One Application]]**\n    - Same codes in all systems, 1: Only one application knows the list.\n    - Own say in the content, 5: The team decides alone.\n    - Fits with other organisations, 1: Others do not know the codes.\n    - Changes arrive quickly, 4: At once, but only in this application.\n    - Little work, 5: A table in the application.\n- **[[Adopted Standard Code List]]**\n    - Same codes in all systems, 4: One known list, if everybody follows its changes.\n    - Own say in the content, 1: The recognised body decides.\n    - Fits with other organisations, 5: Others use the same codes.\n    - Changes arrive quickly, 2: You wait for a new version.\n    - Little work, 4: Others keep it up; you take over the changes.\n- **[[Published Code List]]**\n    - Same codes in all systems, 3: One source, but copies can be behind.\n    - Own say in the content, 4: The owner decides, after asking the users.\n    - Fits with other organisations, 2: Only partners who know your list.\n    - Changes arrive quickly, 3: When each system takes a new copy.\n    - Little work, 4: A file or table, and a person for a few hours.\n- **[[Reference Data Hub]]**\n    - Same codes in all systems, 5: Shows which system has which version.\n    - Own say in the content, 4: The owner decides, after asking the users.\n    - Fits with other organisations, 3: Can translate to the codes of others.\n    - Changes arrive quickly, 4: Passes a change on to all systems.\n    - Little work, 1: One more system to buy, connect and look after.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Reference Data Management Scoring Model\" --weight consistency=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "consistency",
+        "name": "Same codes in all systems",
+        "weight": 1
+      },
+      {
+        "id": "own-say",
+        "name": "Own say in the content",
+        "weight": 1
+      },
+      {
+        "id": "outside",
+        "name": "Fits with other organisations",
+        "weight": 1
+      },
+      {
+        "id": "change",
+        "name": "Changes arrive quickly",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Code List Inside One Application]]",
+        "scores": {
+          "consistency": 1,
+          "own-say": 5,
+          "outside": 1,
+          "change": 4,
+          "effort": 5
+        },
+        "because": {
+          "consistency": "Only one application knows the list.",
+          "own-say": "The team decides alone.",
+          "outside": "Others do not know the codes.",
+          "change": "At once, but only in this application.",
+          "effort": "A table in the application."
+        }
+      },
+      {
+        "option": "[[Adopted Standard Code List]]",
+        "scores": {
+          "consistency": 4,
+          "own-say": 1,
+          "outside": 5,
+          "change": 2,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "One known list, if everybody follows its changes.",
+          "own-say": "The recognised body decides.",
+          "outside": "Others use the same codes.",
+          "change": "You wait for a new version.",
+          "effort": "Others keep it up; you take over the changes."
+        }
+      },
+      {
+        "option": "[[Published Code List]]",
+        "scores": {
+          "consistency": 3,
+          "own-say": 4,
+          "outside": 2,
+          "change": 3,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "One source, but copies can be behind.",
+          "own-say": "The owner decides, after asking the users.",
+          "outside": "Only partners who know your list.",
+          "change": "When each system takes a new copy.",
+          "effort": "A file or table, and a person for a few hours."
+        }
+      },
+      {
+        "option": "[[Reference Data Hub]]",
+        "scores": {
+          "consistency": 5,
+          "own-say": 4,
+          "outside": 3,
+          "change": 4,
+          "effort": 1
+        },
+        "because": {
+          "consistency": "Shows which system has which version.",
+          "own-say": "The owner decides, after asking the users.",
+          "outside": "Can translate to the codes of others.",
+          "change": "Passes a change on to all systems.",
+          "effort": "One more system to buy, connect and look after."
+        }
+      }
+    ]
+  }
+}

@@ -14,9 +14,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "definition": "Sets of permissible values \u2014 codes and their meanings \u2014 used to classify or categorise other data, often defined by external bodies and shared across systems.",
   "aliases": [
     "Code List",
@@ -37,6 +37,12 @@
       "title": "Data Steward"
     },
     {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0030",
+      "title": "Select Reference Data Management Style"
+    },
+    {
       "type": "applicable-to",
       "direction": "in",
       "target": "DA-PRI-0008",
@@ -53,6 +59,36 @@
       "direction": "in",
       "target": "DA-CON-0015",
       "title": "Controlled Vocabulary"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-CON-0043",
+      "title": "Retired Code"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0082",
+      "title": "Adopted Standard Code List"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0081",
+      "title": "Code List Inside One Application"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0084",
+      "title": "Code List Mapping"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0083",
+      "title": "Published Code List"
     },
     {
       "type": "realized-by",
@@ -82,5 +118,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Reference Data\n\n## Definition\n\nReference Data are sets of permissible values \u2014 codes and their meanings \u2014 used to classify or categorise other data. They are often defined by external bodies (e.g. country and currency codes) and shared across systems.\n\n## Explanation\n\nReference data typically realizes a [[Controlled Vocabulary]] or [[Taxonomy]] at the data level. Architectural concerns: authoritative source per code list, versioning and validity periods of codes, mappings between code lists, and distribution ([[Reference Data Hub]]).\n\nCodes change over time: a code can be retired while historical data still uses it. Code lists therefore need their own [[Temporal Data Management|temporal management]].\n\n## Distinctions\n\n- vs [[Master Data]]: see there.\n- vs [[Metadata]]: reference data values appear *in* business data.\n\n## Examples\n\n- Country codes, currency codes, claim status codes, product categories.\n"
+  "body_markdown": "# Reference Data\n\n## Definition\n\nReference Data are sets of permissible values \u2014 codes and their meanings \u2014 used to classify or categorise other data. They are often defined by external bodies (e.g. country and currency codes) and shared across systems.\n\n## Explanation\n\nReference data typically realizes a [[Controlled Vocabulary]] or [[Taxonomy]] at the data level. Architectural concerns: authoritative source per code list, versioning and validity periods of codes, mappings between code lists, and distribution; see [[Select Reference Data Management Style]].\n\nCodes change over time: a code can be retired while historical data still uses it ([[Retired Code]]). Code lists therefore need their own [[Temporal Data Management|temporal management]].\n\n## Distinctions\n\n- vs [[Master Data]]: see there.\n- vs [[Metadata]]: reference data values appear *in* business data.\n\n## Examples\n\n- Country codes, currency codes, claim status codes, product categories.\n"
 }

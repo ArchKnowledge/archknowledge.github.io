@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record Matching · Architecture Knowledge Graph</title>
+<meta name="description" content="Deciding whether two or more records are about the same person, organisation or thing.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-con-0042.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Record Matching">
+<meta property="og:description" content="Deciding whether two or more records are about the same person, organisation or thing.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0042.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/master-data.html">Master Data</a></p>
+  <h1>Record Matching</h1>
+  <p class="lead">Deciding whether two or more records are about the same person, organisation or thing.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Definition</h2>
+<p>Record Matching is deciding whether two or more records are about the same person, organisation or thing.</p>
+<h2>Explanation</h2>
+<p>"J. Smith, Mill Lane 4" and "Jane Smith, 4 Mill Ln" may be one customer or two. No method is always right. There are two kinds of mistakes, and fewer of one usually means more of the other:</p>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>What happens</th>
+<th>Example of harm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>False match</td>
+<td>Two people become one</td>
+<td>A patient gets the medicine of another</td>
+</tr>
+<tr>
+<td>Missed match</td>
+<td>One person stays two</td>
+<td>A customer gets the same letter twice</td>
+</tr>
+</tbody>
+</table>
+<p>Which mistake is worse depends on the use, not on the technique. Decide that first.</p>
+<p>Most matching has the same steps: write the fields in the same way, choose which pairs are worth comparing, compare them, decide, and keep the result as a link between the records.</p>
+<h2>Distinctions</h2>
+<ul>
+<li>Record Matching ≠ <a class="ref t-concept" href="../knowledge/da-con-0026.html">Golden Record</a>. Matching decides <em>that</em> records belong together. The rules for a golden record then decide <em>which value</em> wins.</li>
+<li>Matching ≠ merging. You can link records and leave them as they are; see <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a>.</li>
+</ul>
+<h2>Examples</h2>
+<ul>
+<li>A web shop and its call centre each have a list of customers. Matching shows which ones are on both.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>The names differ per field: record linkage in statistics, entity resolution in computer science and deduplication within one list. This knowledge base treats them as one concept.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0042</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/12-master-data/Record%20Matching.md">12-master-data/Record Matching.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a></td><td class="muted">Decision</td></tr><tr><td><code>distinct-from</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0026.html">Golden Record</a></td><td class="muted">Concept</td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a></td><td class="muted">Concept</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0080.html">Human Review of Doubtful Matches</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0079.html">Matching by Score</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0077.html">Matching on a Shared Identifier</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0078.html">Matching with Fixed Rules</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Doidge, Christen &amp; Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage</li><li>Winkler, Overview of Record Linkage and Current Research Directions, U.S. Census Bureau, Research Report Series, Statistics 2006-2, https://www.census.gov/content/dam/Census/library/working-papers/2006/adrm/rrs2006-02.pdf</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0042%20-%20Record%20Matching">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

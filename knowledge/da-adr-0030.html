@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Reference Data Management Style · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0030.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Reference Data Management Style">
+<meta property="og:description" content="Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0030.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/reference-data.html">Reference Data</a></p>
+  <h1>Select Reference Data Management Style</h1>
+  <p class="lead">Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0030.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>Lists of codes, such as countries, currencies, departments and statuses, are in almost every system. When each system has its own version, data no longer fits together. Decision archetype.</p>
+<h2>Problem</h2>
+<p>Who decides what is on a list, and how do all systems get the same version?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0081.html">Code List Inside One Application</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0082.html">Adopted Standard Code List</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0083.html">Published Code List</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a></li>
+</ol>
+<p>When a system cannot take over the codes, <a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a> is added.</p>
+<h2>Evaluation Criteria</h2>
+<p>Same codes everywhere; own say in the content; fits with the outside world; how quickly a change arrives; how much work it is.</p>
+<h2>Trade-offs</h2>
+<p>A standard saves work and fits with others, but you do not decide what is on it. A published list is ready quickly, but copies can be behind. A hub shows who has which version, but is one more system to look after.</p>
+<h2>Decision</h2>
+<p>Pending — per list. An organisation can use a standard for countries, a published list for departments, and values inside one application for its screens.</p>
+<h2>Consequences</h2>
+<ul>
+<li>Each shared list has a <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a>, also when it comes from outside.</li>
+<li>Codes are not deleted; see <a class="ref t-concept" href="../knowledge/da-con-0043.html">Retired Code</a>.</li>
+<li>New systems have to use the shared lists.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>The meaning of each code is written down; see <a class="ref t-concept" href="../knowledge/da-con-0015.html">Controlled Vocabulary</a>.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Lists that a law or an authority prescribes.</li>
+<li>Bought software with fixed codes.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a> and <a class="ref t-concept" href="../knowledge/da-con-0043.html">Retired Code</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a>: for customers, products and suppliers instead of codes.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>The <a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a> advises a <a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a> for every shared code list. This decision advises one only when files are too much work. Should that tree refer to this decision instead?</li>
+<li>The options mix two questions: who decides on the content, and how the list is distributed. A standard list can also be distributed through a hub.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0030</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/reference-data.html">Reference Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Reference%20Data%20Management%20Style.md">20-architecture-decisions/records/Select Reference Data Management Style.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a></td><td class="muted">Role</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0022.html">Reference Data Management Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0022.html">Reference Data Management Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a></td><td class="muted">Concept</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0030%20-%20Select%20Reference%20Data%20Management%20Style">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

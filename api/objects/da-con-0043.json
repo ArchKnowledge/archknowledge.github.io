@@ -1,0 +1,61 @@
+{
+  "id": "DA-CON-0043",
+  "type": "concept",
+  "title": "Retired Code",
+  "domain": "Reference Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "definition": "A code that is no longer used for new data, but keeps its meaning for the data that already has it.",
+  "aliases": [
+    "Deprecated Code",
+    "Expired Code"
+  ],
+  "path": "13-reference-data/Retired Code.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-CON-0027",
+      "title": "Reference Data"
+    }
+  ],
+  "sources": [
+    "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf",
+    "UK Cabinet Office, Use consistent country codes, Open standards for government, https://www.gov.uk/government/publications/open-standards-for-government/country-codes"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Guidelines for the Use of Code Lists",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a code is almost never removed, only marked as retired; a period of validity and a successor can be added; a retired code should never get another meaning. Section 3.4. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Use consistent country codes",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: the standard for country codes has dates for each code, and a code may be used again for another country after a long time. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Retired Code\n\n## Definition\n\nA Retired Code is a code that is no longer used for new data, but keeps its meaning for the data that already has it.\n\n## Explanation\n\nCountries split, products stop, and departments merge. The old code disappears from the screens, but not from the data. Somebody who was born in Czechoslovakia was still born there.\n\nA list that can deal with this has for each code:\n\n| Field | Example |\n|---|---|\n| Code and name | CS, Czechoslovakia |\n| Valid from and until | until the end of 1992 |\n| Followed by | CZ and SK |\n\nThree rules follow. Do not delete a code that is used somewhere. Do not give an old code a new meaning. And show only the codes that are valid on the date the data is about, not on the date of today.\n\n## Distinctions\n\n- Retired \u2260 deleted. A deleted code leaves data behind that nobody can explain.\n- Retired \u2260 wrong. A wrong code is corrected in the data itself.\n\n## Examples\n\n- CS once stood for Czechoslovakia, and later for Serbia and Montenegro. A file that contains CS cannot be read without its date.\n\n## Open Questions\n\n- What if a recognised body uses an old code again? Then the code alone is not enough; keep the date or the version of the list with it. See [[Natural Identifier]].\n"
+}

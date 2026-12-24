@@ -1,0 +1,63 @@
+{
+  "id": "DA-ADR-0030",
+  "type": "decision",
+  "title": "Select Reference Data Management Style",
+  "domain": "Reference Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems \u2014 inside one application, from a standard, as a published list or from a hub.",
+  "aliases": [
+    "Code List Management",
+    "Reference Data Strategy"
+  ],
+  "path": "20-architecture-decisions/records/Select Reference Data Management Style.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0001",
+      "title": "Data Owner"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0022",
+      "title": "Reference Data Management Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0022",
+      "title": "Reference Data Management Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0027",
+      "title": "Reference Data"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Reference Data Management Style\n\n## Context\n\nLists of codes, such as countries, currencies, departments and statuses, are in almost every system. When each system has its own version, data no longer fits together. Decision archetype.\n\n## Problem\n\nWho decides what is on a list, and how do all systems get the same version?\n\n## Options\n\n1. [[Code List Inside One Application]]\n2. [[Adopted Standard Code List]]\n3. [[Published Code List]]\n4. [[Reference Data Hub]]\n\nWhen a system cannot take over the codes, [[Code List Mapping]] is added.\n\n## Evaluation Criteria\n\nSame codes everywhere; own say in the content; fits with the outside world; how quickly a change arrives; how much work it is.\n\n## Trade-offs\n\nA standard saves work and fits with others, but you do not decide what is on it. A published list is ready quickly, but copies can be behind. A hub shows who has which version, but is one more system to look after.\n\n## Decision\n\nPending \u2014 per list. An organisation can use a standard for countries, a published list for departments, and values inside one application for its screens.\n\n## Consequences\n\n- Each shared list has a [[Data Owner]], also when it comes from outside.\n- Codes are not deleted; see [[Retired Code]].\n- New systems have to use the shared lists.\n\n## Assumptions\n\n- The meaning of each code is written down; see [[Controlled Vocabulary]].\n\n## Constraints\n\n- Lists that a law or an authority prescribes.\n- Bought software with fixed codes.\n\n## Related Architecture\n\n- [[Reference Data]] and [[Retired Code]]\n- [[Select Master Data Hub Style]]: for customers, products and suppliers instead of codes.\n\n## Open Questions\n\n- The [[Master Data Architecture Decision Tree]] advises a [[Reference Data Hub]] for every shared code list. This decision advises one only when files are too much work. Should that tree refer to this decision instead?\n- The options mix two questions: who decides on the content, and how the list is distributed. A standard list can also be distributed through a hub.\n"
+}

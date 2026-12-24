@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0081",
+  "type": "pattern",
+  "title": "Code List Inside One Application",
+  "domain": "Reference Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep a short list of values inside the only application that uses it, without a separate process.",
+  "aliases": [
+    "Local Code List",
+    "Enumeration"
+  ],
+  "path": "19-architecture-patterns/Code List Inside One Application.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0027",
+      "title": "Reference Data"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0022",
+      "title": "Reference Data Management Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0022",
+      "title": "Reference Data Management Scoring Model"
+    }
+  ],
+  "sources": [
+    "PostgreSQL documentation, Enumerated Types, https://www.postgresql.org/docs/current/datatype-enum.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Enumerated Types",
+      "date": "2026-12-24",
+      "note": "Grade A for PostgreSQL. Supports: a fixed set of values can be part of the design of the database; it is meant for sets that do not change, and a value cannot be removed. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Code List Inside One Application\n\n## Problem\n\nOne application needs a few fixed values, such as \"open\", \"in progress\" and \"closed\".\n\n## Context\n\nNo other system, report or organisation sees the values.\n\n## Forces\n\n- Simple vs. ready for later use by others.\n\n## Solution\n\nPut the list in the application. Use a small table if the values may change, and a fixed type if they never will. Write down what each value means. If another system or a report starts to use the values, choose again.\n\n## Architecture\n\n```text\nApplication \u2192 own table of values \u2192 own data\n```\n\n## Advantages\n\n- No meetings, no copies and no extra system.\n- The team can change it at once.\n\n## Disadvantages\n\n- Nobody else knows the list, or its meaning.\n\n## Risks\n\n- The values end up in a report or an interface after all, and others begin to depend on them.\n- A fixed type is hard to change later.\n\n## When to Use\n\n- The values never leave the application.\n\n## When Not to Use\n\n- Others use the values too \u2192 [[Published Code List]].\n\n## Alternatives\n\n[[Published Code List]].\n\n## Examples\n\n- The steps on the screen of a planning tool.\n\n## Related Decisions\n\n- [[Select Reference Data Management Style]]\n"
+}

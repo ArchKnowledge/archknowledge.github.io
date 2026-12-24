@@ -1,0 +1,87 @@
+{
+  "id": "DA-PAT-0082",
+  "type": "pattern",
+  "title": "Adopted Standard Code List",
+  "domain": "Reference Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.",
+  "aliases": [
+    "External Code List",
+    "Standard Code List",
+    "ISO Codes"
+  ],
+  "path": "19-architecture-patterns/Adopted Standard Code List.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0027",
+      "title": "Reference Data"
+    },
+    {
+      "type": "related-to",
+      "direction": "out",
+      "target": "DA-PAT-0045",
+      "title": "Natural Identifier"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0022",
+      "title": "Reference Data Management Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0022",
+      "title": "Reference Data Management Scoring Model"
+    }
+  ],
+  "sources": [
+    "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf",
+    "W3C, Data on the Web Best Practices, https://www.w3.org/TR/dwbp/",
+    "UK Cabinet Office, Use consistent country codes, Open standards for government, https://www.gov.uk/government/publications/open-standards-for-government/country-codes"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Guidelines for the Use of Code Lists",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: look for an existing list before you make one; judge whether it fits, is clear, is kept up, comes from a publisher you can trust, and may be used; keep additions in a separate list. Sections 2 and 3.5. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "W3C, Data on the Web Best Practices, Best Practice 15",
+      "date": "2026-12-24",
+      "note": "Grade A for data on the web, grade B in general. Supports: use terms that others already use, preferably from a standard, so that data fits together. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Use consistent country codes",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: one standard for country codes makes data of different systems fit; the body behind it announces its changes. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Adopted Standard Code List\n\n## Problem\n\nYou need a list that thousands of others need too, such as countries, currencies, languages or professions.\n\n## Context\n\nA recognised body keeps such a list, and publishes its changes.\n\n## Forces\n\n- Fits with others vs. no say in what is on it.\n\n## Solution\n\nCheck five things: does the list fit your use, is it clear, is it kept up, can you trust the publisher, and may you use it? Then use the codes exactly as they are. Let one person watch for changes and pass them on. Do you need something extra, such as \"unknown\" or a part of a country? Put it in a separate list that is clearly your own, so that nobody takes it for the standard. Save the date or version of the list that you use.\n\n## Architecture\n\n```text\nRecognised body \u2192 changes \u2192 one person checks \u2192 your systems\n                             + own additions, in a separate list\n```\n\n## Advantages\n\n- Data of others fits without translation.\n- Somebody else does the work of keeping it up.\n\n## Disadvantages\n\n- You wait for others when something is missing.\n- The list is often longer than you need.\n\n## Risks\n\n- Nobody follows the changes, and after five years you use an old list.\n- Own codes are mixed with the standard, and clash with a later version.\n- A code gets another meaning; see [[Retired Code]].\n- The licence does not allow what you do with it.\n\n## When to Use\n\n- A standard list fits, even if a few values are missing.\n\n## When Not to Use\n\n- The list describes your own way of working \u2192 [[Published Code List]].\n\n## Alternatives\n\n[[Published Code List]], with a translation to the standard: [[Code List Mapping]].\n\n## Examples\n\n- All systems use the two-letter ISO codes for countries.\n\n## Related Decisions\n\n- [[Select Reference Data Management Style]]\n"
+}

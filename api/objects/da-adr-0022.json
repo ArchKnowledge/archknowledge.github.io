@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.",
   "aliases": [
     "Primary Key Strategy",
@@ -59,5 +59,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Identifier Strategy\n\n## Context\n\nA new table, system or interface needs identifiers. Other systems will store them, so changing them later is expensive. Decision archetype.\n\n## Problem\n\nHow do we identify records, so that the identifier never has to change?\n\n## Options\n\n1. [[Natural Identifier]]\n2. [[Sequence Number]]\n3. [[Time-Ordered UUID]]\n4. [[Separate Public Identifier]], next to a sequence number\n\n## Evaluation Criteria\n\nNever changes; can be created without asking one place; small and fast; shows outsiders nothing; people can read it.\n\n## Trade-offs\n\nAn existing code is readable, but somebody else controls it. A number is small, but comes from one place and can be guessed. A UUID can be made anywhere, but is long.\n\n## Decision\n\nPending \u2014 per context.\n\n## Consequences\n\nInterfaces and other systems will store the chosen identifier.\n\n## Assumptions\n\n- Access is checked for every request, whatever the identifier looks like.\n\n## Constraints\n\n- Law and policy for numbers that are personal data.\n\n## Related Architecture\n\n- [[Logical Data Model]]\n- [[Master Data Hub]]: linking records that already have different identifiers is a separate problem.\n"
+  "body_markdown": "# Select Identifier Strategy\n\n## Context\n\nA new table, system or interface needs identifiers. Other systems will store them, so changing them later is expensive. Decision archetype.\n\n## Problem\n\nHow do we identify records, so that the identifier never has to change?\n\n## Options\n\n1. [[Natural Identifier]]\n2. [[Sequence Number]]\n3. [[Time-Ordered UUID]]\n4. [[Separate Public Identifier]], next to a sequence number\n\n## Evaluation Criteria\n\nNever changes; can be created without asking one place; small and fast; shows outsiders nothing; people can read it.\n\n## Trade-offs\n\nAn existing code is readable, but somebody else controls it. A number is small, but comes from one place and can be guessed. A UUID can be made anywhere, but is long.\n\n## Decision\n\nPending \u2014 per context.\n\n## Consequences\n\nInterfaces and other systems will store the chosen identifier.\n\n## Assumptions\n\n- Access is checked for every request, whatever the identifier looks like.\n\n## Constraints\n\n- Law and policy for numbers that are personal data.\n\n## Related Architecture\n\n- [[Logical Data Model]]\n- [[Master Data Hub]]: linking records that already have different identifiers is a separate problem; see [[Select Record Matching Approach]].\n"
 }

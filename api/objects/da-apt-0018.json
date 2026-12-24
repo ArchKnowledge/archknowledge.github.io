@@ -1,0 +1,61 @@
+{
+  "id": "DA-APT-0018",
+  "type": "anti-pattern",
+  "title": "Own Code List in Every System",
+  "domain": "Reference Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.",
+  "aliases": [
+    "Duplicated Code Lists",
+    "Code List Sprawl"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Own Code List in Every System.md",
+  "relationships": [
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0022",
+      "title": "Reference Data Management Decision Tree"
+    }
+  ],
+  "sources": [
+    "UK Cabinet Office, Use consistent country codes, Open standards for government, https://www.gov.uk/government/publications/open-standards-for-government/country-codes",
+    "UK Government Digital Service and Central Digital and Data Office, Publish reference data for use across government, 2021, https://www.gov.uk/guidance/publish-reference-data-for-use-across-government"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Use consistent country codes",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: different names and spellings for countries make data sets inconsistent; one standard list prevents this and double work. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Publish reference data for use across government",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: make reference data from one trusted source, and reuse what exists. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Own Code List in Every System\n\n## Problem\n\nEach project types in its own list of countries, departments or statuses.\n\n## Symptoms\n\n- \"NL\", \"NLD\", \"Holland\" and \"31\" all occur in one report.\n- A total per region differs per system.\n- After a reorganisation, somebody changes the departments in twelve places.\n\n## Root Causes\n\n- Nobody is the owner of the list.\n- A list looks too small to discuss.\n\n## Consequences\n\n- Every report and interface contains its own translation.\n- Codes are guessed, and wrong guesses are not noticed.\n- A change takes weeks and is never complete.\n\n## Detection\n\n- Search the databases for tables with country, currency or status in the name.\n- Compare the number of values in each of them.\n\n## Remediation\n\n- Begin with the list that costs the most time now.\n- Look for a standard first: [[Adopted Standard Code List]].\n- Appoint an owner, and publish one list: [[Published Code List]].\n- Give systems that cannot change a translation: [[Code List Mapping]].\n\n## Alternative Patterns\n\n[[Adopted Standard Code List]], [[Published Code List]], [[Reference Data Hub]].\n\n## When It May Be Acceptable\n\nValues that never leave the application; see [[Code List Inside One Application]].\n"
+}

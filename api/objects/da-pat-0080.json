@@ -1,0 +1,74 @@
+{
+  "id": "DA-PAT-0080",
+  "type": "pattern",
+  "title": "Human Review of Doubtful Matches",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let a person decide about the pairs that a program is not sure of, with enough information to do it well.",
+  "aliases": [
+    "Clerical Review",
+    "Match Review",
+    "Manual Matching"
+  ],
+  "path": "19-architecture-patterns/Human Review of Doubtful Matches.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0042",
+      "title": "Record Matching"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-ROL-0002",
+      "title": "Data Steward"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0021",
+      "title": "Record Matching Decision Tree"
+    }
+  ],
+  "sources": [
+    "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+    "Winkler, Overview of Record Linkage and Current Research Directions, U.S. Census Bureau, Research Report Series, Statistics 2006-2, https://www.census.gov/content/dam/Census/library/working-papers/2006/adrm/rrs2006-02.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Doidge, Christen & Harron 2021",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: people judge the difficult pairs; it costs a lot of time, and people only do better than a program if they get to see more information; it finds false links better than missed ones. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Winkler 2006",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: pairs between two limits go to a person, and good software makes that work much smaller. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Human Review of Doubtful Matches\n\n## Problem\n\nSome pairs could go either way, and a wrong choice does harm.\n\n## Context\n\nAn addition to matching by number, rules or score. Often the work of a [[Data Steward]].\n\n## Forces\n\n- Care vs. time.\n\n## Solution\n\nSend only the doubtful pairs to a person, those with the most effect first. Show both records side by side, with the fields that differ, and give access to more information, such as the original letter. Offer three answers: the same, not the same, and cannot tell. \"Cannot tell\" means that the records stay apart. Remember the answer, so that the same pair does not come back, and use the answers to improve the rules.\n\n## Architecture\n\n```text\nProgram not sure \u2192 list for a person \u2192 the same / not the same / cannot tell \u2192 remembered \u2192 rules improved\n```\n\n## Advantages\n\n- Fewer mistakes where they do the most harm.\n- The answers show what the rules do wrong.\n\n## Disadvantages\n\n- Costs time every week.\n- Shows false matches, but hardly ever the missed ones.\n\n## Risks\n\n- The list grows faster than people can work, and is then approved without looking.\n- Two people judge the same pair differently. Let some pairs be judged twice.\n\n## When to Use\n\n- A wrong match does real harm, such as showing data to the wrong person.\n\n## When Not to Use\n\n- A mistake is easily noticed and put right, such as in an estimate of the number of customers.\n\n## Alternatives\n\nAsk the person concerned, for example when a customer calls anyway.\n\n## Examples\n\n- A hospital lets two employees judge each doubtful pair before files are linked.\n\n## Related Decisions\n\n- [[Select Record Matching Approach]]\n"
+}

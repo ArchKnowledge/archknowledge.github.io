@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0084",
+  "type": "pattern",
+  "title": "Code List Mapping",
+  "domain": "Reference Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep a table that says which code in one list stands for which code in the other, and how well they match.",
+  "aliases": [
+    "Code Translation",
+    "Crosswalk",
+    "Code Conversion Table"
+  ],
+  "path": "19-architecture-patterns/Code List Mapping.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0027",
+      "title": "Reference Data"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-STD-0001",
+      "title": "SKOS"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0022",
+      "title": "Reference Data Management Decision Tree"
+    }
+  ],
+  "sources": [
+    "W3C, SKOS Simple Knowledge Organization System Reference, https://www.w3.org/TR/skos-reference/",
+    "HL7, FHIR R4, ConceptMap, https://hl7.org/fhir/R4/conceptmap.html",
+    "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "SKOS Reference, section 10",
+      "date": "2026-12-24",
+      "note": "Grade A for SKOS. Supports: five kinds of links between lists: exact, close, broader, narrower and related; a chain of close matches is not a match. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "FHIR R4, ConceptMap",
+      "date": "2026-12-24",
+      "note": "Grade A for FHIR, grade C in general. Supports: a translation goes one way, is made for one use, and says how well the codes match, or that there is no match. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Guidelines for the Use of Code Lists",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: translations between lists are needed when data is combined, and should be published for people and machines. Section 3.6. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Code List Mapping\n\n## Problem\n\nTwo systems use different codes for the same thing, and at least one of them cannot change.\n\n## Context\n\nBought software, old systems, reports to an authority, and data from partners.\n\n## Forces\n\n- Leaving systems as they are vs. losing detail in the translation.\n\n## Solution\n\nMake one table per direction, with the code on both sides, how well they match, and from when until when it counts. Say it openly when there is no match, or when several codes become one. Let somebody who knows the subject make the choices, not the programmer. Keep the table with the lists, in one place, instead of in the code of each interface. Set a code that is not in the table aside, and do not guess. Keep the original code next to the translated one.\n\n## Architecture\n\n```text\nSystem A: \"01\" \u2500\u2192 table (01 = NL, exact, since 2020) \u2500\u2192 system B: \"NL\"\nSystem A: \"99\" \u2500\u2192 not in the table \u2500\u2192 set aside, ask the steward\n```\n\n## Advantages\n\n- Systems that cannot change can still work together.\n- The choices are visible, and can be discussed.\n\n## Disadvantages\n\n- Each new code asks for work in the table too.\n- Detail is lost when several codes become one.\n\n## Risks\n\n- A table is used the other way round, where it is not correct.\n- A table that was made for reports is used for payments.\n- With five lists and no common list in the middle, you need twenty tables.\n\n## When to Use\n\n- A system or partner cannot take over the shared codes.\n\n## When Not to Use\n\n- Every system can change to the shared list. That solves the problem for good.\n\n## Alternatives\n\nChange the codes in the system itself, during its next large change.\n\n## Examples\n\n- Claim codes of an insurer are translated to those of the regulator.\n\n## Related Decisions\n\n- [[Select Reference Data Management Style]]\n"
+}

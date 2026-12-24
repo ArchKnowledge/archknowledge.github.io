@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching with Fixed Rules · Architecture Knowledge Graph</title>
+<meta name="description" content="Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0078.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Matching with Fixed Rules">
+<meta property="og:description" content="Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0078.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/master-data.html">Master Data</a></p>
+  <h1>Matching with Fixed Rules</h1>
+  <p class="lead">Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>There is no shared number, but a person could say in one sentence when two records are the same.</p>
+<h2>Context</h2>
+<p>Lists of fair quality, with a few fields that nearly always are filled in.</p>
+<h2>Forces</h2>
+<ul>
+<li>Easy to explain vs. blind to typing mistakes.</li>
+</ul>
+<h2>Solution</h2>
+<p>Write the fields in the same way first: small letters, no dots, "street" and "st" alike. Then write a few rules, from strict to less strict. Each rule combines several fields. Leave out values that mean nothing, such as a general phone number. Keep with each link which rule made it. Test the rules on a few hundred pairs that a person has judged.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">Clean the fields → rule 1: e-mail + last name
+                 → rule 2: date of birth + postcode + last name
+                 → no rule fits → not the same
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Anyone can read why two records were linked.</li>
+<li>Quick, and needs no special software.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>One typing mistake is enough to miss a match.</li>
+<li>Each rule that is added makes the whole harder to understand.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>A family shares an e-mail address, and becomes one person.</li>
+<li>Rules grow over the years, until nobody dares to change them.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>A test shows that a few rules find enough of the matches.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Fields are often empty or spelled differently → <a class="ref t-pattern" href="../knowledge/da-pat-0079.html">Matching by Score</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0077.html">Matching on a Shared Identifier</a>, if there is a good number.</p>
+<h2>Examples</h2>
+<ul>
+<li>A library links members of two branches by date of birth, postcode and last name.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0078</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Matching%20with%20Fixed%20Rules.md">19-architecture-patterns/Matching with Fixed Rules.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0042.html">Record Matching</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0021.html">Record Matching Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0021.html">Record Matching Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Splink documentation, Probabilistic vs Deterministic linkage, https://moj-analytical-services.github.io/splink/topic_guides/theory/probabilistic_vs_deterministic.html</li><li>Doidge, Christen &amp; Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage</li><li>Microsoft, Dynamics 365 Customer Insights, Match conditions for data unification, https://learn.microsoft.com/en-us/dynamics365/customer-insights/data/data-unification-match-tables</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0078%20-%20Matching%20with%20Fixed%20Rules">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

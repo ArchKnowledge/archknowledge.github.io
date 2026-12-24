@@ -1,0 +1,80 @@
+{
+  "id": "DA-PAT-0078",
+  "type": "pattern",
+  "title": "Matching with Fixed Rules",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.",
+  "aliases": [
+    "Deterministic Matching",
+    "Rule-Based Matching"
+  ],
+  "path": "19-architecture-patterns/Matching with Fixed Rules.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0042",
+      "title": "Record Matching"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0021",
+      "title": "Record Matching Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0021",
+      "title": "Record Matching Scoring Model"
+    }
+  ],
+  "sources": [
+    "Splink documentation, Probabilistic vs Deterministic linkage, https://moj-analytical-services.github.io/splink/topic_guides/theory/probabilistic_vs_deterministic.html",
+    "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+    "Microsoft, Dynamics 365 Customer Insights, Match conditions for data unification, https://learn.microsoft.com/en-us/dynamics365/customer-insights/data/data-unification-match-tables"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Splink, Probabilistic vs Deterministic linkage",
+      "date": "2026-12-24",
+      "note": "Grade A for Splink, grade C in general. Supports: rules are cheap to run and can give few false matches, but easily miss matches, and even a small list needs complex rules. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Doidge, Christen & Harron 2021",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: rules are the most straightforward method; hospital data in England was linked in three steps with date of birth, postcode, sex and numbers. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Customer Insights, matching rules",
+      "date": "2026-12-24",
+      "note": "Grade A for this product, grade C in general. Supports: a rule combines conditions on fields; fields are first written in the same way; values such as a dummy phone number can be left out. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Matching with Fixed Rules\n\n## Problem\n\nThere is no shared number, but a person could say in one sentence when two records are the same.\n\n## Context\n\nLists of fair quality, with a few fields that nearly always are filled in.\n\n## Forces\n\n- Easy to explain vs. blind to typing mistakes.\n\n## Solution\n\nWrite the fields in the same way first: small letters, no dots, \"street\" and \"st\" alike. Then write a few rules, from strict to less strict. Each rule combines several fields. Leave out values that mean nothing, such as a general phone number. Keep with each link which rule made it. Test the rules on a few hundred pairs that a person has judged.\n\n## Architecture\n\n```text\nClean the fields \u2192 rule 1: e-mail + last name\n                 \u2192 rule 2: date of birth + postcode + last name\n                 \u2192 no rule fits \u2192 not the same\n```\n\n## Advantages\n\n- Anyone can read why two records were linked.\n- Quick, and needs no special software.\n\n## Disadvantages\n\n- One typing mistake is enough to miss a match.\n- Each rule that is added makes the whole harder to understand.\n\n## Risks\n\n- A family shares an e-mail address, and becomes one person.\n- Rules grow over the years, until nobody dares to change them.\n\n## When to Use\n\n- A test shows that a few rules find enough of the matches.\n\n## When Not to Use\n\n- Fields are often empty or spelled differently \u2192 [[Matching by Score]].\n\n## Alternatives\n\n[[Matching on a Shared Identifier]], if there is a good number.\n\n## Examples\n\n- A library links members of two branches by date of birth, postcode and last name.\n\n## Related Decisions\n\n- [[Select Record Matching Approach]]\n"
+}

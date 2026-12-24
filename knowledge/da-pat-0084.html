@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code List Mapping · Architecture Knowledge Graph</title>
+<meta name="description" content="Keep a table that says which code in one list stands for which code in the other, and how well they match.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0084.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Code List Mapping">
+<meta property="og:description" content="Keep a table that says which code in one list stands for which code in the other, and how well they match.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0084.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/reference-data.html">Reference Data</a></p>
+  <h1>Code List Mapping</h1>
+  <p class="lead">Keep a table that says which code in one list stands for which code in the other, and how well they match.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Two systems use different codes for the same thing, and at least one of them cannot change.</p>
+<h2>Context</h2>
+<p>Bought software, old systems, reports to an authority, and data from partners.</p>
+<h2>Forces</h2>
+<ul>
+<li>Leaving systems as they are vs. losing detail in the translation.</li>
+</ul>
+<h2>Solution</h2>
+<p>Make one table per direction, with the code on both sides, how well they match, and from when until when it counts. Say it openly when there is no match, or when several codes become one. Let somebody who knows the subject make the choices, not the programmer. Keep the table with the lists, in one place, instead of in the code of each interface. Set a code that is not in the table aside, and do not guess. Keep the original code next to the translated one.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">System A: &quot;01&quot; ─→ table (01 = NL, exact, since 2020) ─→ system B: &quot;NL&quot;
+System A: &quot;99&quot; ─→ not in the table ─→ set aside, ask the steward
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Systems that cannot change can still work together.</li>
+<li>The choices are visible, and can be discussed.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Each new code asks for work in the table too.</li>
+<li>Detail is lost when several codes become one.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>A table is used the other way round, where it is not correct.</li>
+<li>A table that was made for reports is used for payments.</li>
+<li>With five lists and no common list in the middle, you need twenty tables.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>A system or partner cannot take over the shared codes.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Every system can change to the shared list. That solves the problem for good.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>Change the codes in the system itself, during its next large change.</p>
+<h2>Examples</h2>
+<ul>
+<li>Claim codes of an insurer are translated to those of the regulator.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0030.html">Select Reference Data Management Style</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0084</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/reference-data.html">Reference Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Code%20List%20Mapping.md">19-architecture-patterns/Code List Mapping.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a></td><td class="muted">Concept</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0001.html">SKOS</a></td><td class="muted">Standard</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0022.html">Reference Data Management Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>W3C, SKOS Simple Knowledge Organization System Reference, https://www.w3.org/TR/skos-reference/</li><li>HL7, FHIR R4, ConceptMap, https://hl7.org/fhir/R4/conceptmap.html</li><li>European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0084%20-%20Code%20List%20Mapping">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

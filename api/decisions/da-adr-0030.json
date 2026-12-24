@@ -1,0 +1,329 @@
+{
+  "decision": {
+    "id": "DA-ADR-0030",
+    "title": "Select Reference Data Management Style"
+  },
+  "tree": {
+    "id": "DA-DTR-0022",
+    "title": "Reference Data Management Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Owner",
+  "start": "q1",
+  "facts": {
+    "refdata.used_by_several": {
+      "fact": "refdata.used_by_several",
+      "question": "Does more than one system, report or organisation use the codes?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "refdata.standard_fits": {
+      "fact": "refdata.standard_fits",
+      "question": "Is there a list from a recognised body that fits, apart from a few missing values?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "refdata.too_much_by_hand": {
+      "fact": "refdata.too_much_by_hand",
+      "question": "Are there so many lists, changes or translations that keeping them up to date by hand goes wrong?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "refdata.systems_can_switch": {
+      "fact": "refdata.systems_can_switch",
+      "question": "Can all systems that use the list take over the shared codes?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "refdata.used_by_several",
+      "question": "Does more than one system, report or organisation use the codes?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "local"
+        }
+      }
+    },
+    "q2": {
+      "fact": "refdata.standard_fits",
+      "question": "Is there a list from a recognised body that fits, apart from a few missing values?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "standard"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "refdata.too_much_by_hand",
+      "question": "Are there so many lists, changes or translations that keeping them up to date by hand goes wrong?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "hub"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "published"
+        }
+      }
+    },
+    "q4": {
+      "fact": "refdata.systems_can_switch",
+      "question": "Can all systems that use the list take over the shared codes?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "same"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "translate"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "local": {
+      "label": "Keep the list in the application",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0081",
+          "title": "Code List Inside One Application",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0081.html",
+          "summary": "Keep a short list of values inside the only application that uses it, without a separate process.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Nobody else knows the list, or its meaning."
+          ],
+          "risks": [
+            "The values end up in a report or an interface after all, and others begin to depend on them.",
+            "A fixed type is hard to change later."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "standard": {
+      "label": "Take over the standard list as it is, and publish it from one place",
+      "next": "q4",
+      "options": [
+        {
+          "id": "DA-PAT-0082",
+          "title": "Adopted Standard Code List",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0082.html",
+          "summary": "Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "You wait for others when something is missing.",
+            "The list is often longer than you need."
+          ],
+          "risks": [
+            "Nobody follows the changes, and after five years you use an old list.",
+            "Own codes are mixed with the standard, and clash with a later version.",
+            "A code gets another meaning; see Retired Code.",
+            "The licence does not allow what you do with it."
+          ]
+        },
+        {
+          "id": "DA-PAT-0083",
+          "title": "Published Code List",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0083.html",
+          "summary": "One owner keeps the list, and publishes it in one known place, from which the systems take a copy.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Copies are not all replaced on the same day.",
+            "Nobody sees by itself which system is behind."
+          ],
+          "risks": [
+            "Somebody changes the copy instead of the source.",
+            "The steward leaves, and the list stands still."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0018",
+          "title": "Own Code List in Every System",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0018.html",
+          "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Every report and interface contains its own translation.",
+            "Codes are guessed, and wrong guesses are not noticed.",
+            "A change takes weeks and is never complete."
+          ],
+          "remediation": [
+            "Begin with the list that costs the most time now.",
+            "Look for a standard first: Adopted Standard Code List.",
+            "Appoint an owner, and publish one list: Published Code List.",
+            "Give systems that cannot change a translation: Code List Mapping."
+          ]
+        }
+      ]
+    },
+    "hub": {
+      "label": "Manage the lists in a reference data hub",
+      "next": "q4",
+      "options": [
+        {
+          "id": "DA-PAT-0013",
+          "title": "Reference Data Hub",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0013.html",
+          "summary": "Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Additional component; synchronisation latency."
+          ],
+          "risks": [
+            "Retiring a code without validity periods breaks historical data."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0018",
+          "title": "Own Code List in Every System",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0018.html",
+          "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Every report and interface contains its own translation.",
+            "Codes are guessed, and wrong guesses are not noticed.",
+            "A change takes weeks and is never complete."
+          ],
+          "remediation": [
+            "Begin with the list that costs the most time now.",
+            "Look for a standard first: Adopted Standard Code List.",
+            "Appoint an owner, and publish one list: Published Code List.",
+            "Give systems that cannot change a translation: Code List Mapping."
+          ]
+        }
+      ]
+    },
+    "published": {
+      "label": "Appoint an owner who publishes the list in one known place",
+      "next": "q4",
+      "options": [
+        {
+          "id": "DA-PAT-0083",
+          "title": "Published Code List",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0083.html",
+          "summary": "One owner keeps the list, and publishes it in one known place, from which the systems take a copy.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Copies are not all replaced on the same day.",
+            "Nobody sees by itself which system is behind."
+          ],
+          "risks": [
+            "Somebody changes the copy instead of the source.",
+            "The steward leaves, and the list stands still."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0018",
+          "title": "Own Code List in Every System",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0018.html",
+          "summary": "Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Every report and interface contains its own translation.",
+            "Codes are guessed, and wrong guesses are not noticed.",
+            "A change takes weeks and is never complete."
+          ],
+          "remediation": [
+            "Begin with the list that costs the most time now.",
+            "Look for a standard first: Adopted Standard Code List.",
+            "Appoint an owner, and publish one list: Published Code List.",
+            "Give systems that cannot change a translation: Code List Mapping."
+          ]
+        }
+      ]
+    },
+    "same": {
+      "label": "All systems use the shared codes, so no translation is needed",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
+    "translate": {
+      "label": "Keep one table that translates the codes for the systems that cannot change",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0084",
+          "title": "Code List Mapping",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0084.html",
+          "summary": "Keep a table that says which code in one list stands for which code in the other, and how well they match.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Each new code asks for work in the table too.",
+            "Detail is lost when several codes become one."
+          ],
+          "risks": [
+            "A table is used the other way round, where it is not correct.",
+            "A table that was made for reports is used for payments.",
+            "With five lists and no common list in the middle, you need twenty tables."
+          ]
+        }
+      ],
+      "avoid": []
+    }
+  }
+}

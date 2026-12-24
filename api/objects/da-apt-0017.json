@@ -1,0 +1,68 @@
+{
+  "id": "DA-APT-0017",
+  "type": "anti-pattern",
+  "title": "Merging Without a Way Back",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+  "aliases": [
+    "Irreversible Merge",
+    "Destructive Deduplication"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Merging Without a Way Back.md",
+  "relationships": [
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0021",
+      "title": "Record Matching Decision Tree"
+    }
+  ],
+  "sources": [
+    "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+    "Splink documentation, Linked data as graphs, https://moj-analytical-services.github.io/splink/topic_guides/theory/linked_data_as_graphs.html",
+    "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Doidge, Christen & Harron 2021",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a mistake can turn the records of several people into one, or split the records of one person, and what that means has to be considered for each use. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Splink, Linked data as graphs",
+      "date": "2026-12-24",
+      "note": "Grade A for Splink, grade C in general. Supports: linked records form groups, and one link more or less can join or split a whole group. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 5(1)(d)",
+      "date": "2026-12-24",
+      "note": "Grade A for personal data in the European Union. Supports: personal data has to be correct, and wrong data has to be corrected or deleted. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Merging Without a Way Back\n\n## Problem\n\nMatching is seen as a clean-up: two records in, one record out.\n\n## Symptoms\n\n- A customer sees the orders of somebody else with the same name.\n- Nobody can say from which records a customer was made.\n- An employee types in the lost data again by hand.\n\n## Root Causes\n\n- A list without duplicates is the goal, instead of a link that can be checked.\n- The matching is thought to be always right.\n\n## Consequences\n\n- Data of one person is shown to another, which may be a data breach.\n- Wrong data cannot be put right, while the [[GDPR]] requires that for personal data.\n- One wrong link can pull many other records along.\n\n## Detection\n\n- Ask to have one merge undone, and see whether anybody can.\n- Look at the customer with the most original records.\n\n## Remediation\n\n- Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.\n- Make \"split again\" a normal function, and pass a split on to all systems that received the merge.\n- Remember which records are *not* the same, so that they are not merged again tomorrow.\n\n## Alternative Patterns\n\n[[Matching on a Shared Identifier]], [[Matching with Fixed Rules]], [[Matching by Score]], [[Human Review of Doubtful Matches]]. In a [[Master Data Hub]], the originals stay in the sources.\n\n## When It May Be Acceptable\n\nExact copies, in which every field is the same, for example after a file was loaded twice.\n"
+}
