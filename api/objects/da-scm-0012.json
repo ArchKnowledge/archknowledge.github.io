@@ -1,0 +1,146 @@
+{
+  "id": "DA-SCM-0012",
+  "type": "scoring-model",
+  "title": "Metric Placement Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of three places to define metrics on consistency, freedom, reach, effort and independence.",
+  "path": "25-decision-intelligence/scoring-models/Metric Placement Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0037",
+      "title": "Metrics in the Reporting Tool"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0038",
+      "title": "Metrics in a Shared Semantic Layer"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0039",
+      "title": "Metrics as Prepared Tables"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0018",
+      "title": "Select Where Metrics Are Defined"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metric Placement Scoring Model\n\n## Purpose\n\nMake the trade-offs between places to define metrics explicit. The [[Metric Placement Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Same number everywhere (w1) | Free grouping (w1) | Works with every tool (w1) | Little to run (w1) | Independent of one product (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Metrics in the Reporting Tool]] | 2 | 4 | 1 | 5 | 1 | 52.0% |\n| [[Metrics in a Shared Semantic Layer]] | 5 | 5 | 3 | 2 | 3 | 72.0% |\n| [[Metrics as Prepared Tables]] | 4 | 1 | 5 | 3 | 5 | 72.0% |\n\nWhy these scores:\n\n- **[[Metrics in the Reporting Tool]]**\n    - Same number everywhere, 2: Only within that tool.\n    - Free grouping, 4: Any grouping the model knows.\n    - Works with every tool, 1: Other tools cannot use it, or only with difficulty.\n    - Little to run, 5: No extra system.\n    - Independent of one product, 1: Has to be built again in another tool.\n- **[[Metrics in a Shared Semantic Layer]]**\n    - Same number everywhere, 5: All tools ask the same layer.\n    - Free grouping, 5: Calculated on request for any grouping.\n    - Works with every tool, 3: Only tools that can connect.\n    - Little to run, 2: One more system, or tied to the platform.\n    - Independent of one product, 3: Free of the reporting tool, but not of the layer.\n- **[[Metrics as Prepared Tables]]**\n    - Same number everywhere, 4: One calculation, but tables can multiply.\n    - Free grouping, 1: Only the prepared groupings.\n    - Works with every tool, 5: Every tool reads tables.\n    - Little to run, 3: Part of loading, with more tables to look after.\n    - Independent of one product, 5: Tables can be moved anywhere.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Metric Placement Scoring Model\" --weight consistency=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "consistency",
+        "name": "Same number everywhere",
+        "weight": 1
+      },
+      {
+        "id": "freedom",
+        "name": "Free grouping",
+        "weight": 1
+      },
+      {
+        "id": "reach",
+        "name": "Works with every tool",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to run",
+        "weight": 1
+      },
+      {
+        "id": "independence",
+        "name": "Independent of one product",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Metrics in the Reporting Tool]]",
+        "scores": {
+          "consistency": 2,
+          "freedom": 4,
+          "reach": 1,
+          "effort": 5,
+          "independence": 1
+        },
+        "because": {
+          "consistency": "Only within that tool.",
+          "freedom": "Any grouping the model knows.",
+          "reach": "Other tools cannot use it, or only with difficulty.",
+          "effort": "No extra system.",
+          "independence": "Has to be built again in another tool."
+        }
+      },
+      {
+        "option": "[[Metrics in a Shared Semantic Layer]]",
+        "scores": {
+          "consistency": 5,
+          "freedom": 5,
+          "reach": 3,
+          "effort": 2,
+          "independence": 3
+        },
+        "because": {
+          "consistency": "All tools ask the same layer.",
+          "freedom": "Calculated on request for any grouping.",
+          "reach": "Only tools that can connect.",
+          "effort": "One more system, or tied to the platform.",
+          "independence": "Free of the reporting tool, but not of the layer."
+        }
+      },
+      {
+        "option": "[[Metrics as Prepared Tables]]",
+        "scores": {
+          "consistency": 4,
+          "freedom": 1,
+          "reach": 5,
+          "effort": 3,
+          "independence": 5
+        },
+        "because": {
+          "consistency": "One calculation, but tables can multiply.",
+          "freedom": "Only the prepared groupings.",
+          "reach": "Every tool reads tables.",
+          "effort": "Part of loading, with more tables to look after.",
+          "independence": "Tables can be moved anywhere."
+        }
+      }
+    ]
+  }
+}

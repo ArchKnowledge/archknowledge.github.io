@@ -1,0 +1,69 @@
+{
+  "id": "DA-ADR-0017",
+  "type": "decision",
+  "title": "Select Data Ownership Model",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing between one central data team and business teams that own their data products.",
+  "aliases": [
+    "Data Operating Model",
+    "Introduce Data Mesh"
+  ],
+  "path": "20-architecture-decisions/records/Select Data Ownership Model.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0010",
+      "title": "Enterprise Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0011",
+      "title": "Data Ownership Model Decision Tree"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PRI-0001",
+      "title": "Data Has an Accountable Owner"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0011",
+      "title": "Data Ownership Model Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Ownership Model\n\n## Context\n\nAn organisation wants to use more data, or its data team cannot keep up. Decision archetype.\n\n## Problem\n\nWho builds and maintains data for others: one central team, or the teams that know the data?\n\n## Options\n\n1. [[Central Data Team]]\n2. [[Federated Data Ownership]], known as data mesh\n\n## Evaluation Criteria\n\nWhere requests get stuck; number of independent teams; skills in those teams; shared rules and platform that exist already.\n\n## Trade-offs\n\nA central team uses scarce skills well and becomes a bottleneck when demand grows. Teams that own their data know it better, but each needs people, and the whole needs rules to keep fitting together.\n\n## Decision\n\nPending \u2014 per context. The board of the organisation has to support it, because it moves people and budgets.\n\n## Consequences\n\nIn both models, each data set has one accountable owner in the business. What changes is who does the work.\n\n## Assumptions\n\n- The choice can differ per business area. Most organisations are somewhere in between.\n\n## Constraints\n\n- Budgets, and how the organisation is structured.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
+}

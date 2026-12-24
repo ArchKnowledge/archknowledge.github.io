@@ -1,0 +1,86 @@
+{
+  "id": "DA-CON-0033",
+  "type": "concept",
+  "title": "Metric",
+  "domain": "Analytics & BI",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "definition": "A number that is calculated in an agreed way from data to show how something is going, such as net revenue or average delivery time.",
+  "aliases": [
+    "Key Performance Indicator",
+    "KPI",
+    "Measure"
+  ],
+  "path": "14-analytics-bi/Metric.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0011",
+      "title": "Business Concept"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-CON-0034",
+      "title": "Semantic Layer"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0036",
+      "title": "Governed Metric Definition"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0039",
+      "title": "Metrics as Prepared Tables"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0037",
+      "title": "Metrics in the Reporting Tool"
+    }
+  ],
+  "sources": [
+    "Snowflake, Overview of semantic views, https://docs.snowflake.com/en/user-guide/views-semantic/overview",
+    "Microsoft, Unity Catalog metric views, https://learn.microsoft.com/en-us/azure/databricks/metric-views/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Snowflake, Overview of semantic views",
+      "date": "2026-12-23",
+      "note": "Grade A for Snowflake, grade C in general. Supports: a metric is a calculation with a fixed way of adding up, such as net revenue as gross revenue after discounts. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Unity Catalog metric views",
+      "date": "2026-12-23",
+      "note": "Grade A for Databricks, grade C in general. Supports: the calculation is defined separately from the properties that people group it by. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metric\n\n## Definition\n\nA Metric is a number that is calculated in an agreed way from data to show how something is going, such as net revenue or average delivery time.\n\n## Explanation\n\nA metric has a meaning, a calculation, a unit, and rules for what counts and what does not. It rests on a [[Business Concept]]: \"active customers\" cannot be calculated before it is agreed what an active customer is.\n\nThe calculation is separate from the grouping. \"Net revenue\" is one metric, whether it is shown per month or per region.\n\n## Distinctions\n\n- A metric \u2260 a target. \"95% on time\" is a target for the metric \"deliveries on time\".\n- A metric \u2260 a column. The same column can feed several metrics.\n- An average of averages is usually wrong. The metric has to say how it is added up.\n\n## Examples\n\n- Net revenue: gross revenue after discounts, in euros, without cancelled orders.\n"
+}

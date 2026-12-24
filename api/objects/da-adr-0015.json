@@ -1,0 +1,59 @@
+{
+  "id": "DA-ADR-0015",
+  "type": "decision",
+  "title": "Select Data Processing Style",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.",
+  "path": "20-architecture-decisions/records/Select Data Processing Style.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0009",
+      "title": "Data Processing Style Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0009",
+      "title": "Data Processing Style Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Processing Style\n\n## Context\n\nNew data has to be processed for a report, a system or an alert. Decision archetype.\n\n## Problem\n\nHow quickly must the result be there, and is that speed worth its cost?\n\n## Options\n\n1. [[Batch Extract-Transform-Load]]\n2. [[Micro-Batch Processing]]\n3. [[Stream Processing]]\n\nIf several consumers use the same events: add [[Event-Driven Integration]].\n\n## Evaluation Criteria\n\nOldest acceptable result; what happens with the result; late and repeated data; skills; support outside office hours; cost.\n\n## Trade-offs\n\nA shorter delay costs more to build and to run, and makes correct results harder. Batch is the simplest, and easy to repeat.\n\n## Decision\n\nPending \u2014 per context. The [[Solution Architect]] decides together with the people who use the result.\n\n## Consequences\n\nStreaming needs people who can repair it at any hour. Small batches need checks that runs do not overlap.\n\n## Assumptions\n\n- The limits of 60 minutes and 2 minutes in the tree are this knowledge base's own choice. Set your own limits for your tools.\n\n## Constraints\n\n- How often the source can deliver new data.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
+}

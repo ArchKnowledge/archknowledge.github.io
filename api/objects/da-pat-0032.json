@@ -1,0 +1,70 @@
+{
+  "id": "DA-PAT-0032",
+  "type": "pattern",
+  "title": "Document Model",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Store what belongs together as one document with its own structure, instead of spreading it over tables.",
+  "aliases": [
+    "Document Database Model"
+  ],
+  "path": "19-architecture-patterns/Document Model.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0008",
+      "title": "Logical Data Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0010",
+      "title": "Data Modeling Paradigm Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0010",
+      "title": "Data Modeling Paradigm Scoring Model"
+    }
+  ],
+  "sources": [
+    "MongoDB, Best practices for data modeling, https://www.mongodb.com/docs/manual/data-modeling/best-practices/",
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "MongoDB, Best practices for data modeling",
+      "date": "2026-12-23",
+      "note": "Grade A for MongoDB. Supports: embed what is read or changed together, refer to data that would be copied too often or that keeps growing. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-23",
+      "note": "Grade A for Azure services, grade C in general. Supports: fits application objects, and needs care with growing documents and with changes across documents. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Document Model\n\n## Problem\n\nAn application always reads and saves one whole, such as an order with its lines. Spreading it over tables adds work and gives nothing back.\n\n## Context\n\nProduct catalogues, forms, profiles and content with a structure that differs per item.\n\n## Forces\n\n- Fast reading of one whole vs. questions across all of them.\n- Free structure vs. clear agreements on content.\n\n## Solution\n\nStore the whole as one document. Embed parts that are read and changed together. Refer to parts that many documents share or that keep growing.\n\n## Architecture\n\n```text\nOrder document { customer reference, lines [ ... ], delivery address { ... } }\n```\n\n## Advantages\n\n- One read or write for the whole.\n- Items can differ in structure.\n\n## Disadvantages\n\n- Shared data is copied, or needs extra reads.\n- Questions across documents are harder.\n\n## Risks\n\n- Without rules for the structure, every version of the application leaves its own variant behind.\n- Documents that keep growing become slow.\n\n## When to Use\n\n- Data is read and written as one whole, and its structure varies.\n\n## When Not to Use\n\n- Many processes change parts of the same data \u2192 [[Normalised Model]].\n\n## Alternatives\n\n[[Normalised Model]].\n\n## Examples\n\n- A web shop sells shoes and laptops, which have different properties.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
+}

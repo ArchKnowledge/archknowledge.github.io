@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federated Data Ownership · Architecture Knowledge Graph</title>
+<meta name="description" content="Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0035.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Federated Data Ownership">
+<meta property="og:description" content="Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0035.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Federated Data Ownership</h1>
+  <p class="lead">Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>One central team cannot keep up. It also lacks the knowledge to judge the data of every department.</p>
+<h2>Context</h2>
+<p>Large organisations with many data sources, many users of data, and independent teams per business area.</p>
+<h2>Forces</h2>
+<ul>
+<li>Speed and knowledge in the teams vs. data that still fits together.</li>
+</ul>
+<h2>Solution</h2>
+<p>Each team owns the data of its business area and offers it as a <a class="ref t-concept" href="../knowledge/da-con-0032.html">Data Product</a>. Some things stay central:</p>
+<table>
+<thead>
+<tr>
+<th>Decided by each team</th>
+<th>Decided for all</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content and meaning of its own data</td>
+<td>Shared identifiers and definitions that cross teams</td>
+</tr>
+<tr>
+<td>How its product is built</td>
+<td>How a product is described and found</td>
+</tr>
+<tr>
+<td>Priorities</td>
+<td>Minimum quality, access rules and privacy</td>
+</tr>
+<tr>
+<td></td>
+<td>The platform that all teams use</td>
+</tr>
+</tbody>
+</table>
+<p>A small group with people from the teams decides on the rules for all. The platform checks them automatically where possible.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">Team A → data product ─┐
+Team B → data product ─┼→ users in other teams
+Team C → data product ─┘
+Shared rules and shared platform below all teams
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>The people who know the data are responsible for it.</li>
+<li>Teams do not wait for one central team.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Every team needs skills and time for data.</li>
+<li>Part of the work is done several times.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Teams get the responsibility without the people → <a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a>.</li>
+<li>Each team makes its own rules → <a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a>.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The central team is a bottleneck, and the teams have the people.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Few data sources or few independent teams.</li>
+<li>Little experience with <a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>In a bank, payments, loans and customer service each offer data products. A group of their product owners decides how a customer is identified.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Evidence on long-term results is thin. The studies found are interviews and a review of articles from practice.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0035</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Federated%20Data%20Ownership.md">19-architecture-patterns/Federated Data Ownership.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></td><td class="muted">Pattern</td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0019.html">Data Ownership</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0011.html">Data Ownership Model Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0011.html">Data Ownership Model Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html</li><li>Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713</li><li>Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0035%20-%20Federated%20Data%20Ownership">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

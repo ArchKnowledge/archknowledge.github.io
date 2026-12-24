@@ -9,7 +9,9 @@
   "confidence": "high",
   "epistemic_status": "external-standard",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Simple Knowledge Organization System \u2014 a W3C data model for representing thesauri, taxonomies, classification schemes and other controlled vocabularies in RDF.",
   "aliases": [
     "Simple Knowledge Organization System"
@@ -35,6 +37,12 @@
       "title": "Taxonomy"
     },
     {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-ADR-0021",
+      "title": "Map the Metamodel to Published Vocabularies"
+    },
+    {
       "type": "recommended-by",
       "direction": "in",
       "target": "DA-DTR-0005",
@@ -42,9 +50,16 @@
     }
   ],
   "sources": [
-    "SKOS Simple Knowledge Organization System Reference, W3C Recommendation, https://www.w3.org/TR/skos-reference/"
+    "W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/"
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "SKOS Reference, status, sections 1, 5.4 and 10",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: the date, the scope, one prefLabel per language, and the mapping relations. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -53,5 +68,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# SKOS\n\n## Scope\n\nRepresentation of knowledge organization systems (thesauri, taxonomies, classification schemes, subject heading lists) as RDF data.\n\n## Requirements\n\nKey constructs (paraphrased): `skos:Concept`, `skos:ConceptScheme`, labels (`prefLabel`, `altLabel`, `hiddenLabel`), documentation (`definition`, `scopeNote`), semantic relations (`broader`, `narrower`, `related`), and mapping relations across schemes (`exactMatch`, `closeMatch`, `broadMatch`, `narrowMatch`, `relatedMatch`). Integrity conditions include at most one `prefLabel` per language per concept.\n\n## Applicability\n\nBusiness glossaries, taxonomies, code-list semantics ([[Reference Data]]), mapping between vocabularies.\n\n## Related Architecture Concepts\n\n[[Taxonomy]], [[Controlled Vocabulary]], [[Semantic Model]], [[Business Concept]].\n\n## Related Controls\n\n[[Naming Standard Control]] (preferred labels).\n\n## Verification Notes\n\nDate and URL reflect the author's knowledge; to be verified by the reviewer before approval.\n"
+  "body_markdown": "# SKOS\n\n## Scope\n\nRepresentation of knowledge organization systems (thesauri, taxonomies, classification schemes, subject heading lists) as RDF data.\n\n## Requirements\n\nKey constructs (paraphrased): `skos:Concept`, `skos:ConceptScheme`, labels (`prefLabel`, `altLabel`, `hiddenLabel`), documentation (`definition`, `scopeNote`), semantic relations (`broader`, `narrower`, `related`), and mapping relations across schemes (`exactMatch`, `closeMatch`, `broadMatch`, `narrowMatch`, `relatedMatch`). Integrity conditions include at most one `prefLabel` per language per concept.\n\n## Applicability\n\nBusiness glossaries, taxonomies, code-list semantics ([[Reference Data]]), mapping between vocabularies.\n\n## Related Architecture Concepts\n\n[[Taxonomy]], [[Controlled Vocabulary]], [[Semantic Model]], [[Business Concept]].\n\n## Related Controls\n\n[[Naming Standard Control]] (preferred labels).\n\n## Verification Notes\n\nThe date, the scope and the rule for `prefLabel` were read in the specification. W3C publishes errata separately; they were not read.\n"
 }

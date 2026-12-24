@@ -1,0 +1,91 @@
+{
+  "id": "DA-CON-0035",
+  "type": "concept",
+  "title": "Grounding",
+  "domain": "Data Platforms",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "definition": "Giving an AI model the sources it must base its answer on, so that the answer can be checked against them.",
+  "aliases": [
+    "Grounded Answers",
+    "AI Grounding"
+  ],
+  "path": "08-data-platforms/Grounding.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0043",
+      "title": "All Sources in the Prompt"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0044",
+      "title": "Answers Within User Rights"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0042",
+      "title": "Questions Turned into Queries"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0040",
+      "title": "Retrieval from Documents"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0041",
+      "title": "Retrieval over a Knowledge Graph"
+    }
+  ],
+  "sources": [
+    "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, 2021 version, https://arxiv.org/abs/2005.11401",
+    "Liu et al., Evaluating Verifiability in Generative Search Engines, 2023 version, https://arxiv.org/abs/2304.09848"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Lewis et al. 2021, abstract and introduction",
+      "date": "2026-12-23",
+      "note": "Grade C, read as a preprint. Supports: a model cannot easily renew what it learned or show where an answer comes from, and may make things up; fetching sources helps. Does not use the word grounding. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Liu et al. 2023, Verifiability, abstract",
+      "date": "2026-12-23",
+      "note": "Grade C, read as a preprint. Supports: a citation does not prove an answer. In 2023, 51.5% of the sentences from four search engines were fully supported by their citations. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Grounding\n\n## Definition\n\nGrounding is giving an AI model the sources it must base its answer on, so that the answer can be checked against them.\n\n## Explanation\n\nA language model answers from what it learned in training. It does not know your contracts or yesterday's figures, and it can make up an answer that sounds right. With grounding, the system first looks up the relevant sources and gives them to the model together with the question.\n\nGrounding asks something of the data. Sources need an owner, a date, a known quality and access rules, because the model repeats what it is given.\n\n## Distinctions\n\n- Grounding \u2260 training. Training changes the model. Grounding changes what the model gets to see.\n- A link under an answer \u2260 proof. Someone or something has to check that the source says it.\n\n## Examples\n\n- An assistant answers a question about parental leave from the current staff handbook, and names the section.\n"
+}

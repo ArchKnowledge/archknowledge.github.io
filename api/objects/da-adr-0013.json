@@ -1,0 +1,59 @@
+{
+  "id": "DA-ADR-0013",
+  "type": "decision",
+  "title": "Select Data Access Model",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing between access by role and access by attributes for a data set or platform.",
+  "path": "20-architecture-decisions/records/Select Data Access Model.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0013",
+      "title": "Security Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0007",
+      "title": "Data Access Model Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0007",
+      "title": "Data Access Model Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Access Model\n\n## Context\n\nSeveral groups of people will use a data set or platform, and not everyone may see everything. Decision archetype.\n\n## Problem\n\nHow do we decide who may see which data, in a way that is precise enough and can still be explained?\n\n## Options\n\n1. [[Role-Based Access Control]]\n2. [[Role-Based Access Control]] with a few rules on records\n3. [[Attribute-Based Access Control]] on top of roles\n\n## Evaluation Criteria\n\nPrecision; ease of explaining and reviewing; quality of the properties of users and data; number of combinations; support in the platform.\n\n## Trade-offs\n\nRoles are easy to review but coarse. Attributes are precise, but depend on correct properties and are harder to review.\n\n## Decision\n\nPending \u2014 per context. The [[Security Architect]] decides together with the [[Data Owner]].\n\n## Consequences\n\nAccess by attributes makes the quality of classification and user data a security matter. Access by role needs a regular review of who has which role.\n\n## Assumptions\n\n- Data sets have an owner who decides who may have access.\n\n## Constraints\n\n- Law and contracts, such as the [[GDPR]] for personal data.\n- What the platform and its tools can enforce.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
+}

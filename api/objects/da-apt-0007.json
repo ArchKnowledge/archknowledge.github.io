@@ -1,0 +1,75 @@
+{
+  "id": "DA-APT-0007",
+  "type": "anti-pattern",
+  "title": "Data Swamp",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.",
+  "path": "19-architecture-patterns/anti-patterns/Data Swamp.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0011",
+      "title": "Metadata Harvesting"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0010",
+      "title": "Data Quality Gate"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
+    }
+  ],
+  "sources": [
+    "Nargesian et al., Data Lake Management: Challenges and Opportunities, PVLDB 12(12), 2019, https://doi.org/10.14778/3352063.3352116",
+    "Hai, Koutras, Quix & Jarke, Data Lakes: A Survey of Functions and Systems, 2023, https://arxiv.org/abs/2106.09592"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Nargesian et al. 2019, section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: without explicit metadata a data lake easily becomes a data swamp. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Hai et al. 2023, section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: ingesting unlike data makes a lake unusable unless there is metadata management and governance. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Swamp\n\n## Problem\n\nThe lake grows every day, but people cannot tell what a file contains, where it came from or whether it is right.\n\n## Symptoms\n\n- Users ask colleagues instead of the catalog.\n- The same data set is loaded several times under different names.\n- Nobody dares to delete anything.\n\n## Root Causes\n\n- \"Store everything first, describe it later\", and later never comes.\n- No owner for each data set.\n\n## Consequences\n\n- Analyses rest on wrong or old data.\n- Personal data stays longer than allowed, because nobody knows where it is.\n- Storage and search cost grow without use.\n\n## Detection\n\n- Count the data sets without an owner, a description or a known origin.\n- Count the data sets that nobody read in the last year.\n\n## Remediation\n\n- Refuse new data without an owner, origin and description.\n- Fill the catalog automatically with [[Metadata Harvesting]], and start with the data people use most.\n- Remove or archive what nobody claims.\n\n## Alternative Patterns\n\n[[Data Lake]] with a catalog and owners, [[Layered Data Refinement]], [[Data Lakehouse]].\n\n## When It May Be Acceptable\n\nA temporary, private area for an experiment, with a date on which it is deleted.\n"
+}

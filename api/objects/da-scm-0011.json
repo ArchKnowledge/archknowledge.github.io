@@ -1,0 +1,123 @@
+{
+  "id": "DA-SCM-0011",
+  "type": "scoring-model",
+  "title": "Data Ownership Model Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of a central data team and federated ownership on speed, knowledge, consistency, skills and effort to start.",
+  "path": "25-decision-intelligence/scoring-models/Data Ownership Model Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0034",
+      "title": "Central Data Team"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0035",
+      "title": "Federated Data Ownership"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0017",
+      "title": "Select Data Ownership Model"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Ownership Model Scoring Model\n\n## Purpose\n\nMake the trade-offs between ways to organise data work explicit. The [[Data Ownership Model Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Quick when demand grows (w1) | Knowledge of the data (w1) | Data fits together (w1) | Needs few specialists (w1) | Easy to start (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Central Data Team]] | 2 | 2 | 4 | 4 | 4 | 64.0% |\n| [[Federated Data Ownership]] | 4 | 5 | 3 | 1 | 1 | 56.0% |\n\nWhy these scores:\n\n- **[[Central Data Team]]**\n    - Quick when demand grows, 2: All requests wait in one queue.\n    - Knowledge of the data, 2: The team has to ask the business.\n    - Data fits together, 4: One team, one way of working.\n    - Needs few specialists, 4: Specialists are in one place.\n    - Easy to start, 4: Needs one team and one budget.\n- **[[Federated Data Ownership]]**\n    - Quick when demand grows, 4: Teams work side by side.\n    - Knowledge of the data, 5: The people who know the data deliver it.\n    - Data fits together, 3: Only if shared rules are kept.\n    - Needs few specialists, 1: Every team needs its own.\n    - Easy to start, 1: Changes tasks and budgets across the organisation.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Data Ownership Model Scoring Model\" --weight speed=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "speed",
+        "name": "Quick when demand grows",
+        "weight": 1
+      },
+      {
+        "id": "knowledge",
+        "name": "Knowledge of the data",
+        "weight": 1
+      },
+      {
+        "id": "consistency",
+        "name": "Data fits together",
+        "weight": 1
+      },
+      {
+        "id": "skills",
+        "name": "Needs few specialists",
+        "weight": 1
+      },
+      {
+        "id": "start",
+        "name": "Easy to start",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Central Data Team]]",
+        "scores": {
+          "speed": 2,
+          "knowledge": 2,
+          "consistency": 4,
+          "skills": 4,
+          "start": 4
+        },
+        "because": {
+          "speed": "All requests wait in one queue.",
+          "knowledge": "The team has to ask the business.",
+          "consistency": "One team, one way of working.",
+          "skills": "Specialists are in one place.",
+          "start": "Needs one team and one budget."
+        }
+      },
+      {
+        "option": "[[Federated Data Ownership]]",
+        "scores": {
+          "speed": 4,
+          "knowledge": 5,
+          "consistency": 3,
+          "skills": 1,
+          "start": 1
+        },
+        "because": {
+          "speed": "Teams work side by side.",
+          "knowledge": "The people who know the data deliver it.",
+          "consistency": "Only if shared rules are kept.",
+          "skills": "Every team needs its own.",
+          "start": "Changes tasks and budgets across the organisation."
+        }
+      }
+    ]
+  }
+}

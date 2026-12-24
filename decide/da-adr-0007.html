@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Integration Style — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0007.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Integration Style — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0007.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Integration Style</h1>
+  <p class="lead">Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. May the data be physically copied to the consumer's environment?</strong> <code>integration.copy_allowed</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Do consumers need business events (intent) rather than row changes?</strong> <code>integration.business_events_needed</code><ul>
+<li><strong>YES</strong> → Business events: <a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a><ul>
+<li>then:<ul>
+<li><strong>q4. Is the interface cross-team or used by several consumers?</strong> <code>integration.cross_team</code><ul>
+<li><strong>YES</strong> → Govern the interface with a data contract: <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></li>
+<li><strong>NO</strong> → No data contract required for a single-team, single-consumer interface: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Is latency below the organisation's near-real-time threshold required?</strong> <code>integration.low_latency</code><ul>
+<li><strong>YES</strong> → Row-level change stream: <a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a><ul>
+<li>then:<ul>
+<li><strong>q4. Is the interface cross-team or used by several consumers?</strong> <code>integration.cross_team</code><ul>
+<li><strong>YES</strong> → Govern the interface with a data contract: <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></li>
+<li><strong>NO</strong> → No data contract required for a single-team, single-consumer interface: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Scheduled batch: <a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a><ul>
+<li>then:<ul>
+<li><strong>q4. Is the interface cross-team or used by several consumers?</strong> <code>integration.cross_team</code><ul>
+<li><strong>YES</strong> → Govern the interface with a data contract: <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></li>
+<li><strong>NO</strong> → No data contract required for a single-team, single-consumer interface: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Query in place: <a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a><ul>
+<li>then:<ul>
+<li><strong>q4. Is the interface cross-team or used by several consumers?</strong> <code>integration.cross_team</code><ul>
+<li><strong>YES</strong> → Govern the interface with a data contract: <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></li>
+<li><strong>NO</strong> → No data contract required for a single-team, single-consumer interface: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0002.html">Data Integration Pattern Decision Tree</a>, version 0.3.0, and <a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0007", "title": "Select Data Integration Style"}, "tree": {"id": "DA-DTR-0002", "title": "Data Integration Pattern Decision Tree", "version": "0.3.0"}, "draft": true, "decided_by": "The Solution Architect", "start": "q1", "facts": {"integration.copy_allowed": {"fact": "integration.copy_allowed", "question": "May the data be physically copied to the consumer's environment?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "integration.business_events_needed": {"fact": "integration.business_events_needed", "question": "Do consumers need business events (intent) rather than row changes?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "integration.low_latency": {"fact": "integration.low_latency", "question": "Is latency below the organisation's near-real-time threshold required?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "integration.cross_team": {"fact": "integration.cross_team", "question": "Is the interface cross-team or used by several consumers?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "integration.copy_allowed", "question": "May the data be physically copied to the consumer's environment?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "virtualization"}}}, "q2": {"fact": "integration.business_events_needed", "question": "Do consumers need business events (intent) rather than row changes?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "events"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "integration.low_latency", "question": "Is latency below the organisation's near-real-time threshold required?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "cdc"}, "no": {"label": "no", "outcome": "batch"}}}, "q4": {"fact": "integration.cross_team", "question": "Is the interface cross-team or used by several consumers?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "contract"}, "no": {"label": "no", "outcome": "no-contract"}}}}, "outcomes": {"virtualization": {"label": "Query in place", "next": "q4", "options": [{"id": "DA-PAT-0007", "title": "Data Virtualization", "status": "proposed", "href": "knowledge/da-pat-0007.html", "summary": "Provide an integrated, queryable view over multiple sources at query time without physically copying the data.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Performance depends on sources; complex joins across sources are slow.", "No history unless sources keep it."], "risks": ["Operational sources overloaded by analytical queries."]}], "avoid": []}, "batch": {"label": "Scheduled batch", "next": "q4", "options": [{"id": "DA-PAT-0006", "title": "Batch Extract-Transform-Load", "status": "proposed", "href": "knowledge/da-pat-0006.html", "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Latency equals schedule.", "Incremental extraction without CDC may miss deletes."], "risks": ["Growing batch windows; silent partial loads without reconciliation."]}], "avoid": []}, "events": {"label": "Business events", "next": "q4", "options": [{"id": "DA-PAT-0004", "title": "Event Sourcing", "status": "proposed", "href": "knowledge/da-pat-0004.html", "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Querying current state requires projections.", "Event versioning and replay complexity."], "risks": ["Events designed as CRUD deltas lose business meaning.", "Personal data in immutable logs complicates erasure obligations (GDPR). Crypto-Shredding is a way to prepare for this."]}], "avoid": []}, "cdc": {"label": "Row-level change stream", "next": "q4", "options": [{"id": "DA-PAT-0005", "title": "Change Data Capture", "status": "proposed", "href": "knowledge/da-pat-0005.html", "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Exposes the source's physical schema as an implicit contract.", "Row-level changes lack business intent."], "risks": ["Source schema changes break consumers → mitigate with a Data Contract.", "Log retention and connector outages cause gaps; needs reconciliation."]}], "avoid": []}, "contract": {"label": "Govern the interface with a data contract", "next": null, "options": [{"id": "DA-PAT-0008", "title": "Data Contract", "status": "proposed", "href": "knowledge/da-pat-0008.html", "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Governance overhead; contract sprawl."], "risks": ["Contracts that cover schema only, not meaning, give false assurance."]}], "avoid": []}, "no-contract": {"label": "No data contract required for a single-team, single-consumer interface", "next": null, "options": [], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

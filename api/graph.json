@@ -15,6 +15,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "definition": "A level of abstraction in the architecture stack (business, conceptual, semantic, information, logical, physical, technical) with its own questions, artifacts and decision rights.",
       "aliases": [
         "Architecture Layers",
@@ -34,6 +36,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The ability to take, record, govern and trace architecture decisions consistently across teams.",
       "path": "02-architecture/capabilities/Architecture Decision Management Capability.md"
     },
@@ -49,6 +53,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The ability of an organisation to reconstruct past states of its data - as they were true and as they were known - for operations, audit and regulation.",
       "path": "02-architecture/capabilities/Historical Data Reconstruction Capability.md"
     },
@@ -67,6 +73,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently of the architecture documentation it shapes.",
       "aliases": [
         "Architecture Decision Record",
@@ -89,6 +97,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The discipline and resulting structures that define how an organisation's data is described, organised, integrated, governed and realized across systems, from business meaning to technical implementation.",
       "aliases": [
         "DA"
@@ -112,6 +122,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "definition": "The structuring of information \u2014 its meaning, organisation, classification and relationships \u2014 so that people and processes can find, understand and use it consistently.",
       "path": "02-architecture/concepts/Information Architecture.md"
     },
@@ -133,6 +145,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Derive models layer by layer - governed concepts, then information model, then logical, then physical - keeping a traceability link at every step.",
       "path": "02-architecture/methods/Layered Model Derivation.md"
     },
@@ -151,6 +165,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Each architecture decision is taken at the layer where it belongs, by the role with decision rights for that layer, and lower layers do not silently override higher-layer decisions.",
       "path": "02-architecture/principles/Decisions Belong to Their Layer.md"
     },
@@ -170,6 +186,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.",
       "aliases": [
         "Single Authoritative Source"
@@ -194,6 +212,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architecture is expressed in technology-neutral concepts and patterns first; technology-specific choices reference and realize them.",
       "path": "02-architecture/principles/Technology-Neutral Architecture First.md"
     },
@@ -215,6 +235,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A structured representation of data \u2014 its entities, attributes, relationships and constraints \u2014 at a stated level of abstraction and for a stated purpose.",
       "path": "03-data-modeling/Data Model.md"
     },
@@ -233,6 +255,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A paradigm-independent model that represents governed meaning as information structures \u2014 classes, attributes, relationships, cardinalities and information-level constraints including history requirements.",
       "path": "03-data-modeling/Information Model.md"
     },
@@ -253,6 +277,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The capture, storage and querying of how data and knowledge about data change over time, including valid time (when a fact is true in reality) and transaction time (when the fact was recorded).",
       "aliases": [
         "Data History",
@@ -275,8 +301,34 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and independent of any implementation.",
       "path": "03-data-modeling/conceptual/Conceptual Data Model.md"
+    },
+    {
+      "id": "DA-CON-0036",
+      "type": "concept",
+      "title": "Identifier",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "A value that points to exactly one thing in a set and keeps pointing to it, whatever else changes.",
+      "aliases": [
+        "Unique Identifier",
+        "Primary Key"
+      ],
+      "path": "03-data-modeling/logical/Identifier.md"
     },
     {
       "id": "DA-CON-0008",
@@ -292,7 +344,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.1.2",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationships and constraints, independent of a specific product.",
       "aliases": [
         "LDM"
@@ -314,6 +368,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A data model that specifies how a logical data model is realized in a specific data store, including data types, storage structures, indexing, partitioning and physical history mechanisms.",
       "aliases": [
         "PDM"
@@ -336,6 +392,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The meaning of a concept is defined and governed before, and independently of, its representation in information and data models.",
       "path": "04-semantic-architecture/Meaning Before Representation.md"
     },
@@ -355,6 +413,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "definition": "A unit of business meaning \u2014 a thing, event, role or idea the organisation talks and decides about \u2014 identified by a preferred term and a governed definition.",
       "aliases": [
         "Governed Concept"
@@ -372,10 +432,12 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
-      "confidence": "medium",
+      "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A governed list of approved terms, each with a defined meaning, used to label and classify information consistently.",
       "path": "04-semantic-architecture/concepts/Controlled Vocabulary.md"
     },
@@ -393,7 +455,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A formal, explicit specification of concepts in a domain, their properties and relationships, and logical axioms, expressed so that machines can reason over it.",
       "path": "04-semantic-architecture/concepts/Ontology.md"
     },
@@ -411,7 +475,9 @@
       "confidence": "medium",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "An explicit, governed representation of meaning \u2014 concepts, their definitions, identity criteria and semantic relationships such as specialization, generalization, part-whole and equivalence.",
       "path": "04-semantic-architecture/concepts/Semantic Model.md"
     },
@@ -426,10 +492,12 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
-      "confidence": "medium",
+      "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A hierarchical classification of concepts organised by broader/narrower relationships.",
       "path": "04-semantic-architecture/concepts/Taxonomy.md"
     },
@@ -448,6 +516,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Metadata is produced as part of designing and delivering data assets, preferably automatically, rather than documented afterwards.",
       "path": "05-metadata/Metadata Is Captured by Design.md"
     },
@@ -465,7 +535,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "Metadata describing the origin of data and the path, transformations and dependencies through which it flows from source to consumption.",
       "aliases": [
         "Lineage"
@@ -487,6 +559,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "Data that describes other data or data-related assets \u2014 their meaning, structure, origin, quality, ownership, usage, security and processing.",
       "path": "05-metadata/concepts/Metadata.md"
     },
@@ -506,6 +580,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The exercise of authority, control and shared decision-making over the management of data assets \u2014 who may decide what about data, on which basis, and how compliance is ensured.",
       "path": "06-data-governance/Data Governance.md"
     },
@@ -523,9 +599,35 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The assignment of accountability for a defined set of data \u2014 its meaning, quality, access and lifecycle \u2014 to a business role with the authority to make decisions about it.",
       "path": "06-data-governance/Data Ownership.md"
+    },
+    {
+      "id": "DA-CON-0032",
+      "type": "concept",
+      "title": "Data Product",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.",
+      "aliases": [
+        "Data as a Product"
+      ],
+      "path": "06-data-governance/Data Product.md"
     },
     {
       "id": "DA-CON-0020",
@@ -542,7 +644,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The operational care for data on behalf of its owner \u2014 maintaining definitions, metadata, quality rules and issue resolution.",
       "path": "06-data-governance/Data Stewardship.md"
     },
@@ -561,6 +665,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Changes above the agreed threshold are reviewed for architectural validity against principles, layers and patterns.",
       "path": "06-data-governance/controls/Architecture Review Control.md"
     },
@@ -579,6 +685,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.",
       "path": "06-data-governance/controls/Decision Approval Control.md"
     },
@@ -597,6 +705,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.",
       "path": "06-data-governance/controls/Mandatory Metadata Control.md"
     },
@@ -615,6 +725,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Data and semantic models pass formal validation (well-formedness, constraints, consistency) before approval.",
       "path": "06-data-governance/controls/Model Validation Control.md"
     },
@@ -633,6 +745,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Names of concepts, model elements and objects conform to the naming standard and controlled terminology.",
       "path": "06-data-governance/controls/Naming Standard Control.md"
     },
@@ -651,6 +765,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Governed objects and data sets have an assigned owner and reviewer before entering review.",
       "path": "06-data-governance/controls/Ownership Control.md"
     },
@@ -669,6 +785,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.",
       "path": "06-data-governance/controls/Security Classification Control.md"
     },
@@ -687,6 +805,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Important knowledge and decisions are linked along Source \u2192 Knowledge \u2192 Decision \u2192 Architecture \u2192 Implementation.",
       "path": "06-data-governance/controls/Traceability Control.md"
     },
@@ -705,6 +825,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Defines the governance decision hierarchy \u2014 semantic, information model, data architecture, technical/formal governance \u2014 and the decision rights, approvers and evidence per level.",
       "path": "06-data-governance/decision-rights/Decision Rights Model.md"
     },
@@ -723,6 +845,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Every governed data set, concept and architecture artifact has exactly one accountable owner with decision rights over it.",
       "path": "06-data-governance/principles/Data Has an Accountable Owner.md"
     },
@@ -741,6 +865,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Governance body that approves architecture decisions above the agreed threshold and decides on exceptions and cross-domain conflicts.",
       "path": "06-data-governance/roles/Architecture Board.md"
     },
@@ -760,6 +886,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect responsible for the realization of information in data structures, flows, history mechanisms and authoritative sources.",
       "path": "06-data-governance/roles/Data Architect.md"
     },
@@ -779,6 +907,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Technical role operating the storage, security and availability of data according to owner decisions.",
       "path": "06-data-governance/roles/Data Custodian.md"
     },
@@ -798,6 +928,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Business role accountable for a defined set of data: its meaning, quality requirements, access and lifecycle.",
       "path": "06-data-governance/roles/Data Owner.md"
     },
@@ -817,6 +949,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Operational role caring for data on behalf of the owner: definitions, metadata, quality rules and issue resolution.",
       "path": "06-data-governance/roles/Data Steward.md"
     },
@@ -835,6 +969,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect accountable for coherent architecture within one business domain, aligned with enterprise principles.",
       "path": "06-data-governance/roles/Domain Architect.md"
     },
@@ -854,6 +990,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Subject-matter authority whose knowledge of the business domain informs definitions and models.",
       "path": "06-data-governance/roles/Domain Expert.md"
     },
@@ -873,6 +1011,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect accountable for enterprise-wide principles, standards and cross-domain coherence.",
       "path": "06-data-governance/roles/Enterprise Architect.md"
     },
@@ -891,6 +1031,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect responsible for information models that represent governed meaning as paradigm-independent structures.",
       "path": "06-data-governance/roles/Information Architect.md"
     },
@@ -909,6 +1051,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Specialist who formalises semantic models as ontologies and ensures their logical consistency.",
       "path": "06-data-governance/roles/Ontology Engineer.md"
     },
@@ -927,6 +1071,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect responsible for data platform capabilities, technical standards and technology lifecycle.",
       "path": "06-data-governance/roles/Platform Architect.md"
     },
@@ -945,6 +1091,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Specialist who assesses personal data processing for privacy compliance and advises on privacy by design.",
       "path": "06-data-governance/roles/Privacy Specialist.md"
     },
@@ -963,6 +1111,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect responsible for security architecture, classification schemes and security controls for data.",
       "path": "06-data-governance/roles/Security Architect.md"
     },
@@ -981,6 +1131,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect responsible for the structure, formalism and integrity of semantic models across domains.",
       "path": "06-data-governance/roles/Semantic Architect.md"
     },
@@ -1000,6 +1152,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Architect responsible for the design of a specific solution within enterprise and data architecture constraints.",
       "path": "06-data-governance/roles/Solution Architect.md"
     },
@@ -1018,6 +1172,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The degree to which data is fit for its intended uses, assessed against explicit requirements along defined quality dimensions.",
       "aliases": [
         "DQ"
@@ -1040,6 +1196,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Data quality issues are prevented and corrected as close as possible to where data is created, rather than repaired downstream.",
       "path": "07-data-quality/Quality Is Managed at the Source.md"
     },
@@ -1057,7 +1215,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "A named aspect of data quality \u2014 such as completeness, accuracy, consistency, timeliness, validity or uniqueness \u2014 along which quality requirements are specified and measured.",
       "path": "07-data-quality/dimensions/Data Quality Dimension.md"
     },
@@ -1076,9 +1236,36 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The integrated set of technical capabilities \u2014 storage, processing, integration, metadata, security and operations \u2014 on which data is stored, transformed and served.",
       "path": "08-data-platforms/Data Platform.md"
+    },
+    {
+      "id": "DA-CON-0035",
+      "type": "concept",
+      "title": "Grounding",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "Giving an AI model the sources it must base its answer on, so that the answer can be checked against them.",
+      "aliases": [
+        "Grounded Answers",
+        "AI Grounding"
+      ],
+      "path": "08-data-platforms/Grounding.md"
     },
     {
       "id": "DA-CON-0029",
@@ -1097,6 +1284,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.",
       "path": "09-data-integration/Data Integration.md"
     },
@@ -1115,7 +1304,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The sequence of stages data passes through \u2014 creation or acquisition, storage, use, change, sharing, archiving and disposal \u2014 together with the rules governing each transition.",
       "path": "10-data-lifecycle/Data Lifecycle.md"
     },
@@ -1135,6 +1326,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Requirements for history \u2014 which data, which time dimensions, which reconstruction questions and retention \u2014 are stated explicitly at the information layer before a history mechanism is chosen.",
       "path": "10-data-lifecycle/Historical Requirements Are Explicit.md"
     },
@@ -1155,6 +1348,8 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The controlled, one-time or phased transfer of data from source systems to target systems, including mapping, transformation, cleansing, validation and reconciliation, with preserved meaning and traceability.",
       "path": "11-data-migration/Data Migration.md"
     },
@@ -1173,7 +1368,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.",
       "aliases": [
         "Best Version of the Truth"
@@ -1195,7 +1392,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "The data about core business entities \u2014 such as parties, products, locations and assets \u2014 that is shared across processes and systems and provides context to transactions.",
       "path": "12-master-data/Master Data.md"
     },
@@ -1215,13 +1414,109 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "definition": "Sets of permissible values \u2014 codes and their meanings \u2014 used to classify or categorise other data, often defined by external bodies and shared across systems.",
       "aliases": [
         "Code List",
         "Code Table"
       ],
       "path": "13-reference-data/Reference Data.md"
+    },
+    {
+      "id": "DA-CON-0033",
+      "type": "concept",
+      "title": "Metric",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "A number that is calculated in an agreed way from data to show how something is going, such as net revenue or average delivery time.",
+      "aliases": [
+        "Key Performance Indicator",
+        "KPI",
+        "Measure"
+      ],
+      "path": "14-analytics-bi/Metric.md"
+    },
+    {
+      "id": "DA-CON-0034",
+      "type": "concept",
+      "title": "Semantic Layer",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "A layer between stored data and the tools that use it, in which metrics and business names are defined once and calculated on request.",
+      "aliases": [
+        "Metrics Layer",
+        "Headless BI"
+      ],
+      "path": "14-analytics-bi/Semantic Layer.md"
+    },
+    {
+      "id": "DA-CON-0030",
+      "type": "concept",
+      "title": "Data Access Control",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "cross-layer"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "The process of granting or denying requests to read, change or use data, based on agreed rules.",
+      "path": "15-security-privacy/Data Access Control.md"
+    },
+    {
+      "id": "DA-CON-0031",
+      "type": "concept",
+      "title": "Data Protection by Design",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "cross-layer"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "definition": "Building the protection of personal data into a system from the start, so that by default only the data needed for each purpose is used.",
+      "aliases": [
+        "Privacy by Design"
+      ],
+      "path": "15-security-privacy/Data Protection by Design.md"
     },
     {
       "id": "DA-GOV-0001",
@@ -1238,6 +1533,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The overall model of how data and architecture decisions are governed \u2014 layered decision rights, roles, lifecycle, controls and change process \u2014 treated as a first-class architectural layer.",
       "path": "16-architecture-governance/Architecture Governance Model.md"
     },
@@ -1256,6 +1553,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The lifecycle states of governed artifacts and knowledge objects, the allowed and invalid transitions, and who may perform each transition.",
       "path": "16-architecture-governance/Governance Lifecycle.md"
     },
@@ -1274,6 +1573,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Overview of the reusable governance roles, their layer focus and their decision rights, linking to the individual role definitions.",
       "path": "16-architecture-governance/Governance Roles.md"
     },
@@ -1292,6 +1593,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Quality criteria and quality statuses for knowledge objects, and how quality relates to lifecycle status, confidence and epistemic status.",
       "path": "16-architecture-governance/Knowledge Quality Model.md"
     },
@@ -1310,6 +1613,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "How this knowledge base itself is governed \u2014 repository roles, Git workflow, automated validation, human-in-the-loop approval and rules for LLM contributions.",
       "path": "16-architecture-governance/Knowledge Repository Governance.md"
     },
@@ -1328,6 +1633,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "How preferred terms, definitions, synonyms, forbidden terms and abbreviations are governed and how terminology inconsistencies are detected.",
       "path": "16-architecture-governance/Terminology Governance.md"
     },
@@ -1346,6 +1653,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The governed process for architecture changes from change request through impact analysis, validation, governance decision, approval, artifact generation, implementation, verification and closure, with distinct change statuses.",
       "path": "16-architecture-governance/decision-making/Architecture Change Process.md"
     },
@@ -1364,6 +1673,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The pull-request based process by which a proposed change to the knowledge graph is validated, reviewed, decided per governance level, recorded, merged and published.",
       "path": "16-architecture-governance/decision-making/Knowledge Change Review Process.md"
     },
@@ -1382,6 +1693,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "An approval contains one decision for each governance level the object's layers require - semantic, information model, data architecture, technical - never a single combined approval.",
       "path": "16-architecture-governance/decision-making/Separate Decision per Governance Level.md"
     },
@@ -1400,6 +1713,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Nobody approves a change they proposed or an object they own.",
       "path": "16-architecture-governance/decision-making/Separation of Duties in Approval.md"
     },
@@ -1418,6 +1733,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "An object may only be approved, published, implemented, deprecated or retired when an append-only governance record establishes that transition for its current version.",
       "path": "16-architecture-governance/decision-making/Status Change Requires Governance Record.md"
     },
@@ -1436,6 +1753,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Significant architecture decisions are recorded with their context, options and rationale, and are traceable from source knowledge to implementation.",
       "path": "16-architecture-governance/principles/Architecture Decisions Are Traceable.md"
     },
@@ -1454,6 +1773,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Governance controls are built into the delivery workflow as automated and review steps, rather than applied as a separate documentation phase at the end.",
       "path": "16-architecture-governance/principles/Governance Is Embedded in Delivery.md"
     },
@@ -1468,7 +1789,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.3.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object storage.",
       "path": "17-technology/databases/Apache Iceberg.md"
     },
@@ -1483,7 +1806,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR SYSTEM_TIME queries.",
       "path": "17-technology/databases/SQL Server Temporal Tables.md"
     },
@@ -1498,7 +1823,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.",
       "path": "17-technology/integration/Debezium.md"
     },
@@ -1518,7 +1845,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.",
       "path": "18-reference-architectures/Governed Analytical Data Platform.md"
     },
@@ -1538,6 +1867,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.",
       "path": "18-reference-architectures/Master Data Management Reference Architecture.md"
     },
@@ -1557,8 +1888,107 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Reference architecture for managing business, technical, operational, semantic, governance, quality, security and lineage metadata in a governed repository with APIs and automation.",
       "path": "18-reference-architectures/Metadata Management Reference Architecture.md"
+    },
+    {
+      "id": "DA-PAT-0043",
+      "type": "pattern",
+      "title": "All Sources in the Prompt",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Give the model the complete set of sources with every question, without a search step.",
+      "aliases": [
+        "Long-Context Prompting"
+      ],
+      "path": "19-architecture-patterns/All Sources in the Prompt.md"
+    },
+    {
+      "id": "DA-PAT-0023",
+      "type": "pattern",
+      "title": "Anonymisation",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Change or combine data so that nobody can be identified any more, not even with other data.",
+      "aliases": [
+        "Anonymization"
+      ],
+      "path": "19-architecture-patterns/Anonymisation.md"
+    },
+    {
+      "id": "DA-PAT-0044",
+      "type": "pattern",
+      "title": "Answers Within User Rights",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Give the model only what the person who asks may see, by filtering before the model gets the sources.",
+      "aliases": [
+        "Permission-Aware Retrieval",
+        "Security Trimming"
+      ],
+      "path": "19-architecture-patterns/Answers Within User Rights.md"
+    },
+    {
+      "id": "DA-PAT-0021",
+      "type": "pattern",
+      "title": "Attribute-Based Access Control",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Decide on access with rules that compare properties of the user, the data and the situation.",
+      "aliases": [
+        "ABAC"
+      ],
+      "path": "19-architecture-patterns/Attribute-Based Access Control.md"
     },
     {
       "id": "DA-PAT-0006",
@@ -1572,10 +2002,12 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
-      "confidence": "medium",
+      "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).",
       "aliases": [
         "ETL",
@@ -1599,7 +2031,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.",
       "aliases": [
         "Single Cut-over Migration"
@@ -1621,12 +2055,39 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.",
       "aliases": [
         "Bitemporal Model"
       ],
       "path": "19-architecture-patterns/Bitemporal Data Model.md"
+    },
+    {
+      "id": "DA-PAT-0034",
+      "type": "pattern",
+      "title": "Central Data Team",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.",
+      "aliases": [
+        "Centralised Data Ownership",
+        "Centralized Data Team"
+      ],
+      "path": "19-architecture-patterns/Central Data Team.md"
     },
     {
       "id": "DA-PAT-0005",
@@ -1640,10 +2101,12 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
-      "confidence": "medium",
+      "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.3.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
       "aliases": [
         "CDC"
@@ -1667,9 +2130,35 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact can be traced across layers.",
       "path": "19-architecture-patterns/Concept-to-Model Traceability.md"
+    },
+    {
+      "id": "DA-PAT-0025",
+      "type": "pattern",
+      "title": "Crypto-Shredding",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.1",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.",
+      "aliases": [
+        "Cryptographic Erasure"
+      ],
+      "path": "19-architecture-patterns/Crypto-Shredding.md"
     },
     {
       "id": "DA-PAT-0008",
@@ -1683,12 +2172,83 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
+      "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
+      "path": "19-architecture-patterns/Data Contract.md"
+    },
+    {
+      "id": "DA-PAT-0018",
+      "type": "pattern",
+      "title": "Data Lake",
+      "domain": "Data Platforms",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
+      "path": "19-architecture-patterns/Data Lake.md"
+    },
+    {
+      "id": "DA-PAT-0019",
+      "type": "pattern",
+      "title": "Data Lakehouse",
+      "domain": "Data Platforms",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
-      "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
-      "path": "19-architecture-patterns/Data Contract.md"
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.",
+      "aliases": [
+        "Lakehouse"
+      ],
+      "path": "19-architecture-patterns/Data Lakehouse.md"
+    },
+    {
+      "id": "DA-PAT-0024",
+      "type": "pattern",
+      "title": "Data Masking",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Show users only a part of a sensitive value, or none of it, while the stored data stays complete.",
+      "aliases": [
+        "Dynamic Data Masking"
+      ],
+      "path": "19-architecture-patterns/Data Masking.md"
     },
     {
       "id": "DA-PAT-0010",
@@ -1705,12 +2265,38 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
       "aliases": [
         "Quality Firewall"
       ],
       "path": "19-architecture-patterns/Data Quality Gate.md"
+    },
+    {
+      "id": "DA-PAT-0031",
+      "type": "pattern",
+      "title": "Data Vault",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.",
+      "aliases": [
+        "Data Vault 2.0",
+        "Hubs Links and Satellites"
+      ],
+      "path": "19-architecture-patterns/Data Vault.md"
     },
     {
       "id": "DA-PAT-0007",
@@ -1724,15 +2310,89 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
-      "confidence": "medium",
+      "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Provide an integrated, queryable view over multiple sources at query time without physically copying the data.",
       "aliases": [
         "Data Federation"
       ],
       "path": "19-architecture-patterns/Data Virtualization.md"
+    },
+    {
+      "id": "DA-PAT-0017",
+      "type": "pattern",
+      "title": "Data Warehouse",
+      "domain": "Data Platforms",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
+      "aliases": [
+        "Enterprise Data Warehouse",
+        "EDW"
+      ],
+      "path": "19-architecture-patterns/Data Warehouse.md"
+    },
+    {
+      "id": "DA-PAT-0030",
+      "type": "pattern",
+      "title": "Dimensional Model",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Arrange data for reports as measurements surrounded by the things people want to group them by.",
+      "aliases": [
+        "Star Schema",
+        "Kimball Model"
+      ],
+      "path": "19-architecture-patterns/Dimensional Model.md"
+    },
+    {
+      "id": "DA-PAT-0032",
+      "type": "pattern",
+      "title": "Document Model",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Store what belongs together as one document with its own structure, instead of spreading it over tables.",
+      "aliases": [
+        "Document Database Model"
+      ],
+      "path": "19-architecture-patterns/Document Model.md"
     },
     {
       "id": "DA-PAT-0004",
@@ -1746,12 +2406,92 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.2.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
+      "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
+      "path": "19-architecture-patterns/Event Sourcing.md"
+    },
+    {
+      "id": "DA-PAT-0028",
+      "type": "pattern",
+      "title": "Event-Driven Integration",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
-      "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
-      "path": "19-architecture-patterns/Event Sourcing.md"
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
+      "aliases": [
+        "Publish-Subscribe",
+        "Published Domain Events",
+        "Event Backbone"
+      ],
+      "path": "19-architecture-patterns/Event-Driven Integration.md"
+    },
+    {
+      "id": "DA-PAT-0035",
+      "type": "pattern",
+      "title": "Federated Data Ownership",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.",
+      "aliases": [
+        "Data Mesh",
+        "Decentralised Data Ownership",
+        "Decentralized Data Ownership",
+        "Domain Ownership"
+      ],
+      "path": "19-architecture-patterns/Federated Data Ownership.md"
+    },
+    {
+      "id": "DA-PAT-0036",
+      "type": "pattern",
+      "title": "Governed Metric Definition",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.",
+      "aliases": [
+        "Metric Definition",
+        "KPI Definition"
+      ],
+      "path": "19-architecture-patterns/Governed Metric Definition.md"
     },
     {
       "id": "DA-PAT-0009",
@@ -1768,7 +2508,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Organise an analytical platform in successive layers \u2014 raw, conformed, consumption-ready \u2014 each with explicit quality, modeling and governance guarantees.",
       "aliases": [
         "Medallion Architecture",
@@ -1791,7 +2533,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
       "aliases": [
         "MDM Hub"
@@ -1812,9 +2556,158 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.",
       "path": "19-architecture-patterns/Metadata Harvesting.md"
+    },
+    {
+      "id": "DA-PAT-0039",
+      "type": "pattern",
+      "title": "Metrics as Prepared Tables",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.2.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Calculate metrics beforehand and store them in tables that every tool can read.",
+      "aliases": [
+        "Precomputed Metrics",
+        "Aggregate Tables"
+      ],
+      "path": "19-architecture-patterns/Metrics as Prepared Tables.md"
+    },
+    {
+      "id": "DA-PAT-0038",
+      "type": "pattern",
+      "title": "Metrics in a Shared Semantic Layer",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.",
+      "aliases": [
+        "Universal Semantic Layer"
+      ],
+      "path": "19-architecture-patterns/Metrics in a Shared Semantic Layer.md"
+    },
+    {
+      "id": "DA-PAT-0037",
+      "type": "pattern",
+      "title": "Metrics in the Reporting Tool",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Define metrics in the data model of the one reporting tool that everybody uses.",
+      "aliases": [
+        "Metrics in the BI Tool"
+      ],
+      "path": "19-architecture-patterns/Metrics in the Reporting Tool.md"
+    },
+    {
+      "id": "DA-PAT-0026",
+      "type": "pattern",
+      "title": "Micro-Batch Processing",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.",
+      "aliases": [
+        "Mini-Batch"
+      ],
+      "path": "19-architecture-patterns/Micro-Batch Processing.md"
+    },
+    {
+      "id": "DA-PAT-0045",
+      "type": "pattern",
+      "title": "Natural Identifier",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Use a number or code that already exists outside your systems, such as a country code.",
+      "aliases": [
+        "Natural Key",
+        "Business Key"
+      ],
+      "path": "19-architecture-patterns/Natural Identifier.md"
+    },
+    {
+      "id": "DA-PAT-0029",
+      "type": "pattern",
+      "title": "Normalised Model",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.1",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Store every fact once, in the table where it belongs, so that a change is made in one place.",
+      "aliases": [
+        "Third Normal Form",
+        "3NF",
+        "Relational Model"
+      ],
+      "path": "19-architecture-patterns/Normalised Model.md"
     },
     {
       "id": "DA-PAT-0015",
@@ -1831,13 +2724,89 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.",
       "aliases": [
         "Incremental Migration",
         "Trickle Migration"
       ],
       "path": "19-architecture-patterns/Phased Data Migration.md"
+    },
+    {
+      "id": "DA-PAT-0033",
+      "type": "pattern",
+      "title": "Property Graph Model",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Store things and the connections between them as equals, so that questions can follow a path of any length.",
+      "aliases": [
+        "Graph Data Model",
+        "Labelled Property Graph"
+      ],
+      "path": "19-architecture-patterns/Property Graph Model.md"
+    },
+    {
+      "id": "DA-PAT-0022",
+      "type": "pattern",
+      "title": "Pseudonymisation",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.1",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.",
+      "aliases": [
+        "Pseudonymization",
+        "Tokenisation"
+      ],
+      "path": "19-architecture-patterns/Pseudonymisation.md"
+    },
+    {
+      "id": "DA-PAT-0042",
+      "type": "pattern",
+      "title": "Questions Turned into Queries",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Let the model turn the question into a query on governed data, run it, and show the result together with the query.",
+      "aliases": [
+        "Text-to-SQL",
+        "Natural Language to Query"
+      ],
+      "path": "19-architecture-patterns/Questions Turned into Queries.md"
     },
     {
       "id": "DA-PAT-0013",
@@ -1854,9 +2823,136 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.",
       "path": "19-architecture-patterns/Reference Data Hub.md"
+    },
+    {
+      "id": "DA-PAT-0040",
+      "type": "pattern",
+      "title": "Retrieval from Documents",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.",
+      "aliases": [
+        "Retrieval-Augmented Generation",
+        "RAG"
+      ],
+      "path": "19-architecture-patterns/Retrieval from Documents.md"
+    },
+    {
+      "id": "DA-PAT-0041",
+      "type": "pattern",
+      "title": "Retrieval over a Knowledge Graph",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.",
+      "aliases": [
+        "GraphRAG",
+        "Graph-Based Retrieval"
+      ],
+      "path": "19-architecture-patterns/Retrieval over a Knowledge Graph.md"
+    },
+    {
+      "id": "DA-PAT-0020",
+      "type": "pattern",
+      "title": "Role-Based Access Control",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
+      "aliases": [
+        "RBAC"
+      ],
+      "path": "19-architecture-patterns/Role-Based Access Control.md"
+    },
+    {
+      "id": "DA-PAT-0048",
+      "type": "pattern",
+      "title": "Separate Public Identifier",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Keep a short number inside, and show outsiders a second, random identifier.",
+      "aliases": [
+        "Public ID",
+        "External Identifier"
+      ],
+      "path": "19-architecture-patterns/Separate Public Identifier.md"
+    },
+    {
+      "id": "DA-PAT-0046",
+      "type": "pattern",
+      "title": "Sequence Number",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Let the database give each new record the next number.",
+      "aliases": [
+        "Surrogate Key",
+        "Auto-Increment",
+        "Identity Column"
+      ],
+      "path": "19-architecture-patterns/Sequence Number.md"
     },
     {
       "id": "DA-PAT-0003",
@@ -1869,16 +2965,42 @@
       "status": "proposed",
       "authority": "unreviewed",
       "quality": "draft",
-      "confidence": "medium",
+      "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.3.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.",
       "aliases": [
         "SCD2",
         "SCD Type 2"
       ],
       "path": "19-architecture-patterns/Slowly Changing Dimension Type 2.md"
+    },
+    {
+      "id": "DA-PAT-0027",
+      "type": "pattern",
+      "title": "Stream Processing",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Process each record as it arrives, without waiting for a complete set of data.",
+      "aliases": [
+        "Streaming"
+      ],
+      "path": "19-architecture-patterns/Stream Processing.md"
     },
     {
       "id": "DA-PAT-0002",
@@ -1895,13 +3017,83 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
       "aliases": [
         "Transaction-Time Table",
         "History Database"
       ],
       "path": "19-architecture-patterns/System-Versioned History Table.md"
+    },
+    {
+      "id": "DA-PAT-0047",
+      "type": "pattern",
+      "title": "Time-Ordered UUID",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.",
+      "aliases": [
+        "UUIDv7",
+        "Universally Unique Identifier",
+        "GUID"
+      ],
+      "path": "19-architecture-patterns/Time-Ordered UUID.md"
+    },
+    {
+      "id": "DA-APT-0009",
+      "type": "anti-pattern",
+      "title": "Data Silos by Design",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.",
+      "path": "19-architecture-patterns/anti-patterns/Data Silos by Design.md"
+    },
+    {
+      "id": "DA-APT-0007",
+      "type": "anti-pattern",
+      "title": "Data Swamp",
+      "domain": "Data Platforms",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "high",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.",
+      "path": "19-architecture-patterns/anti-patterns/Data Swamp.md"
     },
     {
       "id": "DA-APT-0004",
@@ -1918,6 +3110,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.",
       "path": "19-architecture-patterns/anti-patterns/Governance as Afterthought.md"
     },
@@ -1936,6 +3130,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.",
       "path": "19-architecture-patterns/anti-patterns/Implicit Semantics.md"
     },
@@ -1954,7 +3150,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Migration mappings are designed from documentation and schema only, without profiling the actual source data.",
       "path": "19-architecture-patterns/anti-patterns/Migration Without Data Profiling.md"
     },
@@ -1975,8 +3173,31 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.",
       "path": "19-architecture-patterns/anti-patterns/Overloaded Attribute.md"
+    },
+    {
+      "id": "DA-APT-0008",
+      "type": "anti-pattern",
+      "title": "Ownership in Name Only",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.",
+      "path": "19-architecture-patterns/anti-patterns/Ownership in Name Only.md"
     },
     {
       "id": "DA-APT-0006",
@@ -1993,6 +3214,8 @@
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.",
       "path": "19-architecture-patterns/anti-patterns/Physical-Model-First Design.md"
     },
@@ -2012,8 +3235,34 @@
       "epistemic_status": "common-practice",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.",
       "path": "19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md"
+    },
+    {
+      "id": "DA-APT-0010",
+      "type": "anti-pattern",
+      "title": "Training a Model to Teach It Facts",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.",
+      "aliases": [
+        "Fine-Tuning for Facts"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Training a Model to Teach It Facts.md"
     },
     {
       "id": "DA-ADR-0005",
@@ -2030,8 +3279,97 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Every knowledge object declares epistemic_status (verified fact, external standard, common practice, expert interpretation, recommendation, hypothesis, experimental) and confidence, and leaves sources empty when no verified source exists.",
       "path": "20-architecture-decisions/records/Declare Epistemic Status on Every Object.md"
+    },
+    {
+      "id": "DA-ADR-0021",
+      "type": "decision",
+      "title": "Map the Metamodel to Published Vocabularies",
+      "domain": "Semantic Architecture",
+      "layer": [
+        "semantic"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Keep our own relationship and field names, and say in the ontology which published terms they imply.",
+      "aliases": [
+        "Vocabulary Mapping"
+      ],
+      "path": "20-architecture-decisions/records/Map the Metamodel to Published Vocabularies.md"
+    },
+    {
+      "id": "DA-ADR-0020",
+      "type": "decision",
+      "title": "Rank Options With a Weighted Sum and Show What It Hides",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.",
+      "aliases": [
+        "Scoring Method"
+      ],
+      "path": "20-architecture-decisions/records/Rank Options With a Weighted Sum and Show What It Hides.md"
+    },
+    {
+      "id": "DA-ADR-0011",
+      "type": "decision",
+      "title": "Search by Keyword Before Adding Embeddings",
+      "domain": "Foundations",
+      "layer": [
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.3.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.",
+      "path": "20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md"
+    },
+    {
+      "id": "DA-ADR-0013",
+      "type": "decision",
+      "title": "Select Data Access Model",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing between access by role and access by attributes for a data set or platform.",
+      "path": "20-architecture-decisions/records/Select Data Access Model.md"
     },
     {
       "id": "DA-ADR-0007",
@@ -2048,7 +3386,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.",
       "path": "20-architecture-decisions/records/Select Data Integration Style.md"
     },
@@ -2068,8 +3408,100 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.",
       "path": "20-architecture-decisions/records/Select Data Migration Approach.md"
+    },
+    {
+      "id": "DA-ADR-0016",
+      "type": "decision",
+      "title": "Select Data Modeling Paradigm",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.",
+      "aliases": [
+        "Data Vault or Star Schema"
+      ],
+      "path": "20-architecture-decisions/records/Select Data Modeling Paradigm.md"
+    },
+    {
+      "id": "DA-ADR-0017",
+      "type": "decision",
+      "title": "Select Data Ownership Model",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing between one central data team and business teams that own their data products.",
+      "aliases": [
+        "Data Operating Model",
+        "Introduce Data Mesh"
+      ],
+      "path": "20-architecture-decisions/records/Select Data Ownership Model.md"
+    },
+    {
+      "id": "DA-ADR-0012",
+      "type": "decision",
+      "title": "Select Data Platform Architecture",
+      "domain": "Data Platforms",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.",
+      "path": "20-architecture-decisions/records/Select Data Platform Architecture.md"
+    },
+    {
+      "id": "DA-ADR-0015",
+      "type": "decision",
+      "title": "Select Data Processing Style",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.",
+      "path": "20-architecture-decisions/records/Select Data Processing Style.md"
     },
     {
       "id": "DA-ADR-0006",
@@ -2086,9 +3518,61 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Reusable decision record for choosing how history is kept for a data set \u2014 none, system-versioned, SCD2, bitemporal or event-sourced \u2014 based on explicit reconstruction requirements.",
       "path": "20-architecture-decisions/records/Select Historical Data Strategy.md"
+    },
+    {
+      "id": "DA-ADR-0019",
+      "type": "decision",
+      "title": "Select How AI Answers Are Grounded",
+      "domain": "Data Platforms",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.",
+      "aliases": [
+        "RAG or Knowledge Graph",
+        "AI Knowledge Access"
+      ],
+      "path": "20-architecture-decisions/records/Select How AI Answers Are Grounded.md"
+    },
+    {
+      "id": "DA-ADR-0022",
+      "type": "decision",
+      "title": "Select Identifier Strategy",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.",
+      "aliases": [
+        "Primary Key Strategy",
+        "Key Design"
+      ],
+      "path": "20-architecture-decisions/records/Select Identifier Strategy.md"
     },
     {
       "id": "DA-ADR-0008",
@@ -2106,8 +3590,31 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Reusable decision record for choosing a master data implementation style \u2014 registry, consolidation, coexistence or centralized.",
       "path": "20-architecture-decisions/records/Select Master Data Hub Style.md"
+    },
+    {
+      "id": "DA-ADR-0014",
+      "type": "decision",
+      "title": "Select Personal Data Protection Technique",
+      "domain": "Data Security & Privacy",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.",
+      "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md"
     },
     {
       "id": "DA-ADR-0010",
@@ -2124,8 +3631,34 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Reusable decision record for choosing the formality of a semantic model \u2014 controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology \u2014 and its link to information models.",
       "path": "20-architecture-decisions/records/Select Semantic Modeling Formalism.md"
+    },
+    {
+      "id": "DA-ADR-0018",
+      "type": "decision",
+      "title": "Select Where Metrics Are Defined",
+      "domain": "Analytics & BI",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.",
+      "aliases": [
+        "Metric Placement"
+      ],
+      "path": "20-architecture-decisions/records/Select Where Metrics Are Defined.md"
     },
     {
       "id": "DA-ADR-0004",
@@ -2142,6 +3675,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec's Draft/Proposed ambiguity with two initial states, and treat the spec's `approval_status` as derived from `status`.",
       "path": "20-architecture-decisions/records/Separate Lifecycle Status from Knowledge Quality.md"
     },
@@ -2160,6 +3695,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Represent typed relationships as top-level front-matter keys named after controlled relationship types, each holding a list of wikilinks; store each edge once and derive inverses on export.",
       "path": "20-architecture-decisions/records/Store Typed Relationships as Front-Matter Keys.md"
     },
@@ -2178,6 +3715,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Implement the knowledge graph initially as Markdown files with YAML front matter in a Git repository, navigable in Obsidian, validated by a script.",
       "path": "20-architecture-decisions/records/Use Markdown and Git as the Initial Knowledge Store.md"
     },
@@ -2196,6 +3735,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Name each knowledge object file after its title (unique across the repository) and keep the immutable ID in front matter, so Obsidian wikilinks and graph labels are human-readable.",
       "path": "20-architecture-decisions/records/Use Title-Based File Names for Knowledge Objects.md"
     },
@@ -2211,6 +3752,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Assessment of an organisation's data architecture practice, with criteria derived from the principles, patterns and controls in this knowledge base.",
       "path": "21-assessments/Data Architecture Practice Assessment.md"
     },
@@ -2226,6 +3769,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Five-level maturity model for an architecture knowledge base, from fragmented to executable, with observable indicators and automatable checks per level.",
       "path": "21-assessments/Knowledge Base Maturity Model.md"
     },
@@ -2241,6 +3786,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Are significant architecture decisions recorded with context, options and rationale, and approved by the right role?",
       "path": "21-assessments/criteria/Architecture Decisions Are Recorded.md"
     },
@@ -2256,6 +3803,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Are semantic, information, logical and physical decisions taken and documented at their own layer by the right roles?",
       "path": "21-assessments/criteria/Architecture Layers Are Separated.md"
     },
@@ -2271,6 +3820,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Is exactly one authoritative source designated for each shared data element?",
       "path": "21-assessments/criteria/Authoritative Sources Are Designated.md"
     },
@@ -2286,6 +3837,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Are key business concepts defined, owned and approved independently of data models?",
       "path": "21-assessments/criteria/Business Concepts Are Governed.md"
     },
@@ -2301,6 +3854,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Can the origin and transformations of key reported figures be traced to their sources?",
       "path": "21-assessments/criteria/Data Lineage Is Available.md"
     },
@@ -2316,6 +3871,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Do all governed data sets and key concepts have an accountable owner with real decision authority?",
       "path": "21-assessments/criteria/Data Ownership Is Assigned.md"
     },
@@ -2331,6 +3888,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Are data quality requirements defined as owned, measurable rules and measured continuously?",
       "path": "21-assessments/criteria/Data Quality Rules Are Defined and Measured.md"
     },
@@ -2346,6 +3905,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "For data with history needs, are the required time dimensions and reconstruction questions specified before choosing a mechanism?",
       "path": "21-assessments/criteria/History Requirements Are Specified.md"
     },
@@ -2361,6 +3922,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Is mandatory metadata captured as part of delivery and kept current?",
       "path": "21-assessments/criteria/Metadata Is Captured and Maintained.md"
     },
@@ -2376,6 +3939,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Are migrations reconciled (completeness and correctness) with evidence before go-live?",
       "path": "21-assessments/criteria/Migration Is Reconciled.md"
     },
@@ -2391,6 +3956,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Checklist for reviewing a data model at its layer, derived from the principles, patterns and anti-patterns in this knowledge base.",
       "path": "22-templates/Data Model Review Checklist.md"
     },
@@ -2406,6 +3973,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Specification template for a single data quality rule, including dimension, owner, severity, gate and remediation route.",
       "path": "22-templates/Data Quality Rule Specification.md"
     },
@@ -2421,6 +3990,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "RACI template mapping governance decisions per layer to the roles defined in this knowledge base.",
       "path": "22-templates/Governance RACI Matrix.md"
     },
@@ -2436,6 +4007,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Template specifying the mandatory and optional metadata for a data asset type across the nine metadata categories.",
       "path": "22-templates/Metadata Specification.md"
     },
@@ -2451,6 +4024,8 @@
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Fictitious worked example: taking a history-strategy decision for policy data from requirement to recommendation, using the decision tree, a recommendation rule and a scoring model.",
       "path": "23-examples/Insurance Policy History Example.md"
     },
@@ -2466,6 +4041,8 @@
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Fictitious example requirement: the policy administration must reproduce any policy as it was valid on a date and as it was recorded at another date.",
       "path": "23-examples/Policy State Is Reproducible As Known At Any Past Date.md"
     },
@@ -2480,7 +4057,9 @@
       "confidence": "medium",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "ArchiMate \u2014 an Open Group modeling language for enterprise architecture covering business, application and technology layers and their relationships.",
       "path": "24-standards-regulations/ArchiMate.md"
     },
@@ -2495,7 +4074,9 @@
       "confidence": "medium",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "DAMA Data Management Body of Knowledge \u2014 an industry body of knowledge describing data management knowledge areas, including data architecture, modeling, governance, quality and metadata.",
       "aliases": [
         "DMBOK",
@@ -2514,7 +4095,9 @@
       "confidence": "high",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "General Data Protection Regulation (Regulation (EU) 2016/679) \u2014 EU regulation on the protection of natural persons with regard to the processing of personal data.",
       "aliases": [
         "General Data Protection Regulation",
@@ -2534,6 +4117,8 @@
       "epistemic_status": "external-standard",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "ISO 8000 \u2014 a multi-part international standard series on data quality, including data quality management and the exchange of quality master data.",
       "aliases": [
         "ISO 8000"
@@ -2552,6 +4137,8 @@
       "epistemic_status": "external-standard",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "ISO/IEC 11179 \u2014 a multi-part international standard for metadata registries, describing how to register, define, name and identify data elements and related concepts.",
       "aliases": [
         "ISO/IEC 11179",
@@ -2571,6 +4158,8 @@
       "epistemic_status": "external-standard",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "ISO/IEC 25012 \u2014 defines a general data quality model for data retained in a structured format within a computer system, with inherent and system-dependent characteristics.",
       "aliases": [
         "ISO/IEC 25012"
@@ -2588,7 +4177,9 @@
       "confidence": "high",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Web Ontology Language 2 \u2014 a W3C language for ontologies with formally defined semantics, enabling reasoning over classes, properties and individuals.",
       "aliases": [
         "Web Ontology Language"
@@ -2606,7 +4197,9 @@
       "confidence": "high",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Resource Description Framework 1.1 \u2014 the W3C graph data model of subject\u2013predicate\u2013object triples identified by IRIs, underlying SKOS and OWL.",
       "aliases": [
         "Resource Description Framework",
@@ -2625,7 +4218,9 @@
       "confidence": "high",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Simple Knowledge Organization System \u2014 a W3C data model for representing thesauri, taxonomies, classification schemes and other controlled vocabularies in RDF.",
       "aliases": [
         "Simple Knowledge Organization System"
@@ -2643,7 +4238,9 @@
       "confidence": "medium",
       "epistemic_status": "external-standard",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Temporal features of the SQL standard (ISO/IEC 9075), introduced in SQL:2011 \u2014 application-time period tables and system-versioned tables.",
       "aliases": [
         "SQL:2011 temporal",
@@ -2663,6 +4260,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Every pattern realizes at least one concept or principle, keeping solutions traceable to the knowledge they serve.",
       "path": "25-decision-intelligence/architecture-rules/Pattern Realizes a Concept or Principle.md"
     },
@@ -2678,6 +4277,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Every technology object implements at least one technology-neutral pattern, so technology knowledge never stands on its own.",
       "path": "25-decision-intelligence/architecture-rules/Technology Implements a Generic Pattern.md"
     },
@@ -2693,6 +4294,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Five-level maturity model - fragmented, documented, structured, governed, executable - applied to an organisation's architecture capabilities, mirroring the maturity model of this knowledge base.",
       "path": "25-decision-intelligence/assessment-models/Architecture Capability Maturity Model.md"
     },
@@ -2711,8 +4314,52 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.1.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "A structured, machine-readable sequence for taking architecture decisions - question, criteria, conditions, alternatives, consequences, decision, evidence - that links each stage to knowledge objects.",
       "path": "25-decision-intelligence/decision-frameworks/Architecture Decision Framework.md"
+    },
+    {
+      "id": "DA-DTR-0013",
+      "type": "decision-tree",
+      "title": "AI Grounding Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between documents, a knowledge graph, queries and all sources in the prompt as the basis for AI answers.",
+      "path": "25-decision-intelligence/decision-trees/AI Grounding Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0007",
+      "type": "decision-tree",
+      "title": "Data Access Model Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between access by role and access by attributes.",
+      "path": "25-decision-intelligence/decision-trees/Data Access Model Decision Tree.md"
     },
     {
       "id": "DA-DTR-0002",
@@ -2729,7 +4376,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Guides the choice of an integration style based on copy permission, latency and the need for business intent.",
       "path": "25-decision-intelligence/decision-trees/Data Integration Pattern Decision Tree.md"
     },
@@ -2748,9 +4397,95 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Guides the choice between big-bang and phased migration and the history scope to migrate.",
       "path": "25-decision-intelligence/decision-trees/Data Migration Approach Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0010",
+      "type": "decision-tree",
+      "title": "Data Modeling Paradigm Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between normalised, dimensional, Data Vault, document and graph models.",
+      "path": "25-decision-intelligence/decision-trees/Data Modeling Paradigm Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0011",
+      "type": "decision-tree",
+      "title": "Data Ownership Model Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between a central data team and federated ownership, and warns against decentralising too early.",
+      "path": "25-decision-intelligence/decision-trees/Data Ownership Model Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0006",
+      "type": "decision-tree",
+      "title": "Data Platform Architecture Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.",
+      "path": "25-decision-intelligence/decision-trees/Data Platform Architecture Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0009",
+      "type": "decision-tree",
+      "title": "Data Processing Style Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between batch, small batches and streaming, and the need for an event log.",
+      "path": "25-decision-intelligence/decision-trees/Data Processing Style Decision Tree.md"
     },
     {
       "id": "DA-DTR-0001",
@@ -2767,9 +4502,32 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.4.0",
+      "version": "0.5.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Guides the choice of a history mechanism from explicit reconstruction requirements.",
       "path": "25-decision-intelligence/decision-trees/Database History Pattern Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0014",
+      "type": "decision-tree",
+      "title": "Identifier Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.",
+      "path": "25-decision-intelligence/decision-trees/Identifier Decision Tree.md"
     },
     {
       "id": "DA-DTR-0003",
@@ -2787,8 +4545,52 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Guides the choice between no MDM, reference data hub and the four master data hub styles.",
       "path": "25-decision-intelligence/decision-trees/Master Data Architecture Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0012",
+      "type": "decision-tree",
+      "title": "Metric Placement Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.",
+      "path": "25-decision-intelligence/decision-trees/Metric Placement Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0008",
+      "type": "decision-tree",
+      "title": "Personal Data Protection Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Guides the choice between anonymisation, pseudonymisation, masking and identifiable data, and how data can be deleted.",
+      "path": "25-decision-intelligence/decision-trees/Personal Data Protection Decision Tree.md"
     },
     {
       "id": "DA-DTR-0005",
@@ -2805,6 +4607,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-09-29",
       "summary": "Guides the choice of semantic model formality \u2014 controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.",
       "path": "25-decision-intelligence/decision-trees/Semantic Modeling Approach Decision Tree.md"
     },
@@ -2820,6 +4624,8 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "If a data interface is used across teams or by several consumers, recommend governing it with a data contract.",
       "path": "25-decision-intelligence/recommendation-rules/Cross-Team Interfaces Need a Data Contract.md"
     },
@@ -2835,8 +4641,112 @@
       "epistemic_status": "recommendation",
       "owner": "unassigned",
       "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "If backdated corrections must be reconstructable and past states must be reproducible, recommend a bitemporal data model.",
       "path": "25-decision-intelligence/recommendation-rules/Retroactive Corrections Call for Bitemporal History.md"
+    },
+    {
+      "id": "DA-SCM-0013",
+      "type": "scoring-model",
+      "title": "AI Grounding Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of four ways to ground AI answers on figures, connections, traceability, effort and growth.",
+      "path": "25-decision-intelligence/scoring-models/AI Grounding Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0007",
+      "type": "scoring-model",
+      "title": "Data Access Model Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of role-based and attribute-based access on precision, explanation, change, required data and effort.",
+      "path": "25-decision-intelligence/scoring-models/Data Access Model Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0010",
+      "type": "scoring-model",
+      "title": "Data Modeling Paradigm Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of five data modeling paradigms on reading, changing, adding sources, following connections and skills.",
+      "path": "25-decision-intelligence/scoring-models/Data Modeling Paradigm Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0011",
+      "type": "scoring-model",
+      "title": "Data Ownership Model Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of a central data team and federated ownership on speed, knowledge, consistency, skills and effort to start.",
+      "path": "25-decision-intelligence/scoring-models/Data Ownership Model Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0006",
+      "type": "scoring-model",
+      "title": "Data Platform Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of data platform architectures on reports, kinds of data, machine learning, fresh data, open formats and effort.",
+      "path": "25-decision-intelligence/scoring-models/Data Platform Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0009",
+      "type": "scoring-model",
+      "title": "Data Processing Style Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of batch, small batches and streaming on delay, correct results, repair, skills and running cost.",
+      "path": "25-decision-intelligence/scoring-models/Data Processing Style Scoring Model.md"
     },
     {
       "id": "DA-SCM-0001",
@@ -2849,9 +4759,130 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "created": "2026-09-29",
+      "updated": "2026-12-23",
       "summary": "Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.",
       "path": "25-decision-intelligence/scoring-models/History Strategy Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0014",
+      "type": "scoring-model",
+      "title": "Identifier Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of four kinds of identifiers on stability, independence, speed, discretion and readability.",
+      "path": "25-decision-intelligence/scoring-models/Identifier Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0002",
+      "type": "scoring-model",
+      "title": "Integration Style Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.",
+      "path": "25-decision-intelligence/scoring-models/Integration Style Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0003",
+      "type": "scoring-model",
+      "title": "Master Data Hub Style Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.",
+      "path": "25-decision-intelligence/scoring-models/Master Data Hub Style Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0012",
+      "type": "scoring-model",
+      "title": "Metric Placement Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of three places to define metrics on consistency, freedom, reach, effort and independence.",
+      "path": "25-decision-intelligence/scoring-models/Metric Placement Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0004",
+      "type": "scoring-model",
+      "title": "Migration Approach Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.",
+      "path": "25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0008",
+      "type": "scoring-model",
+      "title": "Personal Data Protection Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of anonymisation, pseudonymisation and masking on harm after a leak, usefulness, identity, duties and effort.",
+      "path": "25-decision-intelligence/scoring-models/Personal Data Protection Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0005",
+      "type": "scoring-model",
+      "title": "Semantic Formalism Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Comparison of a controlled vocabulary, a taxonomy and an ontology on machine reasoning, structure, maintenance by business people, exchange and effort.",
+      "path": "25-decision-intelligence/scoring-models/Semantic Formalism Scoring Model.md"
     }
   ],
   "edges": [
@@ -3086,6 +5117,11 @@
       "target": "DA-CON-0007"
     },
     {
+      "source": "DA-CON-0036",
+      "type": "part-of",
+      "target": "DA-CON-0008"
+    },
+    {
       "source": "DA-CON-0008",
       "type": "specializes",
       "target": "DA-CON-0005"
@@ -3274,6 +5310,11 @@
       "source": "DA-CON-0019",
       "type": "validated-by",
       "target": "DA-CTL-0007"
+    },
+    {
+      "source": "DA-CON-0032",
+      "type": "depends-on",
+      "target": "DA-CON-0019"
     },
     {
       "source": "DA-CON-0020",
@@ -3596,6 +5637,11 @@
       "target": "DA-PRI-0004"
     },
     {
+      "source": "DA-CON-0035",
+      "type": "depends-on",
+      "target": "DA-CON-0016"
+    },
+    {
       "source": "DA-CON-0029",
       "type": "part-of",
       "target": "DA-CON-0001"
@@ -3674,6 +5720,31 @@
       "source": "DA-CON-0027",
       "type": "governed-by",
       "target": "DA-ROL-0002"
+    },
+    {
+      "source": "DA-CON-0033",
+      "type": "depends-on",
+      "target": "DA-CON-0011"
+    },
+    {
+      "source": "DA-CON-0034",
+      "type": "depends-on",
+      "target": "DA-CON-0033"
+    },
+    {
+      "source": "DA-CON-0030",
+      "type": "part-of",
+      "target": "DA-CON-0018"
+    },
+    {
+      "source": "DA-CON-0031",
+      "type": "part-of",
+      "target": "DA-CON-0018"
+    },
+    {
+      "source": "DA-CON-0031",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
     },
     {
       "source": "DA-GOV-0001",
@@ -3846,6 +5917,11 @@
       "target": "DA-PAT-0009"
     },
     {
+      "source": "DA-TEC-0002",
+      "type": "implements",
+      "target": "DA-PAT-0019"
+    },
+    {
       "source": "DA-TEC-0001",
       "type": "implements",
       "target": "DA-PAT-0002"
@@ -3931,6 +6007,41 @@
       "target": "DA-RAR-0003"
     },
     {
+      "source": "DA-PAT-0043",
+      "type": "realizes",
+      "target": "DA-CON-0035"
+    },
+    {
+      "source": "DA-PAT-0023",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0023",
+      "type": "realizes",
+      "target": "DA-CON-0031"
+    },
+    {
+      "source": "DA-PAT-0044",
+      "type": "realizes",
+      "target": "DA-CON-0035"
+    },
+    {
+      "source": "DA-PAT-0044",
+      "type": "depends-on",
+      "target": "DA-CON-0030"
+    },
+    {
+      "source": "DA-PAT-0021",
+      "type": "depends-on",
+      "target": "DA-CTL-0008"
+    },
+    {
+      "source": "DA-PAT-0021",
+      "type": "realizes",
+      "target": "DA-CON-0030"
+    },
+    {
       "source": "DA-PAT-0006",
       "type": "realizes",
       "target": "DA-CON-0029"
@@ -3966,6 +6077,11 @@
       "target": "DA-STD-0010"
     },
     {
+      "source": "DA-PAT-0034",
+      "type": "realizes",
+      "target": "DA-CON-0019"
+    },
+    {
       "source": "DA-PAT-0005",
       "type": "realizes",
       "target": "DA-CON-0029"
@@ -3996,6 +6112,21 @@
       "target": "DA-CTL-0006"
     },
     {
+      "source": "DA-PAT-0025",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0004",
+      "type": "supported-by",
+      "target": "DA-PAT-0025"
+    },
+    {
+      "source": "DA-PAT-0025",
+      "type": "realizes",
+      "target": "DA-CON-0031"
+    },
+    {
       "source": "DA-PAT-0008",
       "type": "realizes",
       "target": "DA-PRI-0005"
@@ -4011,6 +6142,31 @@
       "target": "DA-APT-0001"
     },
     {
+      "source": "DA-PAT-0018",
+      "type": "realizes",
+      "target": "DA-CON-0028"
+    },
+    {
+      "source": "DA-PAT-0018",
+      "type": "depends-on",
+      "target": "DA-PAT-0011"
+    },
+    {
+      "source": "DA-PAT-0019",
+      "type": "realizes",
+      "target": "DA-CON-0028"
+    },
+    {
+      "source": "DA-PAT-0024",
+      "type": "depends-on",
+      "target": "DA-PAT-0020"
+    },
+    {
+      "source": "DA-PAT-0024",
+      "type": "realizes",
+      "target": "DA-CON-0031"
+    },
+    {
       "source": "DA-PAT-0010",
       "type": "realizes",
       "target": "DA-PRI-0005"
@@ -4021,9 +6177,29 @@
       "target": "DA-CON-0022"
     },
     {
+      "source": "DA-PAT-0031",
+      "type": "realizes",
+      "target": "DA-CON-0008"
+    },
+    {
       "source": "DA-PAT-0007",
       "type": "realizes",
       "target": "DA-CON-0029"
+    },
+    {
+      "source": "DA-PAT-0017",
+      "type": "realizes",
+      "target": "DA-CON-0028"
+    },
+    {
+      "source": "DA-PAT-0030",
+      "type": "realizes",
+      "target": "DA-CON-0008"
+    },
+    {
+      "source": "DA-PAT-0032",
+      "type": "realizes",
+      "target": "DA-CON-0008"
     },
     {
       "source": "DA-PAT-0004",
@@ -4039,6 +6215,41 @@
       "source": "DA-PAT-0004",
       "type": "alternative-to",
       "target": "DA-PAT-0002"
+    },
+    {
+      "source": "DA-PAT-0028",
+      "type": "realizes",
+      "target": "DA-CON-0029"
+    },
+    {
+      "source": "DA-PAT-0028",
+      "type": "mitigates",
+      "target": "DA-APT-0003"
+    },
+    {
+      "source": "DA-PAT-0028",
+      "type": "depends-on",
+      "target": "DA-PAT-0008"
+    },
+    {
+      "source": "DA-PAT-0035",
+      "type": "realizes",
+      "target": "DA-CON-0019"
+    },
+    {
+      "source": "DA-PAT-0035",
+      "type": "depends-on",
+      "target": "DA-PAT-0008"
+    },
+    {
+      "source": "DA-PAT-0036",
+      "type": "realizes",
+      "target": "DA-CON-0033"
+    },
+    {
+      "source": "DA-PAT-0036",
+      "type": "depends-on",
+      "target": "DA-CON-0019"
     },
     {
       "source": "DA-PAT-0009",
@@ -4096,6 +6307,41 @@
       "target": "DA-RAR-0003"
     },
     {
+      "source": "DA-PAT-0039",
+      "type": "realizes",
+      "target": "DA-CON-0033"
+    },
+    {
+      "source": "DA-PAT-0038",
+      "type": "realizes",
+      "target": "DA-CON-0034"
+    },
+    {
+      "source": "DA-PAT-0037",
+      "type": "realizes",
+      "target": "DA-CON-0033"
+    },
+    {
+      "source": "DA-PAT-0026",
+      "type": "realizes",
+      "target": "DA-CON-0029"
+    },
+    {
+      "source": "DA-PAT-0026",
+      "type": "specializes",
+      "target": "DA-PAT-0006"
+    },
+    {
+      "source": "DA-PAT-0045",
+      "type": "realizes",
+      "target": "DA-CON-0036"
+    },
+    {
+      "source": "DA-PAT-0029",
+      "type": "realizes",
+      "target": "DA-CON-0008"
+    },
+    {
       "source": "DA-PAT-0015",
       "type": "realizes",
       "target": "DA-CON-0024"
@@ -4109,6 +6355,31 @@
       "source": "DA-PAT-0015",
       "type": "depends-on",
       "target": "DA-PAT-0005"
+    },
+    {
+      "source": "DA-PAT-0033",
+      "type": "realizes",
+      "target": "DA-CON-0008"
+    },
+    {
+      "source": "DA-PAT-0022",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0022",
+      "type": "realizes",
+      "target": "DA-CON-0031"
+    },
+    {
+      "source": "DA-PAT-0042",
+      "type": "realizes",
+      "target": "DA-CON-0035"
+    },
+    {
+      "source": "DA-PAT-0042",
+      "type": "depends-on",
+      "target": "DA-CON-0011"
     },
     {
       "source": "DA-PAT-0013",
@@ -4126,6 +6397,36 @@
       "target": "DA-PAT-0012"
     },
     {
+      "source": "DA-PAT-0040",
+      "type": "realizes",
+      "target": "DA-CON-0035"
+    },
+    {
+      "source": "DA-PAT-0041",
+      "type": "realizes",
+      "target": "DA-CON-0035"
+    },
+    {
+      "source": "DA-CTL-0008",
+      "type": "supported-by",
+      "target": "DA-PAT-0020"
+    },
+    {
+      "source": "DA-PAT-0020",
+      "type": "realizes",
+      "target": "DA-CON-0030"
+    },
+    {
+      "source": "DA-PAT-0048",
+      "type": "realizes",
+      "target": "DA-CON-0036"
+    },
+    {
+      "source": "DA-PAT-0046",
+      "type": "realizes",
+      "target": "DA-CON-0036"
+    },
+    {
       "source": "DA-PAT-0003",
       "type": "realizes",
       "target": "DA-CON-0010"
@@ -4136,6 +6437,11 @@
       "target": "DA-PAT-0009"
     },
     {
+      "source": "DA-PAT-0027",
+      "type": "realizes",
+      "target": "DA-CON-0029"
+    },
+    {
       "source": "DA-PAT-0002",
       "type": "realizes",
       "target": "DA-CON-0010"
@@ -4144,6 +6450,36 @@
       "source": "DA-PAT-0002",
       "type": "constrained-by",
       "target": "DA-STD-0010"
+    },
+    {
+      "source": "DA-PAT-0047",
+      "type": "realizes",
+      "target": "DA-CON-0036"
+    },
+    {
+      "source": "DA-PAT-0008",
+      "type": "mitigates",
+      "target": "DA-APT-0009"
+    },
+    {
+      "source": "DA-GOV-0002",
+      "type": "mitigates",
+      "target": "DA-APT-0009"
+    },
+    {
+      "source": "DA-PAT-0011",
+      "type": "mitigates",
+      "target": "DA-APT-0007"
+    },
+    {
+      "source": "DA-PAT-0010",
+      "type": "mitigates",
+      "target": "DA-APT-0007"
+    },
+    {
+      "source": "DA-PAT-0008",
+      "type": "mitigates",
+      "target": "DA-APT-0007"
     },
     {
       "source": "DA-APT-0004",
@@ -4186,6 +6522,16 @@
       "target": "DA-PRI-0002"
     },
     {
+      "source": "DA-PRI-0001",
+      "type": "mitigates",
+      "target": "DA-APT-0008"
+    },
+    {
+      "source": "DA-PAT-0035",
+      "type": "mitigates",
+      "target": "DA-APT-0008"
+    },
+    {
       "source": "DA-APT-0006",
       "type": "violates",
       "target": "DA-PRI-0002"
@@ -4216,6 +6562,56 @@
       "target": "DA-APT-0003"
     },
     {
+      "source": "DA-PAT-0040",
+      "type": "mitigates",
+      "target": "DA-APT-0010"
+    },
+    {
+      "source": "DA-ADR-0021",
+      "type": "depends-on",
+      "target": "DA-STD-0001"
+    },
+    {
+      "source": "DA-ADR-0021",
+      "type": "depends-on",
+      "target": "DA-STD-0003"
+    },
+    {
+      "source": "DA-ADR-0021",
+      "type": "governed-by",
+      "target": "DA-GOV-0007"
+    },
+    {
+      "source": "DA-ADR-0020",
+      "type": "governed-by",
+      "target": "DA-GOV-0007"
+    },
+    {
+      "source": "DA-ADR-0011",
+      "type": "governed-by",
+      "target": "DA-GOV-0007"
+    },
+    {
+      "source": "DA-ADR-0011",
+      "type": "depends-on",
+      "target": "DA-ADR-0001"
+    },
+    {
+      "source": "DA-ADR-0013",
+      "type": "decided-by",
+      "target": "DA-ROL-0013"
+    },
+    {
+      "source": "DA-ADR-0013",
+      "type": "supported-by",
+      "target": "DA-DTR-0007"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0013"
+    },
+    {
       "source": "DA-ADR-0007",
       "type": "decided-by",
       "target": "DA-ROL-0011"
@@ -4239,6 +6635,76 @@
       "source": "DA-ADR-0009",
       "type": "supported-by",
       "target": "DA-DTR-0004"
+    },
+    {
+      "source": "DA-ADR-0016",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0016",
+      "type": "supported-by",
+      "target": "DA-DTR-0010"
+    },
+    {
+      "source": "DA-ADR-0016",
+      "type": "depends-on",
+      "target": "DA-PRI-0002"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0016"
+    },
+    {
+      "source": "DA-ADR-0017",
+      "type": "decided-by",
+      "target": "DA-ROL-0010"
+    },
+    {
+      "source": "DA-ADR-0017",
+      "type": "supported-by",
+      "target": "DA-DTR-0011"
+    },
+    {
+      "source": "DA-ADR-0017",
+      "type": "depends-on",
+      "target": "DA-PRI-0001"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0017"
+    },
+    {
+      "source": "DA-ADR-0012",
+      "type": "decided-by",
+      "target": "DA-ROL-0012"
+    },
+    {
+      "source": "DA-ADR-0012",
+      "type": "supported-by",
+      "target": "DA-DTR-0006"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0012"
+    },
+    {
+      "source": "DA-ADR-0015",
+      "type": "decided-by",
+      "target": "DA-ROL-0011"
+    },
+    {
+      "source": "DA-ADR-0015",
+      "type": "supported-by",
+      "target": "DA-DTR-0009"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0015"
     },
     {
       "source": "DA-ADR-0006",
@@ -4266,6 +6732,41 @@
       "target": "DA-ADR-0006"
     },
     {
+      "source": "DA-ADR-0019",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0019",
+      "type": "supported-by",
+      "target": "DA-DTR-0013"
+    },
+    {
+      "source": "DA-ADR-0019",
+      "type": "depends-on",
+      "target": "DA-PRI-0002"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0019"
+    },
+    {
+      "source": "DA-ADR-0022",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0022",
+      "type": "supported-by",
+      "target": "DA-DTR-0014"
+    },
+    {
+      "source": "DA-CON-0008",
+      "type": "decided-by",
+      "target": "DA-ADR-0022"
+    },
+    {
       "source": "DA-ADR-0008",
       "type": "decided-by",
       "target": "DA-ROL-0010"
@@ -4279,6 +6780,26 @@
       "source": "DA-RAR-0002",
       "type": "decided-by",
       "target": "DA-ADR-0008"
+    },
+    {
+      "source": "DA-ADR-0014",
+      "type": "decided-by",
+      "target": "DA-ROL-0001"
+    },
+    {
+      "source": "DA-ADR-0014",
+      "type": "supported-by",
+      "target": "DA-DTR-0008"
+    },
+    {
+      "source": "DA-ADR-0014",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0014"
     },
     {
       "source": "DA-ADR-0010",
@@ -4299,6 +6820,26 @@
       "source": "DA-RAR-0003",
       "type": "decided-by",
       "target": "DA-ADR-0010"
+    },
+    {
+      "source": "DA-ADR-0018",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0018",
+      "type": "supported-by",
+      "target": "DA-DTR-0012"
+    },
+    {
+      "source": "DA-ADR-0018",
+      "type": "depends-on",
+      "target": "DA-PRI-0002"
+    },
+    {
+      "source": "DA-RAR-0001",
+      "type": "decided-by",
+      "target": "DA-ADR-0018"
     },
     {
       "source": "DA-ADR-0003",
@@ -4546,6 +7087,26 @@
       "target": "DA-STD-0007"
     },
     {
+      "source": "DA-PAT-0001",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0002",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0003",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0018",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
       "source": "DA-STD-0005",
       "type": "applies-to",
       "target": "DA-CON-0025"
@@ -4611,6 +7172,46 @@
       "target": "DA-CAP-0002"
     },
     {
+      "source": "DA-DTR-0013",
+      "type": "recommends",
+      "target": "DA-PAT-0042"
+    },
+    {
+      "source": "DA-DTR-0013",
+      "type": "recommends",
+      "target": "DA-PAT-0044"
+    },
+    {
+      "source": "DA-DTR-0013",
+      "type": "recommends",
+      "target": "DA-PAT-0043"
+    },
+    {
+      "source": "DA-DTR-0013",
+      "type": "recommends",
+      "target": "DA-PAT-0041"
+    },
+    {
+      "source": "DA-DTR-0013",
+      "type": "recommends",
+      "target": "DA-PAT-0040"
+    },
+    {
+      "source": "DA-DTR-0007",
+      "type": "recommends",
+      "target": "DA-PAT-0020"
+    },
+    {
+      "source": "DA-DTR-0007",
+      "type": "recommends",
+      "target": "DA-CTL-0008"
+    },
+    {
+      "source": "DA-DTR-0007",
+      "type": "recommends",
+      "target": "DA-PAT-0021"
+    },
+    {
       "source": "DA-DTR-0002",
       "type": "recommends",
       "target": "DA-PAT-0006"
@@ -4661,6 +7262,121 @@
       "target": "DA-APT-0005"
     },
     {
+      "source": "DA-DTR-0010",
+      "type": "recommends",
+      "target": "DA-PAT-0033"
+    },
+    {
+      "source": "DA-DTR-0010",
+      "type": "recommends",
+      "target": "DA-PAT-0031"
+    },
+    {
+      "source": "DA-DTR-0010",
+      "type": "recommends",
+      "target": "DA-PAT-0030"
+    },
+    {
+      "source": "DA-DTR-0010",
+      "type": "recommends",
+      "target": "DA-PAT-0032"
+    },
+    {
+      "source": "DA-DTR-0010",
+      "type": "recommends",
+      "target": "DA-PAT-0029"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "recommends",
+      "target": "DA-PAT-0034"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "recommends",
+      "target": "DA-CON-0032"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "recommends",
+      "target": "DA-PAT-0035"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "recommends",
+      "target": "DA-PAT-0008"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "warns-against",
+      "target": "DA-APT-0008"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "warns-against",
+      "target": "DA-APT-0009"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "recommends",
+      "target": "DA-PAT-0007"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "recommends",
+      "target": "DA-PAT-0017"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "recommends",
+      "target": "DA-PAT-0019"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "recommends",
+      "target": "DA-PAT-0018"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "recommends",
+      "target": "DA-PAT-0009"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "recommends",
+      "target": "DA-PAT-0011"
+    },
+    {
+      "source": "DA-DTR-0006",
+      "type": "warns-against",
+      "target": "DA-APT-0007"
+    },
+    {
+      "source": "DA-DTR-0009",
+      "type": "recommends",
+      "target": "DA-PAT-0006"
+    },
+    {
+      "source": "DA-DTR-0009",
+      "type": "recommends",
+      "target": "DA-PAT-0026"
+    },
+    {
+      "source": "DA-DTR-0009",
+      "type": "recommends",
+      "target": "DA-PAT-0027"
+    },
+    {
+      "source": "DA-DTR-0009",
+      "type": "recommends",
+      "target": "DA-PAT-0028"
+    },
+    {
+      "source": "DA-DTR-0009",
+      "type": "recommends",
+      "target": "DA-PAT-0008"
+    },
+    {
       "source": "DA-DTR-0001",
       "type": "recommends",
       "target": "DA-PAT-0002"
@@ -4691,6 +7407,26 @@
       "target": "DA-PRI-0010"
     },
     {
+      "source": "DA-DTR-0014",
+      "type": "recommends",
+      "target": "DA-PAT-0045"
+    },
+    {
+      "source": "DA-DTR-0014",
+      "type": "recommends",
+      "target": "DA-PAT-0047"
+    },
+    {
+      "source": "DA-DTR-0014",
+      "type": "recommends",
+      "target": "DA-PAT-0046"
+    },
+    {
+      "source": "DA-DTR-0014",
+      "type": "recommends",
+      "target": "DA-PAT-0048"
+    },
+    {
       "source": "DA-DTR-0003",
       "type": "recommends",
       "target": "DA-PAT-0012"
@@ -4704,6 +7440,51 @@
       "source": "DA-DTR-0003",
       "type": "recommends",
       "target": "DA-PRI-0008"
+    },
+    {
+      "source": "DA-DTR-0012",
+      "type": "recommends",
+      "target": "DA-PAT-0037"
+    },
+    {
+      "source": "DA-DTR-0012",
+      "type": "recommends",
+      "target": "DA-PAT-0036"
+    },
+    {
+      "source": "DA-DTR-0012",
+      "type": "recommends",
+      "target": "DA-PAT-0039"
+    },
+    {
+      "source": "DA-DTR-0012",
+      "type": "recommends",
+      "target": "DA-PAT-0038"
+    },
+    {
+      "source": "DA-DTR-0008",
+      "type": "recommends",
+      "target": "DA-PAT-0023"
+    },
+    {
+      "source": "DA-DTR-0008",
+      "type": "recommends",
+      "target": "DA-PAT-0022"
+    },
+    {
+      "source": "DA-DTR-0008",
+      "type": "recommends",
+      "target": "DA-PAT-0024"
+    },
+    {
+      "source": "DA-DTR-0008",
+      "type": "recommends",
+      "target": "DA-CTL-0008"
+    },
+    {
+      "source": "DA-DTR-0008",
+      "type": "recommends",
+      "target": "DA-PAT-0025"
     },
     {
       "source": "DA-DTR-0005",
@@ -4776,6 +7557,166 @@
       "target": "DA-FWK-0001"
     },
     {
+      "source": "DA-SCM-0013",
+      "type": "assesses",
+      "target": "DA-PAT-0040"
+    },
+    {
+      "source": "DA-SCM-0013",
+      "type": "assesses",
+      "target": "DA-PAT-0041"
+    },
+    {
+      "source": "DA-SCM-0013",
+      "type": "assesses",
+      "target": "DA-PAT-0042"
+    },
+    {
+      "source": "DA-SCM-0013",
+      "type": "assesses",
+      "target": "DA-PAT-0043"
+    },
+    {
+      "source": "DA-ADR-0019",
+      "type": "supported-by",
+      "target": "DA-SCM-0013"
+    },
+    {
+      "source": "DA-SCM-0013",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0007",
+      "type": "assesses",
+      "target": "DA-PAT-0020"
+    },
+    {
+      "source": "DA-SCM-0007",
+      "type": "assesses",
+      "target": "DA-PAT-0021"
+    },
+    {
+      "source": "DA-ADR-0013",
+      "type": "supported-by",
+      "target": "DA-SCM-0007"
+    },
+    {
+      "source": "DA-SCM-0007",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0010",
+      "type": "assesses",
+      "target": "DA-PAT-0029"
+    },
+    {
+      "source": "DA-SCM-0010",
+      "type": "assesses",
+      "target": "DA-PAT-0030"
+    },
+    {
+      "source": "DA-SCM-0010",
+      "type": "assesses",
+      "target": "DA-PAT-0031"
+    },
+    {
+      "source": "DA-SCM-0010",
+      "type": "assesses",
+      "target": "DA-PAT-0032"
+    },
+    {
+      "source": "DA-SCM-0010",
+      "type": "assesses",
+      "target": "DA-PAT-0033"
+    },
+    {
+      "source": "DA-ADR-0016",
+      "type": "supported-by",
+      "target": "DA-SCM-0010"
+    },
+    {
+      "source": "DA-SCM-0010",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0011",
+      "type": "assesses",
+      "target": "DA-PAT-0034"
+    },
+    {
+      "source": "DA-SCM-0011",
+      "type": "assesses",
+      "target": "DA-PAT-0035"
+    },
+    {
+      "source": "DA-ADR-0017",
+      "type": "supported-by",
+      "target": "DA-SCM-0011"
+    },
+    {
+      "source": "DA-SCM-0011",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0006",
+      "type": "assesses",
+      "target": "DA-PAT-0017"
+    },
+    {
+      "source": "DA-SCM-0006",
+      "type": "assesses",
+      "target": "DA-PAT-0019"
+    },
+    {
+      "source": "DA-SCM-0006",
+      "type": "assesses",
+      "target": "DA-PAT-0018"
+    },
+    {
+      "source": "DA-SCM-0006",
+      "type": "assesses",
+      "target": "DA-PAT-0007"
+    },
+    {
+      "source": "DA-ADR-0012",
+      "type": "supported-by",
+      "target": "DA-SCM-0006"
+    },
+    {
+      "source": "DA-SCM-0006",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0009",
+      "type": "assesses",
+      "target": "DA-PAT-0006"
+    },
+    {
+      "source": "DA-SCM-0009",
+      "type": "assesses",
+      "target": "DA-PAT-0026"
+    },
+    {
+      "source": "DA-SCM-0009",
+      "type": "assesses",
+      "target": "DA-PAT-0027"
+    },
+    {
+      "source": "DA-ADR-0015",
+      "type": "supported-by",
+      "target": "DA-SCM-0009"
+    },
+    {
+      "source": "DA-SCM-0009",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
       "source": "DA-SCM-0001",
       "type": "assesses",
       "target": "DA-PAT-0001"
@@ -4802,6 +7743,176 @@
     },
     {
       "source": "DA-SCM-0001",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0014",
+      "type": "assesses",
+      "target": "DA-PAT-0045"
+    },
+    {
+      "source": "DA-SCM-0014",
+      "type": "assesses",
+      "target": "DA-PAT-0046"
+    },
+    {
+      "source": "DA-SCM-0014",
+      "type": "assesses",
+      "target": "DA-PAT-0047"
+    },
+    {
+      "source": "DA-SCM-0014",
+      "type": "assesses",
+      "target": "DA-PAT-0048"
+    },
+    {
+      "source": "DA-ADR-0022",
+      "type": "supported-by",
+      "target": "DA-SCM-0014"
+    },
+    {
+      "source": "DA-SCM-0014",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0002",
+      "type": "assesses",
+      "target": "DA-PAT-0006"
+    },
+    {
+      "source": "DA-SCM-0002",
+      "type": "assesses",
+      "target": "DA-PAT-0005"
+    },
+    {
+      "source": "DA-SCM-0002",
+      "type": "assesses",
+      "target": "DA-PAT-0004"
+    },
+    {
+      "source": "DA-SCM-0002",
+      "type": "assesses",
+      "target": "DA-PAT-0007"
+    },
+    {
+      "source": "DA-ADR-0007",
+      "type": "supported-by",
+      "target": "DA-SCM-0002"
+    },
+    {
+      "source": "DA-SCM-0002",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0003",
+      "type": "assesses",
+      "target": "DA-PAT-0012"
+    },
+    {
+      "source": "DA-ADR-0008",
+      "type": "supported-by",
+      "target": "DA-SCM-0003"
+    },
+    {
+      "source": "DA-SCM-0003",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0012",
+      "type": "assesses",
+      "target": "DA-PAT-0037"
+    },
+    {
+      "source": "DA-SCM-0012",
+      "type": "assesses",
+      "target": "DA-PAT-0038"
+    },
+    {
+      "source": "DA-SCM-0012",
+      "type": "assesses",
+      "target": "DA-PAT-0039"
+    },
+    {
+      "source": "DA-ADR-0018",
+      "type": "supported-by",
+      "target": "DA-SCM-0012"
+    },
+    {
+      "source": "DA-SCM-0012",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0004",
+      "type": "assesses",
+      "target": "DA-PAT-0016"
+    },
+    {
+      "source": "DA-SCM-0004",
+      "type": "assesses",
+      "target": "DA-PAT-0015"
+    },
+    {
+      "source": "DA-ADR-0009",
+      "type": "supported-by",
+      "target": "DA-SCM-0004"
+    },
+    {
+      "source": "DA-SCM-0004",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0008",
+      "type": "assesses",
+      "target": "DA-PAT-0023"
+    },
+    {
+      "source": "DA-SCM-0008",
+      "type": "assesses",
+      "target": "DA-PAT-0022"
+    },
+    {
+      "source": "DA-SCM-0008",
+      "type": "assesses",
+      "target": "DA-PAT-0024"
+    },
+    {
+      "source": "DA-ADR-0014",
+      "type": "supported-by",
+      "target": "DA-SCM-0008"
+    },
+    {
+      "source": "DA-SCM-0008",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0005",
+      "type": "assesses",
+      "target": "DA-CON-0015"
+    },
+    {
+      "source": "DA-SCM-0005",
+      "type": "assesses",
+      "target": "DA-CON-0014"
+    },
+    {
+      "source": "DA-SCM-0005",
+      "type": "assesses",
+      "target": "DA-CON-0013"
+    },
+    {
+      "source": "DA-ADR-0010",
+      "type": "supported-by",
+      "target": "DA-SCM-0005"
+    },
+    {
+      "source": "DA-SCM-0005",
       "type": "part-of",
       "target": "DA-FWK-0001"
     }

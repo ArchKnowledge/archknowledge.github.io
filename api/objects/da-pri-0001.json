@@ -13,6 +13,8 @@
   "epistemic_status": "recommendation",
   "owner": "unassigned",
   "version": "0.1.0",
+  "created": "2026-09-29",
+  "updated": "2026-09-29",
   "summary": "Every governed data set, concept and architecture artifact has exactly one accountable owner with decision rights over it.",
   "path": "06-data-governance/principles/Data Has an Accountable Owner.md",
   "relationships": [
@@ -21,6 +23,12 @@
       "direction": "out",
       "target": "DA-CON-0011",
       "title": "Business Concept"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0008",
+      "title": "Ownership in Name Only"
     },
     {
       "type": "constrains",
@@ -39,6 +47,12 @@
       "direction": "in",
       "target": "DA-ACR-0001",
       "title": "Data Ownership Is Assigned"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-ADR-0017",
+      "title": "Select Data Ownership Model"
     }
   ],
   "sources": [],

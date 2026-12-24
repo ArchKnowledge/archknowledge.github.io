@@ -1,0 +1,393 @@
+{
+  "decision": {
+    "id": "DA-ADR-0012",
+    "title": "Select Data Platform Architecture"
+  },
+  "tree": {
+    "id": "DA-DTR-0006",
+    "title": "Data Platform Architecture Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Platform Architect",
+  "start": "q1",
+  "facts": {
+    "platform.large_or_historical": {
+      "fact": "platform.large_or_historical",
+      "question": "Do the analyses read large amounts of data, or need history that the sources do not keep?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "integration.copy_allowed": {
+      "fact": "integration.copy_allowed",
+      "question": "May the data be physically copied to the consumer's environment?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "platform.files_or_ml": {
+      "fact": "platform.files_or_ml",
+      "question": "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "platform.open_storage": {
+      "fact": "platform.open_storage",
+      "question": "Must several engines or products read the same stored data directly, in an open format?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "platform.trusted_reports": {
+      "fact": "platform.trusted_reports",
+      "question": "Must this platform also deliver reports with figures that people have to trust?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "platform.keep_warehouse": {
+      "fact": "platform.keep_warehouse",
+      "question": "Is there a data warehouse that works well and has to stay?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "platform.large_or_historical",
+      "question": "Do the analyses read large amounts of data, or need history that the sources do not keep?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "in-place"
+        }
+      }
+    },
+    "q2": {
+      "fact": "integration.copy_allowed",
+      "question": "May the data be physically copied to the consumer's environment?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "conflict"
+        }
+      }
+    },
+    "q3": {
+      "fact": "platform.files_or_ml",
+      "question": "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q5"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "platform.open_storage",
+      "question": "Must several engines or products read the same stored data directly, in an open format?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "lakehouse"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "warehouse"
+        }
+      }
+    },
+    "q5": {
+      "fact": "platform.trusted_reports",
+      "question": "Must this platform also deliver reports with figures that people have to trust?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q6"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "lake"
+        }
+      }
+    },
+    "q6": {
+      "fact": "platform.keep_warehouse",
+      "question": "Is there a data warehouse that works well and has to stay?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "lake-and-warehouse"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "lakehouse"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "in-place": {
+      "label": "No separate platform - query the data where it is",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0007",
+          "title": "Data Virtualization",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0007.html",
+          "summary": "Provide an integrated, queryable view over multiple sources at query time without physically copying the data.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Performance depends on sources; complex joins across sources are slow.",
+            "No history unless sources keep it."
+          ],
+          "risks": [
+            "Operational sources overloaded by analytical queries."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "conflict": {
+      "label": "The requirements conflict - large analyses or history need a copy and copying is not allowed, so change one of the two first",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
+    "warehouse": {
+      "label": "Data warehouse",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0017",
+          "title": "Data Warehouse",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0017.html",
+          "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "New data needs modeling before it can be used.",
+            "Documents, images and sensor files fit poorly.",
+            "Machine learning tools often need an export of the data."
+          ],
+          "risks": [
+            "An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.",
+            "Data is stored in the format of one product, which makes a later move expensive."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "lakehouse": {
+      "label": "Data lakehouse",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0019",
+          "title": "Data Lakehouse",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0019.html",
+          "summary": "Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The platform team has to choose, connect and maintain more parts, such as the table format, the catalog and the engines.",
+            "Many small changes per second are slow, because every write also updates files on the storage."
+          ],
+          "risks": [
+            "A load that changes several tables can be visible half-way: in 2023 the common table formats had transactions within one table only. Check the current state of the format you choose.",
+            "Performance differs much between formats and engines. Test with your own queries."
+          ]
+        },
+        {
+          "id": "DA-PAT-0009",
+          "title": "Layered Data Refinement",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0009.html",
+          "summary": "Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Data duplication; added latency."
+          ],
+          "risks": [
+            "Layers named but without guarantees (\"gold\" that nobody owns).",
+            "Semantic integration postponed indefinitely in the conformed layer."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "lake": {
+      "label": "Data lake with a catalog and owners",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0018",
+          "title": "Data Lake",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0018.html",
+          "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Quality and structure become the problem of everyone who reads the data.",
+            "Plain files have no transactions, so a reader can see a half-finished load."
+          ],
+          "risks": [
+            "Without metadata and ownership it becomes a Data Swamp.",
+            "Personal data ends up in raw files that nobody checks or deletes."
+          ]
+        },
+        {
+          "id": "DA-PAT-0011",
+          "title": "Metadata Harvesting",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0011.html",
+          "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Connector coverage gaps; lineage through custom code is hard."
+          ],
+          "risks": [
+            "A catalog full of harvested but unexplained assets (\"metadata swamp\")."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0007",
+          "title": "Data Swamp",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0007.html",
+          "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Analyses rest on wrong or old data.",
+            "Personal data stays longer than allowed, because nobody knows where it is.",
+            "Storage and search cost grow without use."
+          ],
+          "remediation": [
+            "Refuse new data without an owner, origin and description.",
+            "Fill the catalog automatically with Metadata Harvesting, and start with the data people use most.",
+            "Remove or archive what nobody claims."
+          ]
+        }
+      ]
+    },
+    "lake-and-warehouse": {
+      "label": "Data lake in front of the existing warehouse",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0018",
+          "title": "Data Lake",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0018.html",
+          "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Quality and structure become the problem of everyone who reads the data.",
+            "Plain files have no transactions, so a reader can see a half-finished load."
+          ],
+          "risks": [
+            "Without metadata and ownership it becomes a Data Swamp.",
+            "Personal data ends up in raw files that nobody checks or deletes."
+          ]
+        },
+        {
+          "id": "DA-PAT-0017",
+          "title": "Data Warehouse",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0017.html",
+          "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "New data needs modeling before it can be used.",
+            "Documents, images and sensor files fit poorly.",
+            "Machine learning tools often need an export of the data."
+          ],
+          "risks": [
+            "An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.",
+            "Data is stored in the format of one product, which makes a later move expensive."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0007",
+          "title": "Data Swamp",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0007.html",
+          "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Analyses rest on wrong or old data.",
+            "Personal data stays longer than allowed, because nobody knows where it is.",
+            "Storage and search cost grow without use."
+          ],
+          "remediation": [
+            "Refuse new data without an owner, origin and description.",
+            "Fill the catalog automatically with Metadata Harvesting, and start with the data people use most.",
+            "Remove or archive what nobody claims."
+          ]
+        }
+      ]
+    }
+  }
+}

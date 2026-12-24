@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0041",
+  "type": "pattern",
+  "title": "Retrieval over a Knowledge Graph",
+  "domain": "Data Platforms",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.",
+  "aliases": [
+    "GraphRAG",
+    "Graph-Based Retrieval"
+  ],
+  "path": "19-architecture-patterns/Retrieval over a Knowledge Graph.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0035",
+      "title": "Grounding"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0013",
+      "title": "AI Grounding Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0013",
+      "title": "AI Grounding Scoring Model"
+    }
+  ],
+  "sources": [
+    "Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 version, https://arxiv.org/abs/2404.16130"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Edge et al. 2025, abstract",
+      "date": "2026-12-23",
+      "note": "Grade A for the method, as its origin, with a preprint as text. Supports: for questions about a whole collection, a graph with summaries gave more complete and varied answers than fetching passages. Judged by a language model. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Retrieval over a Knowledge Graph\n\n## Problem\n\nThe answer is not in one passage. It follows from connections between many facts, or from the collection as a whole.\n\n## Context\n\nQuestions such as \"which systems are affected if this supplier stops?\" or \"what are the main themes in these reports?\"\n\n## Forces\n\n- Better answers to connected questions vs. a graph that has to be built and maintained.\n\n## Solution\n\nDescribe the things and their connections in a graph, with a reference to the source of each connection. Follow the connections from the subject of the question. For questions about the whole, prepare summaries of groups that belong together. A model can help to extract the graph from text, but its mistakes end up in the graph.\n\n## Architecture\n\n```text\nDocuments and records \u2192 things and connections (with source) \u2192 graph\nQuestion \u2192 start in the graph \u2192 connected facts \u2192 model \u2192 answer with references\n```\n\n## Advantages\n\n- Can show the path from question to answer.\n- Handles questions that cross documents.\n\n## Disadvantages\n\n- More work to build and to keep up to date.\n- Needs agreement on what the things are.\n\n## Risks\n\n- A wrong connection leads to a convincing wrong answer.\n\n## When to Use\n\n- Many questions are about connections or about the whole, or a maintained graph already exists.\n\n## When Not to Use\n\n- The answer usually stands in one passage \u2192 [[Retrieval from Documents]].\n\n## Alternatives\n\n[[Retrieval from Documents]].\n\n## Examples\n\n- This knowledge base: an assistant follows the links from a decision to its options and their sources.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+}

@@ -9,7 +9,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR SYSTEM_TIME queries.",
   "path": "17-technology/databases/SQL Server Temporal Tables.md",
   "relationships": [
@@ -32,8 +34,24 @@
       "title": "SQL Standard Temporal Support"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Microsoft, Temporal tables, page dated 2026-08-18, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables",
+    "Microsoft Lifecycle, SQL Server 2016, 2017, 2019, 2022 and 2025, https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016 (and one page per version)"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Temporal tables",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: a current table and a history table, period columns set by the system, available from SQL Server 2016 and in Azure SQL. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft Lifecycle, five pages",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: the end of extended support per version. Extended Security Updates for 2016 run until July 2029. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -42,5 +60,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# SQL Server Temporal Tables\n\n## Purpose\n\nAutomatic retention of prior row versions for point-in-time analysis and audit.\n\n## Capabilities\n\n- System-versioned tables with period columns and a linked history table.\n- Query clauses `FOR SYSTEM_TIME AS OF | FROM \u2026 TO | BETWEEN \u2026 AND | CONTAINED IN | ALL`.\n- History retention policies (availability depends on version/platform).\n\n## Limitations\n\n- Transaction time only; application-time (valid-time) periods from the SQL standard are not provided natively, so a [[Bitemporal Data Model]] needs application-maintained valid time.\n- Some schema changes require temporarily disabling system versioning.\n\n## Architecture Role\n\nPhysical implementation of the [[System-Versioned History Table]] pattern for [[Temporal Data Management]].\n\n## Applicable Patterns\n\n[[System-Versioned History Table]]; transaction-time half of [[Bitemporal Data Model]].\n\n## Alternatives\n\nOther DBMSs with system versioning; trigger-based history tables; [[Change Data Capture]] into an archive.\n\n## Integration\n\nHistory tables can be exposed to analytical platforms via CDC or batch extraction.\n\n## Verification Notes\n\nVersion-specific capabilities to be verified against current vendor documentation.\n"
+  "body_markdown": "# SQL Server Temporal Tables\n\n## Purpose\n\nAutomatic retention of prior row versions for point-in-time analysis and audit.\n\n## Capabilities\n\n- System-versioned tables with period columns and a linked history table.\n- Query clauses `FOR SYSTEM_TIME AS OF | FROM \u2026 TO | BETWEEN \u2026 AND | CONTAINED IN | ALL`.\n- History retention policies (availability depends on version/platform).\n\n## Limitations\n\n- Transaction time only; application-time (valid-time) periods from the SQL standard are not provided natively, so a [[Bitemporal Data Model]] needs application-maintained valid time.\n- Some schema changes require temporarily disabling system versioning.\n\n## Architecture Role\n\nPhysical implementation of the [[System-Versioned History Table]] pattern for [[Temporal Data Management]].\n\n## Applicable Patterns\n\n[[System-Versioned History Table]]; transaction-time half of [[Bitemporal Data Model]].\n\n## Alternatives\n\nOther DBMSs with system versioning; trigger-based history tables; [[Change Data Capture]] into an archive.\n\n## Integration\n\nHistory tables can be exposed to analytical platforms via CDC or batch extraction.\n\n## Verification Notes\n\nThe dates in `support_ends` are the end of extended support. Extended support for SQL Server 2016 ended on 14 July 2026. Extended Security Updates, a separate offer, run until July 2029. Azure SQL has no end date per version.\n"
 }

@@ -1,0 +1,260 @@
+{
+  "decision": {
+    "id": "DA-ADR-0009",
+    "title": "Select Data Migration Approach"
+  },
+  "tree": {
+    "id": "DA-DTR-0004",
+    "title": "Data Migration Approach Decision Tree",
+    "version": "0.4.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Architect",
+  "start": "q0",
+  "facts": {
+    "migration.data_profiled": {
+      "fact": "migration.data_profiled",
+      "question": "Has the source data been profiled?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "migration.downtime_tolerated": {
+      "fact": "migration.downtime_tolerated",
+      "question": "Can the business tolerate the downtime of a single cut-over, including rollback margin?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "migration.partitionable": {
+      "fact": "migration.partitionable",
+      "question": "Can the data be partitioned into independent waves?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "migration.single_event_risk_acceptable": {
+      "fact": "migration.single_event_risk_acceptable",
+      "question": "Is the risk of one cut-over event acceptable after rehearsals?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q0": {
+      "fact": "migration.data_profiled",
+      "question": "Has the source data been profiled?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q1"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "profile-first"
+        }
+      }
+    },
+    "q1": {
+      "fact": "migration.downtime_tolerated",
+      "question": "Can the business tolerate the downtime of a single cut-over, including rollback margin?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q2": {
+      "fact": "migration.partitionable",
+      "question": "Can the data be partitioned into independent waves?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "big-bang"
+        }
+      }
+    },
+    "q3": {
+      "fact": "migration.single_event_risk_acceptable",
+      "question": "Is the risk of one cut-over event acceptable after rehearsals?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "big-bang"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "phased"
+        }
+      }
+    },
+    "q4": {
+      "fact": "migration.partitionable",
+      "question": "Can the data be partitioned into independent waves?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "phased"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "conflict"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "profile-first": {
+      "label": "Profile the source data before choosing an approach",
+      "next": null,
+      "options": [],
+      "avoid": [
+        {
+          "id": "DA-APT-0005",
+          "title": "Migration Without Data Profiling",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0005.html",
+          "summary": "Migration mappings are designed from documentation and schema only, without profiling the actual source data.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Delays, data loss, corrupted history in the target."
+          ],
+          "remediation": [
+            "Profile early (value distributions, nulls, patterns, referential integrity); revise mappings; add quality gates to rehearsals."
+          ]
+        }
+      ]
+    },
+    "phased": {
+      "label": "Phased migration with synchronisation and quality gates per wave",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0015",
+          "title": "Phased Data Migration",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0015.html",
+          "summary": "Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Coexistence complexity; longer total duration; temporary interfaces."
+          ],
+          "risks": [
+            "Synchronisation errors; wave boundaries that cut through shared entities."
+          ]
+        },
+        {
+          "id": "DA-PAT-0005",
+          "title": "Change Data Capture",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0005.html",
+          "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Exposes the source's physical schema as an implicit contract.",
+            "Row-level changes lack business intent."
+          ],
+          "risks": [
+            "Source schema changes break consumers → mitigate with a Data Contract.",
+            "Log retention and connector outages cause gaps; needs reconciliation."
+          ]
+        },
+        {
+          "id": "DA-PAT-0010",
+          "title": "Data Quality Gate",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0010.html",
+          "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Rule sprawl; false positives."
+          ],
+          "risks": [
+            "Gates that only warn become ignored."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "big-bang": {
+      "label": "Big-bang migration after rehearsals, with quality gates",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0016",
+          "title": "Big Bang Data Migration",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0016.html",
+          "summary": "Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "All risk concentrated in one event."
+          ],
+          "risks": [
+            "Downtime overrun; rollback infeasible after go-live transactions."
+          ]
+        },
+        {
+          "id": "DA-PAT-0010",
+          "title": "Data Quality Gate",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0010.html",
+          "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Rule sprawl; false positives."
+          ],
+          "risks": [
+            "Gates that only warn become ignored."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "conflict": {
+      "label": "The requirements conflict - the systems may not stop and the data cannot be split, so change one of the two first",
+      "next": null,
+      "options": [],
+      "avoid": []
+    }
+  }
+}

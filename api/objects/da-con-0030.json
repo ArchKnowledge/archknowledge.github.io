@@ -1,0 +1,66 @@
+{
+  "id": "DA-CON-0030",
+  "type": "concept",
+  "title": "Data Access Control",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "definition": "The process of granting or denying requests to read, change or use data, based on agreed rules.",
+  "path": "15-security-privacy/Data Access Control.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-CON-0018",
+      "title": "Data Governance"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-PAT-0044",
+      "title": "Answers Within User Rights"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0021",
+      "title": "Attribute-Based Access Control"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0020",
+      "title": "Role-Based Access Control"
+    }
+  ],
+  "sources": [
+    "NIST, Computer Security Resource Center Glossary, Access Control (from CNSSI 4009), https://csrc.nist.gov/glossary/term/access_control"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "NIST glossary, Access Control",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: granting or denying specific requests to obtain and use information. The source also covers access to buildings, which is left out here. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Access Control\n\n## Definition\n\nData Access Control is the process of granting or denying requests to read, change or use data, based on agreed rules.\n\n## Explanation\n\nThree questions belong together: who is asking, what may they do, and which data is it about? The [[Data Owner]] decides on the rules, and the [[Security Architect]] on how they are enforced. The [[Security Classification Control]] tells how sensitive the data is.\n\n[[Select Data Access Model]] helps to choose between rules by role and rules by attributes.\n\n## Distinctions\n\n- Access control vs **authentication**: authentication checks who someone is. Access control decides what this person may do.\n- Access control vs [[Data Protection by Design]]: access control limits who sees data. Data protection by design also limits which data exists and for how long.\n\n## Examples\n\n- A claims handler may read claims, but may not change the bank account of a customer.\n"
+}

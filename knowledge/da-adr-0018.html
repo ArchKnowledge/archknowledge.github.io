@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Where Metrics Are Defined · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0018.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Where Metrics Are Defined">
+<meta property="og:description" content="Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0018.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/analytics-bi.html">Analytics &amp; BI</a></p>
+  <h1>Select Where Metrics Are Defined</h1>
+  <p class="lead">Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0018.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>Reports show different numbers for the same thing, or a new tool needs figures that exist elsewhere. Decision archetype.</p>
+<h2>Problem</h2>
+<p>Where is a metric calculated, so that everyone gets the same number?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0037.html">Metrics in the Reporting Tool</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0038.html">Metrics in a Shared Semantic Layer</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0039.html">Metrics as Prepared Tables</a></li>
+</ol>
+<p>In all cases: a <a class="ref t-pattern" href="../knowledge/da-pat-0036.html">Governed Metric Definition</a> for the metrics that matter.</p>
+<h2>Evaluation Criteria</h2>
+<p>Number of tools; freedom to group; what tools can connect to; effort to run; dependence on one product.</p>
+<h2>Trade-offs</h2>
+<p>The reporting tool is simplest but serves one tool. A shared layer serves many, and is one more thing to run. Tables work everywhere, with fixed groupings.</p>
+<h2>Decision</h2>
+<p>Pending — per context. The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> decides what a metric means. This decision is only about where it is calculated.</p>
+<h2>Consequences</h2>
+<p>Calculations elsewhere have to be removed. As long as they exist, the numbers will differ.</p>
+<h2>Assumptions</h2>
+<ul>
+<li>The meaning of the metrics is agreed, or will be.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>The reporting tools that are in use.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0018</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/analytics-bi.html">Analytics &amp; BI</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Where%20Metrics%20Are%20Defined.md">20-architecture-decisions/records/Select Where Metrics Are Defined.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a></td><td class="muted">Role</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a></td><td class="muted">Principle</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0012.html">Metric Placement Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0012.html">Metric Placement Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>decides</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a></td><td class="muted">Reference architecture</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0018%20-%20Select%20Where%20Metrics%20Are%20Defined">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

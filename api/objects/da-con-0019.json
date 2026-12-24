@@ -12,7 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.1",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "definition": "The assignment of accountability for a defined set of data \u2014 its meaning, quality, access and lifecycle \u2014 to a business role with the authority to make decisions about it.",
   "path": "06-data-governance/Data Ownership.md",
   "relationships": [
@@ -37,6 +39,12 @@
     {
       "type": "dependency-of",
       "direction": "in",
+      "target": "DA-CON-0032",
+      "title": "Data Product"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
       "target": "DA-CON-0020",
       "title": "Data Stewardship"
     },
@@ -47,14 +55,41 @@
       "title": "Data Owner"
     },
     {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0034",
+      "title": "Central Data Team"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0035",
+      "title": "Federated Data Ownership"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-PAT-0036",
+      "title": "Governed Metric Definition"
+    },
+    {
       "type": "assessed-by",
       "direction": "in",
       "target": "DA-ACR-0001",
       "title": "Data Ownership Is Assigned"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "UK Government, Data ownership model, https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, Data ownership model, section 2 and data owners",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: ownership is about accountability and not about possession; an owner is a senior person accountable for meaning, content, quality and management of a group of data. Differs on the lifecycle: disposal is usually with a separate information asset owner. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -63,5 +98,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Ownership\n\n## Definition\n\nData Ownership is the assignment of accountability for a defined set of data \u2014 its meaning, quality, access and lifecycle \u2014 to a business role with the authority to make decisions about it.\n\n## Explanation\n\nOwnership is **accountability**, not possession or technical administration. The owning role ([[Data Owner]]) decides; [[Data Stewardship|stewardship]] executes day-to-day care; the [[Data Custodian]] operates the technical environment.\n\nOwnership must be scoped: a data domain, a data set, a [[Business Concept|concept]] or a data product.\n\n## Distinctions\n\n- Ownership \u2260 custody: IT operating a database does not own the data.\n- Ownership \u2260 authorship: the system or team creating data is not automatically its owner.\n\n## Examples\n\n- The head of Claims owns claims data, including approval of the definition of \"Open Claim\".\n"
+  "body_markdown": "# Data Ownership\n\n## Definition\n\nData Ownership is the assignment of accountability for a defined set of data \u2014 its meaning, quality, access and lifecycle \u2014 to a business role with the authority to make decisions about it.\n\n## Explanation\n\nOwnership is **accountability**, not possession or technical administration. The owning role ([[Data Owner]]) decides; [[Data Stewardship|stewardship]] executes day-to-day care; the [[Data Custodian]] operates the technical environment.\n\nOwnership must be scoped: a data domain, a data set, a [[Business Concept|concept]] or a [[Data Product]]. Whether the owning team also does the work is a separate choice: [[Select Data Ownership Model]].\n\n## Distinctions\n\n- Ownership \u2260 custody: IT operating a database does not own the data.\n- Ownership \u2260 authorship: the system or team creating data is not automatically its owner.\n\n## Examples\n\n- The head of Claims owns claims data, including approval of the definition of \"Open Claim\".\n"
 }

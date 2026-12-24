@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0048",
+  "type": "pattern",
+  "title": "Separate Public Identifier",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical",
+    "physical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Keep a short number inside, and show outsiders a second, random identifier.",
+  "aliases": [
+    "Public ID",
+    "External Identifier"
+  ],
+  "path": "19-architecture-patterns/Separate Public Identifier.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0036",
+      "title": "Identifier"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0014",
+      "title": "Identifier Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0014",
+      "title": "Identifier Scoring Model"
+    }
+  ],
+  "sources": [
+    "OWASP, Insecure Direct Object Reference Prevention Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "OWASP, identifier complexity",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: a value that is hard to guess makes it harder to find records of others, and checking access stays necessary. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Separate Public Identifier\n\n## Problem\n\nThe internal number is practical, but outsiders can read something from it or try the next one.\n\n## Context\n\nIdentifiers in web addresses, letters or interfaces for others.\n\n## Forces\n\n- Hide internal numbers vs. one more field to maintain.\n\n## Solution\n\nGive each record a second identifier that is random and has no meaning. Use it everywhere outside, and translate it at the edge of the system. Check for every request whether this person may see the record.\n\n## Architecture\n\n```text\nOutside: random identifier \u2192 [access check and translation] \u2192 inside: number\n```\n\n## Advantages\n\n- Outsiders cannot estimate volumes or try the next number.\n- The internal number can change without anyone outside noticing.\n\n## Disadvantages\n\n- One more field, one more index and a translation.\n\n## Risks\n\n- It takes the place of the access check. It must not.\n\n## When to Use\n\n- Customers or partners see the identifier.\n\n## When Not to Use\n\n- Only internal systems use the records.\n\n## Alternatives\n\n[[Time-Ordered UUID]] for everything, if it is no problem that the time of creation is visible.\n\n## Examples\n\n- A web address of an invoice contains a random value, and the invoice table uses a number.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+}

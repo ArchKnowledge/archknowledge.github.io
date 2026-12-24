@@ -10,10 +10,12 @@
   "status": "proposed",
   "authority": "unreviewed",
   "quality": "draft",
-  "confidence": "medium",
+  "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.1",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).",
   "aliases": [
     "ETL",
@@ -41,14 +43,47 @@
       "title": "Change Data Capture"
     },
     {
+      "type": "generalizes",
+      "direction": "in",
+      "target": "DA-PAT-0026",
+      "title": "Micro-Batch Processing"
+    },
+    {
       "type": "recommended-by",
       "direction": "in",
       "target": "DA-DTR-0002",
       "title": "Data Integration Pattern Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0009",
+      "title": "Data Processing Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0009",
+      "title": "Data Processing Style Scoring Model"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0002",
+      "title": "Integration Style Scoring Model"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Vassiliadis, A Survey of Extract-Transform-Load Technology, International Journal of Data Warehousing and Mining 5(3), 2009, pp. 1-27, https://doi.org/10.4018/jdwm.2009070101"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Vassiliadis 2009, abstract and the sections on loading and near-real-time ETL",
+      "date": "2026-12-23",
+      "note": "Grade B, read in the author's copy. Supports: extract, transform and load to refresh a warehouse periodically, traditionally in a nightly window, later every few hours or minutes. Not covered: transforming after loading (ELT). Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -58,5 +93,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Batch Extract-Transform-Load\n\n## Problem\n\nData from several sources must be combined and made available in a target on a predictable schedule.\n\n## Context\n\nAnalytical platforms, reporting, periodic interfaces, migrations.\n\n## Forces\n\n- Simplicity and robustness vs. latency.\n- Source load windows.\n\n## Solution\n\nScheduled jobs extract full or incremental data sets, transform them (before load: ETL; after load in the target: ELT), and load them into the target with restartable, idempotent steps.\n\n## Architecture\n\n```text\nSources \u2192 extract (full/incremental) \u2192 staging \u2192 transform \u2192 target \u2192 quality gate \u2192 publish\n```\n\n## Advantages\n\n- Simple, mature, easy to reason about and reconcile.\n- Low runtime coupling.\n\n## Disadvantages\n\n- Latency equals schedule.\n- Incremental extraction without CDC may miss deletes.\n\n## Risks\n\n- Growing batch windows; silent partial loads without reconciliation.\n\n## When to Use\n\n- Latency of hours is acceptable; large set-based transformations.\n\n## When Not to Use\n\n- Near-real-time requirements \u2192 [[Change Data Capture]].\n\n## Alternatives\n\n[[Change Data Capture]], [[Data Virtualization]].\n\n## Examples\n\n- Nightly load of finance ledgers into a warehouse.\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n"
+  "body_markdown": "# Batch Extract-Transform-Load\n\n## Problem\n\nData from several sources must be combined and made available in a target on a predictable schedule.\n\n## Context\n\nAnalytical platforms, reporting, periodic interfaces, migrations.\n\n## Forces\n\n- Simplicity and robustness vs. latency.\n- Source load windows.\n\n## Solution\n\nScheduled jobs extract full or incremental data sets, transform them (before load: ETL; after load in the target: ELT), and load them into the target with restartable, idempotent steps.\n\n## Architecture\n\n```text\nSources \u2192 extract (full/incremental) \u2192 staging \u2192 transform \u2192 target \u2192 quality gate \u2192 publish\n```\n\n## Advantages\n\n- Simple, mature, easy to reason about and reconcile.\n- Low runtime coupling.\n\n## Disadvantages\n\n- Latency equals schedule.\n- Incremental extraction without CDC may miss deletes.\n\n## Risks\n\n- Growing batch windows; silent partial loads without reconciliation.\n\n## When to Use\n\n- Latency of hours is acceptable; large set-based transformations.\n\n## When Not to Use\n\n- Results may be at most some minutes old \u2192 [[Micro-Batch Processing]].\n- Near-real-time requirements \u2192 [[Change Data Capture]] to collect the changes, [[Stream Processing]] to process them.\n\n## Alternatives\n\n[[Change Data Capture]], [[Data Virtualization]].\n\n## Examples\n\n- Nightly load of finance ledgers into a warehouse.\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n- [[Select Data Processing Style]]\n"
 }

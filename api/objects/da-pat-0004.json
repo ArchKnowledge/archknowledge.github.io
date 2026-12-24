@@ -10,13 +10,21 @@
   "status": "proposed",
   "authority": "unreviewed",
   "quality": "draft",
-  "confidence": "medium",
+  "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.1",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
   "path": "19-architecture-patterns/Event Sourcing.md",
   "relationships": [
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0025",
+      "title": "Crypto-Shredding"
+    },
     {
       "type": "realizes",
       "direction": "out",
@@ -64,10 +72,32 @@
       "direction": "in",
       "target": "DA-SCM-0001",
       "title": "History Strategy Scoring Model"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0002",
+      "title": "Integration Style Scoring Model"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Microsoft, Event Sourcing pattern, Azure Architecture Center, page dated 2026-03-27, https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
+    "Fowler, Event Sourcing, 2005, https://martinfowler.com/eaaDev/EventSourcing.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Event Sourcing pattern, sections Solution, Issues and considerations, When to use",
+      "date": "2026-12-23",
+      "note": "Grade C. Supports: immutable events in an append-only store, current state derived by replay, use when the reason for a change matters, conflict with erasure duties. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Fowler 2005, introduction and How it Works",
+      "date": "2026-12-23",
+      "note": "Grade C; the author calls it a draft. Supports: every change stored as a sequence of events, past states rebuilt from the log. No archived copy saved yet. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -77,5 +107,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Event Sourcing\n\n## Problem\n\nThe *reason* and *sequence* of changes matter, not just resulting states; state must be reconstructable and changes shared with other systems.\n\n## Context\n\nDomain-driven systems with rich business events; audit-heavy processes.\n\n## Forces\n\n- Complete audit and replay versus query simplicity.\n- Event schema evolution over long periods.\n\n## Solution\n\nStore each change as an immutable event (e.g. `AddressChanged`) in an append-only store. Current state is a projection built by replaying events; other projections serve queries and other systems.\n\n## Architecture\n\n```text\nCommand \u2192 Aggregate \u2192 Event Store (append-only) \u2192 Projections (read models) \u2192 Consumers\n```\n\n## Advantages\n\n- Full history with intent.\n- Natural integration via events.\n- New read models can be derived retroactively.\n\n## Disadvantages\n\n- Querying current state requires projections.\n- Event versioning and replay complexity.\n\n## Risks\n\n- Events designed as CRUD deltas lose business meaning.\n- Personal data in immutable logs complicates erasure obligations ([[GDPR]]).\n\n## When to Use\n\n- Business events are first-class; audit with intent is required.\n\n## When Not to Use\n\n- Simple CRUD applications; teams without event modeling experience.\n\n## Alternatives\n\n[[System-Versioned History Table]], [[Bitemporal Data Model]], [[Change Data Capture]] (for integration only).\n\n## Examples\n\n- A registration system storing `VehicleRegistered`, `OwnerChanged`, `RegistrationSuspended`.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n- [[Select Data Integration Style]]\n"
+  "body_markdown": "# Event Sourcing\n\n## Problem\n\nThe *reason* and *sequence* of changes matter, not just resulting states; state must be reconstructable and changes shared with other systems.\n\n## Context\n\nDomain-driven systems with rich business events; audit-heavy processes.\n\n## Forces\n\n- Complete audit and replay versus query simplicity.\n- Event schema evolution over long periods.\n\n## Solution\n\nStore each change as an immutable event (e.g. `AddressChanged`) in an append-only store. Current state is a projection built by replaying events; other projections serve queries and other systems.\n\n## Architecture\n\n```text\nCommand \u2192 Aggregate \u2192 Event Store (append-only) \u2192 Projections (read models) \u2192 Consumers\n```\n\n## Advantages\n\n- Full history with intent.\n- Natural integration via events.\n- New read models can be derived retroactively.\n\n## Disadvantages\n\n- Querying current state requires projections.\n- Event versioning and replay complexity.\n\n## Risks\n\n- Events designed as CRUD deltas lose business meaning.\n- Personal data in immutable logs complicates erasure obligations ([[GDPR]]). [[Crypto-Shredding]] is a way to prepare for this.\n\n## When to Use\n\n- Business events are first-class; audit with intent is required.\n\n## When Not to Use\n\n- Simple CRUD applications; teams without event modeling experience.\n\n## Alternatives\n\n[[System-Versioned History Table]], [[Bitemporal Data Model]], [[Change Data Capture]] (for integration only).\n\n## Examples\n\n- A registration system storing `VehicleRegistered`, `OwnerChanged`, `RegistrationSuspended`.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n- [[Select Data Integration Style]]\n"
 }

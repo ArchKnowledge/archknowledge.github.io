@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0038",
+  "type": "pattern",
+  "title": "Metrics in a Shared Semantic Layer",
+  "domain": "Analytics & BI",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.",
+  "aliases": [
+    "Universal Semantic Layer"
+  ],
+  "path": "19-architecture-patterns/Metrics in a Shared Semantic Layer.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0034",
+      "title": "Semantic Layer"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0012",
+      "title": "Metric Placement Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0012",
+      "title": "Metric Placement Scoring Model"
+    }
+  ],
+  "sources": [
+    "dbt Labs, dbt Semantic Layer, https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl",
+    "Microsoft, Unity Catalog metric views, https://learn.microsoft.com/en-us/azure/databricks/metric-views/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "dbt Labs, dbt Semantic Layer",
+      "date": "2026-12-23",
+      "note": "Grade C, a supplier. Supports: one definition for all tools, and a change that is visible everywhere. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Unity Catalog metric views",
+      "date": "2026-12-23",
+      "note": "Grade A for Databricks. Supports: a metric is defined once, grouped by any property on request, and used from several reporting tools. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metrics in a Shared Semantic Layer\n\n## Problem\n\nThe same metric is needed in several reporting tools, in applications and by AI assistants. Each of them calculates it again.\n\n## Context\n\nOrganisations with more than one tool, or with an AI assistant that answers questions about figures.\n\n## Forces\n\n- One definition for all vs. one more system to run.\n\n## Solution\n\nPut the calculations in a [[Semantic Layer]]. Tools ask for a metric by name and say how to group it. The layer calculates the result from the tables.\n\n## Architecture\n\n```text\nTables \u2192 semantic layer (metrics, names, access) \u2190 reporting tools, applications, AI assistants\n```\n\n## Advantages\n\n- One change is visible everywhere.\n- People can group freely, and the calculation stays right.\n\n## Disadvantages\n\n- One more system, or a dependency on the data platform.\n- Not every tool can connect to every layer.\n\n## Risks\n\n- Reports go around the layer when it is slow or lacks a metric.\n\n## When to Use\n\n- Several tools use the same metrics, and people group them in different ways.\n\n## When Not to Use\n\n- One reporting tool \u2192 [[Metrics in the Reporting Tool]].\n- Tools that cannot connect \u2192 [[Metrics as Prepared Tables]].\n\n## Alternatives\n\n[[Metrics as Prepared Tables]], [[Metrics in the Reporting Tool]].\n\n## Examples\n\n- Finance uses one tool, sales another, and an AI assistant answers questions. All three ask the same layer for net revenue.\n\n## Related Decisions\n\n- [[Select Where Metrics Are Defined]]\n"
+}

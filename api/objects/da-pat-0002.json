@@ -13,7 +13,9 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
   "aliases": [
     "Transaction-Time Table",
@@ -38,6 +40,12 @@
       "direction": "out",
       "target": "DA-STD-0010",
       "title": "SQL Standard Temporal Support"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
     },
     {
       "type": "implemented-by",
@@ -97,5 +105,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# System-Versioned History Table\n\n## Problem\n\nOperational data is updated in place, but users or auditors need to see what the data looked like at a past point in (system) time.\n\n## Context\n\nOperational databases where history of *recorded* state is needed and valid-time corrections are rare or not required.\n\n## Forces\n\n- Applications should not have to write history themselves.\n- History must be tamper-resistant.\n- Current-state queries must remain fast.\n\n## Solution\n\nEach row carries a system-maintained period (`sys_start`, `sys_end`). On update/delete, the DBMS keeps the prior version as a historical row that users cannot change. Where it is stored differs: in the SQL standard, current and historical rows belong to the same table; [[SQL Server Temporal Tables|SQL Server]] uses a separate history table. Queries use \"as of\" syntax to read past states.\n\n## Architecture\n\nWith a separate history table, as in SQL Server:\n\n```text\nCurrent table (period open) \u2500\u2500on update/delete\u2500\u2500\u25b6 History table (closed periods)\n                  \u25b2                                       \u2502\n                  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 FOR SYSTEM_TIME AS OF \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Transparent to applications.\n- Consistent, DBMS-enforced transaction time.\n- Standardized in SQL ([[SQL Standard Temporal Support]]).\n\n## Disadvantages\n\n- Captures transaction time only; backdated business corrections are not represented as such.\n- History growth needs retention management.\n\n## Risks\n\n- Mistaking system time for business validity leads to wrong reconstructions.\n- Schema changes on temporal tables can be constrained by the DBMS.\n\n## When to Use\n\n- \"What did the database say at time T?\" is the key question.\n\n## When Not to Use\n\n- Retroactive valid-time corrections must be reconstructable \u2192 [[Bitemporal Data Model]].\n\n## Alternatives\n\n[[Bitemporal Data Model]], [[Event Sourcing]], application-maintained audit tables.\n\n## Examples\n\n- Reconstructing a customer's contact details as stored at the moment a letter was sent.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
+  "body_markdown": "# System-Versioned History Table\n\n## Problem\n\nOperational data is updated in place, but users or auditors need to see what the data looked like at a past point in (system) time.\n\n## Context\n\nOperational databases where history of *recorded* state is needed and valid-time corrections are rare or not required.\n\n## Forces\n\n- Applications should not have to write history themselves.\n- History must be tamper-resistant.\n- Current-state queries must remain fast.\n\n## Solution\n\nEach row carries a system-maintained period (`sys_start`, `sys_end`). On update/delete, the DBMS keeps the prior version as a historical row that users cannot change. Where it is stored differs: in the SQL standard, current and historical rows belong to the same table; [[SQL Server Temporal Tables|SQL Server]] uses a separate history table. Queries use \"as of\" syntax to read past states.\n\n## Architecture\n\nWith a separate history table, as in SQL Server:\n\n```text\nCurrent table (period open) \u2500\u2500on update/delete\u2500\u2500\u25b6 History table (closed periods)\n                  \u25b2                                       \u2502\n                  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 FOR SYSTEM_TIME AS OF \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Transparent to applications.\n- Consistent, DBMS-enforced transaction time.\n- Standardized in SQL ([[SQL Standard Temporal Support]]).\n\n## Disadvantages\n\n- Captures transaction time only; backdated business corrections are not represented as such.\n- History growth needs retention management.\n\n## Risks\n\n- Mistaking system time for business validity leads to wrong reconstructions.\n- Schema changes on temporal tables can be constrained by the DBMS.\n- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.\n\n## When to Use\n\n- \"What did the database say at time T?\" is the key question.\n\n## When Not to Use\n\n- Retroactive valid-time corrections must be reconstructable \u2192 [[Bitemporal Data Model]].\n\n## Alternatives\n\n[[Bitemporal Data Model]], [[Event Sourcing]], application-maintained audit tables.\n\n## Examples\n\n- Reconstructing a customer's contact details as stored at the moment a letter was sent.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
 }

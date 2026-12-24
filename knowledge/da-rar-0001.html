@@ -11,7 +11,11 @@
 <meta property="og:title" content="Governed Analytical Data Platform">
 <meta property="og:description" content="Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-rar-0001.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -33,6 +37,7 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
@@ -48,6 +53,7 @@
   <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Governed Analytical Data Platform</h1>
   <p class="lead">Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.</p>
+  
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
@@ -120,19 +126,19 @@
 <h2>Governance</h2>
 <p>Owners per data product/layer; contracts at ingestion; quality rules owned by producers (<a class="ref t-principle" href="../knowledge/da-pri-0005.html">Quality Is Managed at the Source</a>); decisions recorded as ADRs.</p>
 <h2>Security</h2>
-<p>Classification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access.</p>
+<p>Classification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access. <a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a> and <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a> help to choose.</p>
 <h2>Operational Considerations</h2>
 <p>Orchestration, observability (freshness, volume, quality), cost management, reprocessing from raw.</p>
 <h2>Variants</h2>
-<p>Warehouse-centric; lakehouse (e.g. <a class="ref t-tech" href="../knowledge/da-tec-0002.html">Apache Iceberg</a> tables); virtualized consumption (<a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a>).</p>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a>; <a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a> (e.g. <a class="ref t-tech" href="../knowledge/da-tec-0002.html">Apache Iceberg</a> tables); <a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a> in front of a warehouse; virtualized consumption (<a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a>). <a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a> helps to choose.</p>
 <h2>Trade-offs</h2>
 <p>Trust and replayability vs. latency, duplication and cost.</p>
 <h2>Implementation Considerations</h2>
 <p>Start with one domain end-to-end including metadata and quality, rather than all sources raw-only.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0001</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Governed%20Analytical%20Data%20Platform.md">18-reference-architectures/Governed Analytical Data Platform.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0001</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Governed%20Analytical%20Data%20Platform.md">18-reference-architectures/Governed Analytical Data Platform.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></td><td class="muted">Decision</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></td><td class="muted">Pattern</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td><td class="muted">Pattern</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a></td><td class="muted">Concept</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0011.html">Metadata Harvesting</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0015.html">Select Data Processing Style</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0019.html">Select How AI Answers Are Grounded</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></td><td class="muted">Decision</td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0018.html">Select Where Metrics Are Defined</a></td><td class="muted">Decision</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></td><td class="muted">Pattern</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td><td class="muted">Pattern</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a></td><td class="muted">Concept</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0011.html">Metadata Harvesting</a></td><td class="muted">Pattern</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0001%20-%20Governed%20Analytical%20Data%20Platform">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -146,7 +152,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-23: 155 objects, 390 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../privacy.html">Privacy</a></p>

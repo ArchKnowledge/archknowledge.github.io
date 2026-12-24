@@ -1,0 +1,65 @@
+{
+  "id": "DA-ADR-0014",
+  "type": "decision",
+  "title": "Select Personal Data Protection Technique",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.",
+  "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0001",
+      "title": "Data Owner"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0008",
+      "title": "Personal Data Protection Decision Tree"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0008",
+      "title": "Personal Data Protection Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Personal Data Protection Technique\n\n## Context\n\nPersonal data will be used for a new purpose, or by new people. Decision archetype.\n\n## Problem\n\nHow much of the personal data does this purpose need, and how is the rest removed or hidden?\n\n## Options\n\n1. [[Anonymisation]]\n2. [[Pseudonymisation]]\n3. [[Data Masking]]\n4. Identifiable data with strict access rules\n\nFor data that must be stored where records cannot be deleted: add [[Crypto-Shredding]].\n\n## Evaluation Criteria\n\nNeed for records per person; need for the identity; harm after a leak; ways to recognise a person; duties to delete; effort.\n\n## Trade-offs\n\nThe less the data says about a person, the smaller the risk and the less you can do with it. Only anonymous data falls outside the [[GDPR]]; pseudonymised and masked data do not.\n\n## Decision\n\nPending \u2014 per context. The [[Data Owner]] decides, with advice from the [[Privacy Specialist]].\n\n## Consequences\n\nEvery option except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.\n\n## Assumptions\n\n- There is a legal basis for the purpose. This decision does not check that.\n\n## Constraints\n\n- The [[GDPR]] asks for data protection by design, and by default for only the data that each purpose needs (article 25).\n- Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n- [[Data Lifecycle]]\n"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "DA-ADR-0016",
+  "type": "decision",
+  "title": "Select Data Modeling Paradigm",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.",
+  "aliases": [
+    "Data Vault or Star Schema"
+  ],
+  "path": "20-architecture-decisions/records/Select Data Modeling Paradigm.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0008",
+      "title": "Data Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0010",
+      "title": "Data Modeling Paradigm Decision Tree"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PRI-0002",
+      "title": "Meaning Before Representation"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0010",
+      "title": "Data Modeling Paradigm Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Modeling Paradigm\n\n## Context\n\nA logical model is needed for a system or for one layer of a data platform. Decision archetype.\n\n## Problem\n\nWhich structure fits the questions that are asked and the way the data changes?\n\n## Options\n\n1. [[Normalised Model]]\n2. [[Dimensional Model]]\n3. [[Data Vault]]\n4. [[Document Model]]\n5. [[Property Graph Model]]\n\n## Evaluation Criteria\n\nMain questions; who changes the data; number of sources and how often they change; need to show what a source delivered; skills.\n\n## Trade-offs\n\nStoring each fact once keeps changes safe but makes reading harder. Models for reading repeat data. Data Vault makes adding sources easier and needs a second model for users.\n\n## Decision\n\nPending \u2014 per context. Decide per system or per layer, not once for the whole organisation.\n\n## Consequences\n\nThe choice decides which history patterns fit:\n\n| Paradigm | How history is usually kept |\n|---|---|\n| Normalised | [[System-Versioned History Table]] or [[Bitemporal Data Model]] |\n| Dimensional | [[Slowly Changing Dimension Type 2]] |\n| Data Vault | Built in: satellites keep each delivery by load date. Backdated corrections still need the date on which something was true. |\n| Document or graph | Depends on the product. Check it before choosing. |\n\nCommon combinations: normalised systems that feed dimensional marts, and a Data Vault with dimensional marts on top. A conflict to avoid: a Data Vault that users query directly.\n\n## Assumptions\n\n- The meaning of the data is agreed first, in an [[Information Model]].\n\n## Constraints\n\n- Products and skills that are already in place.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n- [[Layered Data Refinement]]\n"
+}

@@ -11,7 +11,11 @@
 <meta property="og:title" content="Data Platform">
 <meta property="og:description" content="The integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0028.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -33,6 +37,7 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
@@ -48,13 +53,14 @@
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Data Platform</h1>
   <p class="lead">The integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.</p>
+  
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>A Data Platform is the integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.</p>
 <h2>Explanation</h2>
 <p>A platform is described first in terms of <strong>capabilities</strong> (technology-neutral), then realized by products. Typical capability groups: ingestion, storage, processing, serving, <a class="ref t-concept" href="../knowledge/da-con-0016.html">metadata</a> and catalog, <a class="ref t-concept" href="../knowledge/da-con-0021.html">quality</a>, security and access, orchestration, observability.</p>
-<p>Platform styles include operational databases, data warehouses, data lakes, lakehouses and streaming platforms. <a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a> is a common structuring pattern; <a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a> is the reference architecture in this knowledge base.</p>
+<p>Platform styles include operational databases, <a class="ref t-pattern" href="../knowledge/da-pat-0017.html">data warehouses</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0018.html">data lakes</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0019.html">lakehouses</a> and streaming platforms. <a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a> helps to choose between them. <a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a> is a common structuring pattern; <a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a> is the reference architecture in this knowledge base.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>Platform vs <a class="ref t-concept" href="../knowledge/da-con-0001.html">Data Architecture</a>: the platform is the realization substrate; architecture also covers meaning, models and governance.</li>
@@ -64,9 +70,9 @@
 <li>A cloud lakehouse using <a class="ref t-tech" href="../knowledge/da-tec-0002.html">Apache Iceberg</a> tables, an orchestration service and a catalog.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0028</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/08-data-platforms/Data%20Platform.md">08-data-platforms/Data Platform.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0028</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/08-data-platforms/Data%20Platform.md">08-data-platforms/Data Platform.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0004.html">Technology-Neutral Architecture First</a></td><td class="muted">Principle</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a></td><td class="muted">Role</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0001.html">Data Architecture</a></td><td class="muted">Concept</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a></td><td class="muted">Reference architecture</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0004.html">Technology-Neutral Architecture First</a></td><td class="muted">Principle</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a></td><td class="muted">Role</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0001.html">Data Architecture</a></td><td class="muted">Concept</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a></td><td class="muted">Reference architecture</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td><td class="muted">Pattern</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0028%20-%20Data%20Platform">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -80,7 +86,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-23: 155 objects, 390 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../privacy.html">Privacy</a></p>

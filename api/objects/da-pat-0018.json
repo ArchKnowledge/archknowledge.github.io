@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0018",
+  "type": "pattern",
+  "title": "Data Lake",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
+  "path": "19-architecture-patterns/Data Lake.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PAT-0011",
+      "title": "Metadata Harvesting"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0006",
+      "title": "Data Platform Scoring Model"
+    }
+  ],
+  "sources": [
+    "Hai, Koutras, Quix & Jarke, Data Lakes: A Survey of Functions and Systems, 2023, https://arxiv.org/abs/2106.09592",
+    "Nargesian et al., Data Lake Management: Challenges and Opportunities, PVLDB 12(12), 2019, https://doi.org/10.14778/3352063.3352116"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Hai et al. 2023, section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: raw data from different sources in its original format, structure needed only when the data is read, and the risk of a data swamp without metadata management and governance. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Nargesian et al. 2019, section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: a lake separates producers from consumers, suits experiments, and mostly feeds cleaned data into a warehouse or other database. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Lake\n\n## Problem\n\nData arrives in many forms, and not every future use is known. Modeling all of it first is slow, and leaving it in the sources makes it unavailable.\n\n## Context\n\nData science, experiments, sensor data, documents and other data that does not come in tables.\n\n## Forces\n\n- Storing quickly vs. knowing what the data means.\n- Freedom for each team vs. shared quality and access rules.\n\n## Solution\n\nStore data as received on low-cost storage, in open file formats where possible. Record where it came from, who owns it and what it contains. Users give it structure when they read it. Data for reports is cleaned and loaded into tables elsewhere.\n\n## Architecture\n\n```text\nSources \u2192 files as received + catalog (origin, owner, meaning) \u2192 data science, experiments\n                                                             \u2514\u2500\u2192 cleaned data \u2192 warehouse or lakehouse tables\n```\n\n## Advantages\n\n- Any kind of data, at low storage cost.\n- Producers and users of the data do not have to wait for each other.\n- Many tools can read the files directly.\n\n## Disadvantages\n\n- Quality and structure become the problem of everyone who reads the data.\n- Plain files have no transactions, so a reader can see a half-finished load.\n\n## Risks\n\n- Without metadata and ownership it becomes a [[Data Swamp]].\n- Personal data ends up in raw files that nobody checks or deletes.\n\n## When to Use\n\n- Exploration and machine learning on raw data, without reports that need trusted figures.\n- As the first store in front of a warehouse.\n\n## When Not to Use\n\n- As the direct source for management or regulatory reports \u2192 [[Data Warehouse]] or [[Data Lakehouse]].\n\n## Alternatives\n\n[[Data Lakehouse]], [[Data Warehouse]].\n\n## Examples\n\n- A manufacturer keeps raw sensor files from its machines to develop failure predictions.\n\n## Related Decisions\n\n- [[Select Data Platform Architecture]]\n"
+}

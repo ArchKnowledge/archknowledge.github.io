@@ -13,6 +13,8 @@
   "epistemic_status": "recommendation",
   "owner": "unassigned",
   "version": "0.1.0",
+  "created": "2026-09-29",
+  "updated": "2026-09-29",
   "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.",
   "path": "06-data-governance/controls/Security Classification Control.md",
   "relationships": [
@@ -35,10 +37,34 @@
       "title": "Security Architect"
     },
     {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0020",
+      "title": "Role-Based Access Control"
+    },
+    {
       "type": "governs",
       "direction": "in",
       "target": "DA-CON-0016",
       "title": "Metadata"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-PAT-0021",
+      "title": "Attribute-Based Access Control"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0007",
+      "title": "Data Access Model Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0008",
+      "title": "Personal Data Protection Decision Tree"
     }
   ],
   "sources": [],

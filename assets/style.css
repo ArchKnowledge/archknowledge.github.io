@@ -296,3 +296,27 @@ section > h2 { display: flex; align-items: center; gap: 0.2rem; }
 .result-meta { font-size: 0.8rem; color: var(--muted); font-family: var(--mono); }
 .result-snippet { font-size: 0.92rem; color: var(--ink-2); }
 .search-results mark { background: var(--accent-soft); color: inherit; padding: 0 0.1em; border-radius: 2px; }
+/* decide */
+#machine { max-width: 760px; scroll-margin-top: 84px; }
+#machine [tabindex="-1"]:focus { outline: none; }
+.question, .advice { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 1.3rem 1.4rem; margin: 1.5rem 0; }
+.answers { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+.answers label { flex-basis: 100%; }
+.answers input { font: inherit; padding: 0.6rem 0.8rem; width: 10rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+button.btn { font-family: inherit; line-height: inherit; min-height: 48px; min-width: 6rem; cursor: pointer; }
+.outcome { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.outcome h4 { margin: 0 0 0.15rem; font-size: 1.02rem; }
+.outcome p { margin-bottom: 0.4rem; }
+.outcome ul { margin: 0 0 0.6rem; padding-left: 1.2rem; font-size: 0.93rem; }
+.options { padding-left: 1.3rem; }
+.options > li { margin-bottom: 1.2rem; }
+.points-title { font-size: 0.85rem; font-weight: 600; margin: 0.5rem 0 0.1rem !important; }
+.only-if { border-left: 3px solid var(--line); padding-left: 0.8rem; margin-bottom: 0.8rem; }
+.given ol { padding-left: 1.3rem; }
+.given li { margin-bottom: 0.5rem; }
+.given .turns { padding-left: 1.1rem; font-size: 0.92rem; }
+.given .turns li { margin-bottom: 0.15rem; }
+.link-button { font: inherit; background: none; border: 0; color: var(--link); text-decoration: underline; cursor: pointer; padding: 0.35rem 0.5rem; }
+.whole-tree { margin-top: 2.5rem; max-width: 900px; overflow-wrap: anywhere; }
+.whole-tree summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
+.whole-tree ul { padding-left: 1.1rem; }

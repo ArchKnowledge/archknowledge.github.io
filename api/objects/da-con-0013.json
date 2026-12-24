@@ -12,7 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "definition": "A formal, explicit specification of concepts in a domain, their properties and relationships, and logical axioms, expressed so that machines can reason over it.",
   "path": "04-semantic-architecture/concepts/Ontology.md",
   "relationships": [
@@ -51,10 +53,32 @@
       "direction": "in",
       "target": "DA-DTR-0005",
       "title": "Semantic Modeling Approach Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0005",
+      "title": "Semantic Formalism Scoring Model"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Gruber, Ontology, in: Encyclopedia of Database Systems, Springer, 2009, https://doi.org/10.1007/978-0-387-39940-9_1318",
+    "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), 2012, https://www.w3.org/TR/owl2-overview/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Gruber 2009, Definition and Historical Background",
+      "date": "2026-12-23",
+      "note": "Grade B, read in the author's copy. Supports: an explicit specification of the concepts and relationships of a domain, with formal constraints on their use. Not covered: that machines must be able to reason over it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OWL 2 Overview, sections 1 and 2",
+      "date": "2026-12-23",
+      "note": "Grade A for OWL 2. Supports: ontologies with formally defined meaning that tools can reason over. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -63,5 +87,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Ontology\n\n## Definition\n\nAn Ontology is a formal, explicit specification of the concepts in a domain, their properties and relationships, and logical axioms (e.g. disjointness, cardinality, equivalence), expressed so that machines can reason over it.\n\n## Explanation\n\nOntologies are the most formal form of [[Semantic Model]]. On the web-standards stack they are typically expressed in [[OWL 2]] serialized as [[RDF 1.1]]. Their value lies in inference (deriving implicit facts), consistency checking and integration of heterogeneous sources through shared meaning.\n\n## Distinctions\n\n- Versus [[Taxonomy]]: a taxonomy only has broader/narrower; an ontology has typed properties and axioms.\n- Versus [[Information Model]]: an ontology describes meaning under an open-world assumption; an information model describes the structure of records, typically under a closed-world assumption. Confusing the two leads to surprising validation behaviour.\n\n## Examples\n\n- A domain ontology stating that every Vehicle Registration relates to exactly one Vehicle and that Natural Person and Legal Person are disjoint.\n"
+  "body_markdown": "# Ontology\n\n## Definition\n\nAn Ontology is a formal, explicit specification of the concepts in a domain, their properties and relationships, and logical axioms (e.g. disjointness, cardinality, equivalence), expressed so that machines can reason over it.\n\n## Explanation\n\nOntologies are the most formal form of [[Semantic Model]]. On the web-standards stack they are typically expressed in [[OWL 2]] serialized as [[RDF 1.1]]. Their value lies in inference (deriving implicit facts), consistency checking and integration of heterogeneous sources through shared meaning.\n\n## Distinctions\n\n- Versus [[Taxonomy]]: a taxonomy only has broader/narrower; an ontology has typed properties and axioms.\n- Versus [[Information Model]]: an ontology describes meaning under an open-world assumption; an information model describes the structure of records, typically under a closed-world assumption. Confusing the two leads to surprising validation behaviour.\n\n## Examples\n\n- A domain ontology stating that every Vehicle Registration relates to exactly one Vehicle and that Natural Person and Legal Person are disjoint.\n\n## Open Questions\n\n- Gruber (2009) uses the word more widely: even a glossary of terms can act as an ontology. The definition here is narrower, because it requires logical axioms and machine reasoning.\n"
 }

@@ -1,0 +1,71 @@
+{
+  "id": "DA-PAT-0030",
+  "type": "pattern",
+  "title": "Dimensional Model",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Arrange data for reports as measurements surrounded by the things people want to group them by.",
+  "aliases": [
+    "Star Schema",
+    "Kimball Model"
+  ],
+  "path": "19-architecture-patterns/Dimensional Model.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0008",
+      "title": "Logical Data Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0010",
+      "title": "Data Modeling Paradigm Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0010",
+      "title": "Data Modeling Paradigm Scoring Model"
+    }
+  ],
+  "sources": [
+    "Kimball Group, Dimensional Modeling Techniques, 2013, https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf",
+    "Microsoft, Understand star schema and the importance for Power BI, page dated 2024-12-30, https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Kimball Group 2013, pages 1, 2 and 12",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: facts and dimensions, choosing the level of detail first, star schemas in relational databases, and type 2 history. Written by the group that introduced the approach. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, star schema guidance",
+      "date": "2026-12-23",
+      "note": "Grade A for Power BI. Supports: dimension tables describe things, fact tables store events or observations. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Dimensional Model\n\n## Problem\n\nPeople want to compare figures by month, product or region, but the data is spread over dozens of tables.\n\n## Context\n\nReports, dashboards and data marts.\n\n## Forces\n\n- Easy and fast reading vs. storing each fact once.\n\n## Solution\n\nChoose one business process, such as selling. Decide what one row stands for, for example one order line. Put the measurements in a fact table and the descriptions in dimension tables around it: customer, product, date. Use the same dimensions for several processes, so that figures can be compared.\n\n## Architecture\n\n```text\n        Date\n         |\nCustomer \u2014 Sales \u2014 Product\n         |\n       Store\n```\n\n## Advantages\n\n- People understand it, and reporting tools are made for it.\n- Few joins, so reports are fast.\n\n## Disadvantages\n\n- Descriptions are repeated, so it is not meant for daily changes by users.\n- A new level of detail often means loading the facts again.\n\n## Risks\n\n- Rows of different detail in one fact table give wrong totals.\n- Each team builds its own customer dimension, and the figures no longer match.\n\n## When to Use\n\n- The model is mainly for reports and analysis.\n\n## When Not to Use\n\n- Data is entered and changed in it all day \u2192 [[Normalised Model]].\n- You must show later what each source delivered \u2192 [[Data Vault]] underneath.\n\n## Alternatives\n\n[[Normalised Model]], [[Data Vault]].\n\n## Examples\n\n- Sales per product group per month. History of the customer's region is kept with [[Slowly Changing Dimension Type 2]].\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
+}

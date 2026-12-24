@@ -1,0 +1,66 @@
+{
+  "id": "DA-CON-0032",
+  "type": "concept",
+  "title": "Data Product",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "definition": "A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.",
+  "aliases": [
+    "Data as a Product"
+  ],
+  "path": "06-data-governance/Data Product.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0019",
+      "title": "Data Ownership"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0011",
+      "title": "Data Ownership Model Decision Tree"
+    }
+  ],
+  "sources": [
+    "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html",
+    "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Dehghani 2020",
+      "date": "2026-12-23",
+      "note": "Grade C, by the author of the data mesh idea. Supports: data, code and infrastructure treated as one unit, with a product owner who knows the users. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Goedegebuure et al. 2024, applicability",
+      "date": "2026-12-23",
+      "note": "Grade B, a review of articles from practice. Supports: the same three parts, repeated across the articles. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Product\n\n## Definition\n\nA Data Product is a set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.\n\n## Explanation\n\nThe word \"product\" says that someone looks after it for its users. The owner knows who uses the data and why, and answers for its quality. The unit includes the data, its description, the code that makes it and the systems it runs on.\n\n[[Data Ownership]] says who is accountable. A [[Data Contract]] records what users can count on. A data product is the thing that is owned and delivered.\n\n## Distinctions\n\n- A data product \u2260 a table that happens to be shared. Without an owner and agreements it is only a copy.\n- A data product \u2260 a [[Data Contract]]: the contract is the agreement about it.\n- Data products do not require data mesh. A central team can offer them too.\n\n## Examples\n\n- The claims team offers \"Closed claims per month\". It is described in the catalog, refreshed every morning, and has an owner who answers questions.\n"
+}

@@ -11,7 +11,11 @@
 <meta property="og:title" content="GDPR">
 <meta property="og:description" content="General Data Protection Regulation (Regulation (EU) 2016/679) — EU regulation on the protection of natural persons with regard to the processing of personal data.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-std-0007.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -33,6 +37,7 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
@@ -48,24 +53,31 @@
   <p class="eyebrow"><span class="dot t-standard"></span>Standard · <a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></p>
   <h1>GDPR</h1>
   <p class="lead">General Data Protection Regulation (Regulation (EU) 2016/679) — EU regulation on the protection of natural persons with regard to the processing of personal data.</p>
+  
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Scope</h2>
 <p>Processing of personal data in the EU/EEA and of EU data subjects; applicable since 25 May 2018.</p>
 <h2>Requirements</h2>
 <p>Architecture-relevant principles (paraphrased): lawfulness, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, accountability; data subject rights (access, rectification, erasure, portability); data protection by design and by default.</p>
+<p>Provisions that shape a design (paraphrased):</p>
+<ul>
+<li><strong>Article 4(5), pseudonymisation:</strong> data that can be linked to a person only with additional information that is kept separately and protected. Recital 26: such data is still personal data; anonymous information falls outside the regulation.</li>
+<li><strong>Article 17, erasure:</strong> a person can ask for deletion of their data in the cases listed there. There are exceptions, for example when a law requires processing.</li>
+<li><strong>Article 25, by design and by default:</strong> build protection into the design, and by default process only the data needed for each purpose. This covers the amount, the period of storage and who can reach it.</li>
+</ul>
 <h2>Applicability</h2>
 <p>Any data architecture processing personal data; strongly affects history, retention, immutable logs and copies.</p>
 <h2>Related Architecture Concepts</h2>
-<p><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a>, <a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a>.</p>
+<p><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a>, <a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0023.html">Anonymisation</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a>. <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a> helps to choose.</p>
 <h2>Related Controls</h2>
 <p><a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a>.</p>
 <h2>Verification Notes</h2>
-<p>Article-level references are intentionally omitted until verified. Legal interpretation belongs to the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> and legal counsel, not to this knowledge base.</p></div>
+<p>Only the articles named above were checked. Legal interpretation belongs to the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> and legal counsel, not to this knowledge base.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0007</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/GDPR.md">24-standards-regulations/GDPR.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0007</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/GDPR.md">24-standards-regulations/GDPR.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a></td><td class="muted">Concept</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a></td><td class="muted">Role</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a></td><td class="muted">Control</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0023.html">Anonymisation</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a></td><td class="muted">Concept</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a></td><td class="muted">Concept</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a></td><td class="muted">Role</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a></td><td class="muted">Control</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></td><td class="muted">Decision</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0003.html">Slowly Changing Dimension Type 2</a></td><td class="muted">Pattern</td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a></td><td class="muted">Pattern</td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Regulation (EU) 2016/679, Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj</li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-STD-0007%20-%20GDPR">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -79,7 +91,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-23: 155 objects, 390 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../privacy.html">Privacy</a></p>

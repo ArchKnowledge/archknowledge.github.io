@@ -1,0 +1,71 @@
+{
+  "id": "DA-PAT-0024",
+  "type": "pattern",
+  "title": "Data Masking",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Show users only a part of a sensitive value, or none of it, while the stored data stays complete.",
+  "aliases": [
+    "Dynamic Data Masking"
+  ],
+  "path": "19-architecture-patterns/Data Masking.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PAT-0020",
+      "title": "Role-Based Access Control"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0008",
+      "title": "Personal Data Protection Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0008",
+      "title": "Personal Data Protection Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Dynamic data masking, SQL Server documentation, page dated 2026-11-24, https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Dynamic data masking, overview and security note",
+      "date": "2026-12-23",
+      "note": "Grade A for SQL Server, grade C for masking in general. Supports: the stored data does not change, privileged users see the real values, and users who can write their own queries can still find out masked values. No archived copy saved yet. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Masking\n\n## Problem\n\nEmployees need a record to do their work, but not every sensitive field in it.\n\n## Context\n\nService desks, administration screens and support on production data.\n\n## Forces\n\n- Enough detail to do the work vs. as little exposure as possible.\n\n## Solution\n\nHide or shorten sensitive fields when data is shown, for example only the last four digits of an account number. Rules per role decide who sees the complete value. The stored value does not change.\n\n## Architecture\n\n```text\nStored data (complete) \u2192 masking rule per role \u2192 screen or report (partly hidden)\n```\n\n## Advantages\n\n- Existing screens and queries keep working.\n- Quick to introduce, field by field.\n\n## Disadvantages\n\n- The complete data is still there, so the storage needs full protection.\n- Every sensitive field needs a rule.\n\n## Risks\n\n- Users who can write their own queries can find a masked value by trying values in a filter.\n- Copies and exports made with a privileged account contain the real values.\n\n## When to Use\n\n- Users work with single records through fixed screens or reports and do not need every field.\n\n## When Not to Use\n\n- Data goes to analysts who write their own queries \u2192 [[Pseudonymisation]].\n- Data leaves the organisation \u2192 [[Anonymisation]] or [[Pseudonymisation]].\n\n## Alternatives\n\n[[Pseudonymisation]], or leaving the field out.\n\n## Examples\n\n- A service desk sees `**** **** **** 4821` and the name of the customer.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
+}

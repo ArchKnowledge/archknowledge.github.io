@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Ownership Model — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between one central data team and business teams that own their data products.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0017.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Ownership Model — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between one central data team and business teams that own their data products.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0017.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Ownership Model</h1>
+  <p class="lead">Reusable decision record for choosing between one central data team and business teams that own their data products.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Do people wait too long because one central team does all data work?</strong> <code>ownership.central_bottleneck</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Are there several independent teams with people and time to build and maintain their own data?</strong> <code>ownership.capable_teams</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?</strong> <code>ownership.shared_rules</code><ul>
+<li><strong>YES</strong> → Let teams own their data products, within shared rules: <a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a>, <a class="ref t-concept" href="../knowledge/da-con-0032.html">Data Product</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></li>
+<li><strong>NO</strong> → Agree on shared rules first, and try it with one or two data products: <a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a>, <a class="ref t-concept" href="../knowledge/da-con-0032.html">Data Product</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Strengthen the central team - the business teams cannot take over the work yet: <a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Keep or start one central team: <a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0011.html">Data Ownership Model Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0017", "title": "Select Data Ownership Model"}, "tree": {"id": "DA-DTR-0011", "title": "Data Ownership Model Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Enterprise Architect", "start": "q1", "facts": {"ownership.central_bottleneck": {"fact": "ownership.central_bottleneck", "question": "Do people wait too long because one central team does all data work?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "ownership.capable_teams": {"fact": "ownership.capable_teams", "question": "Are there several independent teams with people and time to build and maintain their own data?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "ownership.shared_rules": {"fact": "ownership.shared_rules", "question": "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "ownership.central_bottleneck", "question": "Do people wait too long because one central team does all data work?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "central"}}}, "q2": {"fact": "ownership.capable_teams", "question": "Are there several independent teams with people and time to build and maintain their own data?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "strengthen"}}}, "q3": {"fact": "ownership.shared_rules", "question": "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "federated"}, "no": {"label": "no", "outcome": "rules-first"}}}}, "outcomes": {"central": {"label": "Keep or start one central team", "next": null, "options": [{"id": "DA-PAT-0034", "title": "Central Data Team", "status": "proposed", "href": "knowledge/da-pat-0034.html", "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["All requests go through one team.", "The team knows less about the data than the departments."], "risks": ["The team becomes the bottleneck, and departments start their own copies.", "The business leaves ownership to the team, because the team has the data."]}], "avoid": []}, "strengthen": {"label": "Strengthen the central team - the business teams cannot take over the work yet", "next": null, "options": [{"id": "DA-PAT-0034", "title": "Central Data Team", "status": "proposed", "href": "knowledge/da-pat-0034.html", "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["All requests go through one team.", "The team knows less about the data than the departments."], "risks": ["The team becomes the bottleneck, and departments start their own copies.", "The business leaves ownership to the team, because the team has the data."]}], "avoid": [{"id": "DA-APT-0008", "title": "Ownership in Name Only", "status": "proposed", "href": "knowledge/da-apt-0008.html", "summary": "Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["Quality gets worse, because the central team has stopped and nobody has taken over.", "People lose faith in the idea."]}]}, "rules-first": {"label": "Agree on shared rules first, and try it with one or two data products", "next": null, "options": [{"id": "DA-PAT-0034", "title": "Central Data Team", "status": "proposed", "href": "knowledge/da-pat-0034.html", "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["All requests go through one team.", "The team knows less about the data than the departments."], "risks": ["The team becomes the bottleneck, and departments start their own copies.", "The business leaves ownership to the team, because the team has the data."]}, {"id": "DA-CON-0032", "title": "Data Product", "status": "proposed", "href": "knowledge/da-con-0032.html", "summary": "A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.", "trust": "Concept, medium confidence, not reviewed yet, 2 sources"}], "avoid": [{"id": "DA-APT-0009", "title": "Data Silos by Design", "status": "proposed", "href": "knowledge/da-apt-0009.html", "summary": "Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Reports for the whole organisation contradict each other.", "The organisation goes back to one central team, and the bottleneck returns."]}]}, "federated": {"label": "Let teams own their data products, within shared rules", "next": null, "options": [{"id": "DA-PAT-0035", "title": "Federated Data Ownership", "status": "proposed", "href": "knowledge/da-pat-0035.html", "summary": "Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Every team needs skills and time for data.", "Part of the work is done several times."], "risks": ["Teams get the responsibility without the people → Ownership in Name Only.", "Each team makes its own rules → Data Silos by Design."]}, {"id": "DA-CON-0032", "title": "Data Product", "status": "proposed", "href": "knowledge/da-con-0032.html", "summary": "A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.", "trust": "Concept, medium confidence, not reviewed yet, 2 sources"}, {"id": "DA-PAT-0008", "title": "Data Contract", "status": "proposed", "href": "knowledge/da-pat-0008.html", "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Governance overhead; contract sprawl."], "risks": ["Contracts that cover schema only, not meaning, give false assurance."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

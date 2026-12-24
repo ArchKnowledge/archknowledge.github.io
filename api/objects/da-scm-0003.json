@@ -1,0 +1,159 @@
+{
+  "id": "DA-SCM-0003",
+  "type": "scoring-model",
+  "title": "Master Data Hub Style Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.",
+  "path": "25-decision-intelligence/scoring-models/Master Data Hub Style Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0012",
+      "title": "Master Data Hub"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0008",
+      "title": "Select Master Data Hub Style"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Master Data Hub Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between styles of a [[Master Data Hub]] explicit. The [[Master Data Architecture Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Same values in every system (w1) | Better data quality (w1) | Few changes to source systems (w1) | Central control over changes (w1) | Low effort to build and run (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| Registry style ([[Master Data Hub]]) | 2 | 2 | 5 | 1 | 4 | 56.0% |\n| Consolidation style ([[Master Data Hub]]) | 3 | 3 | 5 | 2 | 3 | 64.0% |\n| Coexistence style ([[Master Data Hub]]) | 4 | 4 | 2 | 3 | 1 | 56.0% |\n| Centralized style ([[Master Data Hub]]) | 5 | 5 | 1 | 5 | 1 | 68.0% |\n\nWhy these scores:\n\n- **Registry style ([[Master Data Hub]])**\n    - Same values in every system, 2: Links the records, but every system keeps its own values.\n    - Better data quality, 2: Finds duplicates, but does not correct them in the sources.\n    - Few changes to source systems, 5: The sources stay as they are.\n    - Central control over changes, 1: Everyone keeps changing data in their own system.\n    - Low effort to build and run, 4: Stores only the index and the cross-references.\n- **Consolidation style ([[Master Data Hub]])**\n    - Same values in every system, 3: One agreed record for reports; operational systems still differ.\n    - Better data quality, 3: Cleans and merges in the hub, not in the sources.\n    - Few changes to source systems, 5: The sources only deliver data.\n    - Central control over changes, 2: The hub controls its own merged copy only.\n    - Low effort to build and run, 3: Needs matching, merging and rules for which value wins.\n- **Coexistence style ([[Master Data Hub]])**\n    - Same values in every system, 4: Improvements go back to the sources, with some delay and possible conflicts.\n    - Better data quality, 4: Corrections reach the sources as well.\n    - Few changes to source systems, 2: The sources must accept updates from the hub.\n    - Central control over changes, 3: Data is changed both in the hub and in the sources.\n    - Low effort to build and run, 1: Synchronising in two directions is complex.\n- **Centralized style ([[Master Data Hub]])**\n    - Same values in every system, 5: One place holds the values and distributes them.\n    - Better data quality, 5: Checks apply when the data is entered.\n    - Few changes to source systems, 1: Applications must take their master data from the hub.\n    - Central control over changes, 5: Data is changed in the hub only.\n    - Low effort to build and run, 1: Applications and ways of working have to change.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Master Data Hub Style Scoring Model\" --weight consistency=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "consistency",
+        "name": "Same values in every system",
+        "weight": 1
+      },
+      {
+        "id": "quality",
+        "name": "Better data quality",
+        "weight": 1
+      },
+      {
+        "id": "source_change",
+        "name": "Few changes to source systems",
+        "weight": 1
+      },
+      {
+        "id": "control",
+        "name": "Central control over changes",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Master Data Hub]]",
+        "label": "Registry style",
+        "outcome": "registry",
+        "scores": {
+          "consistency": 2,
+          "quality": 2,
+          "source_change": 5,
+          "control": 1,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "Links the records, but every system keeps its own values.",
+          "quality": "Finds duplicates, but does not correct them in the sources.",
+          "source_change": "The sources stay as they are.",
+          "control": "Everyone keeps changing data in their own system.",
+          "effort": "Stores only the index and the cross-references."
+        }
+      },
+      {
+        "option": "[[Master Data Hub]]",
+        "label": "Consolidation style",
+        "outcome": "consolidation",
+        "scores": {
+          "consistency": 3,
+          "quality": 3,
+          "source_change": 5,
+          "control": 2,
+          "effort": 3
+        },
+        "because": {
+          "consistency": "One agreed record for reports; operational systems still differ.",
+          "quality": "Cleans and merges in the hub, not in the sources.",
+          "source_change": "The sources only deliver data.",
+          "control": "The hub controls its own merged copy only.",
+          "effort": "Needs matching, merging and rules for which value wins."
+        }
+      },
+      {
+        "option": "[[Master Data Hub]]",
+        "label": "Coexistence style",
+        "outcome": "coexistence",
+        "scores": {
+          "consistency": 4,
+          "quality": 4,
+          "source_change": 2,
+          "control": 3,
+          "effort": 1
+        },
+        "because": {
+          "consistency": "Improvements go back to the sources, with some delay and possible conflicts.",
+          "quality": "Corrections reach the sources as well.",
+          "source_change": "The sources must accept updates from the hub.",
+          "control": "Data is changed both in the hub and in the sources.",
+          "effort": "Synchronising in two directions is complex."
+        }
+      },
+      {
+        "option": "[[Master Data Hub]]",
+        "label": "Centralized style",
+        "outcome": "centralized",
+        "scores": {
+          "consistency": 5,
+          "quality": 5,
+          "source_change": 1,
+          "control": 5,
+          "effort": 1
+        },
+        "because": {
+          "consistency": "One place holds the values and distributes them.",
+          "quality": "Checks apply when the data is entered.",
+          "source_change": "Applications must take their master data from the hub.",
+          "control": "Data is changed in the hub only.",
+          "effort": "Applications and ways of working have to change."
+        }
+      }
+    ]
+  }
+}

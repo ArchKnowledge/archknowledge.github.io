@@ -1,0 +1,67 @@
+{
+  "id": "DA-PAT-0047",
+  "type": "pattern",
+  "title": "Time-Ordered UUID",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical",
+    "physical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.",
+  "aliases": [
+    "UUIDv7",
+    "Universally Unique Identifier",
+    "GUID"
+  ],
+  "path": "19-architecture-patterns/Time-Ordered UUID.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0036",
+      "title": "Identifier"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0014",
+      "title": "Identifier Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0014",
+      "title": "Identifier Scoring Model"
+    }
+  ],
+  "sources": [
+    "IETF, RFC 9562, Universally Unique IDentifiers (UUIDs), 2024, https://www.rfc-editor.org/rfc/rfc9562"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "IETF, RFC 9562",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: no central body is needed; version 7 starts with the time, so new values are close together in an index; random versions can be much slower there; do not assume that a UUID is hard to guess. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Time-Ordered UUID\n\n## Problem\n\nSeveral systems or devices create records at the same time and cannot ask one place for a number.\n\n## Context\n\nApps that work offline, several databases, and data that is combined later.\n\n## Forces\n\n- Independent of each other vs. long and unreadable.\n\n## Solution\n\nEach place creates a UUID of version 7 itself. The first part is the time, the rest is random. The chance that two are equal is very small. Because new values follow each other, the index of the database stays fast. With a fully random version 4 it can become much slower.\n\n## Architecture\n\n```text\nDevice A \u2192 UUID \u2510\nDevice B \u2192 UUID \u253c\u2192 one database, no translation\nSystem C \u2192 UUID \u2518\n```\n\n## Advantages\n\n- A record has its identifier before it is stored.\n- Data from several sources can be combined without clashes.\n\n## Disadvantages\n\n- 16 bytes, where a number takes 4 or 8.\n- Nobody can read it out over the phone.\n\n## Risks\n\n- It is treated as a secret. The standard says not to do that: always check who may see the record.\n- The identifier shows when the record was made. If that must stay hidden, add a [[Separate Public Identifier]].\n\n## When to Use\n\n- Records are created in more than one place.\n\n## When Not to Use\n\n- One database is enough and size matters \u2192 [[Sequence Number]].\n\n## Alternatives\n\n[[Sequence Number]].\n\n## Examples\n\n- Inspectors make reports on a tablet without a connection. The reports are sent in later and keep their identifier.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+}

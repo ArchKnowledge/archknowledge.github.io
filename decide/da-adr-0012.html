@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Platform Architecture — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0012.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Platform Architecture — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0012.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Platform Architecture</h1>
+  <p class="lead">Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Do the analyses read large amounts of data, or need history that the sources do not keep?</strong> <code>platform.large_or_historical</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. May the data be physically copied to the consumer's environment?</strong> <code>integration.copy_allowed</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?</strong> <code>platform.files_or_ml</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q5. Must this platform also deliver reports with figures that people have to trust?</strong> <code>platform.trusted_reports</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q6. Is there a data warehouse that works well and has to stay?</strong> <code>platform.keep_warehouse</code><ul>
+<li><strong>YES</strong> → Data lake in front of the existing warehouse: <a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0007.html">Data Swamp</a></li>
+<li><strong>NO</strong> → Data lakehouse: <a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Data lake with a catalog and owners: <a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0011.html">Metadata Harvesting</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0007.html">Data Swamp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Must several engines or products read the same stored data directly, in an open format?</strong> <code>platform.open_storage</code><ul>
+<li><strong>YES</strong> → Data lakehouse: <a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></li>
+<li><strong>NO</strong> → Data warehouse: <a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → The requirements conflict - large analyses or history need a copy and copying is not allowed, so change one of the two first: —</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → No separate platform - query the data where it is: <a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0012", "title": "Select Data Platform Architecture"}, "tree": {"id": "DA-DTR-0006", "title": "Data Platform Architecture Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Platform Architect", "start": "q1", "facts": {"platform.large_or_historical": {"fact": "platform.large_or_historical", "question": "Do the analyses read large amounts of data, or need history that the sources do not keep?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "integration.copy_allowed": {"fact": "integration.copy_allowed", "question": "May the data be physically copied to the consumer's environment?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "platform.files_or_ml": {"fact": "platform.files_or_ml", "question": "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "platform.open_storage": {"fact": "platform.open_storage", "question": "Must several engines or products read the same stored data directly, in an open format?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "platform.trusted_reports": {"fact": "platform.trusted_reports", "question": "Must this platform also deliver reports with figures that people have to trust?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "platform.keep_warehouse": {"fact": "platform.keep_warehouse", "question": "Is there a data warehouse that works well and has to stay?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "platform.large_or_historical", "question": "Do the analyses read large amounts of data, or need history that the sources do not keep?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "in-place"}}}, "q2": {"fact": "integration.copy_allowed", "question": "May the data be physically copied to the consumer's environment?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "conflict"}}}, "q3": {"fact": "platform.files_or_ml", "question": "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?", "test": null, "answers": {"yes": {"label": "yes", "next": "q5"}, "no": {"label": "no", "next": "q4"}}}, "q4": {"fact": "platform.open_storage", "question": "Must several engines or products read the same stored data directly, in an open format?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "lakehouse"}, "no": {"label": "no", "outcome": "warehouse"}}}, "q5": {"fact": "platform.trusted_reports", "question": "Must this platform also deliver reports with figures that people have to trust?", "test": null, "answers": {"yes": {"label": "yes", "next": "q6"}, "no": {"label": "no", "outcome": "lake"}}}, "q6": {"fact": "platform.keep_warehouse", "question": "Is there a data warehouse that works well and has to stay?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "lake-and-warehouse"}, "no": {"label": "no", "outcome": "lakehouse"}}}}, "outcomes": {"in-place": {"label": "No separate platform - query the data where it is", "next": null, "options": [{"id": "DA-PAT-0007", "title": "Data Virtualization", "status": "proposed", "href": "knowledge/da-pat-0007.html", "summary": "Provide an integrated, queryable view over multiple sources at query time without physically copying the data.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Performance depends on sources; complex joins across sources are slow.", "No history unless sources keep it."], "risks": ["Operational sources overloaded by analytical queries."]}], "avoid": []}, "conflict": {"label": "The requirements conflict - large analyses or history need a copy and copying is not allowed, so change one of the two first", "next": null, "options": [], "avoid": []}, "warehouse": {"label": "Data warehouse", "next": null, "options": [{"id": "DA-PAT-0017", "title": "Data Warehouse", "status": "proposed", "href": "knowledge/da-pat-0017.html", "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["New data needs modeling before it can be used.", "Documents, images and sensor files fit poorly.", "Machine learning tools often need an export of the data."], "risks": ["An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.", "Data is stored in the format of one product, which makes a later move expensive."]}], "avoid": []}, "lakehouse": {"label": "Data lakehouse", "next": null, "options": [{"id": "DA-PAT-0019", "title": "Data Lakehouse", "status": "proposed", "href": "knowledge/da-pat-0019.html", "summary": "Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["The platform team has to choose, connect and maintain more parts, such as the table format, the catalog and the engines.", "Many small changes per second are slow, because every write also updates files on the storage."], "risks": ["A load that changes several tables can be visible half-way: in 2023 the common table formats had transactions within one table only. Check the current state of the format you choose.", "Performance differs much between formats and engines. Test with your own queries."]}, {"id": "DA-PAT-0009", "title": "Layered Data Refinement", "status": "proposed", "href": "knowledge/da-pat-0009.html", "summary": "Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Data duplication; added latency."], "risks": ["Layers named but without guarantees (\"gold\" that nobody owns).", "Semantic integration postponed indefinitely in the conformed layer."]}], "avoid": []}, "lake": {"label": "Data lake with a catalog and owners", "next": null, "options": [{"id": "DA-PAT-0018", "title": "Data Lake", "status": "proposed", "href": "knowledge/da-pat-0018.html", "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Quality and structure become the problem of everyone who reads the data.", "Plain files have no transactions, so a reader can see a half-finished load."], "risks": ["Without metadata and ownership it becomes a Data Swamp.", "Personal data ends up in raw files that nobody checks or deletes."]}, {"id": "DA-PAT-0011", "title": "Metadata Harvesting", "status": "proposed", "href": "knowledge/da-pat-0011.html", "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Connector coverage gaps; lineage through custom code is hard."], "risks": ["A catalog full of harvested but unexplained assets (\"metadata swamp\")."]}], "avoid": [{"id": "DA-APT-0007", "title": "Data Swamp", "status": "proposed", "href": "knowledge/da-apt-0007.html", "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Analyses rest on wrong or old data.", "Personal data stays longer than allowed, because nobody knows where it is.", "Storage and search cost grow without use."], "remediation": ["Refuse new data without an owner, origin and description.", "Fill the catalog automatically with Metadata Harvesting, and start with the data people use most.", "Remove or archive what nobody claims."]}]}, "lake-and-warehouse": {"label": "Data lake in front of the existing warehouse", "next": null, "options": [{"id": "DA-PAT-0018", "title": "Data Lake", "status": "proposed", "href": "knowledge/da-pat-0018.html", "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Quality and structure become the problem of everyone who reads the data.", "Plain files have no transactions, so a reader can see a half-finished load."], "risks": ["Without metadata and ownership it becomes a Data Swamp.", "Personal data ends up in raw files that nobody checks or deletes."]}, {"id": "DA-PAT-0017", "title": "Data Warehouse", "status": "proposed", "href": "knowledge/da-pat-0017.html", "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["New data needs modeling before it can be used.", "Documents, images and sensor files fit poorly.", "Machine learning tools often need an export of the data."], "risks": ["An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.", "Data is stored in the format of one product, which makes a later move expensive."]}], "avoid": [{"id": "DA-APT-0007", "title": "Data Swamp", "status": "proposed", "href": "knowledge/da-apt-0007.html", "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Analyses rest on wrong or old data.", "Personal data stays longer than allowed, because nobody knows where it is.", "Storage and search cost grow without use."], "remediation": ["Refuse new data without an owner, origin and description.", "Fill the catalog automatically with Metadata Harvesting, and start with the data people use most.", "Remove or archive what nobody claims."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

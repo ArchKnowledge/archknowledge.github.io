@@ -11,7 +11,11 @@
 <meta property="og:title" content="Slowly Changing Dimension Type 2">
 <meta property="og:description" content="In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0003.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -33,6 +37,7 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
@@ -48,12 +53,13 @@
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/analytics-bi.html">Analytics &amp; BI</a></p>
   <h1>Slowly Changing Dimension Type 2</h1>
   <p class="lead">In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.</p>
+  
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Analytical facts must be reported against the dimension attributes that were valid when the fact occurred (e.g. customer segment at sale time).</p>
 <h2>Context</h2>
-<p>Dimensional data warehouses and marts.</p>
+<p>Data warehouses and marts that use a <a class="ref t-pattern" href="../knowledge/da-pat-0030.html">Dimensional Model</a>.</p>
 <h2>Forces</h2>
 <ul>
 <li>Reports need both "as was" and sometimes "as is" views.</li>
@@ -79,6 +85,7 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
 <ul>
 <li>Tracking too many attributes explodes dimension size.</li>
 <li>Late-arriving facts can bind to the wrong version.</li>
+<li>Old versions keep personal data. A request for erasure (article 17 of the <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a>) can also concern them, so plan how to delete or change old versions.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -99,10 +106,10 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
 <li><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0003</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/analytics-bi.html">Analytics &amp; BI</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Slowly%20Changing%20Dimension%20Type%202.md">19-architecture-patterns/Slowly Changing Dimension Type 2.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0003</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/analytics-bi.html">Analytics &amp; BI</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.1</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Slowly%20Changing%20Dimension%20Type%202.md">19-architecture-patterns/Slowly Changing Dimension Type 2.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td><td class="muted">Pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a></td><td class="muted">Concept</td></tr><tr><td><code>alternative-to</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a></td><td class="muted">Pattern</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a></td><td class="muted">Standard</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td><td class="muted">Pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a></td><td class="muted">Concept</td></tr><tr><td><code>alternative-to</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a></td><td class="muted">Pattern</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/</li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0003%20-%20Slowly%20Changing%20Dimension%20Type%202">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -115,7 +122,7 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-23: 155 objects, 390 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../privacy.html">Privacy</a></p>

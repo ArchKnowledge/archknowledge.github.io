@@ -1,0 +1,182 @@
+{
+  "id": "DA-SCM-0002",
+  "type": "scoring-model",
+  "title": "Integration Style Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.",
+  "path": "25-decision-intelligence/scoring-models/Integration Style Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0006",
+      "title": "Batch Extract-Transform-Load"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0005",
+      "title": "Change Data Capture"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0004",
+      "title": "Event Sourcing"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0007",
+      "title": "Data Virtualization"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0007",
+      "title": "Select Data Integration Style"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Integration Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between integration styles explicit. The [[Data Integration Pattern Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Fresh data (w1) | Low load on the source (w1) | Keeps history (w1) | Carries business meaning (w1) | No change to the source application (w1) | Low effort to build and run (w1) | Weighted |\n|---|---|---|---|---|---|---|---|\n| [[Batch Extract-Transform-Load]] | 1 | 3 | 3 | 2 | 4 | 4 | 56.7% |\n| [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 66.7% |\n| [[Event Sourcing]] | 5 | 4 | 5 | 5 | 1 | 1 | 70.0% |\n| [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 60.0% |\n\nWhy these scores:\n\n- **[[Batch Extract-Transform-Load]]**\n    - Fresh data, 1: The data is as old as the last run.\n    - Low load on the source, 3: Reads large sets, but outside busy hours.\n    - Keeps history, 3: Every load can be kept; changes between two loads are lost.\n    - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 4: Simple, easy to restart and to reconcile.\n- **[[Change Data Capture]]**\n    - Fresh data, 5: Changes arrive shortly after they happen.\n    - Low load on the source, 4: Reads the log instead of the tables.\n    - Keeps history, 4: Passes on every row change, including deletes; the target has to keep them.\n    - Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.\n    - No change to the source application, 4: The application stays as it is, but the database must give access to its log.\n    - Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.\n- **[[Event Sourcing]]**\n    - Fresh data, 5: Events can be passed on as they happen.\n    - Low load on the source, 4: Consumers read the events, not the operational tables.\n    - Keeps history, 5: All events are kept and can be replayed.\n    - Carries business meaning, 5: An event says what happened in business terms.\n    - No change to the source application, 1: The application has to be designed around events.\n    - Low effort to build and run, 1: Needs event design, versions and projections.\n- **[[Data Virtualization]]**\n    - Fresh data, 5: Reads the source at the moment of the question.\n    - Low load on the source, 1: Every question runs on the source systems.\n    - Keeps history, 1: Shows only what the source still has.\n    - Carries business meaning, 3: The view can add shared names and definitions.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 4: Quick to set up; there are no copies to manage.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Integration Style Scoring Model\" --weight freshness=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "freshness",
+        "name": "Fresh data",
+        "weight": 1
+      },
+      {
+        "id": "source_load",
+        "name": "Low load on the source",
+        "weight": 1
+      },
+      {
+        "id": "history",
+        "name": "Keeps history",
+        "weight": 1
+      },
+      {
+        "id": "meaning",
+        "name": "Carries business meaning",
+        "weight": 1
+      },
+      {
+        "id": "source_change",
+        "name": "No change to the source application",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Batch Extract-Transform-Load]]",
+        "scores": {
+          "freshness": 1,
+          "source_load": 3,
+          "history": 3,
+          "meaning": 2,
+          "source_change": 4,
+          "effort": 4
+        },
+        "because": {
+          "freshness": "The data is as old as the last run.",
+          "source_load": "Reads large sets, but outside busy hours.",
+          "history": "Every load can be kept; changes between two loads are lost.",
+          "meaning": "Delivers the tables of the source; meaning is added in the transformation.",
+          "source_change": "Needs read access only.",
+          "effort": "Simple, easy to restart and to reconcile."
+        }
+      },
+      {
+        "option": "[[Change Data Capture]]",
+        "scores": {
+          "freshness": 5,
+          "source_load": 4,
+          "history": 4,
+          "meaning": 1,
+          "source_change": 4,
+          "effort": 2
+        },
+        "because": {
+          "freshness": "Changes arrive shortly after they happen.",
+          "source_load": "Reads the log instead of the tables.",
+          "history": "Passes on every row change, including deletes; the target has to keep them.",
+          "meaning": "Shows which rows changed, not why, in the structure of the source tables.",
+          "source_change": "The application stays as it is, but the database must give access to its log.",
+          "effort": "Needs a connector, monitoring and repair after gaps."
+        }
+      },
+      {
+        "option": "[[Event Sourcing]]",
+        "scores": {
+          "freshness": 5,
+          "source_load": 4,
+          "history": 5,
+          "meaning": 5,
+          "source_change": 1,
+          "effort": 1
+        },
+        "because": {
+          "freshness": "Events can be passed on as they happen.",
+          "source_load": "Consumers read the events, not the operational tables.",
+          "history": "All events are kept and can be replayed.",
+          "meaning": "An event says what happened in business terms.",
+          "source_change": "The application has to be designed around events.",
+          "effort": "Needs event design, versions and projections."
+        }
+      },
+      {
+        "option": "[[Data Virtualization]]",
+        "scores": {
+          "freshness": 5,
+          "source_load": 1,
+          "history": 1,
+          "meaning": 3,
+          "source_change": 4,
+          "effort": 4
+        },
+        "because": {
+          "freshness": "Reads the source at the moment of the question.",
+          "source_load": "Every question runs on the source systems.",
+          "history": "Shows only what the source still has.",
+          "meaning": "The view can add shared names and definitions.",
+          "source_change": "Needs read access only.",
+          "effort": "Quick to set up; there are no copies to manage."
+        }
+      }
+    ]
+  }
+}

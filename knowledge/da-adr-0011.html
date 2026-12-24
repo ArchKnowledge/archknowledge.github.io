@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search by Keyword Before Adding Embeddings · Architecture Knowledge Graph</title>
+<meta name="description" content="Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0011.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Search by Keyword Before Adding Embeddings">
+<meta property="og:description" content="Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0011.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/foundations.html">Foundations</a></p>
+  <h1>Search by Keyword Before Adding Embeddings</h1>
+  <p class="lead">Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>An AI assistant searches the graph through the MCP server. People ask questions in other words than the graph uses, so a search on words alone misses some of them.</p>
+<h2>Problem</h2>
+<p>Which search method gives an assistant the objects it needs, at an acceptable cost?</p>
+<h2>Options</h2>
+<ol>
+<li>Keyword search, as it was.</li>
+<li>Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first.</li>
+<li>Option 2 combined with a small embedding model (all-MiniLM-L6-v2) that runs locally.</li>
+</ol>
+<p>BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2 at first. When the graph had grown to 195 objects, counting how often a word occurs, as BM25 does, did better. It is now part of option 2.</p>
+<h2>Evaluation Criteria</h2>
+<p>Correct results on the question set, dependencies, start-up time, results that people can explain.</p>
+<h2>Trade-offs</h2>
+<p>Measured on 23 December 2026 with the 70 questions of <code>question-set.yaml</code> that the graph covers. "Right" means that all objects a good answer must name are in the first five results, or that the right decision comes first.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>First 40 questions</th>
+<th>30 questions written later</th>
+<th>Right</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Keyword, as it was</td>
+<td>31</td>
+<td>18</td>
+<td>49 of 70</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2. Keyword, improved</td>
+<td>32</td>
+<td>24</td>
+<td>56 of 70</td>
+<td>none</td>
+</tr>
+<tr>
+<td>3. With embeddings</td>
+<td>36</td>
+<td>23</td>
+<td>59 of 70</td>
+<td>a 90 MB model, a runtime library and about 4 seconds of indexing</td>
+</tr>
+</tbody>
+</table>
+<p>Measured again later that day, after 25 more objects and 9 more questions:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Keyword, improved further</td>
+<td>60 of 79</td>
+</tr>
+<tr>
+<td>3. With embeddings</td>
+<td>67 of 79</td>
+</tr>
+</tbody>
+</table>
+<p>After 14 more objects and 6 more questions, option 2 without counting repeated words fell to 63 of 85. With counting:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Keyword, repeated words counted</td>
+<td>64 of 85</td>
+</tr>
+<tr>
+<td>3. With embeddings</td>
+<td>72 of 85</td>
+</tr>
+</tbody>
+</table>
+<p>The lead of option 3 grew from 3 to 8 questions, while the graph grew from 156 to 195 objects.</p>
+<p>With 204 objects, option 3 was built and measured in the tool itself, with a compressed version of the same model that gives the same results:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>To explain something</th>
+<th>To decide something</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Keyword</td>
+<td>48 of 63</td>
+<td>19 of 25</td>
+<td>67 of 88</td>
+</tr>
+<tr>
+<td>3. With embeddings</td>
+<td>55 of 63</td>
+<td>19 of 25</td>
+<td>74 of 88</td>
+</tr>
+</tbody>
+</table>
+<p>The cost is now a 23 MB model instead of 90 MB, about 130 MB of libraries, and about 5 seconds at the first question.</p>
+<h2>Decision</h2>
+<p>Proposed: option 2 for everyone, and option 3 as an optional extra for people who run the MCP server.</p>
+<ul>
+<li>Without the model, everything works as before, including all checks.</li>
+<li>The answer of the server says whether objects were found by words only or also by meaning.</li>
+<li>An object that is less similar than 0.2 is left out, so that the server can still find nothing. Eight questions on everyday subjects all stayed below that.</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li>The tooling stays small, and a result can be traced to words.</li>
+<li>Questions that share no words with the graph are still missed. Aliases that people really use help more than a new method.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>The questions resemble real ones. They were written with AI assistance and the numbers are small, so a difference of a few questions can be chance.</li>
+<li>The later questions helped to choose between the variants, so they are no longer an independent test.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Search must work offline, without an external service.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>With 203 objects, keyword search had 65 of 88 questions right, and with embeddings 74. Of the 25 decision questions, 18 were right (72%). Sixteen more variants of keyword search, with other weights for length and rare words, gave 17 to 19. Keyword search seems to have reached its limit.</li>
+<li>Keyword search gets worse as the graph grows, because more objects share the same words. If the model turns out to be easy to install, should it become the standard?</li>
+<li>Measure again when there are real questions from users, or when the graph has grown to several hundred objects.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0011%20-%20Search%20by%20Keyword%20Before%20Adding%20Embeddings">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0013",
+  "type": "scoring-model",
+  "title": "AI Grounding Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of four ways to ground AI answers on figures, connections, traceability, effort and growth.",
+  "path": "25-decision-intelligence/scoring-models/AI Grounding Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0040",
+      "title": "Retrieval from Documents"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0041",
+      "title": "Retrieval over a Knowledge Graph"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0042",
+      "title": "Questions Turned into Queries"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0043",
+      "title": "All Sources in the Prompt"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0019",
+      "title": "Select How AI Answers Are Grounded"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# AI Grounding Scoring Model\n\n## Purpose\n\nMake the trade-offs between ways to ground AI answers explicit. The [[AI Grounding Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Right figures (w1) | Connected questions (w1) | Traceable to a source (w1) | Little to build and maintain (w1) | Room to grow (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Retrieval from Documents]] | 1 | 2 | 4 | 3 | 5 | 60.0% |\n| [[Retrieval over a Knowledge Graph]] | 2 | 5 | 4 | 1 | 4 | 64.0% |\n| [[Questions Turned into Queries]] | 5 | 3 | 5 | 3 | 4 | 80.0% |\n| [[All Sources in the Prompt]] | 1 | 3 | 3 | 5 | 1 | 52.0% |\n\nWhy these scores:\n\n- **[[Retrieval from Documents]]**\n    - Right figures, 1: Text search does not count or add up.\n    - Connected questions, 2: Finds passages, not connections.\n    - Traceable to a source, 4: Refers to passages.\n    - Little to build and maintain, 3: Search, splitting and access rules.\n    - Room to grow, 5: Large collections are what it is for.\n- **[[Retrieval over a Knowledge Graph]]**\n    - Right figures, 2: Can count things in the graph, but is no reporting tool.\n    - Connected questions, 5: Follows connections and summarises groups.\n    - Traceable to a source, 4: Each connection can carry its source.\n    - Little to build and maintain, 1: The graph has to be built and maintained.\n    - Room to grow, 4: Grows, with more upkeep.\n- **[[Questions Turned into Queries]]**\n    - Right figures, 5: The database calculates.\n    - Connected questions, 3: Only connections that are in the tables.\n    - Traceable to a source, 5: The query shows how the result was reached.\n    - Little to build and maintain, 3: Needs good descriptions of the data.\n    - Room to grow, 4: Grows with the database.\n- **[[All Sources in the Prompt]]**\n    - Right figures, 1: The model does the sums itself.\n    - Connected questions, 3: Sees everything, but may overlook parts.\n    - Traceable to a source, 3: Can refer, within one long text.\n    - Little to build and maintain, 5: Nothing to build.\n    - Room to grow, 1: Stops when the sources no longer fit.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"AI Grounding Scoring Model\" --weight figures=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "figures",
+        "name": "Right figures",
+        "weight": 1
+      },
+      {
+        "id": "connections",
+        "name": "Connected questions",
+        "weight": 1
+      },
+      {
+        "id": "traceable",
+        "name": "Traceable to a source",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to build and maintain",
+        "weight": 1
+      },
+      {
+        "id": "growth",
+        "name": "Room to grow",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Retrieval from Documents]]",
+        "scores": {
+          "figures": 1,
+          "connections": 2,
+          "traceable": 4,
+          "effort": 3,
+          "growth": 5
+        },
+        "because": {
+          "figures": "Text search does not count or add up.",
+          "connections": "Finds passages, not connections.",
+          "traceable": "Refers to passages.",
+          "effort": "Search, splitting and access rules.",
+          "growth": "Large collections are what it is for."
+        }
+      },
+      {
+        "option": "[[Retrieval over a Knowledge Graph]]",
+        "scores": {
+          "figures": 2,
+          "connections": 5,
+          "traceable": 4,
+          "effort": 1,
+          "growth": 4
+        },
+        "because": {
+          "figures": "Can count things in the graph, but is no reporting tool.",
+          "connections": "Follows connections and summarises groups.",
+          "traceable": "Each connection can carry its source.",
+          "effort": "The graph has to be built and maintained.",
+          "growth": "Grows, with more upkeep."
+        }
+      },
+      {
+        "option": "[[Questions Turned into Queries]]",
+        "scores": {
+          "figures": 5,
+          "connections": 3,
+          "traceable": 5,
+          "effort": 3,
+          "growth": 4
+        },
+        "because": {
+          "figures": "The database calculates.",
+          "connections": "Only connections that are in the tables.",
+          "traceable": "The query shows how the result was reached.",
+          "effort": "Needs good descriptions of the data.",
+          "growth": "Grows with the database."
+        }
+      },
+      {
+        "option": "[[All Sources in the Prompt]]",
+        "scores": {
+          "figures": 1,
+          "connections": 3,
+          "traceable": 3,
+          "effort": 5,
+          "growth": 1
+        },
+        "because": {
+          "figures": "The model does the sums itself.",
+          "connections": "Sees everything, but may overlook parts.",
+          "traceable": "Can refer, within one long text.",
+          "effort": "Nothing to build.",
+          "growth": "Stops when the sources no longer fit."
+        }
+      }
+    ]
+  }
+}

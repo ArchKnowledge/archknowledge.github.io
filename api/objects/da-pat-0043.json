@@ -1,0 +1,65 @@
+{
+  "id": "DA-PAT-0043",
+  "type": "pattern",
+  "title": "All Sources in the Prompt",
+  "domain": "Data Platforms",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Give the model the complete set of sources with every question, without a search step.",
+  "aliases": [
+    "Long-Context Prompting"
+  ],
+  "path": "19-architecture-patterns/All Sources in the Prompt.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0035",
+      "title": "Grounding"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0013",
+      "title": "AI Grounding Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0013",
+      "title": "AI Grounding Scoring Model"
+    }
+  ],
+  "sources": [
+    "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, https://arxiv.org/abs/2307.03172"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Liu et al. 2023, Lost in the Middle, abstract",
+      "date": "2026-12-23",
+      "note": "Grade C, read as a preprint. Supports: in 2023, models used information in the middle of a long text less well than at the start or the end. Newer models were not tested. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# All Sources in the Prompt\n\n## Problem\n\nA search step takes work to build, and it can miss the right passage.\n\n## Context\n\nA small set of sources that all belong together, such as one handbook.\n\n## Forces\n\n- Simple vs. the cost and time of sending everything each time.\n\n## Solution\n\nPut all sources in the prompt, each with its name and date, and ask for an answer with a reference. Measure how good the answers are when the answer stands in the middle.\n\n## Architecture\n\n```text\nAll sources + question \u2192 model \u2192 answer with references\n```\n\n## Advantages\n\n- Nothing to build, and nothing is missed by a search.\n\n## Disadvantages\n\n- Every question sends everything, which takes time and money.\n- Stops working when the set grows.\n\n## Risks\n\n- The model overlooks something in a long text.\n\n## When to Use\n\n- The sources fit easily, change little, and every user may see all of them.\n\n## When Not to Use\n\n- The set grows, or users have different rights \u2192 [[Retrieval from Documents]].\n\n## Alternatives\n\n[[Retrieval from Documents]].\n\n## Examples\n\n- An assistant for one product, with a manual of forty pages.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+}

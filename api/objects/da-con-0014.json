@@ -9,10 +9,12 @@
   "status": "proposed",
   "authority": "unreviewed",
   "quality": "draft",
-  "confidence": "medium",
+  "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "definition": "A hierarchical classification of concepts organised by broader/narrower relationships.",
   "path": "04-semantic-architecture/concepts/Taxonomy.md",
   "relationships": [
@@ -45,10 +47,25 @@
       "direction": "in",
       "target": "DA-DTR-0005",
       "title": "Semantic Modeling Approach Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0005",
+      "title": "Semantic Formalism Scoring Model"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "ANSI/NISO Z39.19-2005 (R2010), Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies, https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "ANSI/NISO Z39.19-2005 (R2010), section 4, taxonomy, and section 8.3",
+      "date": "2026-12-23",
+      "note": "Grade A for the standard's own term. Supports: controlled vocabulary terms in a hierarchy of broader and narrower terms; a hierarchy can be generic, instance or whole-part. No archived copy saved yet. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -57,5 +74,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Taxonomy\n\n## Definition\n\nA Taxonomy is a hierarchical classification of concepts organised by broader/narrower relationships.\n\n## Explanation\n\nTaxonomies support classification, navigation and aggregation (e.g. product categories, document types). In [[SKOS]], a taxonomy is a concept scheme with `skos:broader`/`skos:narrower` relations. Many [[Reference Data|reference data]] sets are taxonomies.\n\n## Distinctions\n\n- Broader/narrower in a taxonomy is **not necessarily** class specialization (\"is-a\"): it may mean part-of or topical grouping. Ontologies make that distinction explicit.\n- Versus [[Controlled Vocabulary]]: a flat list without hierarchy.\n\n## Examples\n\n- Product category hierarchy: Insurance \u2192 Non-life \u2192 Motor \u2192 Motor third-party liability.\n"
+  "body_markdown": "# Taxonomy\n\n## Definition\n\nA Taxonomy is a hierarchical classification of concepts organised by broader/narrower relationships.\n\n## Explanation\n\nTaxonomies support classification, navigation and aggregation (e.g. product categories, document types). In [[SKOS]], a taxonomy is a concept scheme with `skos:broader`/`skos:narrower` relations. Many [[Reference Data|reference data]] sets are taxonomies.\n\n## Distinctions\n\n- Broader/narrower in a taxonomy is **not necessarily** class specialization (\"is-a\"): it may mean part-of or topical grouping. Ontologies make that distinction explicit.\n- Versus [[Controlled Vocabulary]]: a taxonomy is a controlled vocabulary with a hierarchy. Other controlled vocabularies, such as a plain list, have none.\n\n## Examples\n\n- Product category hierarchy: Insurance \u2192 Non-life \u2192 Motor \u2192 Motor third-party liability.\n"
 }

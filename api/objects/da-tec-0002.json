@@ -9,7 +9,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.3.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object storage.",
   "path": "17-technology/databases/Apache Iceberg.md",
   "relationships": [
@@ -24,10 +26,32 @@
       "direction": "out",
       "target": "DA-PAT-0009",
       "title": "Layered Data Refinement"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0019",
+      "title": "Data Lakehouse"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Apache Iceberg documentation, version 1.12.0, https://iceberg.apache.org/docs/latest/",
+    "Apache Iceberg, Table Spec, https://iceberg.apache.org/spec/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Iceberg documentation, introduction",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: open table format for several engines, time travel, schema evolution, hidden partitioning and changing the partitioning. The page describes version 1.12.0. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Iceberg, Table Spec, overview",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: a change replaces the metadata file in one atomic step, and a snapshot is the state of the table at some time. The limitations in this object were not checked. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -36,5 +60,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Apache Iceberg\n\n## Purpose\n\nReliable, engine-independent tables on object storage for lakehouse architectures.\n\n## Capabilities\n\n- Snapshot-based commits with atomic table changes.\n- Time travel to prior snapshots (technical, transaction-time-like).\n- Schema evolution and partition evolution; hidden partitioning.\n- Access from multiple processing engines via catalogs.\n\n## Limitations\n\n- Snapshot time travel is bounded by snapshot expiration and is not a business history model (no valid time).\n- Requires a catalog and maintenance (compaction, snapshot expiry).\n\n## Architecture Role\n\nStorage/table layer of a [[Data Platform]]; physical layer of [[Layered Data Refinement]].\n\n## Applicable Patterns\n\n[[Layered Data Refinement]], [[Change Data Capture]] targets, [[Slowly Changing Dimension Type 2]] tables.\n\n## Alternatives\n\nOther open table formats; warehouse-native storage.\n\n## Integration\n\nEngines and catalogs vary; verify per environment.\n\n## Verification Notes\n\nNo version pinned; capabilities stated at a general level.\n"
+  "body_markdown": "# Apache Iceberg\n\n## Purpose\n\nReliable, engine-independent tables on object storage for lakehouse architectures.\n\n## Capabilities\n\n- Snapshot-based commits with atomic table changes.\n- Time travel to prior snapshots (technical, transaction-time-like).\n- Schema evolution and partition evolution; hidden partitioning.\n- Access from multiple processing engines via catalogs.\n\n## Limitations\n\n- Snapshot time travel is bounded by snapshot expiration and is not a business history model (no valid time).\n- Requires a catalog and maintenance (compaction, snapshot expiry).\n\n## Architecture Role\n\nStorage/table layer of a [[Data Platform]]; physical layer of [[Layered Data Refinement]].\n\n## Applicable Patterns\n\n[[Data Lakehouse]], [[Layered Data Refinement]], [[Change Data Capture]] targets, [[Slowly Changing Dimension Type 2]] tables.\n\n## Alternatives\n\nOther open table formats; warehouse-native storage.\n\n## Integration\n\nEngines and catalogs vary; verify per environment.\n\n## Verification Notes\n\nNo version pinned; capabilities stated at a general level.\n"
 }

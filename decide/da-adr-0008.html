@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Master Data Hub Style — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0008.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Master Data Hub Style — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0008.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Master Data Hub Style</h1>
+  <p class="lead">Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Is the entity shared by more than one system or process with material cost of inconsistency?</strong> <code>mdm.shared_entity</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Is it a code list or classification rather than a business entity?</strong> <code>mdm.is_code_list</code><ul>
+<li><strong>YES</strong> → Reference data hub: <a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Is consistency needed operationally, not only for analytics?</strong> <code>mdm.operational_consistency</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Can authoring be moved to one place?</strong> <code>mdm.single_authoring_point</code><ul>
+<li><strong>YES</strong> → Master data hub, centralized style: <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q5. Can source systems accept updates back from the hub?</strong> <code>mdm.sources_accept_updates</code><ul>
+<li><strong>YES</strong> → Master data hub, coexistence style: <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></li>
+<li><strong>NO</strong> → Master data hub, registry style: <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Master data hub, consolidation style: <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → No MDM - designate an authoritative source: <a class="ref t-principle" href="../knowledge/da-pri-0008.html">Each Data Element Has an Authoritative Source</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a>, version 0.2.0, and <a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0008", "title": "Select Master Data Hub Style"}, "tree": {"id": "DA-DTR-0003", "title": "Master Data Architecture Decision Tree", "version": "0.2.0"}, "draft": true, "decided_by": "The Enterprise Architect", "start": "q1", "facts": {"mdm.shared_entity": {"fact": "mdm.shared_entity", "question": "Is the entity shared by more than one system or process with material cost of inconsistency?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "mdm.is_code_list": {"fact": "mdm.is_code_list", "question": "Is it a code list or classification rather than a business entity?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "mdm.operational_consistency": {"fact": "mdm.operational_consistency", "question": "Is consistency needed operationally, not only for analytics?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "mdm.single_authoring_point": {"fact": "mdm.single_authoring_point", "question": "Can authoring be moved to one place?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "mdm.sources_accept_updates": {"fact": "mdm.sources_accept_updates", "question": "Can source systems accept updates back from the hub?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "mdm.shared_entity", "question": "Is the entity shared by more than one system or process with material cost of inconsistency?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "authoritative-source"}}}, "q2": {"fact": "mdm.is_code_list", "question": "Is it a code list or classification rather than a business entity?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "reference-hub"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "mdm.operational_consistency", "question": "Is consistency needed operationally, not only for analytics?", "test": null, "answers": {"yes": {"label": "yes", "next": "q4"}, "no": {"label": "no", "outcome": "consolidation"}}}, "q4": {"fact": "mdm.single_authoring_point", "question": "Can authoring be moved to one place?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "centralized"}, "no": {"label": "no", "next": "q5"}}}, "q5": {"fact": "mdm.sources_accept_updates", "question": "Can source systems accept updates back from the hub?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "coexistence"}, "no": {"label": "no", "outcome": "registry"}}}}, "outcomes": {"authoritative-source": {"label": "No MDM - designate an authoritative source", "next": null, "options": [{"id": "DA-PRI-0008", "title": "Each Data Element Has an Authoritative Source", "status": "proposed", "href": "knowledge/da-pri-0008.html", "summary": "For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.", "trust": "Principle, medium confidence, not reviewed yet, no source"}], "avoid": []}, "reference-hub": {"label": "Reference data hub", "next": null, "options": [{"id": "DA-PAT-0013", "title": "Reference Data Hub", "status": "proposed", "href": "knowledge/da-pat-0013.html", "summary": "Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Additional component; synchronisation latency."], "risks": ["Retiring a code without validity periods breaks historical data."]}], "avoid": []}, "consolidation": {"label": "Master data hub, consolidation style", "next": null, "options": [{"id": "DA-PAT-0012", "title": "Master Data Hub", "status": "proposed", "href": "knowledge/da-pat-0012.html", "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Organisational change; hub becomes critical infrastructure."], "risks": ["Technology-first MDM without ownership and definitions fails."]}], "avoid": []}, "centralized": {"label": "Master data hub, centralized style", "next": null, "options": [{"id": "DA-PAT-0012", "title": "Master Data Hub", "status": "proposed", "href": "knowledge/da-pat-0012.html", "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Organisational change; hub becomes critical infrastructure."], "risks": ["Technology-first MDM without ownership and definitions fails."]}], "avoid": []}, "coexistence": {"label": "Master data hub, coexistence style", "next": null, "options": [{"id": "DA-PAT-0012", "title": "Master Data Hub", "status": "proposed", "href": "knowledge/da-pat-0012.html", "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Organisational change; hub becomes critical infrastructure."], "risks": ["Technology-first MDM without ownership and definitions fails."]}], "avoid": []}, "registry": {"label": "Master data hub, registry style", "next": null, "options": [{"id": "DA-PAT-0012", "title": "Master Data Hub", "status": "proposed", "href": "knowledge/da-pat-0012.html", "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Organisational change; hub becomes critical infrastructure."], "risks": ["Technology-first MDM without ownership and definitions fails."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -9,7 +9,9 @@
   "confidence": "low",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.",
   "path": "25-decision-intelligence/scoring-models/History Strategy Scoring Model.md",
   "relationships": [
@@ -66,7 +68,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# History Strategy Scoring Model\n\n## Purpose\n\nCompare history patterns once the [[Database History Pattern Decision Tree]] has narrowed the options, making the trade-offs explicit and adjustable.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Retroactive corrections (w3) | Query simplicity (w2) | Change intent captured (w1) | Low implementation effort (w2) | Tool and platform support (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Bitemporal Data Model]] | 5 | 2 | 2 | 1 | 2 | 55.6% |\n| [[System-Versioned History Table]] | 2 | 4 | 1 | 5 | 4 | 64.4% |\n| [[Slowly Changing Dimension Type 2]] | 2 | 4 | 1 | 4 | 5 | 62.2% |\n| [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 55.6% |\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nThe options are the history patterns; each score is a judgement on a 1\u20135 scale, flagged as expert interpretation with low confidence until reviewed.\n\n## How to Use\n\n`python 00-system/validation/dakb.py score \"History Strategy Scoring Model\" --weight retroactive=5 --weight effort=1` re-ranks the options with weights for your context. Record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. The model does not replace the requirement analysis in [[Historical Requirements Are Explicit]]; it helps compare options that already satisfy it.\n",
+  "body_markdown": "# History Strategy Scoring Model\n\n## Purpose\n\nCompare history patterns once the [[Database History Pattern Decision Tree]] has narrowed the options, making the trade-offs explicit and adjustable.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Retroactive corrections (w3) | Query simplicity (w2) | Change intent captured (w1) | Low implementation effort (w2) | Tool and platform support (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Bitemporal Data Model]] | 5 | 2 | 2 | 1 | 2 | 55.6% |\n| [[System-Versioned History Table]] | 2 | 4 | 1 | 5 | 4 | 64.4% |\n| [[Slowly Changing Dimension Type 2]] | 2 | 4 | 1 | 4 | 5 | 62.2% |\n| [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 55.6% |\n\nWhy these scores:\n\n- **[[Bitemporal Data Model]]**\n    - Retroactive corrections, 5: Keeps what was true and what was known, so a backdated correction is a new version.\n    - Query simplicity, 2: Every query has to deal with two time periods.\n    - Change intent captured, 2: Shows when a value changed, not why.\n    - Low implementation effort, 1: Two time dimensions affect tables, keys and applications.\n    - Tool and platform support, 2: Few databases support both periods directly.\n- **[[System-Versioned History Table]]**\n    - Retroactive corrections, 2: Keeps the old and the new record, but not from when a correction applies.\n    - Query simplicity, 4: The current state is a normal query; earlier states use 'as of'.\n    - Change intent captured, 1: Records states, not reasons.\n    - Low implementation effort, 5: The database keeps the versions by itself.\n    - Tool and platform support, 4: Several databases have it, each in its own way.\n- **[[Slowly Changing Dimension Type 2]]**\n    - Retroactive corrections, 2: Has one period per row, so corrections in the past are awkward.\n    - Query simplicity, 4: A fact joins to the right version by its key.\n    - Change intent captured, 1: Records the new value, not the reason.\n    - Low implementation effort, 4: A well-known way of loading a dimension.\n    - Tool and platform support, 5: Widely supported by tools for data warehouses.\n- **[[Event Sourcing]]**\n    - Retroactive corrections, 4: A correction is a new event, and states can be rebuilt.\n    - Query simplicity, 2: The current state has to be built from events first.\n    - Change intent captured, 5: Every event says what happened and why.\n    - Low implementation effort, 1: The application has to be designed around events and their versions.\n    - Tool and platform support, 2: Needs an event store and its own projections.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nThe options are the history patterns; each score is a judgement on a 1\u20135 scale, flagged as expert interpretation with low confidence until reviewed.\n\n## How to Use\n\n`python 00-system/validation/dakb.py score \"History Strategy Scoring Model\" --weight retroactive=5 --weight effort=1` re-ranks the options with weights for your context. Record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. The model does not replace the requirement analysis in [[Historical Requirements Are Explicit]]; it helps compare options that already satisfy it.\n",
   "scoring_model": {
     "scale": {
       "min": 1,
@@ -108,6 +110,13 @@
           "intent": 2,
           "effort": 1,
           "tooling": 2
+        },
+        "because": {
+          "retroactive": "Keeps what was true and what was known, so a backdated correction is a new version.",
+          "query": "Every query has to deal with two time periods.",
+          "intent": "Shows when a value changed, not why.",
+          "effort": "Two time dimensions affect tables, keys and applications.",
+          "tooling": "Few databases support both periods directly."
         }
       },
       {
@@ -118,6 +127,13 @@
           "intent": 1,
           "effort": 5,
           "tooling": 4
+        },
+        "because": {
+          "retroactive": "Keeps the old and the new record, but not from when a correction applies.",
+          "query": "The current state is a normal query; earlier states use 'as of'.",
+          "intent": "Records states, not reasons.",
+          "effort": "The database keeps the versions by itself.",
+          "tooling": "Several databases have it, each in its own way."
         }
       },
       {
@@ -128,6 +144,13 @@
           "intent": 1,
           "effort": 4,
           "tooling": 5
+        },
+        "because": {
+          "retroactive": "Has one period per row, so corrections in the past are awkward.",
+          "query": "A fact joins to the right version by its key.",
+          "intent": "Records the new value, not the reason.",
+          "effort": "A well-known way of loading a dimension.",
+          "tooling": "Widely supported by tools for data warehouses."
         }
       },
       {
@@ -138,6 +161,13 @@
           "intent": 5,
           "effort": 1,
           "tooling": 2
+        },
+        "because": {
+          "retroactive": "A correction is a new event, and states can be rebuilt.",
+          "query": "The current state has to be built from events first.",
+          "intent": "Every event says what happened and why.",
+          "effort": "The application has to be designed around events and their versions.",
+          "tooling": "Needs an event store and its own projections."
         }
       }
     ]

@@ -12,7 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.",
   "path": "19-architecture-patterns/Metadata Harvesting.md",
   "relationships": [
@@ -45,10 +47,44 @@
       "direction": "out",
       "target": "DA-RAR-0003",
       "title": "Metadata Management Reference Architecture"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0007",
+      "title": "Data Swamp"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-PAT-0018",
+      "title": "Data Lake"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "DataHub, Metadata Ingestion, https://docs.datahub.com/docs/metadata-ingestion",
+    "Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, https://www.openarchives.org/OAI/openarchivesprotocol.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "DataHub, Metadata Ingestion",
+      "date": "2026-12-23",
+      "note": "Grade B, documentation of one product. Supports: connectors read metadata from databases, pipelines and reporting tools on a schedule, or receive it when something happens. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OAI-PMH, section 2.1",
+      "date": "2026-12-23",
+      "note": "Grade A for the term. Supports: a harvester collects metadata from repositories. Made for libraries and archives, not for data platforms. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

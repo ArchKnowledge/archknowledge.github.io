@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Modeling Paradigm — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0016.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Modeling Paradigm — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0016.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Modeling Paradigm</h1>
+  <p class="lead">Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Do the main questions follow connections of unknown length, such as who is linked to whom through others?</strong> <code>modeling.follows_paths</code><ul>
+<li><strong>YES</strong> → Graph model: <a class="ref t-pattern" href="../knowledge/da-pat-0033.html">Property Graph Model</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Is the model mainly for reports and analysis?</strong> <code>modeling.for_analysis</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Does it combine many changing sources, and must you show later what each source delivered?</strong> <code>modeling.many_changing_sources</code><ul>
+<li><strong>YES</strong> → Data Vault, with a dimensional model on top for users: <a class="ref t-pattern" href="../knowledge/da-pat-0031.html">Data Vault</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0030.html">Dimensional Model</a></li>
+<li><strong>NO</strong> → Dimensional model: <a class="ref t-pattern" href="../knowledge/da-pat-0030.html">Dimensional Model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Is the data always read and saved as one whole, with a structure that differs per item?</strong> <code>modeling.read_as_whole</code><ul>
+<li><strong>YES</strong> → Document model: <a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a></li>
+<li><strong>NO</strong> → Normalised model: <a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0010.html">Data Modeling Paradigm Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0016", "title": "Select Data Modeling Paradigm"}, "tree": {"id": "DA-DTR-0010", "title": "Data Modeling Paradigm Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"modeling.follows_paths": {"fact": "modeling.follows_paths", "question": "Do the main questions follow connections of unknown length, such as who is linked to whom through others?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "modeling.for_analysis": {"fact": "modeling.for_analysis", "question": "Is the model mainly for reports and analysis?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "modeling.many_changing_sources": {"fact": "modeling.many_changing_sources", "question": "Does it combine many changing sources, and must you show later what each source delivered?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "modeling.read_as_whole": {"fact": "modeling.read_as_whole", "question": "Is the data always read and saved as one whole, with a structure that differs per item?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "modeling.follows_paths", "question": "Do the main questions follow connections of unknown length, such as who is linked to whom through others?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "graph"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "modeling.for_analysis", "question": "Is the model mainly for reports and analysis?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "next": "q4"}}}, "q3": {"fact": "modeling.many_changing_sources", "question": "Does it combine many changing sources, and must you show later what each source delivered?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "vault"}, "no": {"label": "no", "outcome": "dimensional"}}}, "q4": {"fact": "modeling.read_as_whole", "question": "Is the data always read and saved as one whole, with a structure that differs per item?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "document"}, "no": {"label": "no", "outcome": "normalised"}}}}, "outcomes": {"graph": {"label": "Graph model", "next": null, "options": [{"id": "DA-PAT-0033", "title": "Property Graph Model", "status": "proposed", "href": "knowledge/da-pat-0033.html", "summary": "Store things and the connections between them as equals, so that questions can follow a path of any length.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Slower for totals over all data.", "Fewer people have experience with it."], "risks": ["A graph database is added for data with simple connections, and brings only an extra system to run."]}], "avoid": []}, "vault": {"label": "Data Vault, with a dimensional model on top for users", "next": null, "options": [{"id": "DA-PAT-0031", "title": "Data Vault", "status": "proposed", "href": "knowledge/da-pat-0031.html", "summary": "Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Many more tables, and many joins.", "Users cannot work with it directly, so a second model is always needed."], "risks": ["Hubs that follow system keys instead of business keys do not connect the sources.", "Personal data is kept in many satellites, which makes erasure harder. See Select Personal Data Protection Technique."]}, {"id": "DA-PAT-0030", "title": "Dimensional Model", "status": "proposed", "href": "knowledge/da-pat-0030.html", "summary": "Arrange data for reports as measurements surrounded by the things people want to group them by.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Descriptions are repeated, so it is not meant for daily changes by users.", "A new level of detail often means loading the facts again."], "risks": ["Rows of different detail in one fact table give wrong totals.", "Each team builds its own customer dimension, and the figures no longer match."]}], "avoid": []}, "dimensional": {"label": "Dimensional model", "next": null, "options": [{"id": "DA-PAT-0030", "title": "Dimensional Model", "status": "proposed", "href": "knowledge/da-pat-0030.html", "summary": "Arrange data for reports as measurements surrounded by the things people want to group them by.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Descriptions are repeated, so it is not meant for daily changes by users.", "A new level of detail often means loading the facts again."], "risks": ["Rows of different detail in one fact table give wrong totals.", "Each team builds its own customer dimension, and the figures no longer match."]}], "avoid": []}, "document": {"label": "Document model", "next": null, "options": [{"id": "DA-PAT-0032", "title": "Document Model", "status": "proposed", "href": "knowledge/da-pat-0032.html", "summary": "Store what belongs together as one document with its own structure, instead of spreading it over tables.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Shared data is copied, or needs extra reads.", "Questions across documents are harder."], "risks": ["Without rules for the structure, every version of the application leaves its own variant behind.", "Documents that keep growing become slow."]}], "avoid": []}, "normalised": {"label": "Normalised model", "next": null, "options": [{"id": "DA-PAT-0029", "title": "Normalised Model", "status": "proposed", "href": "knowledge/da-pat-0029.html", "summary": "Store every fact once, in the table where it belongs, so that a change is made in one place.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Reports have to join many tables.", "People outside IT find the model hard to read."], "risks": ["Someone copies data for speed, and nobody keeps the copy in line."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

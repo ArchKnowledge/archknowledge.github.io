@@ -13,7 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.",
   "path": "20-architecture-decisions/records/Select Data Integration Style.md",
   "relationships": [
@@ -34,6 +36,12 @@
       "direction": "out",
       "target": "DA-RRL-0002",
       "title": "Cross-Team Interfaces Need a Data Contract"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0002",
+      "title": "Integration Style Scoring Model"
     },
     {
       "type": "decides",
@@ -59,5 +67,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Data Integration Style\n\n## Context\n\nA consumer needs data from one or more producers. Decision archetype.\n\n## Problem\n\nWhich integration style meets latency, coupling, history and governance needs?\n\n## Options\n\n1. [[Batch Extract-Transform-Load]]\n2. [[Change Data Capture]]\n3. Event-based integration ([[Event Sourcing]] or published domain events)\n4. [[Data Virtualization]]\n\nCross-cutting: govern the interface with a [[Data Contract]].\n\n## Evaluation Criteria\n\nLatency; volume; need for deletes; need for business intent; source load; coupling; history requirement; privacy (copy or not).\n\n## Trade-offs\n\nSee the comparison in [[Data Integration]].\n\n## Decision\n\nPending \u2014 per context. [[Solution Architect]] decides within the platform standards set by the [[Platform Architect]] and data architecture principles.\n\n## Consequences\n\nEach style creates obligations: reconciliation (batch), contract on physical schema (CDC), event versioning (events), source capacity (virtualization).\n\n## Assumptions\n\n- Authoritative source is designated ([[Each Data Element Has an Authoritative Source]]).\n\n## Constraints\n\n- Source system capabilities (log access, APIs).\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
+  "body_markdown": "# Select Data Integration Style\n\n## Context\n\nA consumer needs data from one or more producers. Decision archetype.\n\n## Problem\n\nWhich integration style meets latency, coupling, history and governance needs?\n\n## Options\n\n1. [[Batch Extract-Transform-Load]]\n2. [[Change Data Capture]]\n3. Event-based integration ([[Event Sourcing]] or [[Event-Driven Integration]])\n4. [[Data Virtualization]]\n\nCross-cutting: govern the interface with a [[Data Contract]].\n\n## Evaluation Criteria\n\nLatency; volume; need for deletes; need for business intent; source load; coupling; history requirement; privacy (copy or not).\n\n## Trade-offs\n\nSee the comparison in [[Data Integration]].\n\n## Decision\n\nPending \u2014 per context. [[Solution Architect]] decides within the platform standards set by the [[Platform Architect]] and data architecture principles.\n\n## Consequences\n\nEach style creates obligations: reconciliation (batch), contract on physical schema (CDC), event versioning (events), source capacity (virtualization).\n\n## Assumptions\n\n- Authoritative source is designated ([[Each Data Element Has an Authoritative Source]]).\n\n## Constraints\n\n- Source system capabilities (log access, APIs).\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
 }

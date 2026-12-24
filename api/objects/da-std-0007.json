@@ -9,7 +9,9 @@
   "confidence": "high",
   "epistemic_status": "external-standard",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "General Data Protection Regulation (Regulation (EU) 2016/679) \u2014 EU regulation on the protection of natural persons with regard to the processing of personal data.",
   "aliases": [
     "General Data Protection Regulation",
@@ -38,14 +40,75 @@
     {
       "type": "constrains",
       "direction": "in",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0023",
+      "title": "Anonymisation"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0025",
+      "title": "Crypto-Shredding"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0022",
+      "title": "Pseudonymisation"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-ADR-0014",
+      "title": "Select Personal Data Protection Technique"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
       "target": "DA-PAT-0004",
       "title": "Event Sourcing"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0001",
+      "title": "Bitemporal Data Model"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0002",
+      "title": "System-Versioned History Table"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0003",
+      "title": "Slowly Changing Dimension Type 2"
+    },
+    {
+      "type": "constrains",
+      "direction": "in",
+      "target": "DA-PAT-0018",
+      "title": "Data Lake"
     }
   ],
   "sources": [
     "Regulation (EU) 2016/679, Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Regulation (EU) 2016/679, articles 4(5), 17 and 25, recital 26",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports the article references in this object. Read in the text of the EU Publications Office (CELEX 32016R0679). Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -54,5 +117,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# GDPR\n\n## Scope\n\nProcessing of personal data in the EU/EEA and of EU data subjects; applicable since 25 May 2018.\n\n## Requirements\n\nArchitecture-relevant principles (paraphrased): lawfulness, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, accountability; data subject rights (access, rectification, erasure, portability); data protection by design and by default.\n\n## Applicability\n\nAny data architecture processing personal data; strongly affects history, retention, immutable logs and copies.\n\n## Related Architecture Concepts\n\n[[Data Lifecycle]], [[Temporal Data Management]], [[Event Sourcing]].\n\n## Related Controls\n\n[[Security Classification Control]].\n\n## Verification Notes\n\nArticle-level references are intentionally omitted until verified. Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel, not to this knowledge base.\n"
+  "body_markdown": "# GDPR\n\n## Scope\n\nProcessing of personal data in the EU/EEA and of EU data subjects; applicable since 25 May 2018.\n\n## Requirements\n\nArchitecture-relevant principles (paraphrased): lawfulness, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, accountability; data subject rights (access, rectification, erasure, portability); data protection by design and by default.\n\nProvisions that shape a design (paraphrased):\n\n- **Article 4(5), pseudonymisation:** data that can be linked to a person only with additional information that is kept separately and protected. Recital 26: such data is still personal data; anonymous information falls outside the regulation.\n- **Article 17, erasure:** a person can ask for deletion of their data in the cases listed there. There are exceptions, for example when a law requires processing.\n- **Article 25, by design and by default:** build protection into the design, and by default process only the data needed for each purpose. This covers the amount, the period of storage and who can reach it.\n\n## Applicability\n\nAny data architecture processing personal data; strongly affects history, retention, immutable logs and copies.\n\n## Related Architecture Concepts\n\n[[Data Lifecycle]], [[Temporal Data Management]], [[Event Sourcing]], [[Pseudonymisation]], [[Anonymisation]], [[Crypto-Shredding]]. [[Select Personal Data Protection Technique]] helps to choose.\n\n## Related Controls\n\n[[Security Classification Control]].\n\n## Verification Notes\n\nOnly the articles named above were checked. Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel, not to this knowledge base.\n"
 }

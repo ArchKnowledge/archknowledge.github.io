@@ -1,0 +1,62 @@
+{
+  "id": "DA-APT-0008",
+  "type": "anti-pattern",
+  "title": "Ownership in Name Only",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.",
+  "path": "19-architecture-patterns/anti-patterns/Ownership in Name Only.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PRI-0001",
+      "title": "Data Has an Accountable Owner"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0035",
+      "title": "Federated Data Ownership"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0011",
+      "title": "Data Ownership Model Decision Tree"
+    }
+  ],
+  "sources": [
+    "Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Bode et al. 2024, section 4",
+      "date": "2026-12-23",
+      "note": "Grade B, 15 interviews. Supports: teams use new terms without real change, see data products as extra work, and lack people and money. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Ownership in Name Only\n\n## Problem\n\nAn organisation announces that teams now own their data. The work, budgets and goals stay as they were.\n\n## Symptoms\n\n- Owners do not know that they are owners, or what they may decide.\n- Data work is what remains when everything else is done.\n- New words, such as \"data product\", for the same tables as before.\n\n## Root Causes\n\n- The model was copied from others without asking which problem it solves.\n- Responsibility was moved, but people and money were not.\n\n## Consequences\n\n- Quality gets worse, because the central team has stopped and nobody has taken over.\n- People lose faith in the idea.\n\n## Detection\n\nAsk three owners what they decided last month, and how much time they have for it.\n\n## Remediation\n\nStart with one or two teams that want it. Give them named people and time. Show a result that others can use, and only then go on. Agree what an owner may decide: [[Decision Rights Model]].\n\n## Alternative Patterns\n\n[[Central Data Team]] until the teams have people. [[Federated Data Ownership]] once they do.\n\n## When It May Be Acceptable\n\nFor a few weeks at the start, while people are being found and the date is agreed.\n"
+}

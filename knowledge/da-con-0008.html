@@ -11,7 +11,11 @@
 <meta property="og:title" content="Logical Data Model">
 <meta property="og:description" content="A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationships and constraints, independent of a specific product.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0008.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -33,6 +37,7 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
@@ -48,6 +53,7 @@
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Logical Data Model</h1>
   <p class="lead">A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationships and constraints, independent of a specific product.</p>
+  
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
@@ -57,7 +63,7 @@
 <h2>Distinctions</h2>
 <ul>
 <li>Not product-specific: data types are logical (e.g. "date", "amount"), not <code>DATETIME2(7)</code>.</li>
-<li>Not paradigm-independent: that is the <a class="ref t-concept" href="../knowledge/da-con-0007.html">Information Model</a>.</li>
+<li>Not paradigm-independent: that is the <a class="ref t-concept" href="../knowledge/da-con-0007.html">Information Model</a>. <a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a> helps to choose one.</li>
 </ul>
 <h2>Examples</h2>
 <ul>
@@ -65,9 +71,9 @@
 <li>A dimensional model with a Sales fact and conformed Customer dimension.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0008</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/03-data-modeling/logical/Logical%20Data%20Model.md">03-data-modeling/logical/Logical Data Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0008</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.2</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/03-data-modeling/logical/Logical%20Data%20Model.md">03-data-modeling/logical/Logical Data Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>owned-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a></td><td class="muted">Role</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0003.html">Architecture Layer</a></td><td class="muted">Concept</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0007.html">Information Model</a></td><td class="muted">Concept</td></tr><tr><td><code>specializes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0005.html">Data Model</a></td><td class="muted">Concept</td></tr><tr><td><code>produced-by</code></td><td><a class="ref t-tool" href="../knowledge/da-mth-0001.html">Layered Model Derivation</a></td><td class="muted">Method</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a></td><td class="muted">Concept</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a></td><td class="muted">Decision</td></tr><tr><td><code>owned-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a></td><td class="muted">Role</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0003.html">Architecture Layer</a></td><td class="muted">Concept</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0007.html">Information Model</a></td><td class="muted">Concept</td></tr><tr><td><code>specializes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0005.html">Data Model</a></td><td class="muted">Concept</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0036.html">Identifier</a></td><td class="muted">Concept</td></tr><tr><td><code>produced-by</code></td><td><a class="ref t-tool" href="../knowledge/da-mth-0001.html">Layered Model Derivation</a></td><td class="muted">Method</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0031.html">Data Vault</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0030.html">Dimensional Model</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a></td><td class="muted">Concept</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0033.html">Property Graph Model</a></td><td class="muted">Pattern</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0008%20-%20Logical%20Data%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -81,7 +87,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-23: 155 objects, 390 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../privacy.html">Privacy</a></p>

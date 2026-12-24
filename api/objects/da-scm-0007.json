@@ -1,0 +1,123 @@
+{
+  "id": "DA-SCM-0007",
+  "type": "scoring-model",
+  "title": "Data Access Model Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of role-based and attribute-based access on precision, explanation, change, required data and effort.",
+  "path": "25-decision-intelligence/scoring-models/Data Access Model Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0020",
+      "title": "Role-Based Access Control"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0021",
+      "title": "Attribute-Based Access Control"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0013",
+      "title": "Select Data Access Model"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Access Model Scoring Model\n\n## Purpose\n\nMake the trade-offs between access by role and access by attributes explicit. The [[Data Access Model Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Precise access per record (w1) | Easy to explain and review (w1) | Follows changes without manual work (w1) | Needs little other data (w1) | Low effort to build and run (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Role-Based Access Control]] | 2 | 5 | 2 | 4 | 4 | 68.0% |\n| [[Attribute-Based Access Control]] | 5 | 2 | 4 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[Role-Based Access Control]]**\n    - Precise access per record, 2: A role covers a whole data set, not single records.\n    - Easy to explain and review, 5: A list of roles and who has them.\n    - Follows changes without manual work, 2: Someone has to change the roles when a job changes.\n    - Needs little other data, 4: Needs only a list of job functions.\n    - Low effort to build and run, 4: Built into almost every database and platform.\n- **[[Attribute-Based Access Control]]**\n    - Precise access per record, 5: Rules look at the record, the user and the situation.\n    - Easy to explain and review, 2: Who can see a record has to be calculated.\n    - Follows changes without manual work, 4: Access changes when a property changes.\n    - Needs little other data, 1: Needs correct properties of all users and data.\n    - Low effort to build and run, 2: Rules have to be written, tested and enforced in every tool.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Data Access Model Scoring Model\" --weight precision=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "precision",
+        "name": "Precise access per record",
+        "weight": 1
+      },
+      {
+        "id": "explain",
+        "name": "Easy to explain and review",
+        "weight": 1
+      },
+      {
+        "id": "change",
+        "name": "Follows changes without manual work",
+        "weight": 1
+      },
+      {
+        "id": "prerequisites",
+        "name": "Needs little other data",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Role-Based Access Control]]",
+        "scores": {
+          "precision": 2,
+          "explain": 5,
+          "change": 2,
+          "prerequisites": 4,
+          "effort": 4
+        },
+        "because": {
+          "precision": "A role covers a whole data set, not single records.",
+          "explain": "A list of roles and who has them.",
+          "change": "Someone has to change the roles when a job changes.",
+          "prerequisites": "Needs only a list of job functions.",
+          "effort": "Built into almost every database and platform."
+        }
+      },
+      {
+        "option": "[[Attribute-Based Access Control]]",
+        "scores": {
+          "precision": 5,
+          "explain": 2,
+          "change": 4,
+          "prerequisites": 1,
+          "effort": 2
+        },
+        "because": {
+          "precision": "Rules look at the record, the user and the situation.",
+          "explain": "Who can see a record has to be calculated.",
+          "change": "Access changes when a property changes.",
+          "prerequisites": "Needs correct properties of all users and data.",
+          "effort": "Rules have to be written, tested and enforced in every tool."
+        }
+      }
+    ]
+  }
+}

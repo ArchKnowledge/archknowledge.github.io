@@ -1,0 +1,94 @@
+{
+  "id": "DA-PAT-0035",
+  "type": "pattern",
+  "title": "Federated Data Ownership",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.",
+  "aliases": [
+    "Data Mesh",
+    "Decentralised Data Ownership",
+    "Decentralized Data Ownership",
+    "Domain Ownership"
+  ],
+  "path": "19-architecture-patterns/Federated Data Ownership.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0019",
+      "title": "Data Ownership"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0008",
+      "title": "Ownership in Name Only"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0011",
+      "title": "Data Ownership Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0011",
+      "title": "Data Ownership Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html",
+    "Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713",
+    "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Dehghani 2020",
+      "date": "2026-12-23",
+      "note": "Grade C, by the author of the idea. Supports: the four principles, and the split between local decisions and rules for all. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Bode et al. 2024, section 4",
+      "date": "2026-12-23",
+      "note": "Grade B, 15 interviews. Supports: shared governance and the shift of responsibility are the hardest parts, and advice to use a steering unit, early results and small teams with time for it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Goedegebuure et al. 2024, applicability",
+      "date": "2026-12-23",
+      "note": "Grade B, a review of articles from practice. Supports: conditions in which it fits, and in which it does not. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Federated Data Ownership\n\n## Problem\n\nOne central team cannot keep up. It also lacks the knowledge to judge the data of every department.\n\n## Context\n\nLarge organisations with many data sources, many users of data, and independent teams per business area.\n\n## Forces\n\n- Speed and knowledge in the teams vs. data that still fits together.\n\n## Solution\n\nEach team owns the data of its business area and offers it as a [[Data Product]]. Some things stay central:\n\n| Decided by each team | Decided for all |\n|---|---|\n| Content and meaning of its own data | Shared identifiers and definitions that cross teams |\n| How its product is built | How a product is described and found |\n| Priorities | Minimum quality, access rules and privacy |\n| | The platform that all teams use |\n\nA small group with people from the teams decides on the rules for all. The platform checks them automatically where possible.\n\n## Architecture\n\n```text\nTeam A \u2192 data product \u2500\u2510\nTeam B \u2192 data product \u2500\u253c\u2192 users in other teams\nTeam C \u2192 data product \u2500\u2518\nShared rules and shared platform below all teams\n```\n\n## Advantages\n\n- The people who know the data are responsible for it.\n- Teams do not wait for one central team.\n\n## Disadvantages\n\n- Every team needs skills and time for data.\n- Part of the work is done several times.\n\n## Risks\n\n- Teams get the responsibility without the people \u2192 [[Ownership in Name Only]].\n- Each team makes its own rules \u2192 [[Data Silos by Design]].\n\n## When to Use\n\n- The central team is a bottleneck, and the teams have the people.\n\n## When Not to Use\n\n- Few data sources or few independent teams.\n- Little experience with [[Data Governance]].\n\n## Alternatives\n\n[[Central Data Team]].\n\n## Examples\n\n- In a bank, payments, loans and customer service each offer data products. A group of their product owners decides how a customer is identified.\n\n## Open Questions\n\n- Evidence on long-term results is thin. The studies found are interviews and a review of articles from practice.\n\n## Related Decisions\n\n- [[Select Data Ownership Model]]\n"
+}

@@ -1,0 +1,146 @@
+{
+  "id": "DA-SCM-0008",
+  "type": "scoring-model",
+  "title": "Personal Data Protection Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of anonymisation, pseudonymisation and masking on harm after a leak, usefulness, identity, duties and effort.",
+  "path": "25-decision-intelligence/scoring-models/Personal Data Protection Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0023",
+      "title": "Anonymisation"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0022",
+      "title": "Pseudonymisation"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0024",
+      "title": "Data Masking"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0014",
+      "title": "Select Personal Data Protection Technique"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Personal Data Protection Scoring Model\n\n## Purpose\n\nMake the trade-offs between ways to protect personal data explicit. The [[Personal Data Protection Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Little harm after a leak (w1) | Useful for detailed analysis (w1) | The person can still be reached (w1) | Fewer duties for personal data (w1) | Low effort to build and run (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Anonymisation]] | 5 | 2 | 1 | 5 | 2 | 60.0% |\n| [[Pseudonymisation]] | 3 | 4 | 3 | 2 | 3 | 60.0% |\n| [[Data Masking]] | 1 | 2 | 5 | 1 | 4 | 52.0% |\n\nWhy these scores:\n\n- **[[Anonymisation]]**\n    - Little harm after a leak, 5: Nobody can be recognised, if it was done well.\n    - Useful for detailed analysis, 2: Totals and patterns only.\n    - The person can still be reached, 1: There is no way back to the person.\n    - Fewer duties for personal data, 5: The GDPR does not apply to anonymous data.\n    - Low effort to build and run, 2: Needs tests for recognisable persons, again for each new data set.\n- **[[Pseudonymisation]]**\n    - Little harm after a leak, 3: Codes hide the identity, but other fields can still point to someone.\n    - Useful for detailed analysis, 4: Records of one person can be combined over time.\n    - The person can still be reached, 3: Only through the key or link table.\n    - Fewer duties for personal data, 2: It stays personal data, but it is a recognised safeguard.\n    - Low effort to build and run, 3: The key or link table needs separate management.\n- **[[Data Masking]]**\n    - Little harm after a leak, 1: The stored data is still complete.\n    - Useful for detailed analysis, 2: Hidden fields cannot be analysed, and own queries can reveal them.\n    - The person can still be reached, 5: Users see the person, without the hidden fields.\n    - Fewer duties for personal data, 1: All duties for personal data stay.\n    - Low effort to build and run, 4: Rules per field; existing screens keep working.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Personal Data Protection Scoring Model\" --weight leak=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "leak",
+        "name": "Little harm after a leak",
+        "weight": 1
+      },
+      {
+        "id": "analysis",
+        "name": "Useful for detailed analysis",
+        "weight": 1
+      },
+      {
+        "id": "contact",
+        "name": "The person can still be reached",
+        "weight": 1
+      },
+      {
+        "id": "duties",
+        "name": "Fewer duties for personal data",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Anonymisation]]",
+        "scores": {
+          "leak": 5,
+          "analysis": 2,
+          "contact": 1,
+          "duties": 5,
+          "effort": 2
+        },
+        "because": {
+          "leak": "Nobody can be recognised, if it was done well.",
+          "analysis": "Totals and patterns only.",
+          "contact": "There is no way back to the person.",
+          "duties": "The GDPR does not apply to anonymous data.",
+          "effort": "Needs tests for recognisable persons, again for each new data set."
+        }
+      },
+      {
+        "option": "[[Pseudonymisation]]",
+        "scores": {
+          "leak": 3,
+          "analysis": 4,
+          "contact": 3,
+          "duties": 2,
+          "effort": 3
+        },
+        "because": {
+          "leak": "Codes hide the identity, but other fields can still point to someone.",
+          "analysis": "Records of one person can be combined over time.",
+          "contact": "Only through the key or link table.",
+          "duties": "It stays personal data, but it is a recognised safeguard.",
+          "effort": "The key or link table needs separate management."
+        }
+      },
+      {
+        "option": "[[Data Masking]]",
+        "scores": {
+          "leak": 1,
+          "analysis": 2,
+          "contact": 5,
+          "duties": 1,
+          "effort": 4
+        },
+        "because": {
+          "leak": "The stored data is still complete.",
+          "analysis": "Hidden fields cannot be analysed, and own queries can reveal them.",
+          "contact": "Users see the person, without the hidden fields.",
+          "duties": "All duties for personal data stay.",
+          "effort": "Rules per field; existing screens keep working."
+        }
+      }
+    ]
+  }
+}

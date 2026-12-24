@@ -1,0 +1,85 @@
+{
+  "id": "DA-ADR-0021",
+  "type": "decision",
+  "title": "Map the Metamodel to Published Vocabularies",
+  "domain": "Semantic Architecture",
+  "layer": [
+    "semantic"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Keep our own relationship and field names, and say in the ontology which published terms they imply.",
+  "aliases": [
+    "Vocabulary Mapping"
+  ],
+  "path": "20-architecture-decisions/records/Map the Metamodel to Published Vocabularies.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-STD-0001",
+      "title": "SKOS"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-STD-0003",
+      "title": "RDF 1.1"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-GOV-0007",
+      "title": "Knowledge Repository Governance"
+    }
+  ],
+  "sources": [
+    "DCMI, DCMI Metadata Terms, https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+    "W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/",
+    "W3C, Data Catalog Vocabulary (DCAT), vocabulary file, https://www.w3.org/ns/dcat.ttl",
+    "W3C, Asset Description Metadata Schema (ADMS), vocabulary file, https://www.w3.org/ns/adms.ttl",
+    "W3C, PROV-O, vocabulary file, https://www.w3.org/ns/prov-o.ttl"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "DCMI Metadata Terms, definitions of the terms used",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: the definitions of replaces, isPartOf, requires, source, identifier, title, abstract, created and modified fit ours. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "SKOS vocabulary, definitions of the terms used",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: broader, related, exactMatch, definition and altLabel. Their use makes an object a SKOS concept. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "DCAT and ADMS vocabularies",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: keyword and version in DCAT, and status in ADMS, which expects a SKOS concept. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PROV-O vocabulary, used and wasGeneratedBy",
+      "date": "2026-12-23",
+      "note": "Grade A. Supports: used and wasGeneratedBy connect an entity with an activity, so they do not fit relationships between two objects. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Map the Metamodel to Published Vocabularies\n\n## Context\n\nThe graph has its own names for relationships and fields. Other tools know published vocabularies, such as SKOS and Dublin Core.\n\n## Problem\n\nHow can others combine this graph with their own data without learning our names first?\n\n## Options\n\n1. Keep only our own names.\n2. Replace our names with published terms where they exist.\n3. Keep our names, and map them to published terms where the meaning fits.\n\n## Evaluation Criteria\n\nUsable by others; no loss of meaning; no change to existing objects; little upkeep.\n\n## Trade-offs\n\n- Option 1 costs nothing, but every user has to make the mapping.\n- Option 2 loses meaning. For example, \"requires\" and \"depends on\" would become one term, and most of our relationships have no published equivalent.\n- Option 3 needs one extra file, and a check when a published definition changes.\n\n## Decision\n\nProposed: option 3. The mappings are in `00-system/ontology/mappings.yaml`. A mapping is only made when the published definition holds for every use of our term.\n\n| Ours | Published term | Fit |\n|---|---|---|\n| supersedes, part of, requires | `dcterms:replaces`, `isPartOf`, `requires` | Same meaning |\n| derived from | `dcterms:source` | Same meaning |\n| depends on | `dcterms:requires` | Ours is narrower |\n| specializes, related to | `skos:broader`, `skos:related` | Same meaning, for concepts |\n| equivalent to | `skos:exactMatch` | Same meaning, not used yet |\n| produces, consumes | PROV-O `wasGeneratedBy`, `used` | Not mapped: PROV-O needs an activity on one side |\n| owned by | PROV-O `wasAttributedTo` | Not mapped: that is about who made something |\n| realizes, governed by, mitigates, recommends, violates and the rest | None found in these five vocabularies | Our own |\n\n## Consequences\n\n- The ontology states the mappings, and `graph.ttl` contains the published terms next to ours.\n- An object in a SKOS relationship also counts as a SKOS concept, whatever its type.\n- Names, IDs and existing objects stay as they are.\n- The generator refuses a mapping for a name that does not exist.\n\n## Assumptions\n\n- Users of the export want simple RDF. Whether the ontology fits the stricter OWL 2 DL rules was not checked.\n\n## Constraints\n\n- The web address of the ontology is not registered yet, so our own terms cannot be looked up online.\n\n## Related Architecture\n\n- [[Ontology]]\n- [[SKOS]]\n\n## Open Questions\n\n- Should the approval record be exported with PROV-O? An approval is an activity by a person, so it seems to fit. There is no approval record to try it on yet.\n- Which relationships match ArchiMate? Its specification needs a licence, so it was not read.\n"
+}

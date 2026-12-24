@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Access Model — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between access by role and access by attributes for a data set or platform.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0013.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Access Model — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between access by role and access by attributes for a data set or platform.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0013.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Access Model</h1>
+  <p class="lead">Reusable decision record for choosing between access by role and access by attributes for a data set or platform.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Does access depend on the record itself, such as its region or classification, and not only on someone's job?</strong> <code>access.depends_on_record</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Are the properties that decide this recorded reliably, for both users and data?</strong> <code>access.properties_reliable</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Would a role for every combination lead to more roles than you can oversee?</strong> <code>access.many_combinations</code><ul>
+<li><strong>YES</strong> → Access by attributes on top of roles: <a class="ref t-pattern" href="../knowledge/da-pat-0021.html">Attribute-Based Access Control</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0020.html">Role-Based Access Control</a></li>
+<li><strong>NO</strong> → Access by role with a few rules on records: <a class="ref t-pattern" href="../knowledge/da-pat-0020.html">Role-Based Access Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Start with roles and record the properties first: <a class="ref t-pattern" href="../knowledge/da-pat-0020.html">Role-Based Access Control</a>, <a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Access by role: <a class="ref t-pattern" href="../knowledge/da-pat-0020.html">Role-Based Access Control</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0007.html">Data Access Model Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0013", "title": "Select Data Access Model"}, "tree": {"id": "DA-DTR-0007", "title": "Data Access Model Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Security Architect", "start": "q1", "facts": {"access.depends_on_record": {"fact": "access.depends_on_record", "question": "Does access depend on the record itself, such as its region or classification, and not only on someone's job?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "access.properties_reliable": {"fact": "access.properties_reliable", "question": "Are the properties that decide this recorded reliably, for both users and data?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "access.many_combinations": {"fact": "access.many_combinations", "question": "Would a role for every combination lead to more roles than you can oversee?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "access.depends_on_record", "question": "Does access depend on the record itself, such as its region or classification, and not only on someone's job?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "roles"}}}, "q2": {"fact": "access.properties_reliable", "question": "Are the properties that decide this recorded reliably, for both users and data?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "roles-first"}}}, "q3": {"fact": "access.many_combinations", "question": "Would a role for every combination lead to more roles than you can oversee?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "attributes"}, "no": {"label": "no", "outcome": "roles-with-rules"}}}}, "outcomes": {"roles": {"label": "Access by role", "next": null, "options": [{"id": "DA-PAT-0020", "title": "Role-Based Access Control", "status": "proposed", "href": "knowledge/da-pat-0020.html", "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["A role does not know which records someone may see, such as only their own region.", "Exceptions lead to extra roles."], "risks": ["With a role for every combination of job, region and classification, nobody can oversee the roles any more.", "People collect roles when they change jobs and keep the old ones."]}], "avoid": []}, "roles-first": {"label": "Start with roles and record the properties first", "next": null, "options": [{"id": "DA-PAT-0020", "title": "Role-Based Access Control", "status": "proposed", "href": "knowledge/da-pat-0020.html", "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["A role does not know which records someone may see, such as only their own region.", "Exceptions lead to extra roles."], "risks": ["With a role for every combination of job, region and classification, nobody can oversee the roles any more.", "People collect roles when they change jobs and keep the old ones."]}, {"id": "DA-CTL-0008", "title": "Security Classification Control", "status": "proposed", "href": "knowledge/da-ctl-0008.html", "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.", "trust": "Control, medium confidence, not reviewed yet, no source"}], "avoid": []}, "roles-with-rules": {"label": "Access by role with a few rules on records", "next": null, "options": [{"id": "DA-PAT-0020", "title": "Role-Based Access Control", "status": "proposed", "href": "knowledge/da-pat-0020.html", "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["A role does not know which records someone may see, such as only their own region.", "Exceptions lead to extra roles."], "risks": ["With a role for every combination of job, region and classification, nobody can oversee the roles any more.", "People collect roles when they change jobs and keep the old ones."]}], "avoid": []}, "attributes": {"label": "Access by attributes on top of roles", "next": null, "options": [{"id": "DA-PAT-0021", "title": "Attribute-Based Access Control", "status": "proposed", "href": "knowledge/da-pat-0021.html", "summary": "Decide on access with rules that compare properties of the user, the data and the situation.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["It is harder to answer \"who can see this record?\", because the answer has to be calculated.", "Rules need testing and version control, like software."], "risks": ["Wrong or missing properties give wrong access. The quality of these properties becomes a security matter.", "Rules spread over several tools and start to differ."]}, {"id": "DA-PAT-0020", "title": "Role-Based Access Control", "status": "proposed", "href": "knowledge/da-pat-0020.html", "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["A role does not know which records someone may see, such as only their own region.", "Exceptions lead to extra roles."], "risks": ["With a role for every combination of job, region and classification, nobody can oversee the roles any more.", "People collect roles when they change jobs and keep the old ones."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

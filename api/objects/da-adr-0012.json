@@ -1,0 +1,59 @@
+{
+  "id": "DA-ADR-0012",
+  "type": "decision",
+  "title": "Select Data Platform Architecture",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.",
+  "path": "20-architecture-decisions/records/Select Data Platform Architecture.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0012",
+      "title": "Platform Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0006",
+      "title": "Data Platform Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Platform Architecture\n\n## Context\n\nAn organisation wants to use data from several systems for reports, analysis or machine learning. Decision archetype.\n\n## Problem\n\nWhich kind of platform fits the data and its uses, without building more than needed?\n\n## Options\n\n1. [[Data Virtualization]]: no separate platform, query the sources\n2. [[Data Warehouse]]\n3. [[Data Lakehouse]]\n4. [[Data Lake]]\n5. [[Data Lake]] in front of a [[Data Warehouse]]\n\n## Evaluation Criteria\n\nSize and history of the analyses; kinds of data; reports or machine learning; open formats; control over quality; skills and effort; what is already there.\n\n## Trade-offs\n\nA warehouse is simple and strong for reports, but weak for other kinds of data. A lakehouse serves both from one copy, but has more parts to run. A lake with a warehouse keeps an existing warehouse, but copies data twice.\n\n## Decision\n\nPending \u2014 per context. The [[Platform Architect]] decides, together with the main users of the data.\n\n## Consequences\n\nEvery option except querying the sources creates a copy that needs an owner, quality checks, access rules and rules for deletion.\n\n## Assumptions\n\n- The platform is for analysis. It does not replace operational systems.\n\n## Constraints\n\n- Rules on where personal or confidential data may be stored.\n- Skills of the team that will run the platform.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n- [[Layered Data Refinement]]\n"
+}

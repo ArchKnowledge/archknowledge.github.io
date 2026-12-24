@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0036",
+  "type": "pattern",
+  "title": "Governed Metric Definition",
+  "domain": "Analytics & BI",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.",
+  "aliases": [
+    "Metric Definition",
+    "KPI Definition"
+  ],
+  "path": "19-architecture-patterns/Governed Metric Definition.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0033",
+      "title": "Metric"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0019",
+      "title": "Data Ownership"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0012",
+      "title": "Metric Placement Decision Tree"
+    }
+  ],
+  "sources": [
+    "Snowflake, Overview of semantic views, https://docs.snowflake.com/en/user-guide/views-semantic/overview"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Snowflake, Overview of semantic views",
+      "date": "2026-12-23",
+      "note": "Grade C for this pattern. Supports: without one definition, reports calculate the same metric in different ways and give wrong results. Does not describe ownership or versions. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Governed Metric Definition\n\n## Problem\n\nTwo reports show a different revenue for the same month. Both are \"right\", because each uses its own calculation.\n\n## Context\n\nFigures that people steer by, or that leave the organisation.\n\n## Forces\n\n- One number for all vs. departments with their own needs.\n\n## Solution\n\nWrite down for each important metric:\n\n| Part | Example |\n|---|---|\n| Name and meaning | Net revenue: what we earn from delivered orders |\n| Calculation | Gross revenue minus discounts, without cancelled orders |\n| Unit and level of detail | Euros, per order line |\n| How it is added up | Sum |\n| Owner | Head of finance |\n| Version and date | 2.0, from 1 January 2027 |\n\nThe [[Data Owner]] decides on changes. A change in meaning gets a new version and is announced. Old figures keep the old version, or are recalculated and marked. If a department needs a different calculation, it gets a different name.\n\n## Architecture\n\n```text\nBusiness concept \u2192 metric definition (owner, version) \u2192 one calculation \u2192 reports\n```\n\n## Advantages\n\n- Discussions are about the business, no longer about whose number is right.\n\n## Disadvantages\n\n- Agreeing takes time, and somebody has to decide.\n\n## Risks\n\n- Hundreds of metrics are governed, and nobody keeps up. Start with the ten that matter most.\n- The definition is written down, but reports keep their own calculation.\n\n## When to Use\n\n- A metric is used by more than one team, or in reports to others.\n\n## When Not to Use\n\n- Figures for a single exploration.\n\n## Alternatives\n\nNone that solves the same problem. Where the calculation lives is a separate choice.\n\n## Examples\n\n- \"Active customer\" changes from 12 to 6 months without an order. Version 2.0 starts in January, and the yearly report shows both.\n\n## Related Decisions\n\n- [[Select Where Metrics Are Defined]]\n"
+}

@@ -13,7 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "definition": "The integrated set of technical capabilities \u2014 storage, processing, integration, metadata, security and operations \u2014 on which data is stored, transformed and served.",
   "path": "08-data-platforms/Data Platform.md",
   "relationships": [
@@ -44,6 +46,24 @@
     {
       "type": "realized-by",
       "direction": "in",
+      "target": "DA-PAT-0018",
+      "title": "Data Lake"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0019",
+      "title": "Data Lakehouse"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0017",
+      "title": "Data Warehouse"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
       "target": "DA-PAT-0009",
       "title": "Layered Data Refinement"
     }
@@ -58,5 +78,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Platform\n\n## Definition\n\nA Data Platform is the integrated set of technical capabilities \u2014 storage, processing, integration, metadata, security and operations \u2014 on which data is stored, transformed and served.\n\n## Explanation\n\nA platform is described first in terms of **capabilities** (technology-neutral), then realized by products. Typical capability groups: ingestion, storage, processing, serving, [[Metadata|metadata]] and catalog, [[Data Quality|quality]], security and access, orchestration, observability.\n\nPlatform styles include operational databases, data warehouses, data lakes, lakehouses and streaming platforms. [[Layered Data Refinement]] is a common structuring pattern; [[Governed Analytical Data Platform]] is the reference architecture in this knowledge base.\n\n## Distinctions\n\n- Platform vs [[Data Architecture]]: the platform is the realization substrate; architecture also covers meaning, models and governance.\n\n## Examples\n\n- A cloud lakehouse using [[Apache Iceberg]] tables, an orchestration service and a catalog.\n"
+  "body_markdown": "# Data Platform\n\n## Definition\n\nA Data Platform is the integrated set of technical capabilities \u2014 storage, processing, integration, metadata, security and operations \u2014 on which data is stored, transformed and served.\n\n## Explanation\n\nA platform is described first in terms of **capabilities** (technology-neutral), then realized by products. Typical capability groups: ingestion, storage, processing, serving, [[Metadata|metadata]] and catalog, [[Data Quality|quality]], security and access, orchestration, observability.\n\nPlatform styles include operational databases, [[Data Warehouse|data warehouses]], [[Data Lake|data lakes]], [[Data Lakehouse|lakehouses]] and streaming platforms. [[Select Data Platform Architecture]] helps to choose between them. [[Layered Data Refinement]] is a common structuring pattern; [[Governed Analytical Data Platform]] is the reference architecture in this knowledge base.\n\n## Distinctions\n\n- Platform vs [[Data Architecture]]: the platform is the realization substrate; architecture also covers meaning, models and governance.\n\n## Examples\n\n- A cloud lakehouse using [[Apache Iceberg]] tables, an orchestration service and a catalog.\n"
 }

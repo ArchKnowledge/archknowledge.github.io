@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0014",
+  "type": "scoring-model",
+  "title": "Identifier Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of four kinds of identifiers on stability, independence, speed, discretion and readability.",
+  "path": "25-decision-intelligence/scoring-models/Identifier Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0045",
+      "title": "Natural Identifier"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0046",
+      "title": "Sequence Number"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0047",
+      "title": "Time-Ordered UUID"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0048",
+      "title": "Separate Public Identifier"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0022",
+      "title": "Select Identifier Strategy"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Identifier Scoring Model\n\n## Purpose\n\nMake the trade-offs between kinds of identifiers explicit. The [[Identifier Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Never has to change (w1) | Created without asking one place (w1) | Small and fast (w1) | Shows outsiders nothing (w1) | People can read it (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Natural Identifier]] | 2 | 3 | 3 | 2 | 5 | 60.0% |\n| [[Sequence Number]] | 5 | 1 | 5 | 1 | 4 | 64.0% |\n| [[Time-Ordered UUID]] | 5 | 5 | 4 | 3 | 1 | 72.0% |\n| [[Separate Public Identifier]] | 5 | 2 | 3 | 5 | 2 | 68.0% |\n\nWhy these scores:\n\n- **[[Natural Identifier]]**\n    - Never has to change, 2: Somebody else decides, and most codes change at some point.\n    - Created without asking one place, 3: Exists already, but new items wait for the body that gives the code.\n    - Small and fast, 3: Depends on the length of the code.\n    - Shows outsiders nothing, 2: Means something to everyone who knows the list.\n    - People can read it, 5: People already know it.\n- **[[Sequence Number]]**\n    - Never has to change, 5: Has no meaning that can change.\n    - Created without asking one place, 1: Only the database can give the next number.\n    - Small and fast, 5: 4 or 8 bytes, and new values follow each other.\n    - Shows outsiders nothing, 1: The next number is easy to guess and shows volumes.\n    - People can read it, 4: Short, but without meaning.\n- **[[Time-Ordered UUID]]**\n    - Never has to change, 5: Has no meaning that can change.\n    - Created without asking one place, 5: Any device can create one.\n    - Small and fast, 4: 16 bytes, and new values are close together.\n    - Shows outsiders nothing, 3: Volumes stay hidden, but the time of creation is visible.\n    - People can read it, 1: Too long to read out.\n- **[[Separate Public Identifier]]**\n    - Never has to change, 5: Has no meaning, and the number inside can change freely.\n    - Created without asking one place, 2: The number inside still comes from one database.\n    - Small and fast, 3: One more field, index and translation.\n    - Shows outsiders nothing, 5: Random, so it shows nothing.\n    - People can read it, 2: Random, but it can be made shorter than a UUID.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Identifier Scoring Model\" --weight stable=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "stable",
+        "name": "Never has to change",
+        "weight": 1
+      },
+      {
+        "id": "independent",
+        "name": "Created without asking one place",
+        "weight": 1
+      },
+      {
+        "id": "compact",
+        "name": "Small and fast",
+        "weight": 1
+      },
+      {
+        "id": "discreet",
+        "name": "Shows outsiders nothing",
+        "weight": 1
+      },
+      {
+        "id": "readable",
+        "name": "People can read it",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Natural Identifier]]",
+        "scores": {
+          "stable": 2,
+          "independent": 3,
+          "compact": 3,
+          "discreet": 2,
+          "readable": 5
+        },
+        "because": {
+          "stable": "Somebody else decides, and most codes change at some point.",
+          "independent": "Exists already, but new items wait for the body that gives the code.",
+          "compact": "Depends on the length of the code.",
+          "discreet": "Means something to everyone who knows the list.",
+          "readable": "People already know it."
+        }
+      },
+      {
+        "option": "[[Sequence Number]]",
+        "scores": {
+          "stable": 5,
+          "independent": 1,
+          "compact": 5,
+          "discreet": 1,
+          "readable": 4
+        },
+        "because": {
+          "stable": "Has no meaning that can change.",
+          "independent": "Only the database can give the next number.",
+          "compact": "4 or 8 bytes, and new values follow each other.",
+          "discreet": "The next number is easy to guess and shows volumes.",
+          "readable": "Short, but without meaning."
+        }
+      },
+      {
+        "option": "[[Time-Ordered UUID]]",
+        "scores": {
+          "stable": 5,
+          "independent": 5,
+          "compact": 4,
+          "discreet": 3,
+          "readable": 1
+        },
+        "because": {
+          "stable": "Has no meaning that can change.",
+          "independent": "Any device can create one.",
+          "compact": "16 bytes, and new values are close together.",
+          "discreet": "Volumes stay hidden, but the time of creation is visible.",
+          "readable": "Too long to read out."
+        }
+      },
+      {
+        "option": "[[Separate Public Identifier]]",
+        "scores": {
+          "stable": 5,
+          "independent": 2,
+          "compact": 3,
+          "discreet": 5,
+          "readable": 2
+        },
+        "because": {
+          "stable": "Has no meaning, and the number inside can change freely.",
+          "independent": "The number inside still comes from one database.",
+          "compact": "One more field, index and translation.",
+          "discreet": "Random, so it shows nothing.",
+          "readable": "Random, but it can be made shorter than a UUID."
+        }
+      }
+    ]
+  }
+}

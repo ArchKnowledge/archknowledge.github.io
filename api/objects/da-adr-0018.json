@@ -1,0 +1,68 @@
+{
+  "id": "DA-ADR-0018",
+  "type": "decision",
+  "title": "Select Where Metrics Are Defined",
+  "domain": "Analytics & BI",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.",
+  "aliases": [
+    "Metric Placement"
+  ],
+  "path": "20-architecture-decisions/records/Select Where Metrics Are Defined.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0008",
+      "title": "Data Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0012",
+      "title": "Metric Placement Decision Tree"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PRI-0002",
+      "title": "Meaning Before Representation"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0012",
+      "title": "Metric Placement Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-RAR-0001",
+      "title": "Governed Analytical Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Where Metrics Are Defined\n\n## Context\n\nReports show different numbers for the same thing, or a new tool needs figures that exist elsewhere. Decision archetype.\n\n## Problem\n\nWhere is a metric calculated, so that everyone gets the same number?\n\n## Options\n\n1. [[Metrics in the Reporting Tool]]\n2. [[Metrics in a Shared Semantic Layer]]\n3. [[Metrics as Prepared Tables]]\n\nIn all cases: a [[Governed Metric Definition]] for the metrics that matter.\n\n## Evaluation Criteria\n\nNumber of tools; freedom to group; what tools can connect to; effort to run; dependence on one product.\n\n## Trade-offs\n\nThe reporting tool is simplest but serves one tool. A shared layer serves many, and is one more thing to run. Tables work everywhere, with fixed groupings.\n\n## Decision\n\nPending \u2014 per context. The [[Data Owner]] decides what a metric means. This decision is only about where it is calculated.\n\n## Consequences\n\nCalculations elsewhere have to be removed. As long as they exist, the numbers will differ.\n\n## Assumptions\n\n- The meaning of the metrics is agreed, or will be.\n\n## Constraints\n\n- The reporting tools that are in use.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
+}

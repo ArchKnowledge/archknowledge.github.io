@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0042",
+  "type": "pattern",
+  "title": "Questions Turned into Queries",
+  "domain": "Data Platforms",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Let the model turn the question into a query on governed data, run it, and show the result together with the query.",
+  "aliases": [
+    "Text-to-SQL",
+    "Natural Language to Query"
+  ],
+  "path": "19-architecture-patterns/Questions Turned into Queries.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0035",
+      "title": "Grounding"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0011",
+      "title": "Business Concept"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0013",
+      "title": "AI Grounding Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0013",
+      "title": "AI Grounding Scoring Model"
+    }
+  ],
+  "sources": [
+    "Sequeda et al., A Benchmark to Understand the Role of Knowledge Graphs on LLM Accuracy for Question Answering on Enterprise SQL Databases, 2023, https://arxiv.org/abs/2311.07509"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Sequeda et al. 2023, abstract",
+      "date": "2026-12-23",
+      "note": "Grade C, technical report by a supplier of knowledge graph software. Supports: on one insurance schema in 2023, a model wrote correct queries for 16% of the questions, and for 54% when it could use a description of the meaning. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Questions Turned into Queries\n\n## Problem\n\nPeople ask for figures and records: revenue per region, open orders of a customer. Text search cannot count or add up.\n\n## Context\n\nThe answer is in tables.\n\n## Forces\n\n- Free questions vs. figures that must be right.\n\n## Solution\n\nGive the model a description of the data: what tables and fields mean, and which metrics are defined. It writes a query, the database calculates, and the user sees the result and how it was reached. Prefer defined metrics ([[Semantic Layer]]) over free queries on tables. Allow reading only.\n\n## Architecture\n\n```text\nQuestion + description of the data \u2192 model \u2192 query \u2192 database (rights of the user) \u2192 result + query shown\n```\n\n## Advantages\n\n- The database does the sums, not the model.\n- Always current.\n\n## Disadvantages\n\n- Depends on good descriptions. Without them, many queries are wrong.\n\n## Risks\n\n- A wrong query gives a neat-looking number. Test with questions whose answers are known.\n- Heavy queries slow down a system that others need.\n\n## When to Use\n\n- Questions about figures, or about the status of single records.\n\n## When Not to Use\n\n- The answer is in text \u2192 [[Retrieval from Documents]].\n\n## Alternatives\n\nA normal report, if the same question comes back every week.\n\n## Examples\n\n- \"Net revenue in the north last quarter?\" The model asks the semantic layer for the metric \"net revenue\", grouped by region.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+}

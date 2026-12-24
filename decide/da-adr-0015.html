@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Processing Style — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0015.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Processing Style — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0015.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Processing Style</h1>
+  <p class="lead">Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. How old may the result be at most? (at least 60 minutes)</strong> <code>processing.max_delay_minutes</code><ul>
+<li><strong>YES</strong> → Scheduled batch: <a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Does a person or system really act on the result within that time?</strong> <code>processing.acts_within_delay</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. How old may the result be at most? (at least 2 minutes)</strong> <code>processing.max_delay_minutes</code><ul>
+<li><strong>YES</strong> → Small batches every few minutes: <a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a></li>
+<li><strong>NO</strong> → Streaming: <a class="ref t-pattern" href="../knowledge/da-pat-0027.html">Stream Processing</a><ul>
+<li>then:<ul>
+<li><strong>q4. Must several systems read the same events, or read them again later?</strong> <code>processing.several_consumers</code><ul>
+<li><strong>YES</strong> → Publish events to a shared log: <a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></li>
+<li><strong>NO</strong> → No shared event log needed for one consumer: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Start with a scheduled batch - nobody acts on faster results yet: <a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0009.html">Data Processing Style Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0015.html">Select Data Processing Style</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0015", "title": "Select Data Processing Style"}, "tree": {"id": "DA-DTR-0009", "title": "Data Processing Style Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Solution Architect", "start": "q1", "facts": {"processing.max_delay_minutes": {"fact": "processing.max_delay_minutes", "question": "How old may the result be at most?", "type": "number", "unit": "minutes", "min": 0, "max": 10080, "candidates": [1, 2, 31.0, 60, 61]}, "processing.acts_within_delay": {"fact": "processing.acts_within_delay", "question": "Does a person or system really act on the result within that time?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "processing.several_consumers": {"fact": "processing.several_consumers", "question": "Must several systems read the same events, or read them again later?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "processing.max_delay_minutes", "question": "How old may the result be at most? (at least 60 minutes)", "test": {"at_least": 60}, "answers": {"yes": {"label": "yes", "outcome": "batch"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "processing.acts_within_delay", "question": "Does a person or system really act on the result within that time?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "batch-first"}}}, "q3": {"fact": "processing.max_delay_minutes", "question": "How old may the result be at most? (at least 2 minutes)", "test": {"at_least": 2}, "answers": {"yes": {"label": "yes", "outcome": "micro-batch"}, "no": {"label": "no", "outcome": "stream"}}}, "q4": {"fact": "processing.several_consumers", "question": "Must several systems read the same events, or read them again later?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "event-log"}, "no": {"label": "no", "outcome": "no-log"}}}}, "outcomes": {"batch": {"label": "Scheduled batch", "next": null, "options": [{"id": "DA-PAT-0006", "title": "Batch Extract-Transform-Load", "status": "proposed", "href": "knowledge/da-pat-0006.html", "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Latency equals schedule.", "Incremental extraction without CDC may miss deletes."], "risks": ["Growing batch windows; silent partial loads without reconciliation."]}], "avoid": []}, "batch-first": {"label": "Start with a scheduled batch - nobody acts on faster results yet", "next": null, "options": [{"id": "DA-PAT-0006", "title": "Batch Extract-Transform-Load", "status": "proposed", "href": "knowledge/da-pat-0006.html", "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Latency equals schedule.", "Incremental extraction without CDC may miss deletes."], "risks": ["Growing batch windows; silent partial loads without reconciliation."]}], "avoid": []}, "micro-batch": {"label": "Small batches every few minutes", "next": null, "options": [{"id": "DA-PAT-0026", "title": "Micro-Batch Processing", "status": "proposed", "href": "knowledge/da-pat-0026.html", "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["The delay is at least the time between two runs.", "Starting a job many times a day costs computing time."], "risks": ["A run that takes longer than the interval overlaps with the next one.", "Records that arrive late are missed when a run looks only at the time of the event."]}], "avoid": []}, "stream": {"label": "Streaming", "next": "q4", "options": [{"id": "DA-PAT-0027", "title": "Stream Processing", "status": "proposed", "href": "knowledge/da-pat-0027.html", "summary": "Process each record as it arrives, without waiting for a complete set of data.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Harder to build, test and repair than a batch.", "Runs day and night, and so does the support for it."], "risks": ["Late or repeated events give wrong totals when nobody planned for them.", "\"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure."]}], "avoid": []}, "event-log": {"label": "Publish events to a shared log", "next": null, "options": [{"id": "DA-PAT-0028", "title": "Event-Driven Integration", "status": "proposed", "href": "knowledge/da-pat-0028.html", "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Systems do not have the same data at the same moment.", "It is harder to see what happened when something goes wrong."], "risks": ["An event can arrive twice, or in another order. Consumers have to cope with both.", "Without agreements on content, every change breaks an unknown consumer."]}, {"id": "DA-PAT-0008", "title": "Data Contract", "status": "proposed", "href": "knowledge/da-pat-0008.html", "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Governance overhead; contract sprawl."], "risks": ["Contracts that cover schema only, not meaning, give false assurance."]}], "avoid": []}, "no-log": {"label": "No shared event log needed for one consumer", "next": null, "options": [], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

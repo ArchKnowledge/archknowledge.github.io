@@ -1,0 +1,78 @@
+{
+  "id": "DA-PAT-0019",
+  "type": "pattern",
+  "title": "Data Lakehouse",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.",
+  "aliases": [
+    "Lakehouse"
+  ],
+  "path": "19-architecture-patterns/Data Lakehouse.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0002",
+      "title": "Apache Iceberg"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0006",
+      "title": "Data Platform Scoring Model"
+    }
+  ],
+  "sources": [
+    "Armbrust, Ghodsi, Xin & Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf",
+    "Jain et al., Analyzing and Comparing Lakehouse Storage Systems, CIDR 2023, https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Armbrust et al. 2021, sections 1 to 3",
+      "date": "2026-12-23",
+      "note": "Grade A for the definition, because the authors introduced the pattern in this paper. Grade C for its advantages over a warehouse, because they work for a company that sells it. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Jain et al. 2023, sections 1 and 2.1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: transactions within one table but not across tables, and large differences in performance between table formats, both measured in 2022 and 2023. Two of the authors of the pattern's paper also worked on this one. No archived copy saved yet. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Lakehouse\n\n## Problem\n\nOrganisations with both a data lake and a warehouse copy data twice. The copies differ, the warehouse lags behind, and each step can fail.\n\n## Context\n\nLarge volumes, data in tables as well as files, and both reports and machine learning on the same data.\n\n## Forces\n\n- One copy for all uses vs. the maturity and speed of a dedicated warehouse.\n- Open formats vs. features that work best in one engine.\n\n## Solution\n\nStore the data once, in open file formats on low-cost storage. A table format such as [[Apache Iceberg]] records which files belong to a table and gives transactions, earlier versions and schema checks. SQL engines and machine learning tools read the same files. Structure the content with [[Layered Data Refinement]].\n\n## Architecture\n\n```text\nSources \u2192 open files + table layer (transactions, versions, indexes) \u2192 SQL engine \u2192 reports\n                                                                    \u2514\u2192 direct reads \u2192 machine learning\n```\n\n## Advantages\n\n- One copy of the data for reports and machine learning.\n- Several engines can read the same tables; the data is not tied to one product.\n- Fewer load steps than a data lake with a separate warehouse.\n\n## Disadvantages\n\n- The platform team has to choose, connect and maintain more parts, such as the table format, the catalog and the engines.\n- Many small changes per second are slow, because every write also updates files on the storage.\n\n## Risks\n\n- A load that changes several tables can be visible half-way: in 2023 the common table formats had transactions within one table only. Check the current state of the format you choose.\n- Performance differs much between formats and engines. Test with your own queries.\n\n## When to Use\n\n- Reports and machine learning need the same data.\n- Several engines must read the data, or it must stay in an open format.\n\n## When Not to Use\n\n- Only modest amounts of data in tables, for reports \u2192 [[Data Warehouse]] is simpler.\n- One update must change several tables at the same moment.\n\n## Alternatives\n\n[[Data Warehouse]], [[Data Lake]], or both together.\n\n## Examples\n\n- A retailer uses the same sales tables for daily reports and for training a demand forecast.\n\n## Related Decisions\n\n- [[Select Data Platform Architecture]]\n"
+}

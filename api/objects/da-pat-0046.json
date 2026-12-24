@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0046",
+  "type": "pattern",
+  "title": "Sequence Number",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical",
+    "physical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Let the database give each new record the next number.",
+  "aliases": [
+    "Surrogate Key",
+    "Auto-Increment",
+    "Identity Column"
+  ],
+  "path": "19-architecture-patterns/Sequence Number.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0036",
+      "title": "Identifier"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0014",
+      "title": "Identifier Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0014",
+      "title": "Identifier Scoring Model"
+    }
+  ],
+  "sources": [
+    "Kimball Group, Dimension Surrogate Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/",
+    "PostgreSQL documentation, Identity Columns, https://www.postgresql.org/docs/current/ddl-identity-columns.html",
+    "Google Cloud, Spanner, Schemas overview, https://docs.cloud.google.com/spanner/docs/schema-and-data-model"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Kimball Group, surrogate keys",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: simple numbers without meaning, given out in order, as the key of a table. Written about data warehouses. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Identity Columns",
+      "date": "2026-12-23",
+      "note": "Grade A for PostgreSQL. Supports: a database can give out the numbers itself. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google Cloud, Spanner, choosing a primary key",
+      "date": "2026-12-23",
+      "note": "Grade A for Spanner. Supports the limit: in a database that spreads data over servers, rising numbers all go to one server. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Sequence Number\n\n## Problem\n\nRecords need a short identifier that never has to change.\n\n## Context\n\nOne database creates the records.\n\n## Forces\n\n- Small and fast vs. one place that gives out the numbers.\n\n## Solution\n\nThe database gives each new record the next number. The number has no meaning. Existing numbers from the business are kept in their own field, with a rule that they are unique.\n\n## Architecture\n\n```text\nNew record \u2192 database gives the next number \u2192 other tables refer to it\n```\n\n## Advantages\n\n- Short, fast and easy to read out.\n\n## Disadvantages\n\n- The record has no identifier until the database has stored it.\n- Two databases give out the same numbers, so combining them needs translation.\n\n## Risks\n\n- Outsiders see the number. They can guess the next one, and estimate how many orders you have.\n- People expect no gaps. Gaps are normal, so do not use it as an invoice number that must be consecutive.\n\n## When to Use\n\n- One database, and the number stays inside.\n\n## When Not to Use\n\n- Records are created in several places \u2192 [[Time-Ordered UUID]].\n- Outsiders see the identifier \u2192 add a [[Separate Public Identifier]].\n- A database that spreads data over many servers by key.\n\n## Alternatives\n\n[[Time-Ordered UUID]], [[Natural Identifier]].\n\n## Examples\n\n- Order lines in the database of a webshop.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+}

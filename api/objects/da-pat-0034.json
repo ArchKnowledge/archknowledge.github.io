@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0034",
+  "type": "pattern",
+  "title": "Central Data Team",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.",
+  "aliases": [
+    "Centralised Data Ownership",
+    "Centralized Data Team"
+  ],
+  "path": "19-architecture-patterns/Central Data Team.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0019",
+      "title": "Data Ownership"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0011",
+      "title": "Data Ownership Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0011",
+      "title": "Data Ownership Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Goedegebuure et al. 2024, applicability",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: a central approach suits organisations with few data sources and uses, few independent teams, or little experience with governance. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Central Data Team\n\n## Problem\n\nData from several departments must be combined, but the departments have no people who can do that.\n\n## Context\n\nSmall and medium-sized organisations, or organisations that are starting with data.\n\n## Forces\n\n- Scarce skills in one place vs. knowledge of the business in the departments.\n\n## Solution\n\nOne team builds and maintains all data flows, the platform and the shared models. Each data set still has an owner in the business ([[Data Has an Accountable Owner]]), who decides on meaning, quality and access.\n\n## Architecture\n\n```text\nDepartments (owners) \u2192 central data team (build and maintain) \u2192 users\n```\n\n## Advantages\n\n- Scarce skills are used well.\n- One way of working, one set of definitions.\n\n## Disadvantages\n\n- All requests go through one team.\n- The team knows less about the data than the departments.\n\n## Risks\n\n- The team becomes the bottleneck, and departments start their own copies.\n- The business leaves ownership to the team, because the team has the data.\n\n## When to Use\n\n- Few data sources and few uses.\n- Departments have no people to build and maintain data.\n\n## When Not to Use\n\n- Teams wait for months, and they have the people to do it themselves \u2192 [[Federated Data Ownership]].\n\n## Alternatives\n\n[[Federated Data Ownership]].\n\n## Examples\n\n- A hospital has four data engineers in one team. The head of each clinic owns the definitions.\n\n## Related Decisions\n\n- [[Select Data Ownership Model]]\n"
+}

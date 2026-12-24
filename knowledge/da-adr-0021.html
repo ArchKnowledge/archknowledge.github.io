@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map the Metamodel to Published Vocabularies · Architecture Knowledge Graph</title>
+<meta name="description" content="Keep our own relationship and field names, and say in the ontology which published terms they imply.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0021.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Map the Metamodel to Published Vocabularies">
+<meta property="og:description" content="Keep our own relationship and field names, and say in the ontology which published terms they imply.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0021.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/semantic-architecture.html">Semantic Architecture</a></p>
+  <h1>Map the Metamodel to Published Vocabularies</h1>
+  <p class="lead">Keep our own relationship and field names, and say in the ontology which published terms they imply.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>The graph has its own names for relationships and fields. Other tools know published vocabularies, such as SKOS and Dublin Core.</p>
+<h2>Problem</h2>
+<p>How can others combine this graph with their own data without learning our names first?</p>
+<h2>Options</h2>
+<ol>
+<li>Keep only our own names.</li>
+<li>Replace our names with published terms where they exist.</li>
+<li>Keep our names, and map them to published terms where the meaning fits.</li>
+</ol>
+<h2>Evaluation Criteria</h2>
+<p>Usable by others; no loss of meaning; no change to existing objects; little upkeep.</p>
+<h2>Trade-offs</h2>
+<ul>
+<li>Option 1 costs nothing, but every user has to make the mapping.</li>
+<li>Option 2 loses meaning. For example, "requires" and "depends on" would become one term, and most of our relationships have no published equivalent.</li>
+<li>Option 3 needs one extra file, and a check when a published definition changes.</li>
+</ul>
+<h2>Decision</h2>
+<p>Proposed: option 3. The mappings are in <code>00-system/ontology/mappings.yaml</code>. A mapping is only made when the published definition holds for every use of our term.</p>
+<table>
+<thead>
+<tr>
+<th>Ours</th>
+<th>Published term</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>supersedes, part of, requires</td>
+<td><code>dcterms:replaces</code>, <code>isPartOf</code>, <code>requires</code></td>
+<td>Same meaning</td>
+</tr>
+<tr>
+<td>derived from</td>
+<td><code>dcterms:source</code></td>
+<td>Same meaning</td>
+</tr>
+<tr>
+<td>depends on</td>
+<td><code>dcterms:requires</code></td>
+<td>Ours is narrower</td>
+</tr>
+<tr>
+<td>specializes, related to</td>
+<td><code>skos:broader</code>, <code>skos:related</code></td>
+<td>Same meaning, for concepts</td>
+</tr>
+<tr>
+<td>equivalent to</td>
+<td><code>skos:exactMatch</code></td>
+<td>Same meaning, not used yet</td>
+</tr>
+<tr>
+<td>produces, consumes</td>
+<td>PROV-O <code>wasGeneratedBy</code>, <code>used</code></td>
+<td>Not mapped: PROV-O needs an activity on one side</td>
+</tr>
+<tr>
+<td>owned by</td>
+<td>PROV-O <code>wasAttributedTo</code></td>
+<td>Not mapped: that is about who made something</td>
+</tr>
+<tr>
+<td>realizes, governed by, mitigates, recommends, violates and the rest</td>
+<td>None found in these five vocabularies</td>
+<td>Our own</td>
+</tr>
+</tbody>
+</table>
+<h2>Consequences</h2>
+<ul>
+<li>The ontology states the mappings, and <code>graph.ttl</code> contains the published terms next to ours.</li>
+<li>An object in a SKOS relationship also counts as a SKOS concept, whatever its type.</li>
+<li>Names, IDs and existing objects stay as they are.</li>
+<li>The generator refuses a mapping for a name that does not exist.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>Users of the export want simple RDF. Whether the ontology fits the stricter OWL 2 DL rules was not checked.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>The web address of the ontology is not registered yet, so our own terms cannot be looked up online.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-concept" href="../knowledge/da-con-0013.html">Ontology</a></li>
+<li><a class="ref t-standard" href="../knowledge/da-std-0001.html">SKOS</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Should the approval record be exported with PROV-O? An approval is an activity by a person, so it seems to fit. There is no approval record to try it on yet.</li>
+<li>Which relationships match ArchiMate? Its specification needs a licence, so it was not read.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0021</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/semantic-architecture.html">Semantic Architecture</a></dd><dt>Layer</dt><dd>semantic</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Map%20the%20Metamodel%20to%20Published%20Vocabularies.md">20-architecture-decisions/records/Map the Metamodel to Published Vocabularies.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0003.html">RDF 1.1</a></td><td class="muted">Standard</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0001.html">SKOS</a></td><td class="muted">Standard</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>DCMI, DCMI Metadata Terms, https://www.dublincore.org/specifications/dublin-core/dcmi-terms/</li><li>W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/</li><li>W3C, Data Catalog Vocabulary (DCAT), vocabulary file, https://www.w3.org/ns/dcat.ttl</li><li>W3C, Asset Description Metadata Schema (ADMS), vocabulary file, https://www.w3.org/ns/adms.ttl</li><li>W3C, PROV-O, vocabulary file, https://www.w3.org/ns/prov-o.ttl</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0021%20-%20Map%20the%20Metamodel%20to%20Published%20Vocabularies">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Platform Scoring Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Comparison of data platform architectures on reports, kinds of data, machine learning, fresh data, open formats and effort.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0006.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Data Platform Scoring Model">
+<meta property="og:description" content="Comparison of data platform architectures on reports, kinds of data, machine learning, fresh data, open formats and effort.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0006.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
+  <h1>Data Platform Scoring Model</h1>
+  <p class="lead">Comparison of data platform architectures on reports, kinds of data, machine learning, fresh data, open formats and effort.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Make the trade-offs between data platform architectures explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
+<h2>Criteria</h2>
+<!-- BEGIN GENERATED -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Reports with consistent figures (w1)</th>
+<th>Any kind of data (w1)</th>
+<th>Direct use by machine learning (w1)</th>
+<th>Fresh data (w1)</th>
+<th>Not tied to one product (w1)</th>
+<th>Low effort to build and run (w1)</th>
+<th>Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a></td>
+<td>5</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>53.3%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a></td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td>83.3%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a></td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>70.0%</td>
+</tr>
+<tr>
+<td>Data lake with data warehouse (<a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a>)</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>63.3%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>5</td>
+<td>3</td>
+<td>4</td>
+<td>56.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Why these scores:</p>
+<ul>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a></strong><ul>
+<li>Reports with consistent figures, 5: Made for this: agreed structure, history and fast SQL.</li>
+<li>Any kind of data, 1: Holds tables; documents and images fit poorly.</li>
+<li>Direct use by machine learning, 2: Tools often need an export first.</li>
+<li>Fresh data, 3: As fresh as the last load.</li>
+<li>Not tied to one product, 2: Data is usually stored in the format of one product.</li>
+<li>Low effort to build and run, 3: One product, but data must be modeled before use.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a></strong><ul>
+<li>Reports with consistent figures, 4: Tables with transactions and SQL; speed depends on format and engine.</li>
+<li>Any kind of data, 5: Files and tables use the same storage.</li>
+<li>Direct use by machine learning, 5: Tools read the open files directly.</li>
+<li>Fresh data, 4: One load step less than a lake with a warehouse.</li>
+<li>Not tied to one product, 5: Open formats that several engines can read.</li>
+<li>Low effort to build and run, 2: Table format, catalog and engines must be chosen, connected and maintained.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a></strong><ul>
+<li>Reports with consistent figures, 1: Every reader interprets the raw data in their own way.</li>
+<li>Any kind of data, 5: Stores data as received.</li>
+<li>Direct use by machine learning, 4: Direct access, but every user cleans the data again.</li>
+<li>Fresh data, 4: Data can be stored without modeling it first.</li>
+<li>Not tied to one product, 4: Files can be in open formats, although every tool brings its own structure.</li>
+<li>Low effort to build and run, 3: Storing is easy; keeping it findable and trusted is not.</li>
+</ul>
+</li>
+<li><strong>Data lake with data warehouse (<a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a>)</strong><ul>
+<li>Reports with consistent figures, 5: The warehouse serves the reports.</li>
+<li>Any kind of data, 5: The lake takes everything that is not in tables.</li>
+<li>Direct use by machine learning, 4: Tools use the lake, but not the cleaned data in the warehouse.</li>
+<li>Fresh data, 2: Data is loaded twice before it reaches a report.</li>
+<li>Not tied to one product, 2: The warehouse part keeps its own format.</li>
+<li>Low effort to build and run, 1: Two systems, two copies and the loads between them.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></strong><ul>
+<li>Reports with consistent figures, 2: Shared definitions are possible, but there is no history and the sources can disagree.</li>
+<li>Any kind of data, 2: Works for sources that can answer queries.</li>
+<li>Direct use by machine learning, 1: Large reads overload the sources.</li>
+<li>Fresh data, 5: Reads the source at the moment of the question.</li>
+<li>Not tied to one product, 3: No copy to move, but the views belong to one product.</li>
+<li>Low effort to build and run, 4: No storage or loads to manage.</li>
+</ul>
+</li>
+</ul>
+<p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
+<!-- END GENERATED -->
+
+<h2>Options</h2>
+<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.</p>
+<h2>How to Use</h2>
+<p>All weights start at 1, because the situation decides what matters. Set your own, for example:</p>
+<p><code>python 00-system/validation/dakb.py score "Data Platform Scoring Model" --weight reports=3</code></p>
+<p>Use the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.</p>
+<h2>Limitations</h2>
+<p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0006</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Data%20Platform%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Data Platform Scoring Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a></td><td class="muted">Pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a></td><td class="muted">Framework</td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0006%20-%20Data%20Platform%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

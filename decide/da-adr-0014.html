@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Personal Data Protection Technique — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0014.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Personal Data Protection Technique — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0014.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Personal Data Protection Technique</h1>
+  <p class="lead">Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Does the purpose need separate records per person, rather than totals?</strong> <code>privacy.records_per_person</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Must the user know who the person is, for example to contact them?</strong> <code>privacy.identity_needed</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Does every user need all sensitive fields of the record?</strong> <code>privacy.all_fields_needed</code><ul>
+<li><strong>YES</strong> → Identifiable data with strict access rules: <a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a><ul>
+<li>then:<ul>
+<li><strong>q4. Will the data be stored where single records cannot be deleted, such as an event store?</strong> <code>privacy.cannot_delete_records</code><ul>
+<li><strong>YES</strong> → Encrypt per person so that data can be made unreadable: <a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a></li>
+<li><strong>NO</strong> → Delete single records in the usual way - also in copies and old versions: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Identifiable data with hidden fields: <a class="ref t-pattern" href="../knowledge/da-pat-0024.html">Data Masking</a><ul>
+<li>then:<ul>
+<li><strong>q4. Will the data be stored where single records cannot be deleted, such as an event store?</strong> <code>privacy.cannot_delete_records</code><ul>
+<li><strong>YES</strong> → Encrypt per person so that data can be made unreadable: <a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a></li>
+<li><strong>NO</strong> → Delete single records in the usual way - also in copies and old versions: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Codes instead of identities: <a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a><ul>
+<li>then:<ul>
+<li><strong>q4. Will the data be stored where single records cannot be deleted, such as an event store?</strong> <code>privacy.cannot_delete_records</code><ul>
+<li><strong>YES</strong> → Encrypt per person so that data can be made unreadable: <a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a></li>
+<li><strong>NO</strong> → Delete single records in the usual way - also in copies and old versions: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Anonymous data: <a class="ref t-pattern" href="../knowledge/da-pat-0023.html">Anonymisation</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0008.html">Personal Data Protection Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0014", "title": "Select Personal Data Protection Technique"}, "tree": {"id": "DA-DTR-0008", "title": "Personal Data Protection Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Owner", "start": "q1", "facts": {"privacy.records_per_person": {"fact": "privacy.records_per_person", "question": "Does the purpose need separate records per person, rather than totals?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "privacy.identity_needed": {"fact": "privacy.identity_needed", "question": "Must the user know who the person is, for example to contact them?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "privacy.all_fields_needed": {"fact": "privacy.all_fields_needed", "question": "Does every user need all sensitive fields of the record?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "privacy.cannot_delete_records": {"fact": "privacy.cannot_delete_records", "question": "Will the data be stored where single records cannot be deleted, such as an event store?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "privacy.records_per_person", "question": "Does the purpose need separate records per person, rather than totals?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "anonymise"}}}, "q2": {"fact": "privacy.identity_needed", "question": "Must the user know who the person is, for example to contact them?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "pseudonymise"}}}, "q3": {"fact": "privacy.all_fields_needed", "question": "Does every user need all sensitive fields of the record?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "identifiable"}, "no": {"label": "no", "outcome": "mask"}}}, "q4": {"fact": "privacy.cannot_delete_records", "question": "Will the data be stored where single records cannot be deleted, such as an event store?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "shred"}, "no": {"label": "no", "outcome": "delete"}}}}, "outcomes": {"anonymise": {"label": "Anonymous data", "next": null, "options": [{"id": "DA-PAT-0023", "title": "Anonymisation", "status": "proposed", "href": "knowledge/da-pat-0023.html", "summary": "Change or combine data so that nobody can be identified any more, not even with other data.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Detail is lost, and cannot come back.", "Records of one person cannot be followed over time."], "risks": ["Removing names is taken for anonymisation, while the rest still points to a person.", "Data that is anonymous today can become recognisable through data that is published later."]}], "avoid": []}, "pseudonymise": {"label": "Codes instead of identities", "next": "q4", "options": [{"id": "DA-PAT-0022", "title": "Pseudonymisation", "status": "proposed", "href": "knowledge/da-pat-0022.html", "summary": "Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The result is still personal data under the GDPR, so all duties continue.", "The key or link table needs its own protection and management."], "risks": ["People treat the data as anonymous and share it.", "Someone recognises a person by combining the remaining fields.", "A plain hash of a phone number or customer number can be guessed by trying all values."]}], "avoid": []}, "mask": {"label": "Identifiable data with hidden fields", "next": "q4", "options": [{"id": "DA-PAT-0024", "title": "Data Masking", "status": "proposed", "href": "knowledge/da-pat-0024.html", "summary": "Show users only a part of a sensitive value, or none of it, while the stored data stays complete.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["The complete data is still there, so the storage needs full protection.", "Every sensitive field needs a rule."], "risks": ["Users who can write their own queries can find a masked value by trying values in a filter.", "Copies and exports made with a privileged account contain the real values."]}], "avoid": []}, "identifiable": {"label": "Identifiable data with strict access rules", "next": "q4", "options": [{"id": "DA-CTL-0008", "title": "Security Classification Control", "status": "proposed", "href": "knowledge/da-ctl-0008.html", "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.", "trust": "Control, medium confidence, not reviewed yet, no source"}], "avoid": []}, "shred": {"label": "Encrypt per person so that data can be made unreadable", "next": null, "options": [{"id": "DA-PAT-0025", "title": "Crypto-Shredding", "status": "proposed", "href": "knowledge/da-pat-0025.html", "summary": "Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Every reader needs access to the key store, which becomes critical.", "Searching in encrypted fields is hard.", "It must be built in from the start. Data stored earlier without encryption stays readable."], "risks": ["A key that was copied or leaked makes the deletion worthless.", "Encryption can be broken in the future, while the data is still there.", "Read models and exports can hold readable copies that are forgotten."]}], "avoid": []}, "delete": {"label": "Delete single records in the usual way - also in copies and old versions", "next": null, "options": [], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

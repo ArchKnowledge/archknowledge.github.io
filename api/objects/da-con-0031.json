@@ -1,0 +1,81 @@
+{
+  "id": "DA-CON-0031",
+  "type": "concept",
+  "title": "Data Protection by Design",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "cross-layer"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "definition": "Building the protection of personal data into a system from the start, so that by default only the data needed for each purpose is used.",
+  "aliases": [
+    "Privacy by Design"
+  ],
+  "path": "15-security-privacy/Data Protection by Design.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-CON-0018",
+      "title": "Data Governance"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0023",
+      "title": "Anonymisation"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0025",
+      "title": "Crypto-Shredding"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0024",
+      "title": "Data Masking"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0022",
+      "title": "Pseudonymisation"
+    }
+  ],
+  "sources": [
+    "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 25",
+      "date": "2026-12-23",
+      "note": "Grade A for the duty in the EU: measures such as pseudonymisation in the design, and by default only the personal data needed for each purpose. Read in the text of the EU Publications Office. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Protection by Design\n\n## Definition\n\nData Protection by Design is building the protection of personal data into a system from the start, so that by default only the data needed for each purpose is used.\n\n## Explanation\n\nArticle 25 of the [[GDPR]] asks for this when the design is made and while the system runs. \"By default\" covers four things: how much data is collected, what is done with it, how long it is kept, and who can reach it.\n\nFor architecture this means asking early whether a purpose needs to know who people are, and how data will be deleted. [[Select Personal Data Protection Technique]] helps with both questions.\n\n## Distinctions\n\n- Data protection by design vs **security**: security keeps data away from people who may not see it. Data protection by design also asks whether you need the data at all.\n\n## Examples\n\n- A report on care use gets totals per district, so personal data never reaches the reporting platform.\n"
+}

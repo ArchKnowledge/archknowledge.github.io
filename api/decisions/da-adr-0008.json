@@ -1,0 +1,280 @@
+{
+  "decision": {
+    "id": "DA-ADR-0008",
+    "title": "Select Master Data Hub Style"
+  },
+  "tree": {
+    "id": "DA-DTR-0003",
+    "title": "Master Data Architecture Decision Tree",
+    "version": "0.2.0"
+  },
+  "draft": true,
+  "decided_by": "The Enterprise Architect",
+  "start": "q1",
+  "facts": {
+    "mdm.shared_entity": {
+      "fact": "mdm.shared_entity",
+      "question": "Is the entity shared by more than one system or process with material cost of inconsistency?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "mdm.is_code_list": {
+      "fact": "mdm.is_code_list",
+      "question": "Is it a code list or classification rather than a business entity?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "mdm.operational_consistency": {
+      "fact": "mdm.operational_consistency",
+      "question": "Is consistency needed operationally, not only for analytics?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "mdm.single_authoring_point": {
+      "fact": "mdm.single_authoring_point",
+      "question": "Can authoring be moved to one place?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "mdm.sources_accept_updates": {
+      "fact": "mdm.sources_accept_updates",
+      "question": "Can source systems accept updates back from the hub?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "mdm.shared_entity",
+      "question": "Is the entity shared by more than one system or process with material cost of inconsistency?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "authoritative-source"
+        }
+      }
+    },
+    "q2": {
+      "fact": "mdm.is_code_list",
+      "question": "Is it a code list or classification rather than a business entity?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "reference-hub"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "mdm.operational_consistency",
+      "question": "Is consistency needed operationally, not only for analytics?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q4"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "consolidation"
+        }
+      }
+    },
+    "q4": {
+      "fact": "mdm.single_authoring_point",
+      "question": "Can authoring be moved to one place?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "centralized"
+        },
+        "no": {
+          "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "mdm.sources_accept_updates",
+      "question": "Can source systems accept updates back from the hub?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "coexistence"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "registry"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "authoritative-source": {
+      "label": "No MDM - designate an authoritative source",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PRI-0008",
+          "title": "Each Data Element Has an Authoritative Source",
+          "status": "proposed",
+          "href": "knowledge/da-pri-0008.html",
+          "summary": "For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.",
+          "trust": "Principle, medium confidence, not reviewed yet, no source"
+        }
+      ],
+      "avoid": []
+    },
+    "reference-hub": {
+      "label": "Reference data hub",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0013",
+          "title": "Reference Data Hub",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0013.html",
+          "summary": "Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Additional component; synchronisation latency."
+          ],
+          "risks": [
+            "Retiring a code without validity periods breaks historical data."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "consolidation": {
+      "label": "Master data hub, consolidation style",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0012",
+          "title": "Master Data Hub",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0012.html",
+          "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Organisational change; hub becomes critical infrastructure."
+          ],
+          "risks": [
+            "Technology-first MDM without ownership and definitions fails."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "centralized": {
+      "label": "Master data hub, centralized style",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0012",
+          "title": "Master Data Hub",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0012.html",
+          "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Organisational change; hub becomes critical infrastructure."
+          ],
+          "risks": [
+            "Technology-first MDM without ownership and definitions fails."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "coexistence": {
+      "label": "Master data hub, coexistence style",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0012",
+          "title": "Master Data Hub",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0012.html",
+          "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Organisational change; hub becomes critical infrastructure."
+          ],
+          "risks": [
+            "Technology-first MDM without ownership and definitions fails."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "registry": {
+      "label": "Master data hub, registry style",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0012",
+          "title": "Master Data Hub",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0012.html",
+          "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Organisational change; hub becomes critical infrastructure."
+          ],
+          "risks": [
+            "Technology-first MDM without ownership and definitions fails."
+          ]
+        }
+      ],
+      "avoid": []
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0017",
+  "type": "pattern",
+  "title": "Data Warehouse",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
+  "aliases": [
+    "Enterprise Data Warehouse",
+    "EDW"
+  ],
+  "path": "19-architecture-patterns/Data Warehouse.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0006",
+      "title": "Data Platform Scoring Model"
+    }
+  ],
+  "sources": [
+    "Chaudhuri & Dayal, An Overview of Data Warehousing and OLAP Technology, ACM SIGMOD Record 26(1), 1997, https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sigrecord.pdf",
+    "Armbrust, Ghodsi, Xin & Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Chaudhuri & Dayal 1997, section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: the definition, consolidation of many sources, history, schemas made for analysis, long load on operational databases avoided, and that an enterprise-wide warehouse takes long to build. Its figures on size and market are from 1997 and are not used. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Armbrust et al. 2021, sections 1 to 3",
+      "date": "2026-12-23",
+      "note": "Grade C for this claim, because the authors sell an alternative. Supports: structure is fixed when data is written, and documents, images and machine learning are poorly served. No archived copy saved yet. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Warehouse\n\n## Problem\n\nReports need consistent figures from several systems, over time. Operational systems hold only their own current data and slow down when large analyses run on them.\n\n## Context\n\nManagement reporting, finance, regulatory reports and other analyses on data in tables.\n\n## Forces\n\n- Agreed structure and trusted figures vs. time to add new data.\n- Fast queries for reports vs. freedom to use any tool on the stored data.\n\n## Solution\n\nLoad data from the sources into a separate database. Clean it, bring codes and formats in line, keep history, and store it in a structure made for analysis. The structure is fixed when the data is written.\n\n## Architecture\n\n```text\nSources \u2192 extract, clean, integrate \u2192 warehouse (integrated, historical tables) \u2192 marts \u2192 reports and analysis\n```\n\n## Advantages\n\n- One consistent, historical view across systems.\n- Good performance for reports, without load on operational systems.\n- Transactions, access control and data checks are part of the database.\n\n## Disadvantages\n\n- New data needs modeling before it can be used.\n- Documents, images and sensor files fit poorly.\n- Machine learning tools often need an export of the data.\n\n## Risks\n\n- An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.\n- Data is stored in the format of one product, which makes a later move expensive.\n\n## When to Use\n\n- Data comes in tables and the main use is reports and analysis with SQL.\n- Figures must be consistent and traceable.\n\n## When Not to Use\n\n- Much of the data is not in tables, or several engines must read the same stored data \u2192 [[Data Lakehouse]].\n- A few small, current questions across systems \u2192 [[Data Virtualization]].\n\n## Alternatives\n\n[[Data Lakehouse]], [[Data Lake]], [[Data Virtualization]].\n\n## Examples\n\n- An insurer reports premiums and claims per quarter from four administration systems.\n\n## Related Decisions\n\n- [[Select Data Platform Architecture]]\n- [[Select Historical Data Strategy]]\n"
+}

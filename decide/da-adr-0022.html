@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Identifier Strategy — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0022.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Identifier Strategy — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0022.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Identifier Strategy</h1>
+  <p class="lead">Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Does a recognised body already give every item a code that never changes and is never reused, such as a country code?</strong> <code>identifier.recognised_code</code><ul>
+<li><strong>YES</strong> → Use the existing code: <a class="ref t-pattern" href="../knowledge/da-pat-0045.html">Natural Identifier</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Are records created in several places that cannot ask one database for a number, such as offline apps or several systems?</strong> <code>identifier.several_places</code><ul>
+<li><strong>YES</strong> → Let each place create a time-ordered UUID: <a class="ref t-pattern" href="../knowledge/da-pat-0047.html">Time-Ordered UUID</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Will people outside the organisation see the identifier, for example in a web address?</strong> <code>identifier.seen_outside</code><ul>
+<li><strong>YES</strong> → A sequence number inside, and a separate identifier for outsiders: <a class="ref t-pattern" href="../knowledge/da-pat-0046.html">Sequence Number</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0048.html">Separate Public Identifier</a></li>
+<li><strong>NO</strong> → Use a sequence number: <a class="ref t-pattern" href="../knowledge/da-pat-0046.html">Sequence Number</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0014.html">Identifier Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0022", "title": "Select Identifier Strategy"}, "tree": {"id": "DA-DTR-0014", "title": "Identifier Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"identifier.recognised_code": {"fact": "identifier.recognised_code", "question": "Does a recognised body already give every item a code that never changes and is never reused, such as a country code?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "identifier.several_places": {"fact": "identifier.several_places", "question": "Are records created in several places that cannot ask one database for a number, such as offline apps or several systems?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "identifier.seen_outside": {"fact": "identifier.seen_outside", "question": "Will people outside the organisation see the identifier, for example in a web address?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "identifier.recognised_code", "question": "Does a recognised body already give every item a code that never changes and is never reused, such as a country code?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "natural"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "identifier.several_places", "question": "Are records created in several places that cannot ask one database for a number, such as offline apps or several systems?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "uuid"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "identifier.seen_outside", "question": "Will people outside the organisation see the identifier, for example in a web address?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "public"}, "no": {"label": "no", "outcome": "sequence"}}}}, "outcomes": {"natural": {"label": "Use the existing code", "next": null, "options": [{"id": "DA-PAT-0045", "title": "Natural Identifier", "status": "proposed", "href": "knowledge/da-pat-0045.html", "summary": "Use a number or code that already exists outside your systems, such as a country code.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["You depend on the body that gives out the codes."], "risks": ["\"Never changes\" turns out to be wrong. Employee numbers, e-mail addresses and phone numbers all change.", "The code is personal data, such as a national identity number. Its use may be restricted by law."]}], "avoid": []}, "uuid": {"label": "Let each place create a time-ordered UUID", "next": null, "options": [{"id": "DA-PAT-0047", "title": "Time-Ordered UUID", "status": "proposed", "href": "knowledge/da-pat-0047.html", "summary": "Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["16 bytes, where a number takes 4 or 8.", "Nobody can read it out over the phone."], "risks": ["It is treated as a secret. The standard says not to do that: always check who may see the record.", "The identifier shows when the record was made. If that must stay hidden, add a Separate Public Identifier."]}], "avoid": []}, "public": {"label": "A sequence number inside, and a separate identifier for outsiders", "next": null, "options": [{"id": "DA-PAT-0046", "title": "Sequence Number", "status": "proposed", "href": "knowledge/da-pat-0046.html", "summary": "Let the database give each new record the next number.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The record has no identifier until the database has stored it.", "Two databases give out the same numbers, so combining them needs translation."], "risks": ["Outsiders see the number. They can guess the next one, and estimate how many orders you have.", "People expect no gaps. Gaps are normal, so do not use it as an invoice number that must be consecutive."]}, {"id": "DA-PAT-0048", "title": "Separate Public Identifier", "status": "proposed", "href": "knowledge/da-pat-0048.html", "summary": "Keep a short number inside, and show outsiders a second, random identifier.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["One more field, one more index and a translation."], "risks": ["It takes the place of the access check. It must not."]}], "avoid": []}, "sequence": {"label": "Use a sequence number", "next": null, "options": [{"id": "DA-PAT-0046", "title": "Sequence Number", "status": "proposed", "href": "knowledge/da-pat-0046.html", "summary": "Let the database give each new record the next number.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The record has no identifier until the database has stored it.", "Two databases give out the same numbers, so combining them needs translation."], "risks": ["Outsiders see the number. They can guess the next one, and estimate how many orders you have.", "People expect no gaps. Gaps are normal, so do not use it as an invoice number that must be consecutive."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

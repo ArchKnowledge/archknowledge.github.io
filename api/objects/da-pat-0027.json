@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0027",
+  "type": "pattern",
+  "title": "Stream Processing",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Process each record as it arrives, without waiting for a complete set of data.",
+  "aliases": [
+    "Streaming"
+  ],
+  "path": "19-architecture-patterns/Stream Processing.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0009",
+      "title": "Data Processing Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0009",
+      "title": "Data Processing Style Scoring Model"
+    }
+  ],
+  "sources": [
+    "Akidau et al., The Dataflow Model, PVLDB 8(12), 2015, https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
+    "Carbone et al., Apache Flink: Stream and Batch Processing in a Single Engine, IEEE Data Engineering Bulletin 38(4), 2015, https://asterios.katsifodimos.com/assets/publications/flink-deb.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Akidau et al. 2015, abstract and section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: data keeps arriving without end and out of order, you never know if all data has been seen, and correct results, delay and cost have to be balanced. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Carbone et al. 2015",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: a batch is a stream with an end, late data is handled with progress marks (watermarks), and an engine can guarantee that each record changes its state exactly once. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Stream Processing\n\n## Problem\n\nA result is worth much less after a few minutes, but data never stops arriving and often comes late or out of order.\n\n## Context\n\nFraud detection, monitoring of machines, alerts, prices that change all the time.\n\n## Forces\n\n- Correct results vs. short delay vs. cost. You cannot have the best of all three.\n\n## Solution\n\nA program that always runs handles each record when it arrives and keeps intermediate results. It works with the time at which something happened, not the time at which it arrived. It decides how long to wait for late records, and how to correct a result that was already given.\n\n## Architecture\n\n```text\nEvents \u2192 processor that always runs (keeps state, handles late events) \u2192 result or action\n```\n\n## Advantages\n\n- Results within seconds.\n- The same logic can also process old data, because a batch is a stream with an end.\n\n## Disadvantages\n\n- Harder to build, test and repair than a batch.\n- Runs day and night, and so does the support for it.\n\n## Risks\n\n- Late or repeated events give wrong totals when nobody planned for them.\n- \"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure.\n\n## When to Use\n\n- A person or system acts on the result within seconds.\n\n## When Not to Use\n\n- Nobody acts on the result that fast \u2192 [[Micro-Batch Processing]] or [[Batch Extract-Transform-Load]].\n- The team cannot support a system that always runs.\n\n## Alternatives\n\n[[Micro-Batch Processing]], [[Batch Extract-Transform-Load]].\n\n## Examples\n\n- A bank checks each card payment for fraud before it approves it.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n"
+}

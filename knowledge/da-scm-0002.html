@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration Style Scoring Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0002.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Integration Style Scoring Model">
+<meta property="og:description" content="Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0002.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
+  <h1>Integration Style Scoring Model</h1>
+  <p class="lead">Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Make the trade-offs between integration styles explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0002.html">Data Integration Pattern Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
+<h2>Criteria</h2>
+<!-- BEGIN GENERATED -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Fresh data (w1)</th>
+<th>Low load on the source (w1)</th>
+<th>Keeps history (w1)</th>
+<th>Carries business meaning (w1)</th>
+<th>No change to the source application (w1)</th>
+<th>Low effort to build and run (w1)</th>
+<th>Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></td>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>56.7%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>66.7%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>70.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>60.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Why these scores:</p>
+<ul>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></strong><ul>
+<li>Fresh data, 1: The data is as old as the last run.</li>
+<li>Low load on the source, 3: Reads large sets, but outside busy hours.</li>
+<li>Keeps history, 3: Every load can be kept; changes between two loads are lost.</li>
+<li>Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.</li>
+<li>No change to the source application, 4: Needs read access only.</li>
+<li>Low effort to build and run, 4: Simple, easy to restart and to reconcile.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></strong><ul>
+<li>Fresh data, 5: Changes arrive shortly after they happen.</li>
+<li>Low load on the source, 4: Reads the log instead of the tables.</li>
+<li>Keeps history, 4: Passes on every row change, including deletes; the target has to keep them.</li>
+<li>Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.</li>
+<li>No change to the source application, 4: The application stays as it is, but the database must give access to its log.</li>
+<li>Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></strong><ul>
+<li>Fresh data, 5: Events can be passed on as they happen.</li>
+<li>Low load on the source, 4: Consumers read the events, not the operational tables.</li>
+<li>Keeps history, 5: All events are kept and can be replayed.</li>
+<li>Carries business meaning, 5: An event says what happened in business terms.</li>
+<li>No change to the source application, 1: The application has to be designed around events.</li>
+<li>Low effort to build and run, 1: Needs event design, versions and projections.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></strong><ul>
+<li>Fresh data, 5: Reads the source at the moment of the question.</li>
+<li>Low load on the source, 1: Every question runs on the source systems.</li>
+<li>Keeps history, 1: Shows only what the source still has.</li>
+<li>Carries business meaning, 3: The view can add shared names and definitions.</li>
+<li>No change to the source application, 4: Needs read access only.</li>
+<li>Low effort to build and run, 4: Quick to set up; there are no copies to manage.</li>
+</ul>
+</li>
+</ul>
+<p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
+<!-- END GENERATED -->
+
+<h2>Options</h2>
+<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.</p>
+<h2>How to Use</h2>
+<p>All weights start at 1, because the situation decides what matters. Set your own, for example:</p>
+<p><code>python 00-system/validation/dakb.py score "Integration Style Scoring Model" --weight freshness=3</code></p>
+<p>Use the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.</p>
+<h2>Limitations</h2>
+<p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0002</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Integration%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Integration Style Scoring Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></td><td class="muted">Pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a></td><td class="muted">Framework</td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0002%20-%20Integration%20Style%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensional Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Arrange data for reports as measurements surrounded by the things people want to group them by.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0030.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Dimensional Model">
+<meta property="og:description" content="Arrange data for reports as measurements surrounded by the things people want to group them by.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0030.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-modeling.html">Data Modeling</a></p>
+  <h1>Dimensional Model</h1>
+  <p class="lead">Arrange data for reports as measurements surrounded by the things people want to group them by.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>People want to compare figures by month, product or region, but the data is spread over dozens of tables.</p>
+<h2>Context</h2>
+<p>Reports, dashboards and data marts.</p>
+<h2>Forces</h2>
+<ul>
+<li>Easy and fast reading vs. storing each fact once.</li>
+</ul>
+<h2>Solution</h2>
+<p>Choose one business process, such as selling. Decide what one row stands for, for example one order line. Put the measurements in a fact table and the descriptions in dimension tables around it: customer, product, date. Use the same dimensions for several processes, so that figures can be compared.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">        Date
+         |
+Customer — Sales — Product
+         |
+       Store
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>People understand it, and reporting tools are made for it.</li>
+<li>Few joins, so reports are fast.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Descriptions are repeated, so it is not meant for daily changes by users.</li>
+<li>A new level of detail often means loading the facts again.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Rows of different detail in one fact table give wrong totals.</li>
+<li>Each team builds its own customer dimension, and the figures no longer match.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The model is mainly for reports and analysis.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Data is entered and changed in it all day → <a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a>.</li>
+<li>You must show later what each source delivered → <a class="ref t-pattern" href="../knowledge/da-pat-0031.html">Data Vault</a> underneath.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0031.html">Data Vault</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>Sales per product group per month. History of the customer's region is kept with <a class="ref t-pattern" href="../knowledge/da-pat-0003.html">Slowly Changing Dimension Type 2</a>.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0030</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Dimensional%20Model.md">19-architecture-patterns/Dimensional Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0008.html">Logical Data Model</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0010.html">Data Modeling Paradigm Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0010.html">Data Modeling Paradigm Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Kimball Group, Dimensional Modeling Techniques, 2013, https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf</li><li>Microsoft, Understand star schema and the importance for Power BI, page dated 2024-12-30, https://learn.microsoft.com/en-us/power-bi/guidance/star-schema</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0030%20-%20Dimensional%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

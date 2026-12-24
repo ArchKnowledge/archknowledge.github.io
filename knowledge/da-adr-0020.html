@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank Options With a Weighted Sum and Show What It Hides · Architecture Knowledge Graph</title>
+<meta name="description" content="Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0020.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Rank Options With a Weighted Sum and Show What It Hides">
+<meta property="og:description" content="Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0020.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
+  <h1>Rank Options With a Weighted Sum and Show What It Hides</h1>
+  <p class="lead">Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>A scoring model gives each option a score per criterion. One total per option is easy to read, and can look more certain than it is.</p>
+<h2>Problem</h2>
+<p>How should scoring models rank options, so that people see the weak points as well?</p>
+<h2>Options</h2>
+<ol>
+<li>Weighted sum, as it was.</li>
+<li>Weighted sum that also shows the lowest scores and what would change the first place.</li>
+<li>Weighted product, which punishes low scores.</li>
+<li>TOPSIS, which measures the distance to the best and the worst scores.</li>
+<li>Weighted sum that leaves out options with the lowest score on an important criterion.</li>
+</ol>
+<p>The Analytic Hierarchy Process was not tried. It asks people to compare everything in pairs, and adding an option can reverse the order of two others.</p>
+<h2>Evaluation Criteria</h2>
+<p>People can recalculate it; weak points are visible; small changes do not flip the result; little work for the author.</p>
+<h2>Trade-offs</h2>
+<p>Measured on 23 December 2026 on the 11 scoring models, with 2,000 random sets of weights each:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Same first option as the weighted sum</th>
+<th>First option has the lowest score on something important</th>
+<th>First place changes when one weight grows by a quarter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weighted sum</td>
+<td>–</td>
+<td>5%</td>
+<td>11%</td>
+</tr>
+<tr>
+<td>Weighted product</td>
+<td>76%</td>
+<td>2%</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>TOPSIS</td>
+<td>75%</td>
+<td>2%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Sum with exclusion</td>
+<td>95%</td>
+<td>0%</td>
+<td>12%</td>
+</tr>
+</tbody>
+</table>
+<p>With equal weights, the option that comes first has the lowest score on some criterion in 6 of the 11 models.</p>
+<h2>Decision</h2>
+<p>Proposed: option 2. The other methods hide less, but few people can recalculate them. Exclusion belongs in the decision tree, where a question makes it visible.</p>
+<h2>Consequences</h2>
+<ul>
+<li>The score commands and the MCP server name the lowest scores of every option.</li>
+<li>They also say which criterion would change the first place if it counted double.</li>
+<li>Scores remain input for a discussion. The advice comes from the tree.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>The criteria of a model do not overlap much. The authors of a model have to check that.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>The scores are expert judgement that no architect has reviewed.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Should decision trees follow DMN, the standard for decision models of the Object Management Group? It would make them interchangeable with other tools. Not investigated yet.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0020</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Rank%20Options%20With%20a%20Weighted%20Sum%20and%20Show%20What%20It%20Hides.md">20-architecture-decisions/records/Rank Options With a Weighted Sum and Show What It Hides.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Department for Communities and Local Government (UK), Multi-criteria analysis: a manual, 2009, https://eprints.lse.ac.uk/12761/1/Multi-criteria_Analysis.pdf</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0020%20-%20Rank%20Options%20With%20a%20Weighted%20Sum%20and%20Show%20What%20It%20Hides">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

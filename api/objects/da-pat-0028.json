@@ -1,0 +1,80 @@
+{
+  "id": "DA-PAT-0028",
+  "type": "pattern",
+  "title": "Event-Driven Integration",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
+  "aliases": [
+    "Publish-Subscribe",
+    "Published Domain Events",
+    "Event Backbone"
+  ],
+  "path": "19-architecture-patterns/Event-Driven Integration.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0003",
+      "title": "Point-to-Point Integration Sprawl"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0009",
+      "title": "Data Processing Style Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Event-driven architecture style, Azure Architecture Center, page dated 2026-03-06, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+    "Kreps, Narkhede & Rao, Kafka: a Distributed Messaging System for Log Processing, NetDB 2011, https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Event-driven architecture style",
+      "date": "2026-12-23",
+      "note": "Grade A for Azure services, grade C for the style in general. Supports: producers do not know the consumers, new consumers can be added without changes, a log lets consumers read again, and the costs in consistency, debugging and skills. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Kreps et al. 2011",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: consumers read at their own pace and can read again, order is guaranteed only within a partition, and a message can arrive more than once. Describes the product in 2011; later versions can do more. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Event-Driven Integration\n\n## Problem\n\nSeveral systems need to know when something happens. Direct connections to each of them make every change slow and risky.\n\n## Context\n\nBusiness events such as an order, a cancellation or a move, which matter to several teams.\n\n## Forces\n\n- Independent teams vs. an overview of what happens in total.\n- Quick reactions vs. the same data everywhere at the same moment.\n\n## Solution\n\nThe system where something happens publishes an event, for example `OrderCancelled`, to a shared channel. Other systems subscribe. If the channel keeps the events in a log, new consumers can start with old events, and a consumer can read again after a mistake. Agree on the content of each event in a [[Data Contract]].\n\n## Architecture\n\n```text\nPublisher \u2192 event channel or log \u2192 consumer A\n                                 \u2192 consumer B\n                                 \u2192 consumer added later, reads from the start\n```\n\n## Advantages\n\n- New consumers need no change in the publisher.\n- A consumer that is down does not stop the others.\n- With a log, events can be read again.\n\n## Disadvantages\n\n- Systems do not have the same data at the same moment.\n- It is harder to see what happened when something goes wrong.\n\n## Risks\n\n- An event can arrive twice, or in another order. Consumers have to cope with both.\n- Without agreements on content, every change breaks an unknown consumer.\n\n## When to Use\n\n- Several systems must react to the same events, now or later.\n\n## When Not to Use\n\n- One system asks another a question and waits for the answer.\n- All systems must show the same data at the same moment.\n- One consumer and one simple transfer.\n\n## Alternatives\n\n[[Change Data Capture]] when row changes are enough. [[Event Sourcing]] when the publisher itself must keep all events as its own record. Publishing events does not require event sourcing.\n\n## Examples\n\n- After `OrderCancelled`, the warehouse, the finance system and the customer service each do their own work.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n- [[Select Data Integration Style]]\n"
+}

@@ -11,7 +11,11 @@
 <meta property="og:title" content="Data Platforms — domain">
 <meta property="og:description" content="Storage and processing platforms: warehouses, lakes, lakehouses, operational stores.">
 <meta property="og:url" content="https://archknowledge.github.io/explore/data-platforms.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
@@ -33,6 +37,7 @@
 <li><a href="../why.html">Why</a></li>
 <li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
 <li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
 <li><a href="../governance.html">Governance</a></li>
 <li><a href="../roadmap.html">Roadmap</a></li>
 <li><a href="../search.html">Search</a></li>
@@ -48,9 +53,11 @@
   <p class="eyebrow"><a href="../explore.html">Explore</a> · Domain 08</p>
   <h1>Data Platforms</h1>
   <p class="lead">Storage and processing platforms: warehouses, lakes, lakehouses, operational stores.</p>
-  <p class="muted">4 objects. Repository folder: <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/08-data-platforms">08-data-platforms</a></p>
-  <section><h2><span class="dot t-concept"></span>Concept <span class="count">1</span></h2><ul class="object-list"><li><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="item-desc">The integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.</span></li></ul></section>
-<section><h2><span class="dot t-pattern"></span>Pattern <span class="count">1</span></h2><ul class="object-list"><li><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a><span class="item-desc">Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.</span></li></ul></section>
+  <p class="muted">17 objects. Repository folder: <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/08-data-platforms">08-data-platforms</a></p>
+  <section><h2><span class="dot t-concept"></span>Concepts <span class="count">2</span></h2><ul class="object-list"><li><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="item-desc">The integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.</span></li><li><a class="ref t-concept" href="../knowledge/da-con-0035.html">Grounding</a><span class="item-desc">Giving an AI model the sources it must base its answer on, so that the answer can be checked against them.</span></li></ul></section>
+<section><h2><span class="dot t-pattern"></span>Patterns <span class="count">9</span></h2><ul class="object-list"><li><a class="ref t-pattern" href="../knowledge/da-pat-0043.html">All Sources in the Prompt</a><span class="item-desc">Give the model the complete set of sources with every question, without a search step.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0044.html">Answers Within User Rights</a><span class="item-desc">Give the model only what the person who asks may see, by filtering before the model gets the sources.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a><span class="item-desc">Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a><span class="item-desc">Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a><span class="item-desc">Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a><span class="item-desc">Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0042.html">Questions Turned into Queries</a><span class="item-desc">Let the model turn the question into a query on governed data, run it, and show the result together with the query.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0040.html">Retrieval from Documents</a><span class="item-desc">Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.</span></li><li><a class="ref t-pattern" href="../knowledge/da-pat-0041.html">Retrieval over a Knowledge Graph</a><span class="item-desc">Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.</span></li></ul></section>
+<section><h2><span class="dot t-anti"></span>Anti-patterns <span class="count">2</span></h2><ul class="object-list"><li><a class="ref t-anti" href="../knowledge/da-apt-0007.html">Data Swamp</a><span class="item-desc">Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.</span></li><li><a class="ref t-anti" href="../knowledge/da-apt-0010.html">Training a Model to Teach It Facts</a><span class="item-desc">A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.</span></li></ul></section>
+<section><h2><span class="dot t-decision"></span>Decisions <span class="count">2</span></h2><ul class="object-list"><li><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a><span class="item-desc">Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.</span></li><li><a class="ref t-decision" href="../knowledge/da-adr-0019.html">Select How AI Answers Are Grounded</a><span class="item-desc">Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.</span></li></ul></section>
 <section><h2><span class="dot t-refarch"></span>Reference architecture <span class="count">1</span></h2><ul class="object-list"><li><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a><span class="item-desc">Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.</span></li></ul></section>
 <section><h2><span class="dot t-gov"></span>Role <span class="count">1</span></h2><ul class="object-list"><li><a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a><span class="item-desc">Architect responsible for data platform capabilities, technical standards and technology lifecycle.</span></li></ul></section>
 </div>
@@ -62,7 +69,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-23: 155 objects, 390 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../privacy.html">Privacy</a></p>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration Approach Scoring Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0004.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Migration Approach Scoring Model">
+<meta property="og:description" content="Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0004.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
+  <h1>Migration Approach Scoring Model</h1>
+  <p class="lead">Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Make the trade-offs between migration approaches explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0004.html">Data Migration Approach Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
+<h2>Criteria</h2>
+<!-- BEGIN GENERATED -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Short interruption (w1)</th>
+<th>Small impact when something goes wrong (w1)</th>
+<th>Learning along the way (w1)</th>
+<th>Few temporary interfaces (w1)</th>
+<th>Short total duration (w1)</th>
+<th>Works for data that cannot be split (w1)</th>
+<th>Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a></td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>60.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a></td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>56.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Why these scores:</p>
+<ul>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a></strong><ul>
+<li>Short interruption, 1: The systems stop during the whole switch.</li>
+<li>Small impact when something goes wrong, 1: All risk comes together in one moment, and going back is hard once people work in the new system.</li>
+<li>Learning along the way, 2: Only rehearsals show what will go wrong.</li>
+<li>Few temporary interfaces, 5: Old and new never have to run side by side.</li>
+<li>Short total duration, 4: There is one switch, although rehearsals take time.</li>
+<li>Works for data that cannot be split, 5: Everything moves at once, so nothing has to be split.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a></strong><ul>
+<li>Short interruption, 4: Each wave needs only a short stop.</li>
+<li>Small impact when something goes wrong, 4: A problem affects one wave, not everyone.</li>
+<li>Learning along the way, 5: Every wave improves the next one.</li>
+<li>Few temporary interfaces, 1: Old and new must be kept in step until the last wave.</li>
+<li>Short total duration, 2: Several waves together take longer.</li>
+<li>Works for data that cannot be split, 1: Needs boundaries that do not cut through shared data.</li>
+</ul>
+</li>
+</ul>
+<p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
+<!-- END GENERATED -->
+
+<h2>Options</h2>
+<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.</p>
+<h2>How to Use</h2>
+<p>All weights start at 1, because the situation decides what matters. Set your own, for example:</p>
+<p><code>python 00-system/validation/dakb.py score "Migration Approach Scoring Model" --weight downtime=3</code></p>
+<p>Use the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.</p>
+<h2>Limitations</h2>
+<p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0004</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Migration%20Approach%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a></td><td class="muted">Pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a></td><td class="muted">Framework</td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0004%20-%20Migration%20Approach%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

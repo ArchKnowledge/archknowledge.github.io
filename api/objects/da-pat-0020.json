@@ -1,0 +1,77 @@
+{
+  "id": "DA-PAT-0020",
+  "type": "pattern",
+  "title": "Role-Based Access Control",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "high",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
+  "aliases": [
+    "RBAC"
+  ],
+  "path": "19-architecture-patterns/Role-Based Access Control.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0030",
+      "title": "Data Access Control"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-PAT-0024",
+      "title": "Data Masking"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-CTL-0008",
+      "title": "Security Classification Control"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0007",
+      "title": "Data Access Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0007",
+      "title": "Data Access Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Sandhu, Coyne, Feinstein & Youman, Role-Based Access Control Models, IEEE Computer 29(2), 1996, https://csrc.nist.gov/csrc/media/projects/role-based-access-control/documents/sandhu96.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Sandhu et al. 1996, section 1",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: permissions belong to roles and people get roles; this simplifies management, because roles change less often than people. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Role-Based Access Control\n\n## Problem\n\nPermissions given to each person separately cannot be kept up to date or explained.\n\n## Context\n\nOrganisations with stable job functions, and data sets that a whole function may use.\n\n## Forces\n\n- Simple management vs. precise access.\n- Few, understandable roles vs. exceptions for single cases.\n\n## Solution\n\nDefine a role for each job function, for example claims handler. Give permissions to the role and roles to people. Remove a role when someone changes jobs.\n\n## Architecture\n\n```text\nPerson \u2192 role \u2192 permission \u2192 data set\n```\n\n## Advantages\n\n- Easy to explain and to review: a list of roles, and who has them.\n- A new colleague gets the right access with one or two roles.\n- Almost every database and platform supports it.\n\n## Disadvantages\n\n- A role does not know which records someone may see, such as only their own region.\n- Exceptions lead to extra roles.\n\n## Risks\n\n- With a role for every combination of job, region and classification, nobody can oversee the roles any more.\n- People collect roles when they change jobs and keep the old ones.\n\n## When to Use\n\n- Access follows from someone's job.\n\n## When Not to Use\n\n- Access depends on properties of each record or on the situation \u2192 [[Attribute-Based Access Control]].\n\n## Alternatives\n\n[[Attribute-Based Access Control]]. Many organisations combine them: roles for the data set, and attributes for the records in it.\n\n## Examples\n\n- Claims handlers may read all claims; marketing may not.\n\n## Related Decisions\n\n- [[Select Data Access Model]]\n"
+}

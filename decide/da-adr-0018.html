@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Where Metrics Are Defined — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0018.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Where Metrics Are Defined — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0018.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Where Metrics Are Defined</h1>
+  <p class="lead">Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant?</strong> <code>metrics.several_tools</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Must people be able to group the metrics in ways that are not known beforehand?</strong> <code>metrics.free_grouping</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Can all those tools connect to a shared semantic layer?</strong> <code>metrics.tools_can_connect</code><ul>
+<li><strong>YES</strong> → Define them in a shared semantic layer: <a class="ref t-pattern" href="../knowledge/da-pat-0038.html">Metrics in a Shared Semantic Layer</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0036.html">Governed Metric Definition</a></li>
+<li><strong>NO</strong> → A shared layer for the tools that can connect, and prepared tables from the same definition for the others: <a class="ref t-pattern" href="../knowledge/da-pat-0038.html">Metrics in a Shared Semantic Layer</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0039.html">Metrics as Prepared Tables</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0036.html">Governed Metric Definition</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Prepare tables with fixed groupings: <a class="ref t-pattern" href="../knowledge/da-pat-0039.html">Metrics as Prepared Tables</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0036.html">Governed Metric Definition</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Define them in the reporting tool: <a class="ref t-pattern" href="../knowledge/da-pat-0037.html">Metrics in the Reporting Tool</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0036.html">Governed Metric Definition</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0012.html">Metric Placement Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0018.html">Select Where Metrics Are Defined</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0018", "title": "Select Where Metrics Are Defined"}, "tree": {"id": "DA-DTR-0012", "title": "Metric Placement Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"metrics.several_tools": {"fact": "metrics.several_tools", "question": "Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "metrics.free_grouping": {"fact": "metrics.free_grouping", "question": "Must people be able to group the metrics in ways that are not known beforehand?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "metrics.tools_can_connect": {"fact": "metrics.tools_can_connect", "question": "Can all those tools connect to a shared semantic layer?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "metrics.several_tools", "question": "Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "tool"}}}, "q2": {"fact": "metrics.free_grouping", "question": "Must people be able to group the metrics in ways that are not known beforehand?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "tables"}}}, "q3": {"fact": "metrics.tools_can_connect", "question": "Can all those tools connect to a shared semantic layer?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "layer"}, "no": {"label": "no", "outcome": "tables-and-layer"}}}}, "outcomes": {"tool": {"label": "Define them in the reporting tool", "next": null, "options": [{"id": "DA-PAT-0037", "title": "Metrics in the Reporting Tool", "status": "proposed", "href": "knowledge/da-pat-0037.html", "summary": "Define metrics in the data model of the one reporting tool that everybody uses.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Other tools, applications and AI assistants cannot use the metrics, or only with difficulty.", "Moving to another tool means defining everything again."], "risks": ["Each department makes its own copy of the shared model."]}, {"id": "DA-PAT-0036", "title": "Governed Metric Definition", "status": "proposed", "href": "knowledge/da-pat-0036.html", "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Agreeing takes time, and somebody has to decide."], "risks": ["Hundreds of metrics are governed, and nobody keeps up. Start with the ten that matter most.", "The definition is written down, but reports keep their own calculation."]}], "avoid": []}, "tables": {"label": "Prepare tables with fixed groupings", "next": null, "options": [{"id": "DA-PAT-0039", "title": "Metrics as Prepared Tables", "status": "proposed", "href": "knowledge/da-pat-0039.html", "summary": "Calculate metrics beforehand and store them in tables that every tool can read.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["A new grouping needs a new table or a change.", "Ratios and counts of unique customers cannot simply be added up again."], "risks": ["Many almost equal tables, of which nobody knows the difference."]}, {"id": "DA-PAT-0036", "title": "Governed Metric Definition", "status": "proposed", "href": "knowledge/da-pat-0036.html", "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Agreeing takes time, and somebody has to decide."], "risks": ["Hundreds of metrics are governed, and nobody keeps up. Start with the ten that matter most.", "The definition is written down, but reports keep their own calculation."]}], "avoid": []}, "layer": {"label": "Define them in a shared semantic layer", "next": null, "options": [{"id": "DA-PAT-0038", "title": "Metrics in a Shared Semantic Layer", "status": "proposed", "href": "knowledge/da-pat-0038.html", "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["One more system, or a dependency on the data platform.", "Not every tool can connect to every layer."], "risks": ["Reports go around the layer when it is slow or lacks a metric."]}, {"id": "DA-PAT-0036", "title": "Governed Metric Definition", "status": "proposed", "href": "knowledge/da-pat-0036.html", "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Agreeing takes time, and somebody has to decide."], "risks": ["Hundreds of metrics are governed, and nobody keeps up. Start with the ten that matter most.", "The definition is written down, but reports keep their own calculation."]}], "avoid": []}, "tables-and-layer": {"label": "A shared layer for the tools that can connect, and prepared tables from the same definition for the others", "next": null, "options": [{"id": "DA-PAT-0038", "title": "Metrics in a Shared Semantic Layer", "status": "proposed", "href": "knowledge/da-pat-0038.html", "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["One more system, or a dependency on the data platform.", "Not every tool can connect to every layer."], "risks": ["Reports go around the layer when it is slow or lacks a metric."]}, {"id": "DA-PAT-0039", "title": "Metrics as Prepared Tables", "status": "proposed", "href": "knowledge/da-pat-0039.html", "summary": "Calculate metrics beforehand and store them in tables that every tool can read.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["A new grouping needs a new table or a change.", "Ratios and counts of unique customers cannot simply be added up again."], "risks": ["Many almost equal tables, of which nobody knows the difference."]}, {"id": "DA-PAT-0036", "title": "Governed Metric Definition", "status": "proposed", "href": "knowledge/da-pat-0036.html", "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Agreeing takes time, and somebody has to decide."], "risks": ["Hundreds of metrics are governed, and nobody keeps up. Start with the ten that matter most.", "The definition is written down, but reports keep their own calculation."]}], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

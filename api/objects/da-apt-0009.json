@@ -1,0 +1,69 @@
+{
+  "id": "DA-APT-0009",
+  "type": "anti-pattern",
+  "title": "Data Silos by Design",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.",
+  "path": "19-architecture-patterns/anti-patterns/Data Silos by Design.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-GOV-0002",
+      "title": "Decision Rights Model"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0011",
+      "title": "Data Ownership Model Decision Tree"
+    }
+  ],
+  "sources": [
+    "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html",
+    "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Dehghani 2020",
+      "date": "2026-12-23",
+      "note": "Grade C. Supports: without rules for all, separate data products become data that does not fit together. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Goedegebuure et al. 2024, applicability",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: without mature governance, decentralised data leads to silos. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Silos by Design\n\n## Problem\n\nTeams get full freedom over their data. Each one makes sensible choices for itself, and together they do not fit.\n\n## Symptoms\n\n- Two teams use different numbers for the same customer.\n- Every question that crosses teams becomes a project.\n- Each team buys its own tools.\n\n## Root Causes\n\n- \"Decentralised\" was understood as \"no shared rules\".\n- Nobody is responsible for what crosses the borders of a team.\n\n## Consequences\n\n- Reports for the whole organisation contradict each other.\n- The organisation goes back to one central team, and the bottleneck returns.\n\n## Detection\n\nTry to combine the customers of two teams, and count how many do not match.\n\n## Remediation\n\nDecide centrally on a short list: identifiers that cross teams, how data is described and found, access and privacy, minimum quality. Leave the rest to the teams. See [[Federated Data Ownership]].\n\n## Alternative Patterns\n\n[[Federated Data Ownership]] with its short list of shared rules. [[Central Data Team]] when nobody can keep such rules.\n\n## When It May Be Acceptable\n\nWhen the teams never share data, for example in companies that are run separately.\n"
+}

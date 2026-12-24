@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0044",
+  "type": "pattern",
+  "title": "Answers Within User Rights",
+  "domain": "Data Platforms",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Give the model only what the person who asks may see, by filtering before the model gets the sources.",
+  "aliases": [
+    "Permission-Aware Retrieval",
+    "Security Trimming"
+  ],
+  "path": "19-architecture-patterns/Answers Within User Rights.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0035",
+      "title": "Grounding"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-CON-0030",
+      "title": "Data Access Control"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0013",
+      "title": "AI Grounding Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Design a secure multitenant RAG inferencing solution, https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag",
+    "OWASP, LLM01 Prompt Injection, https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, secure multitenant RAG",
+      "date": "2026-12-23",
+      "note": "Grade C, a supplier. Supports: use only data that the user may see, and filter on the user's rights in every search. Written for systems with several customers. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OWASP LLM01",
+      "date": "2026-12-23",
+      "note": "Grade C, an industry group. Supports: outside text can contain instructions to the model, and no foolproof prevention is known. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Answers Within User Rights\n\n## Problem\n\nAn assistant can read everything, so it can tell a user something that this user may not know.\n\n## Context\n\nAny assistant whose sources are not open to all of its users.\n\n## Forces\n\n- One assistant for all vs. different rights.\n\n## Solution\n\nSearch with the identity of the user, not with an account that may see all. Filter before the model gets anything. What the model has seen, it can repeat, also when it was told not to. Keep the rights with each passage, and update them when they change. Record who asked what and which sources were used.\n\n## Architecture\n\n```text\nUser \u2192 identity and rights \u2192 filtered search \u2192 only allowed sources \u2192 model \u2192 answer\n```\n\n## Advantages\n\n- The rules that already exist also hold for the assistant.\n\n## Disadvantages\n\n- Rights have to be copied into the index and kept up to date.\n\n## Risks\n\n- Text from outside contains instructions to the model. Let it only read, and do not let it send data elsewhere on its own.\n- Summaries made beforehand mix sources with different rights.\n\n## When to Use\n\n- Always, unless every user may see every source.\n\n## When Not to Use\n\n- All sources are public, or open to every user.\n\n## Alternatives\n\nA separate assistant per group, each with its own sources.\n\n## Examples\n\n- A manager and an employee ask the same question about salaries, and get different answers.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+}

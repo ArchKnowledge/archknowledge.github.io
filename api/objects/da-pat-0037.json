@@ -1,0 +1,65 @@
+{
+  "id": "DA-PAT-0037",
+  "type": "pattern",
+  "title": "Metrics in the Reporting Tool",
+  "domain": "Analytics & BI",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Define metrics in the data model of the one reporting tool that everybody uses.",
+  "aliases": [
+    "Metrics in the BI Tool"
+  ],
+  "path": "19-architecture-patterns/Metrics in the Reporting Tool.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0033",
+      "title": "Metric"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0012",
+      "title": "Metric Placement Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0012",
+      "title": "Metric Placement Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Semantic models in the Power BI service, https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Power BI semantic models",
+      "date": "2026-12-23",
+      "note": "Grade A for Power BI. Supports: a reporting product can hold a data model that is ready for reports. Does not compare this with other places. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Metrics in the Reporting Tool\n\n## Problem\n\nMetrics need one place, but a separate layer would be too much for one tool.\n\n## Context\n\nOne reporting tool for the whole organisation.\n\n## Forces\n\n- Simple and quick vs. locked into one product.\n\n## Solution\n\nDefine the metrics once in a shared data model of the reporting tool. All reports use that model, and do not add their own version of the same metric.\n\n## Architecture\n\n```text\nTables \u2192 shared model in the reporting tool (metrics) \u2192 reports\n```\n\n## Advantages\n\n- No extra system.\n- People who build reports already know how.\n\n## Disadvantages\n\n- Other tools, applications and AI assistants cannot use the metrics, or only with difficulty.\n- Moving to another tool means defining everything again.\n\n## Risks\n\n- Each department makes its own copy of the shared model.\n\n## When to Use\n\n- One tool, now and in the coming years.\n\n## When Not to Use\n\n- The same metrics are needed in several tools \u2192 [[Metrics in a Shared Semantic Layer]].\n\n## Alternatives\n\n[[Metrics in a Shared Semantic Layer]], [[Metrics as Prepared Tables]].\n\n## Examples\n\n- A municipality uses one reporting product, with one shared model for finance.\n\n## Related Decisions\n\n- [[Select Where Metrics Are Defined]]\n"
+}

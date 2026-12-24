@@ -1,0 +1,132 @@
+{
+  "id": "DA-SCM-0004",
+  "type": "scoring-model",
+  "title": "Migration Approach Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.",
+  "path": "25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0016",
+      "title": "Big Bang Data Migration"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0015",
+      "title": "Phased Data Migration"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0009",
+      "title": "Select Data Migration Approach"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Migration Approach Scoring Model\n\n## Purpose\n\nMake the trade-offs between migration approaches explicit. The [[Data Migration Approach Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Short interruption (w1) | Small impact when something goes wrong (w1) | Learning along the way (w1) | Few temporary interfaces (w1) | Short total duration (w1) | Works for data that cannot be split (w1) | Weighted |\n|---|---|---|---|---|---|---|---|\n| [[Big Bang Data Migration]] | 1 | 1 | 2 | 5 | 4 | 5 | 60.0% |\n| [[Phased Data Migration]] | 4 | 4 | 5 | 1 | 2 | 1 | 56.7% |\n\nWhy these scores:\n\n- **[[Big Bang Data Migration]]**\n    - Short interruption, 1: The systems stop during the whole switch.\n    - Small impact when something goes wrong, 1: All risk comes together in one moment, and going back is hard once people work in the new system.\n    - Learning along the way, 2: Only rehearsals show what will go wrong.\n    - Few temporary interfaces, 5: Old and new never have to run side by side.\n    - Short total duration, 4: There is one switch, although rehearsals take time.\n    - Works for data that cannot be split, 5: Everything moves at once, so nothing has to be split.\n- **[[Phased Data Migration]]**\n    - Short interruption, 4: Each wave needs only a short stop.\n    - Small impact when something goes wrong, 4: A problem affects one wave, not everyone.\n    - Learning along the way, 5: Every wave improves the next one.\n    - Few temporary interfaces, 1: Old and new must be kept in step until the last wave.\n    - Short total duration, 2: Several waves together take longer.\n    - Works for data that cannot be split, 1: Needs boundaries that do not cut through shared data.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Migration Approach Scoring Model\" --weight downtime=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "downtime",
+        "name": "Short interruption",
+        "weight": 1
+      },
+      {
+        "id": "impact",
+        "name": "Small impact when something goes wrong",
+        "weight": 1
+      },
+      {
+        "id": "learning",
+        "name": "Learning along the way",
+        "weight": 1
+      },
+      {
+        "id": "interfaces",
+        "name": "Few temporary interfaces",
+        "weight": 1
+      },
+      {
+        "id": "duration",
+        "name": "Short total duration",
+        "weight": 1
+      },
+      {
+        "id": "inseparable",
+        "name": "Works for data that cannot be split",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Big Bang Data Migration]]",
+        "scores": {
+          "downtime": 1,
+          "impact": 1,
+          "learning": 2,
+          "interfaces": 5,
+          "duration": 4,
+          "inseparable": 5
+        },
+        "because": {
+          "downtime": "The systems stop during the whole switch.",
+          "impact": "All risk comes together in one moment, and going back is hard once people work in the new system.",
+          "learning": "Only rehearsals show what will go wrong.",
+          "interfaces": "Old and new never have to run side by side.",
+          "duration": "There is one switch, although rehearsals take time.",
+          "inseparable": "Everything moves at once, so nothing has to be split."
+        }
+      },
+      {
+        "option": "[[Phased Data Migration]]",
+        "scores": {
+          "downtime": 4,
+          "impact": 4,
+          "learning": 5,
+          "interfaces": 1,
+          "duration": 2,
+          "inseparable": 1
+        },
+        "because": {
+          "downtime": "Each wave needs only a short stop.",
+          "impact": "A problem affects one wave, not everyone.",
+          "learning": "Every wave improves the next one.",
+          "interfaces": "Old and new must be kept in step until the last wave.",
+          "duration": "Several waves together take longer.",
+          "inseparable": "Needs boundaries that do not cut through shared data."
+        }
+      }
+    ]
+  }
+}

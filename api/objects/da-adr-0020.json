@@ -1,0 +1,51 @@
+{
+  "id": "DA-ADR-0020",
+  "type": "decision",
+  "title": "Rank Options With a Weighted Sum and Show What It Hides",
+  "domain": "Decision Intelligence",
+  "layer": [
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.",
+  "aliases": [
+    "Scoring Method"
+  ],
+  "path": "20-architecture-decisions/records/Rank Options With a Weighted Sum and Show What It Hides.md",
+  "relationships": [
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-GOV-0007",
+      "title": "Knowledge Repository Governance"
+    }
+  ],
+  "sources": [
+    "Department for Communities and Local Government (UK), Multi-criteria analysis: a manual, 2009, https://eprints.lse.ac.uk/12761/1/Multi-criteria_Analysis.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "DCLG 2009",
+      "date": "2026-12-23",
+      "note": "Grade B, sections 4.3.3, 4.7, 4.8 and 6.2.14. Supports: the weighted sum fits when criteria are independent; good scores can make up for bad ones; the Analytic Hierarchy Process can reverse a ranking when an option is added; test whether other weights change the order. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Rank Options With a Weighted Sum and Show What It Hides\n\n## Context\n\nA scoring model gives each option a score per criterion. One total per option is easy to read, and can look more certain than it is.\n\n## Problem\n\nHow should scoring models rank options, so that people see the weak points as well?\n\n## Options\n\n1. Weighted sum, as it was.\n2. Weighted sum that also shows the lowest scores and what would change the first place.\n3. Weighted product, which punishes low scores.\n4. TOPSIS, which measures the distance to the best and the worst scores.\n5. Weighted sum that leaves out options with the lowest score on an important criterion.\n\nThe Analytic Hierarchy Process was not tried. It asks people to compare everything in pairs, and adding an option can reverse the order of two others.\n\n## Evaluation Criteria\n\nPeople can recalculate it; weak points are visible; small changes do not flip the result; little work for the author.\n\n## Trade-offs\n\nMeasured on 23 December 2026 on the 11 scoring models, with 2,000 random sets of weights each:\n\n| Method | Same first option as the weighted sum | First option has the lowest score on something important | First place changes when one weight grows by a quarter |\n|---|---|---|---|\n| Weighted sum | \u2013 | 5% | 11% |\n| Weighted product | 76% | 2% | 6% |\n| TOPSIS | 75% | 2% | 10% |\n| Sum with exclusion | 95% | 0% | 12% |\n\nWith equal weights, the option that comes first has the lowest score on some criterion in 6 of the 11 models.\n\n## Decision\n\nProposed: option 2. The other methods hide less, but few people can recalculate them. Exclusion belongs in the decision tree, where a question makes it visible.\n\n## Consequences\n\n- The score commands and the MCP server name the lowest scores of every option.\n- They also say which criterion would change the first place if it counted double.\n- Scores remain input for a discussion. The advice comes from the tree.\n\n## Assumptions\n\n- The criteria of a model do not overlap much. The authors of a model have to check that.\n\n## Constraints\n\n- The scores are expert judgement that no architect has reviewed.\n\n## Related Architecture\n\n- [[Knowledge Repository Governance]]\n\n## Open Questions\n\n- Should decision trees follow DMN, the standard for decision models of the Object Management Group? It would make them interchangeable with other tools. Not investigated yet.\n"
+}

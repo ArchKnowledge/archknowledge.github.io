@@ -1,0 +1,78 @@
+{
+  "id": "DA-PAT-0025",
+  "type": "pattern",
+  "title": "Crypto-Shredding",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-23",
+  "updated": "2026-12-23",
+  "summary": "Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.",
+  "aliases": [
+    "Cryptographic Erasure"
+  ],
+  "path": "19-architecture-patterns/Crypto-Shredding.md",
+  "relationships": [
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0004",
+      "title": "Event Sourcing"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0008",
+      "title": "Personal Data Protection Decision Tree"
+    }
+  ],
+  "sources": [
+    "EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version 2.0, adopted on 7 July 2026, https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf",
+    "NIST, Computer Security Resource Center Glossary, Cryptographic Erase (from SP 800-88 Rev. 2), https://csrc.nist.gov/glossary/term/cryptographic_erase"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "EDPB Guidelines 02/2025, version 2.0, the paragraphs on encryption and hashing of personal data",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: when the key is deleted, encrypted data becomes unintelligible, unless the key leaked or the encryption is broken later; encrypted personal data is still personal data. Written about blockchains. The final text says the same on this as the draft. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NIST glossary, Cryptographic Erase",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: destroying the keys as a technique to make encrypted data unrecoverable. Defined for cleaning storage media, not for single persons in an event store. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Crypto-Shredding\n\n## Problem\n\nA person asks for deletion, but their data is in a store where single records cannot be removed, such as an event store or a backup.\n\n## Context\n\n[[Event Sourcing]], append-only logs and backups with personal data.\n\n## Forces\n\n- A history that never changes vs. the duty to delete.\n- One key per person vs. the work of managing many keys.\n\n## Solution\n\nEncrypt personal fields with a key per person before storing them. Keep the keys in a separate store where they can be deleted. To delete a person's data, destroy the key. Leave personal data out of the store altogether where possible.\n\n## Architecture\n\n```text\nEvent \u2192 personal fields encrypted with the key of this person \u2192 append-only store\nKey store (keys can be deleted) \u2192 delete the key \u2192 fields unreadable, also in copies and backups\n```\n\n## Advantages\n\n- The history stays complete and in order.\n- One action covers all copies and backups of the encrypted data.\n\n## Disadvantages\n\n- Every reader needs access to the key store, which becomes critical.\n- Searching in encrypted fields is hard.\n- It must be built in from the start. Data stored earlier without encryption stays readable.\n\n## Risks\n\n- A key that was copied or leaked makes the deletion worthless.\n- Encryption can be broken in the future, while the data is still there.\n- Read models and exports can hold readable copies that are forgotten.\n\n## When to Use\n\n- Personal data has to go into a store where single records cannot be deleted.\n\n## When Not to Use\n\n- Records can simply be deleted. That is safer and easier to prove.\n\n## Alternatives\n\nKeep personal data in a normal table and store only a reference in the event. [[Pseudonymisation]] works in a similar way.\n\n## Examples\n\n- An event store keeps `AddressChanged` with an encrypted address. After a valid request, the key of this person is destroyed.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n- [[Select Historical Data Strategy]]\n\n## Open Questions\n\n- Does destroying the key count as erasure under article 17 of the [[GDPR]]? The EDPB calls encrypted personal data still personal data, and describes data as unintelligible once the key is gone, with conditions. Whether this is enough in a given case is a legal question for the [[Privacy Specialist]] and legal counsel.\n"
+}

@@ -12,7 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "definition": "A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationships and constraints, independent of a specific product.",
   "aliases": [
     "LDM"
@@ -44,16 +46,58 @@
       "title": "Data Architect"
     },
     {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0022",
+      "title": "Select Identifier Strategy"
+    },
+    {
       "type": "produced-by",
       "direction": "in",
       "target": "DA-MTH-0001",
       "title": "Layered Model Derivation"
     },
     {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-CON-0036",
+      "title": "Identifier"
+    },
+    {
       "type": "realized-by",
       "direction": "in",
       "target": "DA-CON-0009",
       "title": "Physical Data Model"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0031",
+      "title": "Data Vault"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0030",
+      "title": "Dimensional Model"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0032",
+      "title": "Document Model"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0029",
+      "title": "Normalised Model"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0033",
+      "title": "Property Graph Model"
     }
   ],
   "sources": [],
@@ -66,5 +110,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Logical Data Model\n\n## Definition\n\nA Logical Data Model structures information in a chosen data paradigm \u2014 relational, dimensional, graph, document \u2014 with keys, relationships and constraints, independent of a specific database product.\n\n## Explanation\n\nDecisions at this layer include normalization level, identifier strategy, the temporal modeling approach (e.g. [[Bitemporal Data Model]] versus [[Slowly Changing Dimension Type 2]]) and paradigm-specific structures. It [[Information Model|realizes the information model]] and is realized by the [[Physical Data Model]].\n\n## Distinctions\n\n- Not product-specific: data types are logical (e.g. \"date\", \"amount\"), not `DATETIME2(7)`.\n- Not paradigm-independent: that is the [[Information Model]].\n\n## Examples\n\n- A third-normal-form relational model of orders with surrogate and natural keys.\n- A dimensional model with a Sales fact and conformed Customer dimension.\n"
+  "body_markdown": "# Logical Data Model\n\n## Definition\n\nA Logical Data Model structures information in a chosen data paradigm \u2014 relational, dimensional, graph, document \u2014 with keys, relationships and constraints, independent of a specific database product.\n\n## Explanation\n\nDecisions at this layer include normalization level, identifier strategy, the temporal modeling approach (e.g. [[Bitemporal Data Model]] versus [[Slowly Changing Dimension Type 2]]) and paradigm-specific structures. It [[Information Model|realizes the information model]] and is realized by the [[Physical Data Model]].\n\n## Distinctions\n\n- Not product-specific: data types are logical (e.g. \"date\", \"amount\"), not `DATETIME2(7)`.\n- Not paradigm-independent: that is the [[Information Model]]. [[Select Data Modeling Paradigm]] helps to choose one.\n\n## Examples\n\n- A third-normal-form relational model of orders with surrogate and natural keys.\n- A dimensional model with a Sales fact and conformed Customer dimension.\n"
 }

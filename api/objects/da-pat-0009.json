@@ -13,7 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "created": "2026-09-29",
+  "updated": "2026-12-23",
   "summary": "Organise an analytical platform in successive layers \u2014 raw, conformed, consumption-ready \u2014 each with explicit quality, modeling and governance guarantees.",
   "aliases": [
     "Medallion Architecture",
@@ -50,10 +52,25 @@
       "direction": "in",
       "target": "DA-PAT-0003",
       "title": "Slowly Changing Dimension Type 2"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0006",
+      "title": "Data Platform Architecture Decision Tree"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, medallion architecture",
+      "date": "2026-12-23",
+      "note": "Grade B. Supports: bronze holds raw data, silver validated data and gold data for business users, with quality improving per layer. Does not mention links to concepts or a gate between layers; those are our addition. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

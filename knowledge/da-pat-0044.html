@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers Within User Rights · Architecture Knowledge Graph</title>
+<meta name="description" content="Give the model only what the person who asks may see, by filtering before the model gets the sources.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0044.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Answers Within User Rights">
+<meta property="og:description" content="Give the model only what the person who asks may see, by filtering before the model gets the sources.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0044.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
+  <h1>Answers Within User Rights</h1>
+  <p class="lead">Give the model only what the person who asks may see, by filtering before the model gets the sources.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>An assistant can read everything, so it can tell a user something that this user may not know.</p>
+<h2>Context</h2>
+<p>Any assistant whose sources are not open to all of its users.</p>
+<h2>Forces</h2>
+<ul>
+<li>One assistant for all vs. different rights.</li>
+</ul>
+<h2>Solution</h2>
+<p>Search with the identity of the user, not with an account that may see all. Filter before the model gets anything. What the model has seen, it can repeat, also when it was told not to. Keep the rights with each passage, and update them when they change. Record who asked what and which sources were used.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">User → identity and rights → filtered search → only allowed sources → model → answer
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>The rules that already exist also hold for the assistant.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Rights have to be copied into the index and kept up to date.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Text from outside contains instructions to the model. Let it only read, and do not let it send data elsewhere on its own.</li>
+<li>Summaries made beforehand mix sources with different rights.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>Always, unless every user may see every source.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>All sources are public, or open to every user.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>A separate assistant per group, each with its own sources.</p>
+<h2>Examples</h2>
+<ul>
+<li>A manager and an employee ask the same question about salaries, and get different answers.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0019.html">Select How AI Answers Are Grounded</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0044</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Answers%20Within%20User%20Rights.md">19-architecture-patterns/Answers Within User Rights.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0030.html">Data Access Control</a></td><td class="muted">Concept</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0035.html">Grounding</a></td><td class="muted">Concept</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0013.html">AI Grounding Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Microsoft, Design a secure multitenant RAG inferencing solution, https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag</li><li>OWASP, LLM01 Prompt Injection, https://genai.owasp.org/llmrisk/llm01-prompt-injection/</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0044%20-%20Answers%20Within%20User%20Rights">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 232 objects, 606 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
