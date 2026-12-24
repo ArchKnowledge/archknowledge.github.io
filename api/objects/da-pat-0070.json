@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0070",
+  "type": "pattern",
+  "title": "Ready-Made Software",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Take a product that many others use, adjust only its settings, and adapt your way of working to it.",
+  "aliases": [
+    "Commercial Off-the-Shelf Software",
+    "Standard Package",
+    "Software as a Service"
+  ],
+  "path": "19-architecture-patterns/Ready-Made Software.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0040",
+      "title": "Software Sourcing"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0019",
+      "title": "Build or Buy Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0019",
+      "title": "Build or Buy Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, https://www.gov.uk/guidance/define-your-purchasing-strategy",
+    "18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, https://guides.18f.org/derisking-government-tech/software-solutions/",
+    "Basili and Boehm, COTS-Based Systems Top 10 List, IEEE Computer 34(5), 2001, pp. 91-93, https://www.cs.umd.edu/~basili/publications/journals/J82.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government 2026, purchasing strategy",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: buy when a product meets most needs with settings and without changes; use it as it was meant, because even small changes can take away most of the benefits; try it on a small scale first. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "18F, Understanding and choosing a software solution",
+      "date": "2026-12-24",
+      "note": "Grade B, a guide that is no longer maintained. Supports: a product is the right choice for a need that many others have. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Basili and Boehm 2001",
+      "date": "2026-12-24",
+      "note": "Grade B, called hypotheses by its authors, and from 2001. Supports: costs after the start are higher than before it, and products get new versions that you have to follow. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Ready-Made Software\n\n## Problem\n\nYou need something that thousands of organisations need too. Making it yourself takes years, and does not make you better than they are.\n\n## Context\n\nCommon tasks, such as e-mail, bookkeeping, salaries and planning. Also open source products that others maintain.\n\n## Forces\n\n- Quickly something good vs. exactly what you had in mind.\n- The supplier does the work vs. the supplier decides.\n\n## Solution\n\nChoose a product that does most of what is needed. Use its settings, and leave its program alone. Where it works differently from what people are used to, change the way of working first. Try the most difficult task in a short test, with your own data and your own connections. Before you sign, arrange how you get your data out and what leaving costs.\n\n## Architecture\n\n```text\nYour way of working \u2192 adapted to \u2192 product, with your settings\nYour other systems  \u2194 the published interfaces of the product\n```\n\n## Advantages\n\n- Soon in use.\n- The supplier repairs, secures and improves it.\n- New employees may already know it.\n\n## Disadvantages\n\n- Costs every year, and the supplier sets the price.\n- You follow the versions and the plans of the supplier.\n- Your competitors can have the same.\n\n## Risks\n\n- One change at a time, it becomes a [[Product Rebuilt to Fit]].\n- Your data is hard to get out, so that you cannot leave.\n- The supplier stops, or is taken over.\n\n## When to Use\n\n- Many others have the same need, and a product covers most of it with settings alone.\n\n## When Not to Use\n\n- The task is what sets you apart \u2192 [[Custom Part Beside a Product]] or [[Custom Software]].\n\n## Alternatives\n\n[[Reuse of Existing Software]], which should be looked at first.\n\n## Examples\n\n- A school buys a timetable program and changes the way in which teachers hand in their wishes, because the program asks for them differently.\n\n## Related Decisions\n\n- [[Select Build or Buy]]\n"
+}

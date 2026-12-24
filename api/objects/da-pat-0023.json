@@ -13,9 +13,9 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Change or combine data so that nobody can be identified any more, not even with other data.",
   "aliases": [
     "Anonymization"
@@ -41,10 +41,22 @@
       "title": "Personal Data Protection Decision Tree"
     },
     {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0020",
+      "title": "Retention and Archiving Decision Tree"
+    },
+    {
       "type": "assessed-by",
       "direction": "in",
       "target": "DA-SCM-0008",
       "title": "Personal Data Protection Scoring Model"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0020",
+      "title": "Retention and Archiving Scoring Model"
     }
   ],
   "sources": [
@@ -74,5 +86,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Anonymisation\n\n## Problem\n\nData is useful for statistics or publication, but the people in it must stay unknown for good.\n\n## Context\n\nOpen data, statistics, and data kept after the period in which personal data may be kept.\n\n## Forces\n\n- Detail in the data vs. certainty that nobody can be recognised.\n\n## Solution\n\nCombine records into totals, make values less precise (age group instead of birth date), or add noise. Then test three things: can someone single out one person, link records of one person, or draw conclusions about a person? Delete the original data if it is no longer needed.\n\n## Architecture\n\n```text\nPersonal data \u2192 combine, generalise or add noise \u2192 test for recognisable persons \u2192 share\n```\n\n## Advantages\n\n- The [[GDPR]] does not apply to data that is really anonymous.\n- It can be kept and shared without limits on time.\n\n## Disadvantages\n\n- Detail is lost, and cannot come back.\n- Records of one person cannot be followed over time.\n\n## Risks\n\n- Removing names is taken for anonymisation, while the rest still points to a person.\n- Data that is anonymous today can become recognisable through data that is published later.\n\n## When to Use\n\n- Totals and patterns are enough for the purpose.\n\n## When Not to Use\n\n- The purpose needs records per person \u2192 [[Pseudonymisation]].\n\n## Alternatives\n\n[[Pseudonymisation]], or deleting the data.\n\n## Examples\n\n- A city publishes the number of care users per district and age group, and leaves out groups with fewer than ten people.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
+  "body_markdown": "# Anonymisation\n\n## Problem\n\nData is useful for statistics or publication, but the people in it must stay unknown for good.\n\n## Context\n\nOpen data, statistics, and data kept after the period in which personal data may be kept.\n\n## Forces\n\n- Detail in the data vs. certainty that nobody can be recognised.\n\n## Solution\n\nCombine records into totals, make values less precise (age group instead of birth date), or add noise. Then test three things: can someone single out one person, link records of one person, or draw conclusions about a person? Delete the original data if it is no longer needed.\n\n## Architecture\n\n```text\nPersonal data \u2192 combine, generalise or add noise \u2192 test for recognisable persons \u2192 share\n```\n\n## Advantages\n\n- The [[GDPR]] does not apply to data that is really anonymous.\n- It can be kept and shared without limits on time.\n\n## Disadvantages\n\n- Detail is lost, and cannot come back.\n- Records of one person cannot be followed over time.\n\n## Risks\n\n- Removing names is taken for anonymisation, while the rest still points to a person.\n- Data that is anonymous today can become recognisable through data that is published later.\n\n## When to Use\n\n- Totals and patterns are enough for the purpose.\n\n## When Not to Use\n\n- The purpose needs records per person \u2192 [[Pseudonymisation]].\n\n## Alternatives\n\n[[Pseudonymisation]], or deleting the data.\n\n## Examples\n\n- A city publishes the number of care users per district and age group, and leaves out groups with fewer than ten people.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n- [[Select Personal Data Protection Technique]]\n"
 }

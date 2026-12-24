@@ -128,6 +128,31 @@
       "path": "02-architecture/concepts/Information Architecture.md"
     },
     {
+      "id": "DA-CON-0040",
+      "type": "concept",
+      "title": "Software Sourcing",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "The way in which an organisation gets the software for a task \u2014 use what is there, take a ready-made product, have it made, or combine these.",
+      "aliases": [
+        "Make or Buy",
+        "Software Acquisition"
+      ],
+      "path": "02-architecture/concepts/Software Sourcing.md"
+    },
+    {
       "id": "DA-MTH-0001",
       "type": "method",
       "title": "Layered Model Derivation",
@@ -211,9 +236,9 @@
       "confidence": "high",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-09-29",
-      "updated": "2026-09-29",
+      "updated": "2026-12-24",
       "summary": "Architecture is expressed in technology-neutral concepts and patterns first; technology-specific choices reference and realize them.",
       "path": "02-architecture/principles/Technology-Neutral Architecture First.md"
     },
@@ -1380,9 +1405,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "definition": "The sequence of stages data passes through \u2014 creation or acquisition, storage, use, change, sharing, archiving and disposal \u2014 together with the rules governing each transition.",
       "path": "10-data-lifecycle/Data Lifecycle.md"
     },
@@ -1406,6 +1431,31 @@
       "updated": "2026-09-29",
       "summary": "Requirements for history \u2014 which data, which time dimensions, which reconstruction questions and retention \u2014 are stated explicitly at the information layer before a history mechanism is chosen.",
       "path": "10-data-lifecycle/Historical Requirements Are Explicit.md"
+    },
+    {
+      "id": "DA-CON-0041",
+      "type": "concept",
+      "title": "Retention Period",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "The time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.",
+      "aliases": [
+        "Retention Time",
+        "Storage Period"
+      ],
+      "path": "10-data-lifecycle/Retention Period.md"
     },
     {
       "id": "DA-CON-0024",
@@ -2008,9 +2058,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Change or combine data so that nobody can be identified any more, not even with other data.",
       "aliases": [
         "Anonymization"
@@ -2380,14 +2430,66 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.",
       "aliases": [
         "Cryptographic Erasure"
       ],
       "path": "19-architecture-patterns/Crypto-Shredding.md"
+    },
+    {
+      "id": "DA-PAT-0072",
+      "type": "pattern",
+      "title": "Custom Part Beside a Product",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.",
+      "aliases": [
+        "Extension Beside the Core",
+        "Buy the Common Part",
+        "Hybrid Build and Buy"
+      ],
+      "path": "19-architecture-patterns/Custom Part Beside a Product.md"
+    },
+    {
+      "id": "DA-PAT-0071",
+      "type": "pattern",
+      "title": "Custom Software",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.",
+      "aliases": [
+        "Bespoke Software",
+        "Tailor-Made Software",
+        "In-House Development"
+      ],
+      "path": "19-architecture-patterns/Custom Software.md"
     },
     {
       "id": "DA-PAT-0008",
@@ -2601,6 +2703,32 @@
         "EDW"
       ],
       "path": "19-architecture-patterns/Data Warehouse.md"
+    },
+    {
+      "id": "DA-PAT-0073",
+      "type": "pattern",
+      "title": "Deletion on Schedule",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.",
+      "aliases": [
+        "Automatic Deletion",
+        "Data Purging",
+        "Time to Live"
+      ],
+      "path": "19-architecture-patterns/Deletion on Schedule.md"
     },
     {
       "id": "DA-PAT-0030",
@@ -2873,6 +3001,32 @@
       "path": "19-architecture-patterns/Layered Data Refinement.md"
     },
     {
+      "id": "DA-PAT-0076",
+      "type": "pattern",
+      "title": "Legal Hold",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.",
+      "aliases": [
+        "Litigation Hold",
+        "Preservation Hold",
+        "Deletion Stop"
+      ],
+      "path": "19-architecture-patterns/Legal Hold.md"
+    },
+    {
       "id": "DA-PAT-0012",
       "type": "pattern",
       "title": "Master Data Hub",
@@ -3115,6 +3269,31 @@
       "path": "19-architecture-patterns/Object Storage.md"
     },
     {
+      "id": "DA-PAT-0075",
+      "type": "pattern",
+      "title": "Old Data Kept in Place",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.",
+      "aliases": [
+        "Time Partitioning",
+        "Partitioning by Date"
+      ],
+      "path": "19-architecture-patterns/Old Data Kept in Place.md"
+    },
+    {
       "id": "DA-PAT-0062",
       "type": "pattern",
       "title": "Parallel Change",
@@ -3239,6 +3418,32 @@
       "path": "19-architecture-patterns/Questions Turned into Queries.md"
     },
     {
+      "id": "DA-PAT-0070",
+      "type": "pattern",
+      "title": "Ready-Made Software",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Take a product that many others use, adjust only its settings, and adapt your way of working to it.",
+      "aliases": [
+        "Commercial Off-the-Shelf Software",
+        "Standard Package",
+        "Software as a Service"
+      ],
+      "path": "19-architecture-patterns/Ready-Made Software.md"
+    },
+    {
       "id": "DA-PAT-0013",
       "type": "pattern",
       "title": "Reference Data Hub",
@@ -3361,6 +3566,31 @@
       "path": "19-architecture-patterns/Retrieval over a Knowledge Graph.md"
     },
     {
+      "id": "DA-PAT-0069",
+      "type": "pattern",
+      "title": "Reuse of Existing Software",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Look first at software that the organisation already has or can share, and use that.",
+      "aliases": [
+        "Shared Solution",
+        "Use What You Have"
+      ],
+      "path": "19-architecture-patterns/Reuse of Existing Software.md"
+    },
+    {
       "id": "DA-PAT-0020",
       "type": "pattern",
       "title": "Role-Based Access Control",
@@ -3408,6 +3638,32 @@
         "Full-Text Index"
       ],
       "path": "19-architecture-patterns/Search Index.md"
+    },
+    {
+      "id": "DA-PAT-0074",
+      "type": "pattern",
+      "title": "Separate Archive",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
+      "aliases": [
+        "Data Archive",
+        "Cold Storage",
+        "Archive Tier"
+      ],
+      "path": "19-architecture-patterns/Separate Archive.md"
     },
     {
       "id": "DA-PAT-0048",
@@ -3768,6 +4024,31 @@
       "path": "19-architecture-patterns/anti-patterns/Implicit Semantics.md"
     },
     {
+      "id": "DA-APT-0016",
+      "type": "anti-pattern",
+      "title": "Keep Everything Forever",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Nothing is ever deleted, because storage is cheap and the data may be useful one day.",
+      "aliases": [
+        "Data Hoarding",
+        "Endless Retention"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Keep Everything Forever.md"
+    },
+    {
       "id": "DA-APT-0005",
       "type": "anti-pattern",
       "title": "Migration Without Data Profiling",
@@ -3871,6 +4152,31 @@
       "updated": "2026-09-29",
       "summary": "Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.",
       "path": "19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md"
+    },
+    {
+      "id": "DA-APT-0015",
+      "type": "anti-pattern",
+      "title": "Product Rebuilt to Fit",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.",
+      "aliases": [
+        "Over-Customised Package",
+        "Unrecognizably Modified Off-the-Shelf Software"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Product Rebuilt to Fit.md"
     },
     {
       "id": "DA-APT-0014",
@@ -4026,11 +4332,37 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.",
+      "updated": "2026-12-24",
+      "summary": "Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.",
       "path": "20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md"
+    },
+    {
+      "id": "DA-ADR-0027",
+      "type": "decision",
+      "title": "Select Build or Buy",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.",
+      "aliases": [
+        "Make or Buy Decision",
+        "Software Sourcing Strategy",
+        "Buy Versus Build"
+      ],
+      "path": "20-architecture-decisions/records/Select Build or Buy.md"
     },
     {
       "id": "DA-ADR-0013",
@@ -4348,6 +4680,32 @@
       "updated": "2026-12-23",
       "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.",
       "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md"
+    },
+    {
+      "id": "DA-ADR-0028",
+      "type": "decision",
+      "title": "Select Retention and Archiving Approach",
+      "domain": "Data Lifecycle",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing what happens to data when it is no longer in daily use \u2014 keep it at hand, archive it, make it anonymous or delete it.",
+      "aliases": [
+        "Data Retention Policy",
+        "Archiving Strategy",
+        "Deletion Policy"
+      ],
+      "path": "20-architecture-decisions/records/Select Retention and Archiving Approach.md"
     },
     {
       "id": "DA-ADR-0025",
@@ -5125,6 +5483,27 @@
       "path": "25-decision-intelligence/decision-trees/AI Grounding Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0019",
+      "type": "decision-tree",
+      "title": "Build or Buy Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between reusing software, a ready-made product, your own software, and a custom part beside a product.",
+      "path": "25-decision-intelligence/decision-trees/Build or Buy Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0007",
       "type": "decision-tree",
       "title": "Data Access Model Decision Tree",
@@ -5440,6 +5819,27 @@
       "path": "25-decision-intelligence/decision-trees/Personal Data Protection Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0020",
+      "type": "decision-tree",
+      "title": "Retention and Archiving Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between a hold, keeping data in place, an archive, anonymous totals and deletion.",
+      "path": "25-decision-intelligence/decision-trees/Retention and Archiving Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0017",
       "type": "decision-tree",
       "title": "Schema Change Decision Tree",
@@ -5530,6 +5930,23 @@
       "updated": "2026-12-23",
       "summary": "Comparison of four ways to ground AI answers on figures, connections, traceability, effort and growth.",
       "path": "25-decision-intelligence/scoring-models/AI Grounding Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0019",
+      "type": "scoring-model",
+      "title": "Build or Buy Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of four ways to get software on speed, fit, freedom to change, own work and leaving.",
+      "path": "25-decision-intelligence/scoring-models/Build or Buy Scoring Model.md"
     },
     {
       "id": "DA-SCM-0007",
@@ -5787,6 +6204,23 @@
       "path": "25-decision-intelligence/scoring-models/Personal Data Protection Scoring Model.md"
     },
     {
+      "id": "DA-SCM-0020",
+      "type": "scoring-model",
+      "title": "Retention and Archiving Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of four ways to treat data after its daily use on access, costs, risk for people, use for later and own work.",
+      "path": "25-decision-intelligence/scoring-models/Retention and Archiving Scoring Model.md"
+    },
+    {
       "id": "DA-SCM-0017",
       "type": "scoring-model",
       "title": "Schema Change Scoring Model",
@@ -5951,6 +6385,11 @@
       "source": "DA-CON-0002",
       "type": "depends-on",
       "target": "DA-CON-0012"
+    },
+    {
+      "source": "DA-CON-0040",
+      "type": "related-to",
+      "target": "DA-CON-0004"
     },
     {
       "source": "DA-MTH-0001",
@@ -6628,6 +7067,11 @@
       "target": "DA-PRI-0010"
     },
     {
+      "source": "DA-CON-0041",
+      "type": "related-to",
+      "target": "DA-CON-0023"
+    },
+    {
       "source": "DA-CON-0024",
       "type": "depends-on",
       "target": "DA-CON-0017"
@@ -7133,6 +7577,16 @@
       "target": "DA-CON-0031"
     },
     {
+      "source": "DA-PAT-0072",
+      "type": "realizes",
+      "target": "DA-CON-0040"
+    },
+    {
+      "source": "DA-PAT-0071",
+      "type": "realizes",
+      "target": "DA-CON-0040"
+    },
+    {
       "source": "DA-PAT-0008",
       "type": "realizes",
       "target": "DA-PRI-0005"
@@ -7201,6 +7655,21 @@
       "source": "DA-PAT-0017",
       "type": "realizes",
       "target": "DA-CON-0028"
+    },
+    {
+      "source": "DA-PAT-0073",
+      "type": "realizes",
+      "target": "DA-CON-0041"
+    },
+    {
+      "source": "DA-PAT-0073",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
+      "source": "DA-PAT-0073",
+      "type": "mitigates",
+      "target": "DA-APT-0016"
     },
     {
       "source": "DA-PAT-0030",
@@ -7328,6 +7797,16 @@
       "target": "DA-PAT-0010"
     },
     {
+      "source": "DA-PAT-0076",
+      "type": "realizes",
+      "target": "DA-CON-0041"
+    },
+    {
+      "source": "DA-PAT-0076",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
+    },
+    {
       "source": "DA-PAT-0012",
       "type": "realizes",
       "target": "DA-CON-0025"
@@ -7423,6 +7902,11 @@
       "target": "DA-PAT-0055"
     },
     {
+      "source": "DA-PAT-0075",
+      "type": "realizes",
+      "target": "DA-CON-0023"
+    },
+    {
       "source": "DA-PAT-0062",
       "type": "realizes",
       "target": "DA-CON-0039"
@@ -7473,6 +7957,11 @@
       "target": "DA-CON-0011"
     },
     {
+      "source": "DA-PAT-0070",
+      "type": "realizes",
+      "target": "DA-CON-0040"
+    },
+    {
       "source": "DA-PAT-0013",
       "type": "realizes",
       "target": "DA-CON-0027"
@@ -7518,6 +8007,11 @@
       "target": "DA-CON-0035"
     },
     {
+      "source": "DA-PAT-0069",
+      "type": "realizes",
+      "target": "DA-CON-0040"
+    },
+    {
       "source": "DA-CTL-0008",
       "type": "supported-by",
       "target": "DA-PAT-0020"
@@ -7531,6 +8025,11 @@
       "source": "DA-PAT-0054",
       "type": "realizes",
       "target": "DA-CON-0037"
+    },
+    {
+      "source": "DA-PAT-0074",
+      "type": "realizes",
+      "target": "DA-CON-0023"
     },
     {
       "source": "DA-PAT-0048",
@@ -7703,6 +8202,11 @@
       "target": "DA-APT-0003"
     },
     {
+      "source": "DA-APT-0015",
+      "type": "violates",
+      "target": "DA-PRI-0004"
+    },
+    {
       "source": "DA-APT-0014",
       "type": "violates",
       "target": "DA-PRI-0005"
@@ -7741,6 +8245,21 @@
       "source": "DA-ADR-0011",
       "type": "depends-on",
       "target": "DA-ADR-0001"
+    },
+    {
+      "source": "DA-ADR-0027",
+      "type": "decided-by",
+      "target": "DA-ROL-0011"
+    },
+    {
+      "source": "DA-ADR-0027",
+      "type": "supported-by",
+      "target": "DA-DTR-0019"
+    },
+    {
+      "source": "DA-CON-0040",
+      "type": "decided-by",
+      "target": "DA-ADR-0027"
     },
     {
       "source": "DA-ADR-0013",
@@ -7976,6 +8495,26 @@
       "source": "DA-RAR-0001",
       "type": "decided-by",
       "target": "DA-ADR-0014"
+    },
+    {
+      "source": "DA-ADR-0028",
+      "type": "decided-by",
+      "target": "DA-ROL-0001"
+    },
+    {
+      "source": "DA-ADR-0028",
+      "type": "supported-by",
+      "target": "DA-DTR-0020"
+    },
+    {
+      "source": "DA-CON-0041",
+      "type": "decided-by",
+      "target": "DA-ADR-0028"
+    },
+    {
+      "source": "DA-ADR-0028",
+      "type": "constrained-by",
+      "target": "DA-STD-0007"
     },
     {
       "source": "DA-ADR-0025",
@@ -8403,6 +8942,31 @@
       "target": "DA-PAT-0040"
     },
     {
+      "source": "DA-DTR-0019",
+      "type": "recommends",
+      "target": "DA-PAT-0069"
+    },
+    {
+      "source": "DA-DTR-0019",
+      "type": "recommends",
+      "target": "DA-PAT-0072"
+    },
+    {
+      "source": "DA-DTR-0019",
+      "type": "recommends",
+      "target": "DA-PAT-0070"
+    },
+    {
+      "source": "DA-DTR-0019",
+      "type": "recommends",
+      "target": "DA-PAT-0071"
+    },
+    {
+      "source": "DA-DTR-0019",
+      "type": "warns-against",
+      "target": "DA-APT-0015"
+    },
+    {
       "source": "DA-DTR-0007",
       "type": "recommends",
       "target": "DA-PAT-0020"
@@ -8793,6 +9357,36 @@
       "target": "DA-PAT-0025"
     },
     {
+      "source": "DA-DTR-0020",
+      "type": "recommends",
+      "target": "DA-PAT-0076"
+    },
+    {
+      "source": "DA-DTR-0020",
+      "type": "recommends",
+      "target": "DA-PAT-0075"
+    },
+    {
+      "source": "DA-DTR-0020",
+      "type": "recommends",
+      "target": "DA-PAT-0073"
+    },
+    {
+      "source": "DA-DTR-0020",
+      "type": "recommends",
+      "target": "DA-PAT-0074"
+    },
+    {
+      "source": "DA-DTR-0020",
+      "type": "recommends",
+      "target": "DA-PAT-0023"
+    },
+    {
+      "source": "DA-DTR-0020",
+      "type": "warns-against",
+      "target": "DA-APT-0016"
+    },
+    {
       "source": "DA-DTR-0017",
       "type": "recommends",
       "target": "DA-PAT-0061"
@@ -8919,6 +9513,36 @@
     },
     {
       "source": "DA-SCM-0013",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0019",
+      "type": "assesses",
+      "target": "DA-PAT-0069"
+    },
+    {
+      "source": "DA-SCM-0019",
+      "type": "assesses",
+      "target": "DA-PAT-0070"
+    },
+    {
+      "source": "DA-SCM-0019",
+      "type": "assesses",
+      "target": "DA-PAT-0072"
+    },
+    {
+      "source": "DA-SCM-0019",
+      "type": "assesses",
+      "target": "DA-PAT-0071"
+    },
+    {
+      "source": "DA-ADR-0027",
+      "type": "supported-by",
+      "target": "DA-SCM-0019"
+    },
+    {
+      "source": "DA-SCM-0019",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },
@@ -9334,6 +9958,36 @@
     },
     {
       "source": "DA-SCM-0008",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0020",
+      "type": "assesses",
+      "target": "DA-PAT-0075"
+    },
+    {
+      "source": "DA-SCM-0020",
+      "type": "assesses",
+      "target": "DA-PAT-0074"
+    },
+    {
+      "source": "DA-SCM-0020",
+      "type": "assesses",
+      "target": "DA-PAT-0023"
+    },
+    {
+      "source": "DA-SCM-0020",
+      "type": "assesses",
+      "target": "DA-PAT-0073"
+    },
+    {
+      "source": "DA-ADR-0028",
+      "type": "supported-by",
+      "target": "DA-SCM-0020"
+    },
+    {
+      "source": "DA-SCM-0020",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

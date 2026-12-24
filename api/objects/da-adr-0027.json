@@ -1,0 +1,64 @@
+{
+  "id": "DA-ADR-0027",
+  "type": "decision",
+  "title": "Select Build or Buy",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.",
+  "aliases": [
+    "Make or Buy Decision",
+    "Software Sourcing Strategy",
+    "Buy Versus Build"
+  ],
+  "path": "20-architecture-decisions/records/Select Build or Buy.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0019",
+      "title": "Build or Buy Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0019",
+      "title": "Build or Buy Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0040",
+      "title": "Software Sourcing"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Build or Buy\n\n## Context\n\nA task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.\n\n## Problem\n\nDo we use what is there, take a product, have our own software made, or combine these?\n\n## Options\n\n1. [[Reuse of Existing Software]]\n2. [[Ready-Made Software]]\n3. [[Custom Part Beside a Product]]\n4. [[Custom Software]]\n\n## Evaluation Criteria\n\nHow soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.\n\n## Trade-offs\n\nA product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.\n\n## Decision\n\nPending \u2014 per context. Decide for each part, and write down why the special parts are special.\n\n## Consequences\n\n- With a product, somebody follows its versions, its price and its supplier.\n- With your own software, there is a team and a budget for every year that it is used.\n- In both cases, it is arranged how you get your data out.\n\n## Assumptions\n\n- The need is written down as what people must be able to do, not as a product.\n- Costs are compared over the whole life, not only up to the start.\n\n## Constraints\n\n- Rules for purchasing, for example in government.\n- Contracts that already run.\n\n## Related Architecture\n\n- [[Technology-Neutral Architecture First]]\n- [[Select Data Integration Style]] and [[Select Interaction Style Between Systems]]: how a product is connected.\n\n## Open Questions\n\n- Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.\n- The strongest sources are written for governments. Do the same rules hold for a company that is starting up?\n"
+}

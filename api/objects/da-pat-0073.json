@@ -1,0 +1,93 @@
+{
+  "id": "DA-PAT-0073",
+  "type": "pattern",
+  "title": "Deletion on Schedule",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.",
+  "aliases": [
+    "Automatic Deletion",
+    "Data Purging",
+    "Time to Live"
+  ],
+  "path": "19-architecture-patterns/Deletion on Schedule.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0041",
+      "title": "Retention Period"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0016",
+      "title": "Keep Everything Forever"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0020",
+      "title": "Retention and Archiving Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0020",
+      "title": "Retention and Archiving Scoring Model"
+    }
+  ],
+  "sources": [
+    "AWS, Managing the lifecycle of objects, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+    "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html",
+    "The National Archives (UK), Disposing of records, https://www.nationalarchives.gov.uk/information-management/manage-information/policy-process/disposal/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "AWS, Managing the lifecycle of objects",
+      "date": "2026-12-24",
+      "note": "Grade A for Amazon S3, grade C in general. Supports: a rule can delete data by itself after a set time, also data that was already there. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Table Partitioning",
+      "date": "2026-12-24",
+      "note": "Grade A for PostgreSQL. Supports: when data is divided by time, removing an old part is much faster than deleting its rows. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "The National Archives, Disposing of records",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: dispose of information that is no longer needed, on purpose and with a clear view of duties to keep it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Deletion on Schedule\n\n## Problem\n\nEveryone agrees that old data should go, but deleting it by hand is nobody's work.\n\n## Context\n\nData with a clear end date, and systems that you can set up or program.\n\n## Forces\n\n- Gone means gone vs. fear of needing it later.\n\n## Solution\n\nStore the start of the period with the data. Let a job run every day or month that deletes what is past its end. Skip data that is under a [[Legal Hold]]. List the copies too: reports, exports, test systems and the data platform. Record how many records were deleted, of which kind and by which rule, but not their content.\n\n## Architecture\n\n```text\nDaily job: end date passed? \u2192 on hold? \u2192 no \u2192 delete here and in the copies \u2192 write down number, kind and rule\n                                       \u2192 yes \u2192 skip\n```\n\n## Advantages\n\n- Happens without anyone having to think of it.\n- You can show that you keep to your own rules.\n- Less data to protect, to search and to move.\n\n## Disadvantages\n\n- It cannot be undone.\n- Copies in other systems need their own job.\n\n## Risks\n\n- A mistake in the rule deletes too much. Begin by only listing what would go.\n- Deleted data comes back when a backup is restored. Run the job again after each restore.\n- Records that point to a deleted record stop working.\n\n## When to Use\n\n- There is no duty and no purpose left, and the data has no value as totals either.\n\n## When Not to Use\n\n- Totals are still useful \u2192 [[Anonymisation]].\n\n## Alternatives\n\n[[Crypto-Shredding]], when single records cannot be removed.\n\n## Examples\n\n- Camera images are deleted after a few weeks, unless an incident has been reported.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention Period · Architecture Knowledge Graph</title>
+<meta name="description" content="The time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-con-0041.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Retention Period">
+<meta property="og:description" content="The time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0041.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
+  <h1>Retention Period</h1>
+  <p class="lead">The time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Definition</h2>
+<p>A Retention Period is the time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.</p>
+<h2>Explanation</h2>
+<p>"Seven years" is not enough. A usable period has four parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which data</td>
+<td>invoices</td>
+</tr>
+<tr>
+<td>Starts when</td>
+<td>the end of the financial year</td>
+</tr>
+<tr>
+<td>How long, and why</td>
+<td>the period in the tax law of the country</td>
+</tr>
+<tr>
+<td>At the end</td>
+<td>delete, or keep totals only</td>
+</tr>
+</tbody>
+</table>
+<p>There are two kinds of limits, and data can have both. A <strong>minimum</strong> says how long you must keep it, for example because of a tax law. A <strong>maximum</strong> says how long you may keep it. For personal data the maximum follows from the purpose; see <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a>.</p>
+<p>Periods differ per country and per kind of data. This knowledge base does not list them; ask a lawyer or the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a>.</p>
+<h2>Distinctions</h2>
+<ul>
+<li>Archive ≠ backup. A backup helps you to repair a system after an accident. An archive keeps data that you may need for its content.</li>
+<li>Kept ≠ in use. Data that must be kept for the tax office does not have to stay in the screen of every employee.</li>
+</ul>
+<h2>Examples</h2>
+<ul>
+<li>Applications of people who were not hired: start at the rejection, keep for a short time that the applicant knows, then delete.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>What if the minimum of one law is longer than the maximum of another? The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> decides with the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a>; it is not solved in the design.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0041</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/10-data-lifecycle/Retention%20Period.md">10-data-lifecycle/Retention Period.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a></td><td class="muted">Decision</td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a></td><td class="muted">Concept</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0073.html">Deletion on Schedule</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0076.html">Legal Hold</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj</li><li>The National Archives (UK), Disposing of records, https://www.nationalarchives.gov.uk/information-management/manage-information/policy-process/disposal/</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0041%20-%20Retention%20Period">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

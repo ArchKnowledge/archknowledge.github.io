@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0069",
+  "type": "pattern",
+  "title": "Reuse of Existing Software",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Look first at software that the organisation already has or can share, and use that.",
+  "aliases": [
+    "Shared Solution",
+    "Use What You Have"
+  ],
+  "path": "19-architecture-patterns/Reuse of Existing Software.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0040",
+      "title": "Software Sourcing"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0019",
+      "title": "Build or Buy Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0019",
+      "title": "Build or Buy Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, Share, reuse and collaborate (Technology Code of Practice, point 8), page updated 2026-10-29, https://www.gov.uk/guidance/share-and-reuse-technology",
+    "UK Government, Service Manual, Choosing technology: an introduction, https://www.gov.uk/service-manual/technology/choosing-technology-an-introduction"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government 2026, share and reuse",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: check first what already exists, and consider a shared solution before you buy or build your own. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "UK Government, Choosing technology",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: use common components and software that other departments have built. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Reuse of Existing Software\n\n## Problem\n\nDepartments buy or build software for a task that another department solved long ago.\n\n## Context\n\nLarger organisations, and organisations that work together.\n\n## Forces\n\n- Quick and cheap vs. depending on the plans of someone else.\n\n## Solution\n\nBefore you compare products, ask who else has this task. Look at the list of systems, and talk to their owners. Check that the owner wants more users, and agree who pays, who helps and who decides about changes. If a small part is missing, ask for it in the shared software rather than making a copy.\n\n## Architecture\n\n```text\nDepartment A \u2500\u2510\nDepartment B \u2500\u253c\u2192 one shared system, with one owner\nDepartment C \u2500\u2518\n```\n\n## Advantages\n\n- Quick, because it already works.\n- One system to update and to secure.\n- Data stays in fewer places.\n\n## Disadvantages\n\n- You wait your turn for changes.\n- The owner gets more work.\n\n## Risks\n\n- The software was made for one department and cannot carry the others.\n- Nobody has agreed who pays, and the system gets neglected.\n\n## When to Use\n\n- Something that you have, or can share, does most of what is needed.\n\n## When Not to Use\n\n- The existing system is about to be replaced.\n- Every department needs something different; one system for all then becomes very complicated.\n\n## Alternatives\n\n[[Ready-Made Software]], when nothing in reach fits.\n\n## Examples\n\n- A town wants an appointment system. The library already has one that also works for the town hall.\n\n## Related Decisions\n\n- [[Select Build or Buy]]\n"
+}

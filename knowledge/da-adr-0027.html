@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Build or Buy · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0027.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Build or Buy">
+<meta property="og:description" content="Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0027.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/architecture.html">Architecture</a></p>
+  <h1>Select Build or Buy</h1>
+  <p class="lead">Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0027.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>A task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.</p>
+<h2>Problem</h2>
+<p>Do we use what is there, take a product, have our own software made, or combine these?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0069.html">Reuse of Existing Software</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0070.html">Ready-Made Software</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0072.html">Custom Part Beside a Product</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0071.html">Custom Software</a></li>
+</ol>
+<h2>Evaluation Criteria</h2>
+<p>How soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.</p>
+<h2>Trade-offs</h2>
+<p>A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.</p>
+<h2>Decision</h2>
+<p>Pending — per context. Decide for each part, and write down why the special parts are special.</p>
+<h2>Consequences</h2>
+<ul>
+<li>With a product, somebody follows its versions, its price and its supplier.</li>
+<li>With your own software, there is a team and a budget for every year that it is used.</li>
+<li>In both cases, it is arranged how you get your data out.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>The need is written down as what people must be able to do, not as a product.</li>
+<li>Costs are compared over the whole life, not only up to the start.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Rules for purchasing, for example in government.</li>
+<li>Contracts that already run.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-principle" href="../knowledge/da-pri-0004.html">Technology-Neutral Architecture First</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a> and <a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a>: how a product is connected.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.</li>
+<li>The strongest sources are written for governments. Do the same rules hold for a company that is starting up?</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0027</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Build%20or%20Buy.md">20-architecture-decisions/records/Select Build or Buy.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a></td><td class="muted">Role</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0019.html">Build or Buy Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0019.html">Build or Buy Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0040.html">Software Sourcing</a></td><td class="muted">Concept</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0027%20-%20Select%20Build%20or%20Buy">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate Archive · Architecture Knowledge Graph</title>
+<meta name="description" content="Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0074.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Separate Archive">
+<meta property="og:description" content="Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0074.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
+  <h1>Separate Archive</h1>
+  <p class="lead">Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Data must be kept for years, but it makes the system slow and expensive, and hardly anybody asks for it.</p>
+<h2>Context</h2>
+<p>Closed cases, old contracts, and data of systems that are switched off.</p>
+<h2>Forces</h2>
+<ul>
+<li>Low costs vs. a quick answer.</li>
+<li>Keeping for long vs. programs and formats that disappear.</li>
+</ul>
+<h2>Solution</h2>
+<p>Move what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">System in use → closed for a year → copy to archive (open format + meaning + end date) → check → delete the original
+Request → list of what is in the archive → fetch the file, sometimes after hours
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Low cost, and the system in use stays small and quick.</li>
+<li>Few people have access, so less can go wrong.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>An answer takes hours or days.</li>
+<li>Fetching data costs money, and so does removing it early from some kinds of storage.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>After ten years nobody can read or understand it. Try each year to read something.</li>
+<li>The archive is forgotten when a person asks for their data or its deletion.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>There is a duty or a purpose to keep data, but it is rarely looked at.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>People need it every week → <a class="ref t-pattern" href="../knowledge/da-pat-0075.html">Old Data Kept in Place</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>Keep the old system running only for reading. That is easy at first, but it becomes costly and unsafe.</p>
+<h2>Examples</h2>
+<ul>
+<li>A hospital switches off an old system. The files go to the archive as documents with a list of patient numbers and dates.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0074</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Separate%20Archive.md">19-architecture-patterns/Separate Archive.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0020.html">Retention and Archiving Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0020.html">Retention and Archiving Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Microsoft, Access tiers for blob data, https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview</li><li>CCSDS, Reference Model for an Open Archival Information System (OAIS), CCSDS 650.0-M-3, https://public.ccsds.org/Pubs/650x0m3.pdf</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0074%20-%20Separate%20Archive">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "id": "DA-PAT-0074",
+  "type": "pattern",
+  "title": "Separate Archive",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
+  "aliases": [
+    "Data Archive",
+    "Cold Storage",
+    "Archive Tier"
+  ],
+  "path": "19-architecture-patterns/Separate Archive.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0023",
+      "title": "Data Lifecycle"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0020",
+      "title": "Retention and Archiving Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0020",
+      "title": "Retention and Archiving Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Access tiers for blob data, https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
+    "CCSDS, Reference Model for an Open Archival Information System (OAIS), CCSDS 650.0-M-3, https://public.ccsds.org/Pubs/650x0m3.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Access tiers, archive access tier",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure, grade C in general. Supports: storage for old data costs least to keep and more to read; it can take up to 15 hours before the data can be read. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "CCSDS 650.0-M-3, chapters 1 and 2",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: digital information gets lost when programs and formats age, and has to be moved to new forms; the information needed to understand it is easiest to collect when the data is made. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Separate Archive\n\n## Problem\n\nData must be kept for years, but it makes the system slow and expensive, and hardly anybody asks for it.\n\n## Context\n\nClosed cases, old contracts, and data of systems that are switched off.\n\n## Forces\n\n- Low costs vs. a quick answer.\n- Keeping for long vs. programs and formats that disappear.\n\n## Solution\n\nMove what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too.\n\n## Architecture\n\n```text\nSystem in use \u2192 closed for a year \u2192 copy to archive (open format + meaning + end date) \u2192 check \u2192 delete the original\nRequest \u2192 list of what is in the archive \u2192 fetch the file, sometimes after hours\n```\n\n## Advantages\n\n- Low cost, and the system in use stays small and quick.\n- Few people have access, so less can go wrong.\n\n## Disadvantages\n\n- An answer takes hours or days.\n- Fetching data costs money, and so does removing it early from some kinds of storage.\n\n## Risks\n\n- After ten years nobody can read or understand it. Try each year to read something.\n- The archive is forgotten when a person asks for their data or its deletion.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, but it is rarely looked at.\n\n## When Not to Use\n\n- People need it every week \u2192 [[Old Data Kept in Place]].\n\n## Alternatives\n\nKeep the old system running only for reading. That is easy at first, but it becomes costly and unsafe.\n\n## Examples\n\n- A hospital switches off an old system. The files go to the archive as documents with a list of patient numbers and dates.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+}

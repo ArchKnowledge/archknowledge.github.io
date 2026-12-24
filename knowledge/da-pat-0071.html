@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Software · Architecture Knowledge Graph</title>
+<meta name="description" content="Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0071.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Custom Software">
+<meta property="og:description" content="Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0071.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/architecture.html">Architecture</a></p>
+  <h1>Custom Software</h1>
+  <p class="lead">Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>No product does what you need, because nobody else needs it, or because it is what makes you better than others.</p>
+<h2>Context</h2>
+<p>A small number of tasks that are special to the organisation.</p>
+<h2>Forces</h2>
+<ul>
+<li>Exactly right and free to change vs. all the work is yours.</li>
+</ul>
+<h2>Solution</h2>
+<p>Build only the part that is special, and use ready-made parts for the rest, such as the database and signing in. Begin small, let real users try it, and add to it. Give it an owner and a fixed team, also after the start. When a supplier builds it, agree that the program and the data are yours, and that others can take over.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">Users → your own software (the special part) → bought or open source parts (database, sign-in, sending mail)
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Fits the task, and can change when you want.</li>
+<li>No fee per user, and no supplier who decides on its future.</li>
+<li>Can do what competitors cannot.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>It takes longer before it can be used.</li>
+<li>You need people who know it, for as long as it is used.</li>
+<li>Security and updates are your own work.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>It takes longer and costs more than expected.</li>
+<li>The two people who understand it leave.</li>
+<li>After the start there is no money for maintenance, and in ten years nobody dares to touch it.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The task is special to you, no product fits, and maintenance is arranged for years.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>The need is common. Then others have solved it better → <a class="ref t-pattern" href="../knowledge/da-pat-0070.html">Ready-Made Software</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0072.html">Custom Part Beside a Product</a>, when a product does the common part.</p>
+<h2>Examples</h2>
+<ul>
+<li>An insurer builds its own program for calculating the price of a rare risk. Sending the invoices is left to a product.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0027.html">Select Build or Buy</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0071</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Custom%20Software.md">19-architecture-patterns/Custom Software.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0040.html">Software Sourcing</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0019.html">Build or Buy Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0019.html">Build or Buy Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, https://www.gov.uk/guidance/define-your-purchasing-strategy</li><li>18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, https://guides.18f.org/derisking-government-tech/software-solutions/</li><li>Fowler, Utility Vs Strategic Dichotomy, 2010, https://martinfowler.com/bliki/UtilityVsStrategicDichotomy.html</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0071%20-%20Custom%20Software">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

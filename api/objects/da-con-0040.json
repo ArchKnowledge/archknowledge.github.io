@@ -1,0 +1,91 @@
+{
+  "id": "DA-CON-0040",
+  "type": "concept",
+  "title": "Software Sourcing",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "definition": "The way in which an organisation gets the software for a task \u2014 use what is there, take a ready-made product, have it made, or combine these.",
+  "aliases": [
+    "Make or Buy",
+    "Software Acquisition"
+  ],
+  "path": "02-architecture/concepts/Software Sourcing.md",
+  "relationships": [
+    {
+      "type": "related-to",
+      "direction": "out",
+      "target": "DA-CON-0004",
+      "title": "Architecture Decision"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0027",
+      "title": "Select Build or Buy"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0072",
+      "title": "Custom Part Beside a Product"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0071",
+      "title": "Custom Software"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0070",
+      "title": "Ready-Made Software"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0069",
+      "title": "Reuse of Existing Software"
+    }
+  ],
+  "sources": [
+    "UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, https://www.gov.uk/guidance/define-your-purchasing-strategy",
+    "18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, https://guides.18f.org/derisking-government-tech/software-solutions/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government 2026, purchasing strategy",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: an organisation can build, buy or combine the two, and has to look at the full costs over the whole life. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "18F, Understanding and choosing a software solution",
+      "date": "2026-12-24",
+      "note": "Grade B, a guide that is no longer maintained. Supports: a system is almost always a mix of bought and custom parts, so the question is asked for each part. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Software Sourcing\n\n## Definition\n\nSoftware Sourcing is the way in which an organisation gets the software for a task: use what is there, take a ready-made product, have it made, or combine these.\n\n## Explanation\n\nThe choice is made for each part of a system, not once for the whole. A web shop can have its own search page, a bought payment service and a customer database that another department already runs.\n\nBuying is not the end of the work, and building is not either. Both have costs for as long as the software is used:\n\n| | Buying | Building |\n|---|---|---|\n| Before the start | compare, contract, set up, connect | design, make, test |\n| Each year | fees, new versions, checking the connections | repairs, security updates, people who know the software |\n| At the end | get your data out, move away | move away |\n\n## Distinctions\n\n- Settings \u2260 changes. Settings stay when the supplier brings out a new version. Changes in the program have to be made again, or stop you from updating.\n- Open source \u2260 free of costs. Anyone may use and change it, but somebody has to run and update it.\n- Who builds \u2260 who owns. Another company can build software that is yours.\n\n## Examples\n\n- E-mail is bought by nearly everyone. A calculation that only one insurer uses is often custom.\n"
+}

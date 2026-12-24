@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0076",
+  "type": "pattern",
+  "title": "Legal Hold",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.",
+  "aliases": [
+    "Litigation Hold",
+    "Preservation Hold",
+    "Deletion Stop"
+  ],
+  "path": "19-architecture-patterns/Legal Hold.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0041",
+      "title": "Retention Period"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0020",
+      "title": "Retention and Archiving Decision Tree"
+    }
+  ],
+  "sources": [
+    "AWS, Locking objects with Object Lock, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "United States, Federal Rules of Civil Procedure, Rule 37(e) with committee notes of 2006, https://www.law.cornell.edu/rules/frcp/rule_37",
+    "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "AWS, Object Lock",
+      "date": "2026-12-24",
+      "note": "Grade A for Amazon S3, grade C in general. Supports: a hold has no end date, stays until somebody lifts it, and is separate from the retention period. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Rule 37(e), and the committee note of 2006 on litigation holds",
+      "date": "2026-12-24",
+      "note": "Grade A for federal courts in the United States only. Supports: whoever expects a court case has to take reasonable steps to keep the information, and may have to stop systems from deleting it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 5(1)(e) and article 17",
+      "date": "2026-12-24",
+      "note": "Grade A for personal data in the European Union. Supports: the right to deletion does not apply where the data is needed for legal claims. Article 17(3)(e), read in the text of the EU Publications Office. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Legal Hold\n\n## Problem\n\nA court case starts, while a job deletes the e-mails that are about it.\n\n## Context\n\nDisputes, investigations by an authority, and audits.\n\n## Forces\n\n- Keeping evidence vs. deleting on time.\n\n## Solution\n\nGive each record, file or case a mark \"on hold\", with the reason, the person who set it and the date. Every job that deletes or changes data looks at this mark first. Hold only what the case is about. Ask every few months whether the hold is still needed. When it is lifted, the normal period applies again, and data that is past its end goes at once.\n\n## Architecture\n\n```text\nLawyer \u2192 hold on case 17 (reason, date) \u2192 deletion job skips case 17\nCase closed \u2192 hold lifted \u2192 normal period applies again\n```\n\n## Advantages\n\n- Evidence stays, while all other data is deleted as usual.\n- You can show who decided it and why.\n\n## Disadvantages\n\n- Every system with a copy has to know about the hold.\n\n## Risks\n\n- A hold is set on everything \"to be safe\", and is never lifted.\n- A copy in another system is deleted after all.\n- Data on hold is used for other things. Limit who can see it.\n\n## When to Use\n\n- A dispute, investigation or audit is running, or is clearly expected.\n\n## When Not to Use\n\n- As a way to keep data that you would like to have for longer.\n\n## Alternatives\n\nCopy the data to a safe place for the case. That adds a copy that has to be deleted later.\n\n## Examples\n\n- After an accident, the insurer holds the photos and calls of this claim. Other claims are deleted on time.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0020",
+  "type": "scoring-model",
+  "title": "Retention and Archiving Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four ways to treat data after its daily use on access, costs, risk for people, use for later and own work.",
+  "path": "25-decision-intelligence/scoring-models/Retention and Archiving Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0075",
+      "title": "Old Data Kept in Place"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0074",
+      "title": "Separate Archive"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0023",
+      "title": "Anonymisation"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0073",
+      "title": "Deletion on Schedule"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0028",
+      "title": "Select Retention and Archiving Approach"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Retention and Archiving Scoring Model\n\n## Purpose\n\nMake the trade-offs between what to do with data after its daily use explicit. The [[Retention and Archiving Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Quickly at hand (w1) | Low costs of keeping (w1) | Little harm when data leaks (w1) | Can still answer new questions (w1) | Little work (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Old Data Kept in Place]] | 5 | 2 | 1 | 5 | 4 | 68.0% |\n| [[Separate Archive]] | 2 | 4 | 3 | 4 | 2 | 60.0% |\n| [[Anonymisation]] | 4 | 5 | 4 | 2 | 2 | 68.0% |\n| [[Deletion on Schedule]] | 1 | 5 | 5 | 1 | 3 | 60.0% |\n\nWhy these scores:\n\n- **[[Old Data Kept in Place]]**\n    - Quickly at hand, 5: Users find it in the same system.\n    - Low costs of keeping, 2: Stays on expensive storage.\n    - Little harm when data leaks, 1: Everything is still there, within reach of many.\n    - Can still answer new questions, 5: All details are kept.\n    - Little work, 4: Divide the data once, then remove a part each year.\n- **[[Separate Archive]]**\n    - Quickly at hand, 2: Fetching can take hours.\n    - Low costs of keeping, 4: Cheap storage, but fetching costs money.\n    - Little harm when data leaks, 3: Everything is still there, but few can reach it.\n    - Can still answer new questions, 4: All details, if it can still be read and understood.\n    - Little work, 2: Moving, checking, and keeping it readable for years.\n- **[[Anonymisation]]**\n    - Quickly at hand, 4: Totals are small and easy to use.\n    - Low costs of keeping, 5: Little is left to keep.\n    - Little harm when data leaks, 4: Nobody can be recognised, if it was tested well.\n    - Can still answer new questions, 2: Only questions that the totals can answer.\n    - Little work, 2: Testing whether nobody can be recognised is hard.\n- **[[Deletion on Schedule]]**\n    - Quickly at hand, 1: It is gone.\n    - Low costs of keeping, 5: Nothing to keep.\n    - Little harm when data leaks, 5: What is gone cannot leak.\n    - Can still answer new questions, 1: Nothing is left.\n    - Little work, 3: Easy in one system, more work with many copies.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Retention and Archiving Scoring Model\" --weight access=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "access",
+        "name": "Quickly at hand",
+        "weight": 1
+      },
+      {
+        "id": "cost",
+        "name": "Low costs of keeping",
+        "weight": 1
+      },
+      {
+        "id": "risk",
+        "name": "Little harm when data leaks",
+        "weight": 1
+      },
+      {
+        "id": "later",
+        "name": "Can still answer new questions",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Old Data Kept in Place]]",
+        "scores": {
+          "access": 5,
+          "cost": 2,
+          "risk": 1,
+          "later": 5,
+          "effort": 4
+        },
+        "because": {
+          "access": "Users find it in the same system.",
+          "cost": "Stays on expensive storage.",
+          "risk": "Everything is still there, within reach of many.",
+          "later": "All details are kept.",
+          "effort": "Divide the data once, then remove a part each year."
+        }
+      },
+      {
+        "option": "[[Separate Archive]]",
+        "scores": {
+          "access": 2,
+          "cost": 4,
+          "risk": 3,
+          "later": 4,
+          "effort": 2
+        },
+        "because": {
+          "access": "Fetching can take hours.",
+          "cost": "Cheap storage, but fetching costs money.",
+          "risk": "Everything is still there, but few can reach it.",
+          "later": "All details, if it can still be read and understood.",
+          "effort": "Moving, checking, and keeping it readable for years."
+        }
+      },
+      {
+        "option": "[[Anonymisation]]",
+        "scores": {
+          "access": 4,
+          "cost": 5,
+          "risk": 4,
+          "later": 2,
+          "effort": 2
+        },
+        "because": {
+          "access": "Totals are small and easy to use.",
+          "cost": "Little is left to keep.",
+          "risk": "Nobody can be recognised, if it was tested well.",
+          "later": "Only questions that the totals can answer.",
+          "effort": "Testing whether nobody can be recognised is hard."
+        }
+      },
+      {
+        "option": "[[Deletion on Schedule]]",
+        "scores": {
+          "access": 1,
+          "cost": 5,
+          "risk": 5,
+          "later": 1,
+          "effort": 3
+        },
+        "because": {
+          "access": "It is gone.",
+          "cost": "Nothing to keep.",
+          "risk": "What is gone cannot leak.",
+          "later": "Nothing is left.",
+          "effort": "Easy in one system, more work with many copies."
+        }
+      }
+    ]
+  }
+}

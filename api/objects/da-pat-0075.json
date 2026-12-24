@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0075",
+  "type": "pattern",
+  "title": "Old Data Kept in Place",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.",
+  "aliases": [
+    "Time Partitioning",
+    "Partitioning by Date"
+  ],
+  "path": "19-architecture-patterns/Old Data Kept in Place.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0023",
+      "title": "Data Lifecycle"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0020",
+      "title": "Retention and Archiving Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0020",
+      "title": "Retention and Archiving Scoring Model"
+    }
+  ],
+  "sources": [
+    "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Table Partitioning",
+      "date": "2026-12-24",
+      "note": "Grade A for PostgreSQL. Supports: a table can be divided by time; queries then skip the parts that they do not need, and an old part can be removed or taken apart in one step. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Old Data Kept in Place\n\n## Problem\n\nPeople still look at old data regularly, but daily work gets slower with each year that is added.\n\n## Context\n\nDatabases with orders, measurements or bookings, where most questions are about recent data.\n\n## Forces\n\n- Everything at hand vs. speed for daily work.\n\n## Solution\n\nDivide the table by month or year. The database then opens only the parts that a question is about. Show recent data first, and older data only when somebody asks for it. Give fewer people access to old personal data. At the end of the period, remove a whole part in one step.\n\n## Architecture\n\n```text\nOrders 2026 | Orders 2025 | Orders 2024 | Orders 2019 \u2192 end of the period \u2192 removed in one step\n     \u2191 daily work            \u2191 on request\n```\n\n## Advantages\n\n- Nothing changes for the user, and answers stay quick.\n- Removing a year takes seconds.\n\n## Disadvantages\n\n- Stays on expensive storage.\n- Questions about all years stay slow.\n\n## Risks\n\n- The data is divided by the wrong date. Use the date on which the period starts, or the date that most questions use.\n- Because it is still there, nobody asks whether it may be.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, and people need it regularly or at once.\n\n## When Not to Use\n\n- Hardly anybody looks at it \u2192 [[Separate Archive]].\n- Each record has its own end date. Then a whole part can never go at once.\n\n## Alternatives\n\nCopy old data to the data platform, and delete it from the system in use.\n\n## Examples\n\n- A bank shows customers their payments of the last years at once. Each January, the oldest year is removed.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+}

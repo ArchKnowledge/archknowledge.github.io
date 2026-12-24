@@ -1,0 +1,67 @@
+{
+  "id": "DA-APT-0016",
+  "type": "anti-pattern",
+  "title": "Keep Everything Forever",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Nothing is ever deleted, because storage is cheap and the data may be useful one day.",
+  "aliases": [
+    "Data Hoarding",
+    "Endless Retention"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Keep Everything Forever.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0073",
+      "title": "Deletion on Schedule"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0020",
+      "title": "Retention and Archiving Decision Tree"
+    }
+  ],
+  "sources": [
+    "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "The National Archives (UK), Disposing of records, https://www.nationalarchives.gov.uk/information-management/manage-information/policy-process/disposal/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 5(1)(e) and article 17",
+      "date": "2026-12-24",
+      "note": "Grade A for personal data in the European Union. Supports: data that points to a person may not be kept for longer than its purpose needs. Article 5(1)(e), read in the text of the EU Publications Office. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "The National Archives, Disposing of records",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: keep information only for as long as it is needed; getting rid of it is an important part of managing it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Keep Everything Forever\n\n## Problem\n\nNobody decides how long data is kept, so everything stays.\n\n## Symptoms\n\n- \"Storage costs nothing\" is the answer to every question about deletion.\n- Customers who left fifteen years ago are still in the search results.\n- Nobody can say which systems hold data about one person.\n\n## Root Causes\n\n- There is no [[Retention Period]], or it exists only on paper.\n- Deleting feels dangerous, and nobody is asked to do it.\n\n## Consequences\n\n- When data is stolen, far more people are affected than necessary.\n- Personal data stays longer than the [[GDPR]] allows.\n- Every search, copy and migration takes longer.\n- In a dispute, all of it may have to be searched.\n\n## Detection\n\n- Look up the oldest record in each system, and ask why it is there.\n- Ask when data was last deleted, and by which rule.\n\n## Remediation\n\n- Begin with one kind of personal data that nobody uses.\n- Write down its [[Retention Period]] with the [[Data Owner]].\n- Let the system do the work: [[Deletion on Schedule]].\n- Set the end date when new data comes in, not years later.\n\n## Alternative Patterns\n\n[[Deletion on Schedule]], [[Separate Archive]], [[Anonymisation]].\n\n## When It May Be Acceptable\n\nData without personal data that is unique and small, such as measurements of the weather, and archives that a law sets up to keep everything.\n"
+}
