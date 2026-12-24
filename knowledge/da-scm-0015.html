@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Store Scoring Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Comparison of seven kinds of data stores on new questions, guarded rules, speed for their main task, growth and the work to run them.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0015.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Data Store Scoring Model">
+<meta property="og:description" content="Comparison of seven kinds of data stores on new questions, guarded rules, speed for their main task, growth and the work to run them.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0015.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
+  <h1>Data Store Scoring Model</h1>
+  <p class="lead">Comparison of seven kinds of data stores on new questions, guarded rules, speed for their main task, growth and the work to run them.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Make the trade-offs between kinds of data stores explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0015.html">Data Store Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
+<h2>Criteria</h2>
+<!-- BEGIN GENERATED -->
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>New questions later need no new design (w1)</th>
+<th>The database guards the rules (w1)</th>
+<th>Fast for its main task (w1)</th>
+<th>Grows over many servers (w1)</th>
+<th>Little extra work and knowledge (w1)</th>
+<th>Weighted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0049.html">Relational Database</a></td>
+<td>5</td>
+<td>5</td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+<td>80.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a></td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td>64.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0051.html">Key-Value Store</a></td>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>64.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0052.html">Graph Database</a></td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td>2</td>
+<td>2</td>
+<td>64.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0053.html">Column-Oriented Database</a></td>
+<td>4</td>
+<td>2</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>72.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0054.html">Search Index</a></td>
+<td>3</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>60.0%</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0055.html">Object Storage</a></td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>56.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Why these scores:</p>
+<ul>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0049.html">Relational Database</a></strong><ul>
+<li>New questions later need no new design, 5: SQL answers any question on the tables.</li>
+<li>The database guards the rules, 5: Keys, types and rules are checked with every change.</li>
+<li>Fast for its main task, 3: Good at most tasks, the best at few.</li>
+<li>Grows over many servers, 2: Spreading writes over servers takes extra work.</li>
+<li>Little extra work and knowledge, 5: Most teams already have one and know it.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a></strong><ul>
+<li>New questions later need no new design, 3: Any field can be searched, but combining documents is harder.</li>
+<li>The database guards the rules, 2: Rules on structure are optional, and rules between documents are up to the application.</li>
+<li>Fast for its main task, 4: One read gives the whole item.</li>
+<li>Grows over many servers, 4: Documents stand alone, so they are easy to spread.</li>
+<li>Little extra work and knowledge, 3: Easy to start with, but the structure needs discipline.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0051.html">Key-Value Store</a></strong><ul>
+<li>New questions later need no new design, 1: Only the key finds an item.</li>
+<li>The database guards the rules, 1: The store does not look inside the value.</li>
+<li>Fast for its main task, 5: One step from key to value.</li>
+<li>Grows over many servers, 5: Keys are easy to spread over servers.</li>
+<li>Little extra work and knowledge, 4: Simple to run, if it is only a copy that may get lost.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0052.html">Graph Database</a></strong><ul>
+<li>New questions later need no new design, 4: New paths need no new design, but totals over everything are slow.</li>
+<li>The database guards the rules, 3: Some rules on types and connections, depending on the product.</li>
+<li>Fast for its main task, 5: Follows many steps without searching.</li>
+<li>Grows over many servers, 2: Connections run across servers, which makes spreading hard.</li>
+<li>Little extra work and knowledge, 2: Its own language, and few people know it.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0053.html">Column-Oriented Database</a></strong><ul>
+<li>New questions later need no new design, 4: SQL on all columns, but not for single records.</li>
+<li>The database guards the rules, 2: Rules are often not checked while loading.</li>
+<li>Fast for its main task, 5: Reads only the columns that it needs.</li>
+<li>Grows over many servers, 4: Made to divide large totals over servers.</li>
+<li>Little extra work and knowledge, 3: Needs a flow that fills it.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0054.html">Search Index</a></strong><ul>
+<li>New questions later need no new design, 3: Good at searching and filtering, weak at combining.</li>
+<li>The database guards the rules, 1: It is a copy, and the main database guards the rules.</li>
+<li>Fast for its main task, 5: Ranks results from millions of texts at once.</li>
+<li>Grows over many servers, 4: The index can be divided over servers.</li>
+<li>Little extra work and knowledge, 2: A second copy to fill, watch and secure.</li>
+</ul>
+</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0055.html">Object Storage</a></strong><ul>
+<li>New questions later need no new design, 1: Finds a file by its name.</li>
+<li>The database guards the rules, 1: Does not look inside the file.</li>
+<li>Fast for its main task, 3: Fast for large files, slow for many small ones.</li>
+<li>Grows over many servers, 5: Practically without limit.</li>
+<li>Little extra work and knowledge, 4: Little to run, but access rules need care.</li>
+</ul>
+</li>
+</ul>
+<p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
+<!-- END GENERATED -->
+
+<h2>Options</h2>
+<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.</p>
+<h2>How to Use</h2>
+<p>All weights start at 1, because the situation decides what matters. Set your own, for example:</p>
+<p><code>python 00-system/validation/dakb.py score "Data Store Scoring Model" --weight questions=3</code></p>
+<p>Use the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.</p>
+<h2>Limitations</h2>
+<p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0015</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Data%20Store%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Data Store Scoring Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0053.html">Column-Oriented Database</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0052.html">Graph Database</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0051.html">Key-Value Store</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0055.html">Object Storage</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0049.html">Relational Database</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0054.html">Search Index</a></td><td class="muted">Pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a></td><td class="muted">Framework</td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0023.html">Select Data Store</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0015%20-%20Data%20Store%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 254 objects, 668 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -14,9 +14,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "definition": "The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.",
   "path": "09-data-integration/Data Integration.md",
   "relationships": [
@@ -43,6 +43,12 @@
       "direction": "in",
       "target": "DA-PRI-0008",
       "title": "Each Data Element Has an Authoritative Source"
+    },
+    {
+      "type": "related-to",
+      "direction": "in",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
     },
     {
       "type": "realized-by",
@@ -77,6 +83,12 @@
     {
       "type": "realized-by",
       "direction": "in",
+      "target": "DA-PAT-0060",
+      "title": "Idempotent Receiver"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
       "target": "DA-PAT-0026",
       "title": "Micro-Batch Processing"
     },
@@ -98,5 +110,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Integration\n\n## Definition\n\nData Integration is the combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.\n\n## Explanation\n\nIntegration styles differ in latency, coupling, and where transformation happens:\n\n| Style | Latency | Coupling | Pattern |\n|---|---|---|---|\n| Batch | hours\u2013days | low runtime coupling | [[Batch Extract-Transform-Load]] |\n| Change-based | seconds\u2013minutes | medium | [[Change Data Capture]] |\n| Event-based | seconds | domain events as contract | [[Event Sourcing]] / event streaming |\n| Virtual | query-time | high runtime coupling | [[Data Virtualization]] |\n\nThe semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].\n\n## Distinctions\n\n- Integration vs [[Data Migration]]: permanent vs transitional.\n\n## Examples\n\n- Replicating customer changes from CRM to the data warehouse via CDC every minute.\n"
+  "body_markdown": "# Data Integration\n\n## Definition\n\nData Integration is the combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.\n\n## Explanation\n\nIntegration styles differ in latency, coupling, and where transformation happens:\n\n| Style | Latency | Coupling | Pattern |\n|---|---|---|---|\n| Batch | hours\u2013days | low runtime coupling | [[Batch Extract-Transform-Load]] |\n| Change-based | seconds\u2013minutes | medium | [[Change Data Capture]] |\n| Event-based | seconds | domain events as contract | [[Event Sourcing]] / event streaming |\n| Virtual | query-time | high runtime coupling | [[Data Virtualization]] |\n\nThe semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].\n\n## Distinctions\n\n- Integration vs [[Interaction Style]]: bringing data together, or one system that needs something from another.\n- Integration vs [[Data Migration]]: permanent vs transitional.\n\n## Examples\n\n- Replicating customer changes from CRM to the data warehouse via CDC every minute.\n"
 }

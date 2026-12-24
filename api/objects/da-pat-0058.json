@@ -1,0 +1,86 @@
+{
+  "id": "DA-PAT-0058",
+  "type": "pattern",
+  "title": "Message Queue",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.",
+  "aliases": [
+    "Point-to-Point Channel",
+    "Work Queue",
+    "Queue-Based Load Leveling"
+  ],
+  "path": "19-architecture-patterns/Message Queue.md",
+  "relationships": [
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0060",
+      "title": "Idempotent Receiver"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0012",
+      "title": "Chain of Waiting Calls"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model"
+    }
+  ],
+  "sources": [
+    "Hohpe & Woolf, Enterprise Integration Patterns, Point-to-Point Channel, https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html",
+    "Microsoft, Queue-Based Load Leveling pattern, Azure Architecture Center, page dated 2026-06-09, https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Hohpe & Woolf, Point-to-Point Channel, summary page",
+      "date": "2026-12-24",
+      "note": "Grade B, the authors about their published book. Supports: only one receiver handles each message, also when several receivers read from the same channel. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Queue-Based Load Leveling pattern",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: the queue takes up peaks, senders go on when the receiver is down, most queues can deliver a message twice, and order is not certain with several receivers. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Message Queue\n\n## Problem\n\nA system hands over work to another system that is sometimes busy or down. The sender does not need the result.\n\n## Context\n\nWork with peaks, inside one organisation, for one receiver.\n\n## Forces\n\n- Going on at once vs. knowing that the work is done.\n\n## Solution\n\nThe sender puts a message in a queue that saves it safely. The receiver takes messages out when it has time, and removes each one only after the work is done. Put messages that keep failing aside, and warn somebody. Watch how long the queue is.\n\n## Architecture\n\n```text\nSender \u2192 [ message | message | message ] \u2192 Receiver\n                                        \u2198 put aside after five failures \u2192 a person looks\n```\n\n## Advantages\n\n- The sender goes on, also when the receiver is down.\n- Peaks are spread over time.\n\n## Disadvantages\n\n- The sender does not know when the work is done.\n- One more system that must always run.\n\n## Risks\n\n- A message arrives twice. See [[Idempotent Receiver]].\n- With several receivers, the order changes.\n- Nobody looks at the messages that were put aside.\n\n## When to Use\n\n- One system must do work for another, and the sender does not need the result.\n\n## When Not to Use\n\n- Several systems must react \u2192 [[Event-Driven Integration]].\n- The sender needs the result \u2192 [[Request and Response]] or [[Asynchronous Request and Reply]].\n\n## Alternatives\n\nA table with work to do in a shared database, for one application with little work.\n\n## Examples\n\n- A web shop puts \"send confirmation\" in a queue. When the mail system is down, the e-mails go out later.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+}

@@ -1,0 +1,192 @@
+{
+  "id": "DA-SCM-0016",
+  "type": "scoring-model",
+  "title": "Interaction Style Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of five interaction styles on knowing the result, going on without the receiver, adding receivers, and ease of building and following.",
+  "path": "25-decision-intelligence/scoring-models/Interaction Style Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0056",
+      "title": "Request and Response"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0057",
+      "title": "Asynchronous Request and Reply"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0058",
+      "title": "Message Queue"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0028",
+      "title": "Event-Driven Integration"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0059",
+      "title": "Webhook"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0024",
+      "title": "Select Interaction Style Between Systems"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Interaction Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between ways in which systems interact explicit. The [[Interaction Style Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | The sender soon knows the result (w1) | The sender goes on when the receiver is down (w1) | Easy to add receivers (w1) | Easy to build (w1) | Easy to follow and to find errors (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Request and Response]] | 5 | 1 | 1 | 5 | 4 | 64.0% |\n| [[Asynchronous Request and Reply]] | 4 | 3 | 1 | 3 | 3 | 56.0% |\n| [[Message Queue]] | 1 | 5 | 2 | 3 | 3 | 56.0% |\n| [[Event-Driven Integration]] | 1 | 5 | 5 | 2 | 2 | 60.0% |\n| [[Webhook]] | 2 | 4 | 3 | 3 | 3 | 60.0% |\n\nWhy these scores:\n\n- **[[Request and Response]]**\n    - The sender soon knows the result, 5: The answer comes in the same call.\n    - The sender goes on when the receiver is down, 1: Without the receiver, the sender stops.\n    - Easy to add receivers, 1: Each receiver needs its own call.\n    - Easy to build, 5: Every team knows it.\n    - Easy to follow and to find errors, 4: One call, one answer, one error message.\n- **[[Asynchronous Request and Reply]]**\n    - The sender soon knows the result, 4: The result comes later, but the sender can see the progress.\n    - The sender goes on when the receiver is down, 3: The receiver must be there for the confirmation, but not during the work.\n    - Easy to add receivers, 1: Made for one sender and one receiver.\n    - Easy to build, 3: Progress, results and cleaning up have to be built.\n    - Easy to follow and to find errors, 3: The number connects request and result.\n- **[[Message Queue]]**\n    - The sender soon knows the result, 1: The sender only knows that the message was saved.\n    - The sender goes on when the receiver is down, 5: The queue keeps the message until the receiver is back.\n    - Easy to add receivers, 2: Each message goes to one receiver.\n    - Easy to build, 3: Needs a queue, and receivers that can handle repeats.\n    - Easy to follow and to find errors, 3: The length of the queue and the failed messages show problems.\n- **[[Event-Driven Integration]]**\n    - The sender soon knows the result, 1: The publisher does not know who reacts.\n    - The sender goes on when the receiver is down, 5: The channel keeps the events.\n    - Easy to add receivers, 5: A new receiver subscribes, and the publisher changes nothing.\n    - Easy to build, 2: Needs a channel, agreements on content, and receivers that can handle repeats and another order.\n    - Easy to follow and to find errors, 2: No system knows the whole process.\n- **[[Webhook]]**\n    - The sender soon knows the result, 2: The sender knows only that the message arrived.\n    - The sender goes on when the receiver is down, 4: The sender tries again later, but not without end.\n    - Easy to add receivers, 3: One more address, one more call.\n    - Easy to build, 3: Ordinary web techniques, but signatures and new attempts are needed.\n    - Easy to follow and to find errors, 3: The sender sees which calls failed, the receiver does not see what it missed.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Interaction Style Scoring Model\" --weight certainty=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "certainty",
+        "name": "The sender soon knows the result",
+        "weight": 1
+      },
+      {
+        "id": "independence",
+        "name": "The sender goes on when the receiver is down",
+        "weight": 1
+      },
+      {
+        "id": "receivers",
+        "name": "Easy to add receivers",
+        "weight": 1
+      },
+      {
+        "id": "ease",
+        "name": "Easy to build",
+        "weight": 1
+      },
+      {
+        "id": "overview",
+        "name": "Easy to follow and to find errors",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Request and Response]]",
+        "scores": {
+          "certainty": 5,
+          "independence": 1,
+          "receivers": 1,
+          "ease": 5,
+          "overview": 4
+        },
+        "because": {
+          "certainty": "The answer comes in the same call.",
+          "independence": "Without the receiver, the sender stops.",
+          "receivers": "Each receiver needs its own call.",
+          "ease": "Every team knows it.",
+          "overview": "One call, one answer, one error message."
+        }
+      },
+      {
+        "option": "[[Asynchronous Request and Reply]]",
+        "scores": {
+          "certainty": 4,
+          "independence": 3,
+          "receivers": 1,
+          "ease": 3,
+          "overview": 3
+        },
+        "because": {
+          "certainty": "The result comes later, but the sender can see the progress.",
+          "independence": "The receiver must be there for the confirmation, but not during the work.",
+          "receivers": "Made for one sender and one receiver.",
+          "ease": "Progress, results and cleaning up have to be built.",
+          "overview": "The number connects request and result."
+        }
+      },
+      {
+        "option": "[[Message Queue]]",
+        "scores": {
+          "certainty": 1,
+          "independence": 5,
+          "receivers": 2,
+          "ease": 3,
+          "overview": 3
+        },
+        "because": {
+          "certainty": "The sender only knows that the message was saved.",
+          "independence": "The queue keeps the message until the receiver is back.",
+          "receivers": "Each message goes to one receiver.",
+          "ease": "Needs a queue, and receivers that can handle repeats.",
+          "overview": "The length of the queue and the failed messages show problems."
+        }
+      },
+      {
+        "option": "[[Event-Driven Integration]]",
+        "scores": {
+          "certainty": 1,
+          "independence": 5,
+          "receivers": 5,
+          "ease": 2,
+          "overview": 2
+        },
+        "because": {
+          "certainty": "The publisher does not know who reacts.",
+          "independence": "The channel keeps the events.",
+          "receivers": "A new receiver subscribes, and the publisher changes nothing.",
+          "ease": "Needs a channel, agreements on content, and receivers that can handle repeats and another order.",
+          "overview": "No system knows the whole process."
+        }
+      },
+      {
+        "option": "[[Webhook]]",
+        "scores": {
+          "certainty": 2,
+          "independence": 4,
+          "receivers": 3,
+          "ease": 3,
+          "overview": 3
+        },
+        "because": {
+          "certainty": "The sender knows only that the message arrived.",
+          "independence": "The sender tries again later, but not without end.",
+          "receivers": "One more address, one more call.",
+          "ease": "Ordinary web techniques, but signatures and new attempts are needed.",
+          "overview": "The sender sees which calls failed, the receiver does not see what it missed."
+        }
+      }
+    ]
+  }
+}

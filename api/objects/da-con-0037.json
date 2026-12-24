@@ -1,0 +1,95 @@
+{
+  "id": "DA-CON-0037",
+  "type": "concept",
+  "title": "Data Store",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "definition": "A system that keeps data and gives it back on request, built for certain ways of storing and asking.",
+  "aliases": [
+    "Database Type",
+    "Storage Technology"
+  ],
+  "path": "08-data-platforms/Data Store.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0053",
+      "title": "Column-Oriented Database"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0050",
+      "title": "Document Database"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0052",
+      "title": "Graph Database"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0051",
+      "title": "Key-Value Store"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0055",
+      "title": "Object Storage"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0049",
+      "title": "Relational Database"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0054",
+      "title": "Search Index"
+    }
+  ],
+  "sources": [
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: there are several kinds of stores, such as relational, document, key-value and graph, each made for another way of using data. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Store\n\n## Definition\n\nA Data Store is a system that keeps data and gives it back on request, built for certain ways of storing and asking.\n\n## Explanation\n\nEvery kind of store makes some questions easy and others hard. A key-value store finds one item very fast, but cannot tell how many items have a certain property. So the question comes first: what will people and systems ask, and how do they change the data?\n\nOne product often covers several kinds. Many relational databases can also store documents and search in text.\n\n## Distinctions\n\n- A data store \u2260 a [[Data Model]]. The model says how data is structured; the store keeps it. A [[Normalised Model]] usually goes in a [[Relational Database]], but the two are separate choices.\n- A data store \u2260 a [[Data Platform]]. A platform combines stores with processing, integration and management.\n\n## Examples\n\n- A relational database for orders, with a search index beside it for the product search.\n"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "DA-PAT-0060",
+  "type": "pattern",
+  "title": "Idempotent Receiver",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+  "aliases": [
+    "Idempotency",
+    "Idempotency Key",
+    "Duplicate Detection"
+  ],
+  "path": "19-architecture-patterns/Idempotent Receiver.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0058",
+      "title": "Message Queue"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0059",
+      "title": "Webhook"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0057",
+      "title": "Asynchronous Request and Reply"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0028",
+      "title": "Event-Driven Integration"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    }
+  ],
+  "sources": [
+    "Hohpe & Woolf, Enterprise Integration Patterns, Idempotent Receiver, https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html",
+    "IETF, RFC 9110, HTTP Semantics, 2022, https://www.rfc-editor.org/rfc/rfc9110.html",
+    "AWS, Making retries safe with idempotent APIs, Amazon Builders' Library, https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Hohpe & Woolf, Idempotent Receiver, summary page",
+      "date": "2026-12-24",
+      "note": "Grade B, the authors about their published book. Supports: a receiver that can safely get the same message more than once. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RFC 9110",
+      "date": "2026-12-24",
+      "note": "Grade A for HTTP. Supports: which methods may be repeated without a different effect, and that other requests should not be repeated automatically. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Making retries safe with idempotent APIs",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: let the sender give each request its own number, so that the receiver recognises a repeat and gives the same answer. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Idempotent Receiver\n\n## Problem\n\nA message or request arrives twice, and the customer pays twice.\n\n## Context\n\nEvery connection over a network. When a confirmation gets lost, the sender does not know whether the work was done, and tries again.\n\n## Forces\n\n- Never losing anything vs. never doing anything twice.\n\n## Solution\n\nGive each message or request its own number, made by the sender, and keep that number when sending it again. The receiver saves the number together with the result, in the same transaction as the work. If the number comes again, it does nothing and gives the same answer.\n\nOften a different message is enough: \"the address is now X\" may arrive twice, \"add 10 euros\" may not.\n\n## Architecture\n\n```text\npayment 551 \u2192 seen before? no  \u2192 pay, save 551 \u2192 \"done\"\npayment 551 \u2192 seen before? yes \u2192                 \"done\"\n```\n\n## Advantages\n\n- The sender may try again without fear.\n- Mistakes after a failure do not need repair by hand.\n\n## Disadvantages\n\n- The receiver has to save numbers, and to decide how long.\n\n## Risks\n\n- The sender makes a new number for each attempt, and the check does not work.\n- The work is done, but the number is not saved.\n\n## When to Use\n\n- Whenever a message or request can be sent again. That is nearly always.\n\n## When Not to Use\n\n- Questions that change nothing. Those can be repeated anyway.\n\n## Alternatives\n\nCompare both systems afterwards and repair the differences.\n\n## Examples\n\n- A bank app sends the same transfer again after a lost connection. The bank recognises the number and pays once.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+}

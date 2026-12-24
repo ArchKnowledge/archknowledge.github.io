@@ -1,0 +1,80 @@
+{
+  "id": "DA-PAT-0059",
+  "type": "pattern",
+  "title": "Webhook",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
+  "aliases": [
+    "HTTP Callback",
+    "Callback URL",
+    "Reverse API"
+  ],
+  "path": "19-architecture-patterns/Webhook.md",
+  "relationships": [
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0060",
+      "title": "Idempotent Receiver"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model"
+    }
+  ],
+  "sources": [
+    "Standard Webhooks specification, version 1.0.0, https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+    "GitHub documentation, Best practices for using webhooks, https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Standard Webhooks 1.0.0",
+      "date": "2026-12-24",
+      "note": "Grade C, a specification by a group of suppliers. Supports: sign each message with its number and time, keep the number the same when sending again, and spread new attempts over several days. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GitHub, Best practices for using webhooks",
+      "date": "2026-12-24",
+      "note": "Grade A for GitHub, grade C in general. Supports: use a secret and HTTPS, answer within ten seconds, do the work afterwards, and use the number of the delivery to recognise repeats. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Webhook\n\n## Problem\n\nAnother organisation wants to know when something happens. It cannot reach your internal queue, and asking every minute is a waste.\n\n## Context\n\nSuppliers, customers and partners that are connected over the internet.\n\n## Forces\n\n- Fast news vs. an open address that anyone can call.\n\n## Solution\n\nThe receiver gives an address. The sender calls it for each event, with a number, a time and a signature. The receiver checks the signature, saves the message, confirms at once and does the work afterwards. Without a confirmation, the sender tries again, with more and more time between the attempts.\n\n## Architecture\n\n```text\nSender \u2500\u2500 event 551, signed \u2500\u2500\u2192 address of the receiver \u2500\u2500\u2192 save, confirm, work later\n       \u2190\u2500\u2500\u2500\u2500 \"received\" \u2500\u2500\u2500\u2500\u2500\u2500\u2500\n```\n\n## Advantages\n\n- News arrives within seconds, without asking all the time.\n- Needs only ordinary web techniques.\n\n## Disadvantages\n\n- The sender must keep a list of addresses, attempts and failures.\n- The receiver must always be reachable.\n\n## Risks\n\n- Somebody sends false messages. Check the signature each time.\n- Messages arrive twice, late or never. Offer a way to ask for what was missed.\n\n## When to Use\n\n- The receiver is another organisation, and must hear quickly that something happened.\n\n## When Not to Use\n\n- Both systems are inside the same organisation \u2192 [[Message Queue]] or [[Event-Driven Integration]].\n\n## Alternatives\n\nLet the receiver ask at fixed times for everything that is new. That is slower, but simpler to secure.\n\n## Examples\n\n- A payment provider tells a web shop that a payment has arrived.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "DA-PAT-0056",
+  "type": "pattern",
+  "title": "Request and Response",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "The sender calls another system and waits for the answer before it goes on.",
+  "aliases": [
+    "Synchronous Call",
+    "API Call",
+    "REST Call"
+  ],
+  "path": "19-architecture-patterns/Request and Response.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Interservice communication in microservices, Azure Architecture Center, page dated 2022-07-26, https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication",
+    "AWS, Timeouts, retries, and backoff with jitter, AWS Builder Center, https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Interservice communication",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: well known and natural to design; the receiver must be available, and in a chain the waiting times add up. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Timeouts, retries, and backoff with jitter",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: set a time limit on every call, and wait longer and at random between repeated attempts. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Request and Response\n\n## Problem\n\nA system cannot go on without a short answer from another system.\n\n## Context\n\nChecks and look-ups that take a moment, such as \"is this customer known?\".\n\n## Forces\n\n- An answer at once vs. depending on the other system.\n\n## Solution\n\nThe sender calls the other system and waits, with a time limit. Decide beforehand what happens when no answer comes: stop, use an older answer, or go on without it. Repeat only calls that are safe to repeat, a few times, with more waiting between the attempts.\n\n## Architecture\n\n```text\nSender \u2500\u2500\u2500\u2500 question \u2500\u2500\u2500\u2192 Receiver\n       \u2190\u2500\u2500\u2500 answer \u2500\u2500\u2500\u2500\u2500            (at most 2 seconds, otherwise plan B)\n```\n\n## Advantages\n\n- Simple to build, to follow and to test.\n- The sender knows at once whether it worked.\n\n## Disadvantages\n\n- If the receiver is down, the sender cannot go on either.\n- The sender is as slow as the receiver.\n\n## Risks\n\n- There is no time limit, and waiting calls block the whole sender.\n- After a time limit, nobody knows whether the work was done. See [[Idempotent Receiver]].\n\n## When to Use\n\n- The sender needs the result, and it is ready within the time that people or systems can wait.\n\n## When Not to Use\n\n- The work takes long \u2192 [[Asynchronous Request and Reply]].\n- The sender does not need a result \u2192 [[Message Queue]] or [[Event-Driven Integration]].\n\n## Alternatives\n\nA copy of the data in the sender's own system, kept up to date with events.\n\n## Examples\n\n- A form asks the address register for the street that belongs to a postcode.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+}

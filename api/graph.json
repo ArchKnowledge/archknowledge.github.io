@@ -1243,6 +1243,31 @@
       "path": "08-data-platforms/Data Platform.md"
     },
     {
+      "id": "DA-CON-0037",
+      "type": "concept",
+      "title": "Data Store",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "A system that keeps data and gives it back on request, built for certain ways of storing and asking.",
+      "aliases": [
+        "Database Type",
+        "Storage Technology"
+      ],
+      "path": "08-data-platforms/Data Store.md"
+    },
+    {
       "id": "DA-CON-0035",
       "type": "concept",
       "title": "Grounding",
@@ -1283,11 +1308,36 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "definition": "The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.",
       "path": "09-data-integration/Data Integration.md"
+    },
+    {
+      "id": "DA-CON-0038",
+      "type": "concept",
+      "title": "Interaction Style",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "The way in which one system asks or tells another something, in particular whether it waits for the answer.",
+      "aliases": [
+        "Communication Style",
+        "Synchronous or Asynchronous"
+      ],
+      "path": "09-data-integration/Interaction Style.md"
     },
     {
       "id": "DA-CON-0023",
@@ -1967,6 +2017,32 @@
       "path": "19-architecture-patterns/Answers Within User Rights.md"
     },
     {
+      "id": "DA-PAT-0057",
+      "type": "pattern",
+      "title": "Asynchronous Request and Reply",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "The receiver confirms at once that it has the request, and the sender gets the result later.",
+      "aliases": [
+        "Asynchronous Request-Reply",
+        "Long-Running Operation",
+        "Polling for the Result"
+      ],
+      "path": "19-architecture-patterns/Asynchronous Request and Reply.md"
+    },
+    {
       "id": "DA-PAT-0021",
       "type": "pattern",
       "title": "Attribute-Based Access Control",
@@ -2112,6 +2188,32 @@
         "CDC"
       ],
       "path": "19-architecture-patterns/Change Data Capture.md"
+    },
+    {
+      "id": "DA-PAT-0053",
+      "type": "pattern",
+      "title": "Column-Oriented Database",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Store the values of each column together, so that adding up millions of rows reads only the columns it needs.",
+      "aliases": [
+        "Columnar Database",
+        "Analytical Database",
+        "OLAP Database"
+      ],
+      "path": "19-architecture-patterns/Column-Oriented Database.md"
     },
     {
       "id": "DA-PAT-0014",
@@ -2372,6 +2474,30 @@
       "path": "19-architecture-patterns/Dimensional Model.md"
     },
     {
+      "id": "DA-PAT-0050",
+      "type": "pattern",
+      "title": "Document Database",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep each item as one document that may have its own structure, and find it by any of its fields.",
+      "aliases": [
+        "Document Store"
+      ],
+      "path": "19-architecture-patterns/Document Database.md"
+    },
+    {
       "id": "DA-PAT-0032",
       "type": "pattern",
       "title": "Document Model",
@@ -2430,9 +2556,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
       "aliases": [
         "Publish-Subscribe",
@@ -2494,6 +2620,81 @@
       "path": "19-architecture-patterns/Governed Metric Definition.md"
     },
     {
+      "id": "DA-PAT-0052",
+      "type": "pattern",
+      "title": "Graph Database",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Store connections as data of their own, so that following many of them stays fast.",
+      "aliases": [
+        "Graph DBMS"
+      ],
+      "path": "19-architecture-patterns/Graph Database.md"
+    },
+    {
+      "id": "DA-PAT-0060",
+      "type": "pattern",
+      "title": "Idempotent Receiver",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+      "aliases": [
+        "Idempotency",
+        "Idempotency Key",
+        "Duplicate Detection"
+      ],
+      "path": "19-architecture-patterns/Idempotent Receiver.md"
+    },
+    {
+      "id": "DA-PAT-0051",
+      "type": "pattern",
+      "title": "Key-Value Store",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep every value under one key, and get it back very fast with that key.",
+      "aliases": [
+        "Key-Value Database",
+        "Cache Store"
+      ],
+      "path": "19-architecture-patterns/Key-Value Store.md"
+    },
+    {
       "id": "DA-PAT-0009",
       "type": "pattern",
       "title": "Layered Data Refinement",
@@ -2541,6 +2742,32 @@
         "MDM Hub"
       ],
       "path": "19-architecture-patterns/Master Data Hub.md"
+    },
+    {
+      "id": "DA-PAT-0058",
+      "type": "pattern",
+      "title": "Message Queue",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.",
+      "aliases": [
+        "Point-to-Point Channel",
+        "Work Queue",
+        "Queue-Based Load Leveling"
+      ],
+      "path": "19-architecture-patterns/Message Queue.md"
     },
     {
       "id": "DA-PAT-0011",
@@ -2710,6 +2937,31 @@
       "path": "19-architecture-patterns/Normalised Model.md"
     },
     {
+      "id": "DA-PAT-0055",
+      "type": "pattern",
+      "title": "Object Storage",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.",
+      "aliases": [
+        "Blob Storage",
+        "File Store"
+      ],
+      "path": "19-architecture-patterns/Object Storage.md"
+    },
+    {
       "id": "DA-PAT-0015",
       "type": "pattern",
       "title": "Phased Data Migration",
@@ -2830,6 +3082,57 @@
       "path": "19-architecture-patterns/Reference Data Hub.md"
     },
     {
+      "id": "DA-PAT-0049",
+      "type": "pattern",
+      "title": "Relational Database",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+      "aliases": [
+        "RDBMS",
+        "SQL Database"
+      ],
+      "path": "19-architecture-patterns/Relational Database.md"
+    },
+    {
+      "id": "DA-PAT-0056",
+      "type": "pattern",
+      "title": "Request and Response",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "The sender calls another system and waits for the answer before it goes on.",
+      "aliases": [
+        "Synchronous Call",
+        "API Call",
+        "REST Call"
+      ],
+      "path": "19-architecture-patterns/Request and Response.md"
+    },
+    {
       "id": "DA-PAT-0040",
       "type": "pattern",
       "title": "Retrieval from Documents",
@@ -2902,6 +3205,31 @@
         "RBAC"
       ],
       "path": "19-architecture-patterns/Role-Based Access Control.md"
+    },
+    {
+      "id": "DA-PAT-0054",
+      "type": "pattern",
+      "title": "Search Index",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
+      "aliases": [
+        "Search Engine",
+        "Full-Text Index"
+      ],
+      "path": "19-architecture-patterns/Search Index.md"
     },
     {
       "id": "DA-PAT-0048",
@@ -3052,6 +3380,81 @@
         "GUID"
       ],
       "path": "19-architecture-patterns/Time-Ordered UUID.md"
+    },
+    {
+      "id": "DA-PAT-0059",
+      "type": "pattern",
+      "title": "Webhook",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
+      "aliases": [
+        "HTTP Callback",
+        "Callback URL",
+        "Reverse API"
+      ],
+      "path": "19-architecture-patterns/Webhook.md"
+    },
+    {
+      "id": "DA-APT-0011",
+      "type": "anti-pattern",
+      "title": "A New Database for Every Need",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Each new need gets its own kind of database, until the team runs more products than it can look after.",
+      "aliases": [
+        "Database Sprawl"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/A New Database for Every Need.md"
+    },
+    {
+      "id": "DA-APT-0012",
+      "type": "anti-pattern",
+      "title": "Chain of Waiting Calls",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.",
+      "aliases": [
+        "Synchronous Call Chain",
+        "Cascading Failure"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Chain of Waiting Calls.md"
     },
     {
       "id": "DA-APT-0009",
@@ -3427,9 +3830,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.",
       "aliases": [
         "Data Vault or Star Schema"
@@ -3504,6 +3907,32 @@
       "path": "20-architecture-decisions/records/Select Data Processing Style.md"
     },
     {
+      "id": "DA-ADR-0023",
+      "type": "decision",
+      "title": "Select Data Store",
+      "domain": "Data Platforms",
+      "layer": [
+        "physical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.",
+      "aliases": [
+        "Database Selection",
+        "SQL or NoSQL",
+        "Choose a Database"
+      ],
+      "path": "20-architecture-decisions/records/Select Data Store.md"
+    },
+    {
       "id": "DA-ADR-0006",
       "type": "decision",
       "title": "Select Historical Data Strategy",
@@ -3573,6 +4002,31 @@
         "Key Design"
       ],
       "path": "20-architecture-decisions/records/Select Identifier Strategy.md"
+    },
+    {
+      "id": "DA-ADR-0024",
+      "type": "decision",
+      "title": "Select Interaction Style Between Systems",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.",
+      "aliases": [
+        "Synchronous or Asynchronous Communication",
+        "API or Messaging"
+      ],
+      "path": "20-architecture-decisions/records/Select Interaction Style Between Systems.md"
     },
     {
       "id": "DA-ADR-0008",
@@ -4488,6 +4942,27 @@
       "path": "25-decision-intelligence/decision-trees/Data Processing Style Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0015",
+      "type": "decision-tree",
+      "title": "Data Store Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between a relational database and more specialised stores, and asks for proof before adding one.",
+      "path": "25-decision-intelligence/decision-trees/Data Store Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0001",
       "type": "decision-tree",
       "title": "Database History Pattern Decision Tree",
@@ -4528,6 +5003,27 @@
       "updated": "2026-12-23",
       "summary": "Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.",
       "path": "25-decision-intelligence/decision-trees/Identifier Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0016",
+      "type": "decision-tree",
+      "title": "Interaction Style Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between waiting for an answer, asking for it later, a queue, events and a webhook.",
+      "path": "25-decision-intelligence/decision-trees/Interaction Style Decision Tree.md"
     },
     {
       "id": "DA-DTR-0003",
@@ -4749,6 +5245,23 @@
       "path": "25-decision-intelligence/scoring-models/Data Processing Style Scoring Model.md"
     },
     {
+      "id": "DA-SCM-0015",
+      "type": "scoring-model",
+      "title": "Data Store Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of seven kinds of data stores on new questions, guarded rules, speed for their main task, growth and the work to run them.",
+      "path": "25-decision-intelligence/scoring-models/Data Store Scoring Model.md"
+    },
+    {
       "id": "DA-SCM-0001",
       "type": "scoring-model",
       "title": "History Strategy Scoring Model",
@@ -4798,6 +5311,23 @@
       "updated": "2026-12-23",
       "summary": "Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.",
       "path": "25-decision-intelligence/scoring-models/Integration Style Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0016",
+      "type": "scoring-model",
+      "title": "Interaction Style Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of five interaction styles on knowing the result, going on without the receiver, adding receivers, and ease of building and following.",
+      "path": "25-decision-intelligence/scoring-models/Interaction Style Scoring Model.md"
     },
     {
       "id": "DA-SCM-0003",
@@ -5637,6 +6167,11 @@
       "target": "DA-PRI-0004"
     },
     {
+      "source": "DA-CON-0037",
+      "type": "part-of",
+      "target": "DA-CON-0028"
+    },
+    {
       "source": "DA-CON-0035",
       "type": "depends-on",
       "target": "DA-CON-0016"
@@ -5655,6 +6190,11 @@
       "source": "DA-CON-0029",
       "type": "decided-by",
       "target": "DA-ADR-0007"
+    },
+    {
+      "source": "DA-CON-0038",
+      "type": "related-to",
+      "target": "DA-CON-0029"
     },
     {
       "source": "DA-CON-0023",
@@ -6032,6 +6572,11 @@
       "target": "DA-CON-0030"
     },
     {
+      "source": "DA-PAT-0057",
+      "type": "realizes",
+      "target": "DA-CON-0038"
+    },
+    {
       "source": "DA-PAT-0021",
       "type": "depends-on",
       "target": "DA-CTL-0008"
@@ -6090,6 +6635,16 @@
       "source": "DA-PAT-0005",
       "type": "alternative-to",
       "target": "DA-PAT-0006"
+    },
+    {
+      "source": "DA-PAT-0053",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
+      "source": "DA-PAT-0017",
+      "type": "supported-by",
+      "target": "DA-PAT-0053"
     },
     {
       "source": "DA-PAT-0014",
@@ -6197,6 +6752,16 @@
       "target": "DA-CON-0008"
     },
     {
+      "source": "DA-PAT-0050",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
+      "source": "DA-PAT-0050",
+      "type": "implements",
+      "target": "DA-PAT-0032"
+    },
+    {
       "source": "DA-PAT-0032",
       "type": "realizes",
       "target": "DA-CON-0008"
@@ -6252,6 +6817,46 @@
       "target": "DA-CON-0019"
     },
     {
+      "source": "DA-PAT-0052",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
+      "source": "DA-PAT-0052",
+      "type": "implements",
+      "target": "DA-PAT-0033"
+    },
+    {
+      "source": "DA-PAT-0060",
+      "type": "realizes",
+      "target": "DA-CON-0029"
+    },
+    {
+      "source": "DA-PAT-0058",
+      "type": "supported-by",
+      "target": "DA-PAT-0060"
+    },
+    {
+      "source": "DA-PAT-0059",
+      "type": "supported-by",
+      "target": "DA-PAT-0060"
+    },
+    {
+      "source": "DA-PAT-0057",
+      "type": "supported-by",
+      "target": "DA-PAT-0060"
+    },
+    {
+      "source": "DA-PAT-0028",
+      "type": "supported-by",
+      "target": "DA-PAT-0060"
+    },
+    {
+      "source": "DA-PAT-0051",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
       "source": "DA-PAT-0009",
       "type": "realizes",
       "target": "DA-CON-0028"
@@ -6285,6 +6890,16 @@
       "source": "DA-PAT-0012",
       "type": "part-of",
       "target": "DA-RAR-0002"
+    },
+    {
+      "source": "DA-PAT-0058",
+      "type": "realizes",
+      "target": "DA-CON-0038"
+    },
+    {
+      "source": "DA-PAT-0058",
+      "type": "mitigates",
+      "target": "DA-APT-0012"
     },
     {
       "source": "DA-PAT-0011",
@@ -6342,6 +6957,16 @@
       "target": "DA-CON-0008"
     },
     {
+      "source": "DA-PAT-0055",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
+      "source": "DA-PAT-0018",
+      "type": "supported-by",
+      "target": "DA-PAT-0055"
+    },
+    {
       "source": "DA-PAT-0015",
       "type": "realizes",
       "target": "DA-CON-0024"
@@ -6397,6 +7022,26 @@
       "target": "DA-PAT-0012"
     },
     {
+      "source": "DA-PAT-0049",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
+      "source": "DA-PAT-0049",
+      "type": "implements",
+      "target": "DA-PAT-0029"
+    },
+    {
+      "source": "DA-PAT-0049",
+      "type": "mitigates",
+      "target": "DA-APT-0011"
+    },
+    {
+      "source": "DA-PAT-0056",
+      "type": "realizes",
+      "target": "DA-CON-0038"
+    },
+    {
       "source": "DA-PAT-0040",
       "type": "realizes",
       "target": "DA-CON-0035"
@@ -6415,6 +7060,11 @@
       "source": "DA-PAT-0020",
       "type": "realizes",
       "target": "DA-CON-0030"
+    },
+    {
+      "source": "DA-PAT-0054",
+      "type": "realizes",
+      "target": "DA-CON-0037"
     },
     {
       "source": "DA-PAT-0048",
@@ -6455,6 +7105,11 @@
       "source": "DA-PAT-0047",
       "type": "realizes",
       "target": "DA-CON-0036"
+    },
+    {
+      "source": "DA-PAT-0059",
+      "type": "realizes",
+      "target": "DA-CON-0038"
     },
     {
       "source": "DA-PAT-0008",
@@ -6707,6 +7362,21 @@
       "target": "DA-ADR-0015"
     },
     {
+      "source": "DA-ADR-0023",
+      "type": "decided-by",
+      "target": "DA-ROL-0011"
+    },
+    {
+      "source": "DA-ADR-0023",
+      "type": "supported-by",
+      "target": "DA-DTR-0015"
+    },
+    {
+      "source": "DA-CON-0009",
+      "type": "decided-by",
+      "target": "DA-ADR-0023"
+    },
+    {
       "source": "DA-ADR-0006",
       "type": "addresses",
       "target": "DA-CON-0010"
@@ -6765,6 +7435,21 @@
       "source": "DA-CON-0008",
       "type": "decided-by",
       "target": "DA-ADR-0022"
+    },
+    {
+      "source": "DA-ADR-0024",
+      "type": "decided-by",
+      "target": "DA-ROL-0011"
+    },
+    {
+      "source": "DA-ADR-0024",
+      "type": "supported-by",
+      "target": "DA-DTR-0016"
+    },
+    {
+      "source": "DA-CON-0038",
+      "type": "decided-by",
+      "target": "DA-ADR-0024"
     },
     {
       "source": "DA-ADR-0008",
@@ -7377,6 +8062,46 @@
       "target": "DA-PAT-0008"
     },
     {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0055"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0049"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0053"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0052"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0051"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0054"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0050"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "warns-against",
+      "target": "DA-APT-0011"
+    },
+    {
       "source": "DA-DTR-0001",
       "type": "recommends",
       "target": "DA-PAT-0002"
@@ -7425,6 +8150,41 @@
       "source": "DA-DTR-0014",
       "type": "recommends",
       "target": "DA-PAT-0048"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0056"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0057"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0060"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0059"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0028"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0058"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "warns-against",
+      "target": "DA-APT-0012"
     },
     {
       "source": "DA-DTR-0003",
@@ -7717,6 +8477,51 @@
       "target": "DA-FWK-0001"
     },
     {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0049"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0050"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0051"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0052"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0053"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0054"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "assesses",
+      "target": "DA-PAT-0055"
+    },
+    {
+      "source": "DA-ADR-0023",
+      "type": "supported-by",
+      "target": "DA-SCM-0015"
+    },
+    {
+      "source": "DA-SCM-0015",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
       "source": "DA-SCM-0001",
       "type": "assesses",
       "target": "DA-PAT-0001"
@@ -7803,6 +8608,41 @@
     },
     {
       "source": "DA-SCM-0002",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0016",
+      "type": "assesses",
+      "target": "DA-PAT-0056"
+    },
+    {
+      "source": "DA-SCM-0016",
+      "type": "assesses",
+      "target": "DA-PAT-0057"
+    },
+    {
+      "source": "DA-SCM-0016",
+      "type": "assesses",
+      "target": "DA-PAT-0058"
+    },
+    {
+      "source": "DA-SCM-0016",
+      "type": "assesses",
+      "target": "DA-PAT-0028"
+    },
+    {
+      "source": "DA-SCM-0016",
+      "type": "assesses",
+      "target": "DA-PAT-0059"
+    },
+    {
+      "source": "DA-ADR-0024",
+      "type": "supported-by",
+      "target": "DA-SCM-0016"
+    },
+    {
+      "source": "DA-SCM-0016",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

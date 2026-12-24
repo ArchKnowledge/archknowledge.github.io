@@ -1,0 +1,71 @@
+{
+  "id": "DA-PAT-0055",
+  "type": "pattern",
+  "title": "Object Storage",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.",
+  "aliases": [
+    "Blob Storage",
+    "File Store"
+  ],
+  "path": "19-architecture-patterns/Object Storage.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0018",
+      "title": "Data Lake"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0015",
+      "title": "Data Store Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: very large amounts at low cost, for images, backups and raw data; files are written as a whole, and searching on properties is limited. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Object Storage\n\n## Problem\n\nPhotos, scans and videos make a database large, slow to back up and expensive.\n\n## Context\n\nFiles that are written once and then only read, and raw data for analysis.\n\n## Forces\n\n- Cheap and almost without limit vs. few ways to search.\n\n## Solution\n\nStore each file as an object under a fixed name. Keep the properties, such as owner, date and type, in a database, together with that name. Give access per file, and only for a short time. Use rules to move old files to cheaper storage or to delete them.\n\n## Architecture\n\n```text\nDatabase: scan 551, customer 12, 2026-12-01, name \"scans/551.pdf\"\nObject storage: scans/551.pdf\n```\n\n## Advantages\n\n- Low cost, also for very large amounts.\n- The database stays small.\n\n## Disadvantages\n\n- A file is replaced as a whole.\n- File and database are two places that can start to differ.\n\n## Risks\n\n- A folder is open to everyone by mistake.\n- The file is deleted but the record is not, or the other way round.\n\n## When to Use\n\n- Large files, and raw data for a [[Data Lake]].\n\n## When Not to Use\n\n- Small pieces of data that change often \u2192 [[Relational Database]].\n\n## Alternatives\n\nSmall files in the [[Relational Database]], when they must always change together with the record.\n\n## Examples\n\n- An insurer keeps photos of damage in object storage, and the claim in the database.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+}

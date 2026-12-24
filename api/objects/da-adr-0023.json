@@ -1,0 +1,63 @@
+{
+  "id": "DA-ADR-0023",
+  "type": "decision",
+  "title": "Select Data Store",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.",
+  "aliases": [
+    "Database Selection",
+    "SQL or NoSQL",
+    "Choose a Database"
+  ],
+  "path": "20-architecture-decisions/records/Select Data Store.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0015",
+      "title": "Data Store Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0009",
+      "title": "Physical Data Model"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Store\n\n## Context\n\nAn application or a part of it needs a place to keep its data. Moving to another kind of store later is expensive, because the code depends on it. Decision archetype.\n\n## Problem\n\nWhich kind of data store fits the way the data is used, without more products than the team can run?\n\n## Options\n\n1. [[Relational Database]]\n2. [[Document Database]]\n3. [[Key-Value Store]]\n4. [[Graph Database]]\n5. [[Column-Oriented Database]]\n6. [[Search Index]], next to a main database\n7. [[Object Storage]], for files\n\n## Evaluation Criteria\n\nNew questions later; rules that the database guards; speed for the main question; growth; work and knowledge to run it.\n\n## Trade-offs\n\nA relational database can do most things reasonably well. The others do one thing much better and give something up for it: freedom to ask, rules or knowledge in the team.\n\n## Decision\n\nPending \u2014 per context. Decide per application or part of it, not once for the whole organisation.\n\n## Consequences\n\n- Each extra store needs backups that are tested, monitoring, access rules and somebody who knows it.\n- A second store with the same data runs behind. Agree which one is right.\n\n## Assumptions\n\n- The structure of the data is known: see [[Select Data Modeling Paradigm]].\n- \"Relational\" also means the extra features of the product, such as JSON columns and text search.\n\n## Constraints\n\n- Products that the organisation already has, and rules on where data may be kept.\n\n## Related Architecture\n\n- [[Data Platform]]\n- [[Select Data Platform Architecture]]: choosing a warehouse, lake or lakehouse for the whole organisation is a separate decision.\n"
+}

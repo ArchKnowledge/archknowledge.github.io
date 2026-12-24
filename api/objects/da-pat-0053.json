@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0053",
+  "type": "pattern",
+  "title": "Column-Oriented Database",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Store the values of each column together, so that adding up millions of rows reads only the columns it needs.",
+  "aliases": [
+    "Columnar Database",
+    "Analytical Database",
+    "OLAP Database"
+  ],
+  "path": "19-architecture-patterns/Column-Oriented Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0017",
+      "title": "Data Warehouse"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0015",
+      "title": "Data Store Scoring Model"
+    }
+  ],
+  "sources": [
+    "AWS, Amazon Redshift Developer Guide, Columnar storage, https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html",
+    "Microsoft, Online analytical processing, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "AWS, Columnar storage",
+      "date": "2026-12-24",
+      "note": "Grade A for Amazon Redshift. Supports: values of one column are stored together, so a question over a few columns reads much less and the data can be compressed better. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Online analytical processing",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: databases for daily work are made for single records, and heavy analysis belongs in a separate store. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Column-Oriented Database\n\n## Problem\n\nReports add up millions of rows but use only a few columns. A database that stores row by row reads everything.\n\n## Context\n\nReports and analysis on large amounts of data, separate from daily work.\n\n## Forces\n\n- Fast totals vs. slow changes to single records.\n\n## Solution\n\nStore the data per column. Similar values are then next to each other, so they also take less space. Load data in groups instead of one record at a time. Keep daily work in its own database.\n\n## Architecture\n\n```text\nDaily work (rows) \u2192 load in groups \u2192 columns: date | amount | region\n                                      a total per region reads two of them\n```\n\n## Advantages\n\n- Totals over many rows are fast.\n- The data takes less space.\n\n## Disadvantages\n\n- Slow at changing or reading single records.\n- The data is a copy, so it is always somewhat behind.\n\n## Risks\n\n- An application starts to use it for daily work.\n- It is added for amounts that the existing database can handle easily.\n\n## When to Use\n\n- Reports over large amounts, or reports that slow down daily work.\n\n## When Not to Use\n\n- The application changes single records all day \u2192 [[Relational Database]].\n\n## Alternatives\n\nA copy of the [[Relational Database]] only for reading, when the amounts are small.\n\n## Examples\n\n- A retailer compares the sales of all shops over five years.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+}

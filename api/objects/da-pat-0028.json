@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
   "aliases": [
     "Publish-Subscribe",
@@ -43,10 +43,28 @@
       "title": "Data Contract"
     },
     {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0060",
+      "title": "Idempotent Receiver"
+    },
+    {
       "type": "recommended-by",
       "direction": "in",
       "target": "DA-DTR-0009",
       "title": "Data Processing Style Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model"
     }
   ],
   "sources": [
@@ -76,5 +94,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Event-Driven Integration\n\n## Problem\n\nSeveral systems need to know when something happens. Direct connections to each of them make every change slow and risky.\n\n## Context\n\nBusiness events such as an order, a cancellation or a move, which matter to several teams.\n\n## Forces\n\n- Independent teams vs. an overview of what happens in total.\n- Quick reactions vs. the same data everywhere at the same moment.\n\n## Solution\n\nThe system where something happens publishes an event, for example `OrderCancelled`, to a shared channel. Other systems subscribe. If the channel keeps the events in a log, new consumers can start with old events, and a consumer can read again after a mistake. Agree on the content of each event in a [[Data Contract]].\n\n## Architecture\n\n```text\nPublisher \u2192 event channel or log \u2192 consumer A\n                                 \u2192 consumer B\n                                 \u2192 consumer added later, reads from the start\n```\n\n## Advantages\n\n- New consumers need no change in the publisher.\n- A consumer that is down does not stop the others.\n- With a log, events can be read again.\n\n## Disadvantages\n\n- Systems do not have the same data at the same moment.\n- It is harder to see what happened when something goes wrong.\n\n## Risks\n\n- An event can arrive twice, or in another order. Consumers have to cope with both.\n- Without agreements on content, every change breaks an unknown consumer.\n\n## When to Use\n\n- Several systems must react to the same events, now or later.\n\n## When Not to Use\n\n- One system asks another a question and waits for the answer.\n- All systems must show the same data at the same moment.\n- One consumer and one simple transfer.\n\n## Alternatives\n\n[[Change Data Capture]] when row changes are enough. [[Event Sourcing]] when the publisher itself must keep all events as its own record. Publishing events does not require event sourcing.\n\n## Examples\n\n- After `OrderCancelled`, the warehouse, the finance system and the customer service each do their own work.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n- [[Select Data Integration Style]]\n"
+  "body_markdown": "# Event-Driven Integration\n\n## Problem\n\nSeveral systems need to know when something happens. Direct connections to each of them make every change slow and risky.\n\n## Context\n\nBusiness events such as an order, a cancellation or a move, which matter to several teams.\n\n## Forces\n\n- Independent teams vs. an overview of what happens in total.\n- Quick reactions vs. the same data everywhere at the same moment.\n\n## Solution\n\nThe system where something happens publishes an event, for example `OrderCancelled`, to a shared channel. Other systems subscribe. If the channel keeps the events in a log, new consumers can start with old events, and a consumer can read again after a mistake. Agree on the content of each event in a [[Data Contract]].\n\n## Architecture\n\n```text\nPublisher \u2192 event channel or log \u2192 consumer A\n                                 \u2192 consumer B\n                                 \u2192 consumer added later, reads from the start\n```\n\n## Advantages\n\n- New consumers need no change in the publisher.\n- A consumer that is down does not stop the others.\n- With a log, events can be read again.\n\n## Disadvantages\n\n- Systems do not have the same data at the same moment.\n- It is harder to see what happened when something goes wrong.\n\n## Risks\n\n- An event can arrive twice, or in another order. Consumers have to cope with both; see [[Idempotent Receiver]].\n- Without agreements on content, every change breaks an unknown consumer.\n\n## When to Use\n\n- Several systems must react to the same events, now or later.\n\n## When Not to Use\n\n- One system asks another a question and waits for the answer \u2192 [[Request and Response]].\n- All systems must show the same data at the same moment.\n- One receiver that has to do some work \u2192 [[Message Queue]].\n- One consumer and one simple transfer.\n\n## Alternatives\n\n[[Change Data Capture]] when row changes are enough. [[Event Sourcing]] when the publisher itself must keep all events as its own record. Publishing events does not require event sourcing.\n\n## Examples\n\n- After `OrderCancelled`, the warehouse, the finance system and the customer service each do their own work.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n- [[Select Data Processing Style]]\n- [[Select Data Integration Style]]\n"
 }

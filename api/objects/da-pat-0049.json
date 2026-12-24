@@ -1,0 +1,91 @@
+{
+  "id": "DA-PAT-0049",
+  "type": "pattern",
+  "title": "Relational Database",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+  "aliases": [
+    "RDBMS",
+    "SQL Database"
+  ],
+  "path": "19-architecture-patterns/Relational Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0029",
+      "title": "Normalised Model"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0011",
+      "title": "A New Database for Every Need"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0015",
+      "title": "Data Store Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+    "AWS, Choosing an AWS database service, AWS decision guide, https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
+    "PostgreSQL documentation, JSON Types, https://www.postgresql.org/docs/current/datatype-json.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: changes to several rows succeed or fail together, many kinds of questions and strong rules; spreading over servers takes extra work. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Choosing an AWS database service",
+      "date": "2026-12-24",
+      "note": "Grade A for AWS services, grade C in general. Supports: fits when the questions are hard to predict; one database keeps the work low for a small team. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, JSON Types, designing JSON documents",
+      "date": "2026-12-24",
+      "note": "Grade A for PostgreSQL. Supports: documents and tables can be combined in one database, and it is wise to keep the structure of documents fairly fixed. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Relational Database\n\n## Problem\n\nSeveral processes change connected data, and nobody knows yet which questions will come later.\n\n## Context\n\nMost business applications: orders, customers, contracts, payments.\n\n## Forces\n\n- Freedom to ask new questions vs. the highest speed for one question.\n- Rules that the database guards vs. freedom of structure.\n\n## Solution\n\nStore the data in tables that refer to each other. Let the database guard the rules, such as \"every order has a customer\". Changes that belong together succeed or fail together. Use the extra features of the product, such as a JSON column or text search, before adding another product.\n\n## Architecture\n\n```text\nApplication \u2192 SQL \u2192 tables with keys and rules\n                    + JSON column for the part that varies\n```\n\n## Advantages\n\n- New questions need no new design.\n- The database refuses data that breaks the rules.\n- Many people know it, and there are many tools.\n\n## Disadvantages\n\n- Spreading writes over many servers takes extra work.\n- A question that combines many tables can become slow.\n\n## Risks\n\n- It is blamed for being slow, while an index is missing.\n- Large reports and daily work slow each other down in one database.\n\n## When to Use\n\n- Unless there is proof that something else is needed.\n\n## When Not to Use\n\n- Large files \u2192 [[Object Storage]].\n- Reports that add up very many rows \u2192 [[Column-Oriented Database]].\n\n## Alternatives\n\n[[Document Database]], [[Key-Value Store]], [[Graph Database]].\n\n## Examples\n\n- An insurer keeps policies, customers and payments in one relational database, with the answers to a form that differs per product in a JSON column.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+}

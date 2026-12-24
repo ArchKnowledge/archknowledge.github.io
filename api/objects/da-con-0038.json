@@ -1,0 +1,84 @@
+{
+  "id": "DA-CON-0038",
+  "type": "concept",
+  "title": "Interaction Style",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "definition": "The way in which one system asks or tells another something, in particular whether it waits for the answer.",
+  "aliases": [
+    "Communication Style",
+    "Synchronous or Asynchronous"
+  ],
+  "path": "09-data-integration/Interaction Style.md",
+  "relationships": [
+    {
+      "type": "related-to",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0024",
+      "title": "Select Interaction Style Between Systems"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0057",
+      "title": "Asynchronous Request and Reply"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0058",
+      "title": "Message Queue"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0056",
+      "title": "Request and Response"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0059",
+      "title": "Webhook"
+    }
+  ],
+  "sources": [
+    "Microsoft, Interservice communication in microservices, Azure Architecture Center, page dated 2022-07-26, https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Interservice communication",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: a caller either waits for the answer, or sends a message without waiting; both have advantages and costs. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Interaction Style\n\n## Definition\n\nAn Interaction Style is the way in which one system asks or tells another something, in particular whether it waits for the answer.\n\n## Explanation\n\nIf the sender waits, it knows the result at once, but it stops working when the other system is down. If the sender does not wait, both can work at their own pace. The price is that the result comes later, and that messages can arrive twice.\n\n## Distinctions\n\n- An interaction style \u2260 a data integration style. [[Select Data Integration Style]] is about bringing data together from several sources. An interaction style is about one system that needs something from another, such as a check, an order or a warning.\n- Not waiting \u2260 a technique inside the program. A program can do other work during a call and still depend on the answer.\n\n## Examples\n\n- A web shop waits for the payment check, but not for the warehouse.\n"
+}

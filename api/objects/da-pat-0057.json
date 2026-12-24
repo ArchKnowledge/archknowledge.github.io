@@ -1,0 +1,80 @@
+{
+  "id": "DA-PAT-0057",
+  "type": "pattern",
+  "title": "Asynchronous Request and Reply",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "The receiver confirms at once that it has the request, and the sender gets the result later.",
+  "aliases": [
+    "Asynchronous Request-Reply",
+    "Long-Running Operation",
+    "Polling for the Result"
+  ],
+  "path": "19-architecture-patterns/Asynchronous Request and Reply.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0060",
+      "title": "Idempotent Receiver"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Asynchronous Request-Reply pattern, Azure Architecture Center, page dated 2026-03-30, https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+    "IETF, RFC 9110, HTTP Semantics, 2022, https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Asynchronous Request-Reply pattern",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: confirm quickly, give an address where the sender can see how far the work is, and say when to ask again. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RFC 9110",
+      "date": "2026-12-24",
+      "note": "Grade A for HTTP. Supports: status 202 means that a request was accepted but not finished, and should point to a place that shows the progress. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Asynchronous Request and Reply\n\n## Problem\n\nThe sender needs the result, but the work takes longer than a connection can stay open.\n\n## Context\n\nLarge reports, calculations, and checks that a person has to do.\n\n## Forces\n\n- The sender wants certainty vs. work that takes minutes or days.\n\n## Solution\n\nCheck the request, and confirm at once with a number. Do the work in the background. The sender asks for the progress with that number, or gets a message when it is ready. Agree how long the result stays available, and what the sender sees after a failure.\n\n## Architecture\n\n```text\nSender \u2500\u2500 request \u2500\u2500\u2192 Receiver      \"accepted, number 71, ask again in 30 seconds\"\nSender \u2500\u2500 71? \u2500\u2500\u2500\u2500\u2500\u2500\u2192               \"busy\"\nSender \u2500\u2500 71? \u2500\u2500\u2500\u2500\u2500\u2500\u2192               \"ready, here is the result\"\n```\n\n## Advantages\n\n- Long work does not block the sender.\n- The receiver can spread the work over time.\n\n## Disadvantages\n\n- More to build: progress, results, cleaning up and errors.\n\n## Risks\n\n- Senders ask far too often. Say when they may ask again.\n- The same request comes twice and the work is done twice. See [[Idempotent Receiver]].\n\n## When to Use\n\n- The result is needed, but it takes longer than the sender can keep waiting.\n\n## When Not to Use\n\n- The answer comes within a second or so \u2192 [[Request and Response]].\n\n## Alternatives\n\nA [[Webhook]] that tells the sender when the work is ready.\n\n## Examples\n\n- An insurer asks for a medical report. The confirmation comes at once, the report after two days.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+}

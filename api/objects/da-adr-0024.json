@@ -1,0 +1,63 @@
+{
+  "id": "DA-ADR-0024",
+  "type": "decision",
+  "title": "Select Interaction Style Between Systems",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.",
+  "aliases": [
+    "Synchronous or Asynchronous Communication",
+    "API or Messaging"
+  ],
+  "path": "20-architecture-decisions/records/Select Interaction Style Between Systems.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Interaction Style Between Systems\n\n## Context\n\nOne system needs something from another: an answer, work to be done, or only that the other one knows about it. The choice decides what happens when one of them is down. Decision archetype.\n\n## Problem\n\nHow should the two systems interact, so that the sender gets what it needs and a failure stays small?\n\n## Options\n\n1. [[Request and Response]]\n2. [[Asynchronous Request and Reply]]\n3. [[Message Queue]]\n4. [[Event-Driven Integration]]\n5. [[Webhook]]\n\nGoes with most of them: [[Idempotent Receiver]].\n\n## Evaluation Criteria\n\nHow soon the sender knows the result; whether it can go on without the receiver; how easy it is to add receivers; how easy it is to build and to follow.\n\n## Trade-offs\n\nWaiting is simple and gives certainty, but it ties the systems together. Not waiting keeps failures small, but the result comes later, and errors are harder to find.\n\n## Decision\n\nPending \u2014 per context. Decide per step in the process, and not once for a whole system. One process often uses several styles.\n\n## Consequences\n\n- With waiting: a time limit and a plan for failure on every call.\n- Without waiting: someone who watches the messages that failed, and receivers that can handle repeats.\n- In all cases, agree on the content in a [[Data Contract]].\n\n## Assumptions\n\n- It is clear what the sender needs: a result, or only certainty that the message arrives.\n\n## Constraints\n\n- What the other system can do, and what the organisation allows between networks.\n\n## Related Architecture\n\n- [[Select Data Integration Style]]: bringing data together from several sources is a separate decision.\n- [[Select Data Processing Style]]\n"
+}

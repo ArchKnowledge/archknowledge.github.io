@@ -1,0 +1,67 @@
+{
+  "id": "DA-APT-0012",
+  "type": "anti-pattern",
+  "title": "Chain of Waiting Calls",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.",
+  "aliases": [
+    "Synchronous Call Chain",
+    "Cascading Failure"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Chain of Waiting Calls.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0058",
+      "title": "Message Queue"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Interservice communication in microservices, Azure Architecture Center, page dated 2022-07-26, https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication",
+    "AWS, Timeouts, retries, and backoff with jitter, AWS Builder Center, https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Interservice communication",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: in a chain of calls that wait for each other, the waiting times add up, and each system must be available. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Timeouts, retries, and backoff with jitter",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: with five layers that each try three times, the load on the last one grows 243 times. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Chain of Waiting Calls\n\n## Problem\n\nSystem A waits for B, B waits for C, and C waits for D. If D is slow, everything is slow.\n\n## Symptoms\n\n- One small system goes down, and the web shop stops.\n- Everything is slow, and each team says that its own system is fine.\n\n## Root Causes\n\n- Calling another system is the only way that people know.\n- Nobody has an overview of who calls whom.\n\n## Consequences\n\n- The chain fails more often than each of its parts. With four systems that each work 99.5% of the time, about 98% is left.\n- When every layer tries again after a failure, the last system gets many times more work, exactly when it cannot handle it.\n\n## Detection\n\n- Follow one request through all systems, and count how many wait at the same time.\n\n## Remediation\n\n- Ask for each step whether the customer has to wait for it. If not, use a [[Message Queue]] or an event.\n- Keep a copy of data that you need all the time.\n- Set a time limit on each call, and let only one layer try again.\n\n## Alternative Patterns\n\n[[Message Queue]], [[Event-Driven Integration]], [[Asynchronous Request and Reply]].\n\n## When It May Be Acceptable\n\nA short chain where every answer is really needed, with time limits and a plan for failure.\n"
+}

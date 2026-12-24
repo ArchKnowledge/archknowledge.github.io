@@ -1,0 +1,65 @@
+{
+  "id": "DA-APT-0011",
+  "type": "anti-pattern",
+  "title": "A New Database for Every Need",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Each new need gets its own kind of database, until the team runs more products than it can look after.",
+  "aliases": [
+    "Database Sprawl"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/A New Database for Every Need.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0049",
+      "title": "Relational Database"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+    "Martin Fowler, Polyglot Persistence, 2011, https://martinfowler.com/bliki/PolyglotPersistence.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: use one store as long as it meets the needs, and do not add a kind of store without monitoring and backups for it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Fowler, Polyglot Persistence",
+      "date": "2026-12-24",
+      "note": "Grade C, an independent expert. Supports: every extra kind of store adds complexity and something to learn. The author expects that it is often worth it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# A New Database for Every Need\n\n## Problem\n\nEvery new need gets the database that fits it best on paper. Nobody counts what it costs to run them all.\n\n## Symptoms\n\n- A small team runs five kinds of databases.\n- One person knows how to restore a certain database.\n- The same data is in several stores and differs.\n\n## Root Causes\n\n- Products are compared on speed, and not on the work they bring.\n- Nobody tested whether the existing database could do it.\n\n## Consequences\n\n- More updates, backups, access rules and knowledge to maintain.\n- Copies have to be kept the same.\n\n## Detection\n\n- List the stores, and ask for each one: who can restore it, and when was that last tested?\n\n## Remediation\n\n- Start with the database you have, and test it with realistic data.\n- Add another kind only when the way of using the data clearly differs, and name who will run it.\n\n## Alternative Patterns\n\n[[Relational Database]] with its extra features.\n\n## When It May Be Acceptable\n\nLarge organisations with teams that each run one kind of store for others.\n\n## Open Questions\n\n- Fowler expected in 2011 that most larger organisations would use several kinds of stores, and that this is worth the cost. Microsoft advises to combine kinds only where the use clearly differs. How many are too many depends on the team.\n"
+}

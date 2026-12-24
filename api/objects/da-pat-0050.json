@@ -1,0 +1,77 @@
+{
+  "id": "DA-PAT-0050",
+  "type": "pattern",
+  "title": "Document Database",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep each item as one document that may have its own structure, and find it by any of its fields.",
+  "aliases": [
+    "Document Store"
+  ],
+  "path": "19-architecture-patterns/Document Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0032",
+      "title": "Document Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0015",
+      "title": "Data Store Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+    "MongoDB documentation, Transactions, https://www.mongodb.com/docs/manual/core/transactions/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: fits product catalogues, content and profiles; watch the size of documents and changes across several documents. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "MongoDB, Transactions",
+      "date": "2026-12-24",
+      "note": "Grade A for MongoDB. Supports: a change to one document succeeds or fails as a whole; changes across documents are possible but cost more. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Document Database\n\n## Problem\n\nItems are read and saved as a whole, and their structure differs. A table with a column for everything stays mostly empty.\n\n## Context\n\nCatalogues, content, profiles and forms, in amounts or with a pace of change that a JSON column in the existing database cannot handle.\n\n## Forces\n\n- Freedom per item vs. rules that hold for all items.\n\n## Solution\n\nStore each item as one document, usually JSON. Put parts that are read and changed together in the same document. Add indexes for the fields that people search on. Write down the structure and check it, because the database usually does not.\n\n## Architecture\n\n```text\nApplication \u2192 document { product, price, properties { ... } }\n              index on product and price\n```\n\n## Advantages\n\n- One read gives the whole item.\n- A new field needs no change in the database.\n\n## Disadvantages\n\n- Combining documents is more work than combining tables.\n- Changes across documents cost more.\n\n## Risks\n\n- Old and new structures exist side by side, and every program has to know both.\n- Copied data starts to differ.\n\n## When to Use\n\n- Items are read and saved as a whole, and a JSON column was not enough.\n\n## When Not to Use\n\n- Many processes change parts of the same data \u2192 [[Relational Database]].\n\n## Alternatives\n\nA JSON column in a [[Relational Database]].\n\n## Examples\n\n- A marketplace with millions of products, where each kind of product has its own properties.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+}

@@ -1,0 +1,464 @@
+{
+  "decision": {
+    "id": "DA-ADR-0023",
+    "title": "Select Data Store"
+  },
+  "tree": {
+    "id": "DA-DTR-0015",
+    "title": "Data Store Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Solution Architect",
+  "start": "q1",
+  "facts": {
+    "datastore.large_files": {
+      "fact": "datastore.large_files",
+      "question": "Is this about large files, such as photos, scans or videos?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.for_analysis": {
+      "fact": "modeling.for_analysis",
+      "question": "Is the model mainly for reports and analysis?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "datastore.proven_shortfall": {
+      "fact": "datastore.proven_shortfall",
+      "question": "Is there proof, such as a test with realistic data, that a relational database is not enough for this?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.follows_paths": {
+      "fact": "modeling.follows_paths",
+      "question": "Do the main questions follow connections of unknown length, such as who is linked to whom through others?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "datastore.only_by_key": {
+      "fact": "datastore.only_by_key",
+      "question": "Does the application always know the exact key, and never search on anything else?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "datastore.text_search": {
+      "fact": "datastore.text_search",
+      "question": "Must people search in text, with the best result first and tolerance for typing errors?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.read_as_whole": {
+      "fact": "modeling.read_as_whole",
+      "question": "Is the data always read and saved as one whole, with a structure that differs per item?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "datastore.large_files",
+      "question": "Is this about large files, such as photos, scans or videos?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "files"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q2": {
+      "fact": "modeling.for_analysis",
+      "question": "Is the model mainly for reports and analysis?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "columns"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "datastore.proven_shortfall",
+      "question": "Is there proof, such as a test with realistic data, that a relational database is not enough for this?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q4"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "relational"
+        }
+      }
+    },
+    "q4": {
+      "fact": "modeling.follows_paths",
+      "question": "Do the main questions follow connections of unknown length, such as who is linked to whom through others?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "graph"
+        },
+        "no": {
+          "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "datastore.only_by_key",
+      "question": "Does the application always know the exact key, and never search on anything else?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "keyvalue"
+        },
+        "no": {
+          "label": "no",
+          "next": "q6"
+        }
+      }
+    },
+    "q6": {
+      "fact": "datastore.text_search",
+      "question": "Must people search in text, with the best result first and tolerance for typing errors?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "search"
+        },
+        "no": {
+          "label": "no",
+          "next": "q7"
+        }
+      }
+    },
+    "q7": {
+      "fact": "modeling.read_as_whole",
+      "question": "Is the data always read and saved as one whole, with a structure that differs per item?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "document"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "cause"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "files": {
+      "label": "Object storage for the files, and a relational database for what you know about them",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0055",
+          "title": "Object Storage",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0055.html",
+          "summary": "Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "A file is replaced as a whole.",
+            "File and database are two places that can start to differ."
+          ],
+          "risks": [
+            "A folder is open to everyone by mistake.",
+            "The file is deleted but the record is not, or the other way round."
+          ]
+        },
+        {
+          "id": "DA-PAT-0049",
+          "title": "Relational Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0049.html",
+          "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Spreading writes over many servers takes extra work.",
+            "A question that combines many tables can become slow."
+          ],
+          "risks": [
+            "It is blamed for being slow, while an index is missing.",
+            "Large reports and daily work slow each other down in one database."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "columns": {
+      "label": "A column-oriented database, separate from daily work",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0053",
+          "title": "Column-Oriented Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0053.html",
+          "summary": "Store the values of each column together, so that adding up millions of rows reads only the columns it needs.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Slow at changing or reading single records.",
+            "The data is a copy, so it is always somewhat behind."
+          ],
+          "risks": [
+            "An application starts to use it for daily work.",
+            "It is added for amounts that the existing database can handle easily."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "relational": {
+      "label": "A relational database, with its extra features before another product",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0049",
+          "title": "Relational Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0049.html",
+          "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Spreading writes over many servers takes extra work.",
+            "A question that combines many tables can become slow."
+          ],
+          "risks": [
+            "It is blamed for being slow, while an index is missing.",
+            "Large reports and daily work slow each other down in one database."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0011",
+          "title": "A New Database for Every Need",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0011.html",
+          "summary": "Each new need gets its own kind of database, until the team runs more products than it can look after.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "More updates, backups, access rules and knowledge to maintain.",
+            "Copies have to be kept the same."
+          ],
+          "remediation": [
+            "Start with the database you have, and test it with realistic data.",
+            "Add another kind only when the way of using the data clearly differs, and name who will run it."
+          ]
+        }
+      ]
+    },
+    "graph": {
+      "label": "A graph database",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0052",
+          "title": "Graph Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0052.html",
+          "summary": "Store connections as data of their own, so that following many of them stays fast.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Slower at totals over all data.",
+            "Fewer people know it."
+          ],
+          "risks": [
+            "The connections turn out to be one or two steps, which a relational database does well."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "keyvalue": {
+      "label": "A key-value store",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0051",
+          "title": "Key-Value Store",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0051.html",
+          "summary": "Keep every value under one key, and get it back very fast with that key.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "\"Which carts contain product X?\" cannot be answered without an extra index."
+          ],
+          "risks": [
+            "New questions come later, and the design has to start again.",
+            "A copy is out of date, and nobody decided how old it may be."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "search": {
+      "label": "A search index beside the relational database",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0054",
+          "title": "Search Index",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0054.html",
+          "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The index runs behind.",
+            "One more system to run and secure."
+          ],
+          "risks": [
+            "The index becomes the only place where data is.",
+            "People find things in it that they may not see. Filter on their rights."
+          ]
+        },
+        {
+          "id": "DA-PAT-0049",
+          "title": "Relational Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0049.html",
+          "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Spreading writes over many servers takes extra work.",
+            "A question that combines many tables can become slow."
+          ],
+          "risks": [
+            "It is blamed for being slow, while an index is missing.",
+            "Large reports and daily work slow each other down in one database."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "document": {
+      "label": "A document database",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0050",
+          "title": "Document Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0050.html",
+          "summary": "Keep each item as one document that may have its own structure, and find it by any of its fields.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Combining documents is more work than combining tables.",
+            "Changes across documents cost more."
+          ],
+          "risks": [
+            "Old and new structures exist side by side, and every program has to know both.",
+            "Copied data starts to differ."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "cause": {
+      "label": "Stay with a relational database, and first find out what causes the shortfall",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0049",
+          "title": "Relational Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0049.html",
+          "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Spreading writes over many servers takes extra work.",
+            "A question that combines many tables can become slow."
+          ],
+          "risks": [
+            "It is blamed for being slow, while an index is missing.",
+            "Large reports and daily work slow each other down in one database."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0011",
+          "title": "A New Database for Every Need",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0011.html",
+          "summary": "Each new need gets its own kind of database, until the team runs more products than it can look after.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "More updates, backups, access rules and knowledge to maintain.",
+            "Copies have to be kept the same."
+          ],
+          "remediation": [
+            "Start with the database you have, and test it with realistic data.",
+            "Add another kind only when the way of using the data clearly differs, and name who will run it."
+          ]
+        }
+      ]
+    }
+  }
+}

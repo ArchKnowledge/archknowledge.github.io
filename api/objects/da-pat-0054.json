@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0054",
+  "type": "pattern",
+  "title": "Search Index",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
+  "aliases": [
+    "Search Engine",
+    "Full-Text Index"
+  ],
+  "path": "19-architecture-patterns/Search Index.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0015",
+      "title": "Data Store Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+    "PostgreSQL documentation, Full Text Search, introduction, https://www.postgresql.org/docs/current/textsearch-intro.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Understand data models",
+      "date": "2026-12-24",
+      "note": "Grade A for Azure services, grade C in general. Supports: search in text with ranking and tolerance for spelling; the index is filled separately and runs behind; using it as the main store is misuse. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Full Text Search",
+      "date": "2026-12-24",
+      "note": "Grade A for PostgreSQL. Supports: ordinary comparison of text knows no word forms and no ranking, and a relational database can offer real text search itself. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Search Index\n\n## Problem\n\nPeople type a few words, with mistakes, and expect the best result first.\n\n## Context\n\nSearch in products, documents or messages. The data itself is in another store.\n\n## Forces\n\n- Good results vs. a second copy that must be kept up to date.\n\n## Solution\n\nKeep the data in the main database. Send each change to an index that is made for search. Show the results from the index, and get the details from the main database. Make sure that the index can be rebuilt completely at any time.\n\nFirst try the text search of the database you already have. That may be enough.\n\n## Architecture\n\n```text\nMain database \u2192 changes \u2192 search index \u2192 best results first\n      \u2191                                        \u2502\n      \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 details by key \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- The best results come first, also with typing errors.\n- Searching does not slow down the main database.\n\n## Disadvantages\n\n- The index runs behind.\n- One more system to run and secure.\n\n## Risks\n\n- The index becomes the only place where data is.\n- People find things in it that they may not see. Filter on their rights.\n\n## When to Use\n\n- Text search is important, and the search in the existing database is not good enough.\n\n## When Not to Use\n\n- People search by number, date or an exact name \u2192 [[Relational Database]].\n\n## Alternatives\n\nText search in the [[Relational Database]]. Searching by meaning is another technique; see [[Retrieval from Documents]].\n\n## Examples\n\n- A web shop finds \"running shoes\" when a customer types \"runing shoe\".\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+}

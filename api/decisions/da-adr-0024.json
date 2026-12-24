@@ -1,0 +1,325 @@
+{
+  "decision": {
+    "id": "DA-ADR-0024",
+    "title": "Select Interaction Style Between Systems"
+  },
+  "tree": {
+    "id": "DA-DTR-0016",
+    "title": "Interaction Style Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Solution Architect",
+  "start": "q1",
+  "facts": {
+    "interaction.result_needed": {
+      "fact": "interaction.result_needed",
+      "question": "Does the sender need the result before the process can go on?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "interaction.takes_long": {
+      "fact": "interaction.takes_long",
+      "question": "Can the work take longer than the sender can keep waiting, for example more than a few seconds?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "interaction.outside_receiver": {
+      "fact": "interaction.outside_receiver",
+      "question": "Is the receiver another organisation, connected over the internet?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "interaction.several_receivers": {
+      "fact": "interaction.several_receivers",
+      "question": "Must several systems react to the same message, now or later?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "interaction.result_needed",
+      "question": "Does the sender need the result before the process can go on?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q2": {
+      "fact": "interaction.takes_long",
+      "question": "Can the work take longer than the sender can keep waiting, for example more than a few seconds?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "later"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "request"
+        }
+      }
+    },
+    "q3": {
+      "fact": "interaction.outside_receiver",
+      "question": "Is the receiver another organisation, connected over the internet?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "webhook"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "interaction.several_receivers",
+      "question": "Must several systems react to the same message, now or later?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "events"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "queue"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "request": {
+      "label": "Call the other system and wait for the answer, with a time limit",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0056",
+          "title": "Request and Response",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0056.html",
+          "summary": "The sender calls another system and waits for the answer before it goes on.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "If the receiver is down, the sender cannot go on either.",
+            "The sender is as slow as the receiver."
+          ],
+          "risks": [
+            "There is no time limit, and waiting calls block the whole sender.",
+            "After a time limit, nobody knows whether the work was done. See Idempotent Receiver."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0012",
+          "title": "Chain of Waiting Calls",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0012.html",
+          "summary": "One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "The chain fails more often than each of its parts. With four systems that each work 99.5% of the time, about 98% is left.",
+            "When every layer tries again after a failure, the last system gets many times more work, exactly when it cannot handle it."
+          ],
+          "remediation": [
+            "Ask for each step whether the customer has to wait for it. If not, use a Message Queue or an event.",
+            "Keep a copy of data that you need all the time.",
+            "Set a time limit on each call, and let only one layer try again."
+          ]
+        }
+      ]
+    },
+    "later": {
+      "label": "Get a confirmation at once and the result later",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0057",
+          "title": "Asynchronous Request and Reply",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0057.html",
+          "summary": "The receiver confirms at once that it has the request, and the sender gets the result later.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "More to build: progress, results, cleaning up and errors."
+          ],
+          "risks": [
+            "Senders ask far too often. Say when they may ask again.",
+            "The same request comes twice and the work is done twice. See Idempotent Receiver."
+          ]
+        },
+        {
+          "id": "DA-PAT-0060",
+          "title": "Idempotent Receiver",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0060.html",
+          "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "The receiver has to save numbers, and to decide how long."
+          ],
+          "risks": [
+            "The sender makes a new number for each attempt, and the check does not work.",
+            "The work is done, but the number is not saved."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "webhook": {
+      "label": "A call to an address of the receiver, for each event",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0059",
+          "title": "Webhook",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0059.html",
+          "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The sender must keep a list of addresses, attempts and failures.",
+            "The receiver must always be reachable."
+          ],
+          "risks": [
+            "Somebody sends false messages. Check the signature each time.",
+            "Messages arrive twice, late or never. Offer a way to ask for what was missed."
+          ]
+        },
+        {
+          "id": "DA-PAT-0060",
+          "title": "Idempotent Receiver",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0060.html",
+          "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "The receiver has to save numbers, and to decide how long."
+          ],
+          "risks": [
+            "The sender makes a new number for each attempt, and the check does not work.",
+            "The work is done, but the number is not saved."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "events": {
+      "label": "Publish what happened, and let other systems react",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0028",
+          "title": "Event-Driven Integration",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0028.html",
+          "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Systems do not have the same data at the same moment.",
+            "It is harder to see what happened when something goes wrong."
+          ],
+          "risks": [
+            "An event can arrive twice, or in another order. Consumers have to cope with both; see Idempotent Receiver.",
+            "Without agreements on content, every change breaks an unknown consumer."
+          ]
+        },
+        {
+          "id": "DA-PAT-0060",
+          "title": "Idempotent Receiver",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0060.html",
+          "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "The receiver has to save numbers, and to decide how long."
+          ],
+          "risks": [
+            "The sender makes a new number for each attempt, and the check does not work.",
+            "The work is done, but the number is not saved."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "queue": {
+      "label": "A queue with one receiver per message",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0058",
+          "title": "Message Queue",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0058.html",
+          "summary": "The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The sender does not know when the work is done.",
+            "One more system that must always run."
+          ],
+          "risks": [
+            "A message arrives twice. See Idempotent Receiver.",
+            "With several receivers, the order changes.",
+            "Nobody looks at the messages that were put aside."
+          ]
+        },
+        {
+          "id": "DA-PAT-0060",
+          "title": "Idempotent Receiver",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0060.html",
+          "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "The receiver has to save numbers, and to decide how long."
+          ],
+          "risks": [
+            "The sender makes a new number for each attempt, and the check does not work.",
+            "The work is done, but the number is not saved."
+          ]
+        }
+      ],
+      "avoid": []
+    }
+  }
+}
