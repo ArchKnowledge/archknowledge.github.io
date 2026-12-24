@@ -1,0 +1,52 @@
+{
+  "id": "DA-TEC-0013",
+  "type": "technology",
+  "title": "Apache Spark Structured Streaming",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Part of Apache Spark that processes a stream as a series of small batches.",
+  "path": "17-technology/integration/Apache Spark Structured Streaming.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0026",
+      "title": "Micro-Batch Processing"
+    }
+  ],
+  "sources": [
+    "Apache Spark, Structured Streaming Programming Guide, version 4.3.0, https://spark.apache.org/docs/latest/streaming/index.html",
+    "Apache Spark, Versioning Policy, https://spark.apache.org/versioning-policy.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Spark, Structured Streaming guide",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: small batches by default, the same code as for a normal batch, and delays from about 100 milliseconds. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Spark, Versioning Policy",
+      "date": "2026-12-24",
+      "note": "Grade A. Supports: six months of fixes for most versions, and security fixes for 3.5 until November 2027. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Apache Spark Structured Streaming\n\n## Purpose\n\nKeep data fresh to the minute, with the same way of working as in batches.\n\n## Capabilities\n\n- The same code works for a batch and for a stream.\n- Can process each record exactly once from source to result, when it is set up for that.\n\n## Limitations\n\n- Most versions get fixes for only six months.\n- Its mode without small batches promises less: a record may be processed twice.\n\n## Architecture Role\n\nLoading and transforming data for analysis.\n\n## Applicable Patterns\n\n[[Micro-Batch Processing]], [[Batch Extract-Transform-Load]]\n\n## Alternatives\n\n[[Apache Flink]] when seconds count.\n\n## Integration\n\nWrites to tables such as [[Apache Iceberg]].*\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+}

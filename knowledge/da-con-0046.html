@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Objectives · Architecture Knowledge Graph</title>
+<meta name="description" content="Two limits for a set of data or a system: how much of the latest data may be lost after an accident, and how long it may take before people can work again.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-con-0046.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Recovery Objectives">
+<meta property="og:description" content="Two limits for a set of data or a system: how much of the latest data may be lost after an accident, and how long it may take before people can work again.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0046.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
+  <h1>Recovery Objectives</h1>
+  <p class="lead">Two limits for a set of data or a system: how much of the latest data may be lost after an accident, and how long it may take before people can work again.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Definition</h2>
+<p>Recovery Objectives are two limits for a set of data or a system: how much of the latest data may be lost after an accident, and how long it may take before people can work again.</p>
+<h2>Explanation</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Known as</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much recent work may be lost?</td>
+<td>recovery point objective (RPO)</td>
+<td>the orders of the last hour</td>
+</tr>
+<tr>
+<td>How long may it take?</td>
+<td>recovery time objective (RTO)</td>
+<td>half a day</td>
+</tr>
+</tbody>
+</table>
+<p>The two are separate. A payroll may be away for two days, while no change may be lost. A public website must be back within minutes, while losing an hour of changes does no harm.</p>
+<p>People who use the data set the limits, and not the technical team. "Nothing and never" is an expensive answer. Ask what an hour without the system costs, and what people do on paper in the meantime.</p>
+<h2>Distinctions</h2>
+<ul>
+<li>Objective ≠ measurement. Only a test shows whether you reach the limit.</li>
+<li>Recovery ≠ history. Showing how a customer looked last year belongs to <a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a>.</li>
+</ul>
+<h2>Examples</h2>
+<ul>
+<li>Web shop: lose at most five minutes of orders, back within an hour.</li>
+<li>Reports: lose at most one day, back within two days.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0046</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/10-data-lifecycle/Recovery%20Objectives.md">10-data-lifecycle/Recovery Objectives.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0042.html">Select Backup and Recovery Approach</a></td><td class="muted">Decision</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0120.html">Backup Kept Apart</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0123.html">Rebuild From the Source</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0121.html">Recovery to Any Moment</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0122.html">Standby Copy That Takes Over</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>NIST, SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, 2010, <a href="https://doi.org/10.6028/NIST.SP.800-34r1">https://doi.org/10.6028/NIST.SP.800-34r1</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0046%20-%20Recovery%20Objectives">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

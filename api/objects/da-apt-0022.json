@@ -1,0 +1,66 @@
+{
+  "id": "DA-APT-0022",
+  "type": "anti-pattern",
+  "title": "Catalogue That Nobody Uses",
+  "domain": "Metadata Management",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.",
+  "aliases": [
+    "Empty Catalogue",
+    "Metadata Swamp"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Catalogue That Nobody Uses.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0101",
+      "title": "Shared List of Data Sets"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PRI-0006",
+      "title": "Metadata Is Captured by Design"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0026",
+      "title": "Metadata Catalogue Decision Tree"
+    }
+  ],
+  "sources": [
+    "UK Government Data Quality Hub, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Data Quality Framework guidance, metadata section",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: metadata has to be kept up to date and its quality measured, for which somebody has to be responsible. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Catalogue That Nobody Uses\n\n## Problem\n\nThe catalogue shows ten thousand tables. Nine thousand have no explanation, and nobody opens it after the first week.\n\n## Symptoms\n\n- People still ask a colleague where the data is.\n- Most entries have no owner.\n- Success is measured by the number of tables in it.\n\n## Root Causes\n\n- The product came first, and the question came later.\n- Nobody got time to describe data.\n\n## Consequences\n\n- The costs continue without a result.\n- The next attempt gets less support.\n\n## Detection\n\n- Count how many people searched last month, and how many found what they needed.\n- Look at the ten most used data sets. Do they have an owner and an explanation?\n\n## Remediation\n\n- Start again with one question that people really have, such as \"which turnover table is right?\".\n- Describe the most used data sets first, and hide the rest.\n- Make the description part of the work; see [[Metadata Is Captured by Design]].\n\n## Alternative Patterns\n\n[[Shared List of Data Sets]] until it is clear what people need.\n\n## When It May Be Acceptable\n\nAs a technical inventory for a move or a security check. Then say that it is only that.\n"
+}

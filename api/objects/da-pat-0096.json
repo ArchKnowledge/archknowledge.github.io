@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0096",
+  "type": "pattern",
+  "title": "Workflow Inside the Platform",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Use the workflow function of the data platform or tool that you already have, for steps that all run there.",
+  "aliases": [
+    "Built-In Scheduler",
+    "Built-In Workflow"
+  ],
+  "path": "19-architecture-patterns/Workflow Inside the Platform.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0021",
+      "title": "Guessing When the Previous Step Is Done"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model"
+    }
+  ],
+  "sources": [
+    "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+    "AWS, What is Step Functions?, https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Dags",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: a workflow states the order of the steps, how often it runs, and how often a step is tried again. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, What is Step Functions?",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: a cloud platform offers workflows as a series of steps, which you can look at and repair in one place. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Workflow Inside the Platform\n\n## Problem\n\nSeveral steps have to run in a fixed order, and all of them run in the same platform.\n\n## Context\n\nA data platform or integration tool that can run steps in order by itself.\n\n## Forces\n\n- Nothing extra to maintain vs. tied to this one platform.\n\n## Solution\n\nDescribe the steps and their order in the platform itself. A step only starts when the steps before it have succeeded. Set how often a failed step is tried again, and who gets a message. Keep the description of the workflow under version control when the platform allows that.\n\n## Architecture\n\n```text\nplatform:  load \u2192 check \u2192 transform \u2192 publish      (stops at the first failure)\n```\n\n## Advantages\n\n- No extra product, and no extra people to run it.\n- Failures and running times are in one overview.\n\n## Disadvantages\n\n- Sees nothing outside the platform.\n- Moving to another platform means building the workflows again.\n\n## Risks\n\n- Bit by bit, scripts are added that call other systems, until nobody understands the whole.\n\n## When to Use\n\n- All steps run in one platform.\n\n## When Not to Use\n\n- Steps run in several tools \u2192 [[Separate Orchestrator]].\n\n## Alternatives\n\n[[Separate Orchestrator]]; [[Separate Timers]] for jobs that do not need each other.\n\n## Examples\n\n- A warehouse loads, checks and publishes the sales of yesterday with its own workflow function.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+}

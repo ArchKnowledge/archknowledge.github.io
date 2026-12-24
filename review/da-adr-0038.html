@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select One Application or Separate Services · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing between one application, one part split off, and separate services per domain.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0038.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select One Application or Separate Services">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing between one application, one part split off, and separate services per domain.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0038.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select One Application or Separate Services</h1>
+  <p class="lead">Is this good advice for choosing between one application, one part split off, and separate services per domain?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0038 version 0.1.0, DA-DTR-0029 version 0.1.0, DA-SCM-0029 version 0.1.0" data-object="DA-ADR-0038 Select One Application or Separate Services" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Keep one application, with clear modules inside"><legend>A start-up with one team wants to build its new product with microservices, because large companies do that.</legend><p><strong>Advice: Keep one application, with clear modules inside.</strong> Nobody waits for anybody.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Move only the part with different needs to a service of its own"><legend>One team runs a photo site. Making small pictures takes most of the computing power and slows down the rest.</legend><p><strong>Advice: Move only the part with different needs to a service of its own.</strong> Only one part is different.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Give each part of the business its own service, data and team"><legend>Six teams at a bank wait for one common release each month. The parts are clear, and releases are automatic.</legend><p><strong>Advice: Give each part of the business its own service, data and team.</strong> The problem is real, and the conditions are met.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Split off one part first, and learn to release and watch it"><legend>Four teams wait for each other. The borders are clear, but releases are done by hand at night.</legend><p><strong>Advice: Split off one part first, and learn to release and watch it.</strong> Learn it with one service first.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Stay with one application, and make the borders inside it firm first"><legend>Three teams wait for each other, but every change touches the whole application.</legend><p><strong>Advice: Stay with one application, and make the borders inside it firm first.</strong> Without borders, services only spread the tangle.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Do several teams regularly wait for each other to release their work?</li><li>Are the borders between the parts clear, and have they hardly moved in the past year?</li><li>Can a team test, release and watch its own software within a day, mostly automated?</li><li>Does one part need something very different from the rest, such as much more load or stricter security?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>One Application with Modules</summary><ul><li>Teams can release on their own: <strong>2</strong>. One common release, though it can be daily.</li><li>Parts can grow apart: <strong>2</strong>. All parts grow together.</li><li>Simple to run: <strong>5</strong>. One thing to release and watch.</li><li>Easy to move a border: <strong>4</strong>. Moving code inside one application.</li><li>Data stays consistent: <strong>5</strong>. One transaction can cover everything.</li></ul></details><details><summary>One Part as a Separate Service</summary><ul><li>Teams can release on their own: <strong>3</strong>. Only for the part that was split off.</li><li>Parts can grow apart: <strong>4</strong>. The busy part grows alone.</li><li>Simple to run: <strong>3</strong>. Two things, and a call that can fail.</li><li>Easy to move a border: <strong>3</strong>. Easy inside, harder around the service.</li><li>Data stays consistent: <strong>4</strong>. Only one border to guard.</li></ul></details><details><summary>Separate Services per Domain</summary><ul><li>Teams can release on their own: <strong>5</strong>. Each team at its own moment.</li><li>Parts can grow apart: <strong>5</strong>. Each service apart.</li><li>Simple to run: <strong>1</strong>. Many things to set up, watch and secure.</li><li>Easy to move a border: <strong>1</strong>. Code, data and teams have to move.</li><li>Data stays consistent: <strong>2</strong>. No common transaction between services.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Separate Services per Domain</summary><ul><li><strong>Microsoft, Microservices architecture style, benefits and challenges.</strong> Grade A for this platform. Supports: small teams release on their own and parts can grow apart; in return the whole gets more complex, and data in several services is hard to keep equal. Checked by an AI assistant.</li><li><strong>AWS, Database-per-service pattern.</strong> Grade A for this platform. Supports: each service has its own data store, which others reach only through its interface. Questions and changes over several services become harder. Checked by an AI assistant.</li><li><strong>Martin Fowler, Microservice Prerequisites.</strong> Grade C, an expert&#x27;s opinion. Supports: do not begin without quick set-up of servers, basic monitoring and quick releases. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Microservices architecture style, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices">https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices</a></li><li>Amazon Web Services, Database-per-service pattern, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html</a></li><li>Martin Fowler, Microservice Prerequisites, <a href="https://martinfowler.com/bliki/MicroservicePrerequisites.html">https://martinfowler.com/bliki/MicroservicePrerequisites.html</a></li></ul></details><details><summary>One Part as a Separate Service</summary><ul><li><strong>Martin Fowler, Monolith First.</strong> Grade C, an expert&#x27;s opinion. Supports: it is common to begin with one application and to take off services at the edges step by step. Checked by an AI assistant.</li><li><strong>Microsoft, Microservices architecture style, benefits and challenges.</strong> Grade A for this platform. Supports: a service can be scaled and released on its own, and brings more moving parts. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Martin Fowler, Monolith First, <a href="https://martinfowler.com/bliki/MonolithFirst.html">https://martinfowler.com/bliki/MonolithFirst.html</a></li><li>Microsoft, Microservices architecture style, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices">https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices</a></li></ul></details><details><summary>One Application with Modules</summary><ul><li><strong>Martin Fowler, Microservice Premium.</strong> Grade C, the same expert. Supports: services bring costs of their own, which only pay off when the system is too complex for one application; most systems should be one application. Checked by an AI assistant.</li><li><strong>Martin Fowler, Monolith First.</strong> Grade C, an expert&#x27;s opinion, who calls the evidence thin. Supports: start with one application, because the right borders are hard to find at the start and easier to move inside one application. Checked by an AI assistant.</li><li><strong>Shopify Engineering, Deconstructing the Monolith.</strong> Grade B, experience described by the company itself. Supports: a large company kept one code base, and made the borders between the parts firm. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Martin Fowler, Microservice Premium, <a href="https://martinfowler.com/bliki/MicroservicePremium.html">https://martinfowler.com/bliki/MicroservicePremium.html</a></li><li>Martin Fowler, Monolith First, <a href="https://martinfowler.com/bliki/MonolithFirst.html">https://martinfowler.com/bliki/MonolithFirst.html</a></li><li>Shopify Engineering, Deconstructing the Monolith, <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity">https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0038%20-%20Select%20One%20Application%20or%20Separate%20Services" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "id": "DA-APT-0027",
+  "type": "anti-pattern",
+  "title": "A Second Copy Instead of a Backup",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "A running second copy counts as the backup, until a mistake is copied along.",
+  "aliases": [
+    "Replication as Backup"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/A Second Copy Instead of a Backup.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0120",
+      "title": "Backup Kept Apart"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0031",
+      "title": "Backup and Recovery Decision Tree"
+    }
+  ],
+  "sources": [
+    "Google, Site Reliability Engineering, chapter 26, Data integrity, https://sre.google/sre-book/data-integrity/",
+    "AWS, Disaster recovery options in the cloud, https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, Site Reliability Engineering, chapter 26",
+      "date": "2026-12-24",
+      "note": "Grade C, one company about its own practice. Supports: copying to several servers is not the same as being able to recover. A wrong change or deletion reaches all copies. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Disaster recovery options in the cloud",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a subject wider than its product. Supports: continuous copying may not protect against damaged data or deletion on purpose. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# A Second Copy Instead of a Backup\n\n## Problem\n\n\"We have two copies, so we do not need a backup.\" Then somebody deletes a table, and a second later it is gone in both.\n\n## Symptoms\n\n- Nobody can say how the data looked yesterday.\n- The same account can delete both copies.\n\n## Root Causes\n\n- Failure of equipment was the only accident that people thought of.\n- The second copy was expensive, so it has to do everything.\n\n## Consequences\n\n- A mistake, a faulty update or an attacker destroys everything at once.\n\n## Detection\n\n- Ask: \"Restore the data of last Tuesday.\" If that cannot be done, there is no backup.\n\n## Remediation\n\n- Add a copy in another place that nobody can change or delete.\n- Restore it as a test before you trust it.\n\n## Alternative Patterns\n\n[[Backup Kept Apart]]; [[Recovery to Any Moment]].\n\n## When It May Be Acceptable\n\nFor data that you can build again completely; see [[Rebuild From the Source]].\n"
+}

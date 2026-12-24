@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0106",
+  "type": "pattern",
+  "title": "Keys Kept Outside the Platform",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep the keys in a system that the platform does not manage, and let the platform ask for each use.",
+  "aliases": [
+    "External Key Management",
+    "Hold Your Own Key"
+  ],
+  "path": "19-architecture-patterns/Keys Kept Outside the Platform.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0027",
+      "title": "Encryption Key Management Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0027",
+      "title": "Encryption Key Management Scoring Model"
+    }
+  ],
+  "sources": [
+    "Google Cloud, Cloud External Key Manager, https://cloud.google.com/kms/docs/ekm",
+    "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google Cloud, External Key Manager, considerations",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: keys stay with an outside partner; the platform cannot guarantee that they are available, and cannot get data back when they are lost; the connection can make things slower or fail. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Data encryption models",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: keys on hardware of the customer are complex to set up and work with a limited number of services. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Keys Kept Outside the Platform\n\n## Problem\n\nA law or contract says that the keys may not be with the supplier who stores the data.\n\n## Context\n\nA cloud platform that can work with keys from outside, and an organisation or partner that can keep a key system running day and night.\n\n## Forces\n\n- Independent of the platform vs. a second system that everything depends on.\n\n## Solution\n\nKeep the main key in your own hardware, or with a partner. The platform asks for each use, and you can refuse. Run the key system in at least two places. Decide beforehand how long the application may continue when the key system does not answer.\n\n## Architecture\n\n```text\napplication \u2192 platform \u2500\u2500 may I use the key? \u2500\u2500\u25ba key system outside (yes / no, log)\n```\n\n## Advantages\n\n- You can stop the access of the platform from outside.\n- Keys and data are with different parties.\n\n## Disadvantages\n\n- Slower, more expensive, and not possible with every service.\n- During the use, the platform still handles readable data.\n\n## Risks\n\n- When the key system stops, all applications that depend on it stop.\n- Nobody else can recover a lost key.\n\n## When to Use\n\n- A written requirement says that keys stay outside the platform.\n\n## When Not to Use\n\n- Only control and a log are needed \u2192 [[Own Keys in the Key Service]].\n\n## Alternatives\n\n[[Encryption Before Storing]], when the platform may never see the data.\n\n## Examples\n\n- A government body stores files with a cloud supplier, and the keys with a national partner.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+}

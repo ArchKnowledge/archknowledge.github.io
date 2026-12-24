@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Cloud or Own Data Centre · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0039.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Cloud or Own Data Centre">
+<meta property="og:description" content="Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0039.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-platforms.html">Data Platforms</a></p>
+  <h1>Select Cloud or Own Data Centre</h1>
+  <p class="lead">Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0039.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>An application is new, or its equipment or contract ends. Where should it run? Decision archetype, for one application at a time. General advice helps less here than with other decisions: contracts, people and costs of the organisation weigh most.</p>
+<h2>Problem</h2>
+<p>Who runs the equipment, and where?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0115.html">Public Cloud with Managed Services</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0116.html">Servers Run by a Hosting Partner</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0117.html">Own Data Centre</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0118.html">Cloud and Own Data Centre Together</a></li>
+</ol>
+<p>Not an option: <a class="ref t-anti" href="../knowledge/da-apt-0026.html">Moved to the Cloud Unchanged</a>.</p>
+<h2>Evaluation Criteria</h2>
+<p>Grows and shrinks with the load; little work; low costs at a steady load; short distance and control; easy to leave.</p>
+<h2>Trade-offs</h2>
+<p>A cloud sells flexibility. Who needs it gets good value, and who has a steady and heavy load may pay for something they do not use. An own data centre is only cheaper when the people are there anyway.</p>
+<h2>Decision</h2>
+<p>Pending — per application. Calculate over five years, and include people, equipment, moving, and leaving again. The <a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a> decides, with the people responsible for money and security.</p>
+<h2>Consequences</h2>
+<ul>
+<li>In every option, rights, data and settings remain your own responsibility.</li>
+<li>Write down for each supplier how you would leave.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>A ready-made service that does the whole task was considered first; see <a class="ref t-decision" href="../knowledge/da-adr-0027.html">Select Build or Buy</a>.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Laws and contracts about where data may be, and which countries can demand access.</li>
+<li>Policy of your own organisation or government. In some, the public cloud is the rule, and another choice has to be explained.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a>: who can read the data.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a>: how to move.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>The sources disagree. The British government advises its organisations to use the public cloud unless that is impossible. One software company left it because of the costs. Both can be right for their own situation; independent research on costs has not been looked up yet.</li>
+<li>Personal data at a supplier from outside the EU is a legal question, which this record does not answer.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0039</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Cloud%20or%20Own%20Data%20Centre.md">20-architecture-decisions/records/Select Cloud or Own Data Centre.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a></td><td class="muted">Role</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0030.html">Hosting Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0030.html">Hosting Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a></td><td class="muted">Concept</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0039%20-%20Select%20Cloud%20or%20Own%20Data%20Centre">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

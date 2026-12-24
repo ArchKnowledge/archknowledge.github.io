@@ -1,0 +1,85 @@
+{
+  "id": "DA-PAT-0098",
+  "type": "pattern",
+  "title": "Start When Data Arrives",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Start processing as soon as the data is there, instead of at a fixed time.",
+  "aliases": [
+    "Event-Triggered Pipeline",
+    "Data-Aware Scheduling"
+  ],
+  "path": "19-architecture-patterns/Start When Data Arrives.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0021",
+      "title": "Guessing When the Previous Step Is Done"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0017",
+      "title": "Apache Airflow"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model"
+    }
+  ],
+  "sources": [
+    "Apache Airflow 3.4.1 documentation, Asset-Aware Scheduling, https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html",
+    "Microsoft, Choreography pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Asset-Aware Scheduling",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: a workflow can start when another workflow has updated a data set, instead of at a fixed time. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Azure Architecture Center, Choreography pattern",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: parts that react to a message instead of a central director are easier to replace, but this suits simple flows better than complex ones. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Start When Data Arrives\n\n## Problem\n\nData arrives at changing moments. A fixed time is too early on one day, and needlessly late on another.\n\n## Context\n\nFiles from partners, or data sets that another team finishes when it is ready.\n\n## Forces\n\n- No waiting for nothing vs. harder to see that something is missing.\n\n## Solution\n\nLet the arrival of a complete data set start the processing. The sender says when it is complete, for example with a separate last file or a message. Decide what happens when the same data arrives twice, and when only a part arrives. Also set a latest moment: if nothing has arrived by then, somebody gets a message.\n\n## Architecture\n\n```text\ndata set complete \u2192 message \u2192 processing starts\nnothing by 08:00  \u2192 message to a person\n```\n\n## Advantages\n\n- Results are ready as early as possible.\n- Teams do not have to know each other's timetable.\n\n## Disadvantages\n\n- Nothing happens when nothing arrives, and that is easy to miss.\n- It is harder to see what will run today.\n\n## Risks\n\n- Processing starts on half a file.\n- A chain of reactions grows that nobody can follow.\n\n## When to Use\n\n- The moment of arrival changes, or depends on another team.\n\n## When Not to Use\n\n- Each separate record needs a reaction \u2192 [[Stream Processing]].\n\n## Alternatives\n\nA fixed time with a check whether everything is there; [[Event-Driven Integration]].\n\n## Examples\n\n- A hospital sends its figures somewhere between the first and the fifth of the month.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+}

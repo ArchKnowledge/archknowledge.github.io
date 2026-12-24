@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0111",
+  "type": "pattern",
+  "title": "Separate Vector Database",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Run a database that is made for vectors, beside the database that holds the records.",
+  "aliases": [
+    "Vector Database",
+    "Dedicated Vector Store"
+  ],
+  "path": "19-architecture-patterns/Separate Vector Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0020",
+      "title": "Qdrant"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0028",
+      "title": "Vector Search Placement Scoring Model"
+    }
+  ],
+  "sources": [
+    "Qdrant, Overview, https://qdrant.tech/documentation/overview/",
+    "Microsoft, Choose an Azure service for vector search, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Qdrant, Overview",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier about its own product. Supports: what a database that is made for vectors offers, such as filters, search on words as well, and spreading over several servers. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Choose an Azure service for vector search",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: a new service or extra database adds cost and complexity, so first look at what you already have. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Separate Vector Database\n\n## Problem\n\nA test shows that the existing systems cannot search the number of vectors fast enough.\n\n## Context\n\nVery many vectors, many searches at the same time, or a very short answer time.\n\n## Forces\n\n- Fast at one task vs. one more system to run, secure and keep equal.\n\n## Solution\n\nKeep the records in the main database. Send the vector, the key and the fields for filtering to the vector database. Search there, and get the record itself from the main database, which checks the rights again. Make sure that you can fill it again completely, because a new model needs new vectors for everything.\n\n## Architecture\n\n```text\nmain database \u2192 changes \u2192 vectors + key + filter fields \u2192 vector database\nquestion \u2192 vector database \u2192 keys \u2192 main database (checks rights) \u2192 records\n```\n\n## Advantages\n\n- Made for large numbers and short answer times.\n- Grows apart from the main database.\n\n## Disadvantages\n\n- One more system, supplier and security check.\n- A copy that runs behind.\n\n## Risks\n\n- Deleted personal data stays in the vectors. Delete there as well.\n\n## When to Use\n\n- A test with your own numbers shows that the systems you have are not enough.\n\n## When Not to Use\n\n- As the first step \u2192 [[Compare All Vectors]] or [[Vectors in the Existing Database]].\n\n## Alternatives\n\n[[Vectors in the Existing Database]] on its own server; [[Vectors in the Search Index]].\n\n## Examples\n\n- A photo service finds similar pictures among hundreds of millions.\n\n## Related Decisions\n\n- [[Select Vector Search Placement]]\n"
+}

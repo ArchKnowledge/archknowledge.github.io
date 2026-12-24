@@ -1,0 +1,63 @@
+{
+  "id": "DA-ADR-0039",
+  "type": "decision",
+  "title": "Select Cloud or Own Data Centre",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.",
+  "aliases": [
+    "Cloud or On-Premises",
+    "Hosting Decision"
+  ],
+  "path": "20-architecture-decisions/records/Select Cloud or Own Data Centre.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0012",
+      "title": "Platform Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0030",
+      "title": "Hosting Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0030",
+      "title": "Hosting Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Cloud or Own Data Centre\n\n## Context\n\nAn application is new, or its equipment or contract ends. Where should it run? Decision archetype, for one application at a time. General advice helps less here than with other decisions: contracts, people and costs of the organisation weigh most.\n\n## Problem\n\nWho runs the equipment, and where?\n\n## Options\n\n1. [[Public Cloud with Managed Services]]\n2. [[Servers Run by a Hosting Partner]]\n3. [[Own Data Centre]]\n4. [[Cloud and Own Data Centre Together]]\n\nNot an option: [[Moved to the Cloud Unchanged]].\n\n## Evaluation Criteria\n\nGrows and shrinks with the load; little work; low costs at a steady load; short distance and control; easy to leave.\n\n## Trade-offs\n\nA cloud sells flexibility. Who needs it gets good value, and who has a steady and heavy load may pay for something they do not use. An own data centre is only cheaper when the people are there anyway.\n\n## Decision\n\nPending \u2014 per application. Calculate over five years, and include people, equipment, moving, and leaving again. The [[Platform Architect]] decides, with the people responsible for money and security.\n\n## Consequences\n\n- In every option, rights, data and settings remain your own responsibility.\n- Write down for each supplier how you would leave.\n\n## Assumptions\n\n- A ready-made service that does the whole task was considered first; see [[Select Build or Buy]].\n\n## Constraints\n\n- Laws and contracts about where data may be, and which countries can demand access.\n- Policy of your own organisation or government. In some, the public cloud is the rule, and another choice has to be explained.\n\n## Related Architecture\n\n- [[Select Encryption Key Management]]: who can read the data.\n- [[Select Data Migration Approach]]: how to move.\n\n## Open Questions\n\n- The sources disagree. The British government advises its organisations to use the public cloud unless that is impossible. One software company left it because of the costs. Both can be right for their own situation; independent research on costs has not been looked up yet.\n- Personal data at a supplier from outside the EU is a legal question, which this record does not answer.\n"
+}

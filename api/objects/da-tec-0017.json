@@ -1,0 +1,64 @@
+{
+  "id": "DA-TEC-0017",
+  "type": "technology",
+  "title": "Apache Airflow",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.2.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source tool that starts the steps of data workflows in other tools, in the right order.",
+  "path": "17-technology/integration/Apache Airflow.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0006",
+      "title": "Batch Extract-Transform-Load"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0098",
+      "title": "Start When Data Arrives"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0097",
+      "title": "Separate Orchestrator"
+    }
+  ],
+  "sources": [
+    "Apache Airflow 3.4.1 documentation, What is Airflow?, https://airflow.apache.org/docs/apache-airflow/stable/index.html",
+    "Apache Airflow documentation, Overview and Asset-aware scheduling, https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, What is Airflow?",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: workflows as Python code for work with a clear start and end, a web page to follow and repair them, and running failed steps or old periods again. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Overview and Asset-aware scheduling",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: batch data pipelines, and starting a pipeline when another task has updated its data. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Apache Airflow\n\n## Purpose\n\nRun workflows with several steps in several tools, and show what happened.\n\n## Capabilities\n\n- Runs batch pipelines.\n- Starts a pipeline when the data that it needs has been updated.\n- Workflows are Python code, so they can be reviewed, tested and kept in versions.\n- Runs only the failed steps again, or a period in the past.\n- Can start a workflow at a set time, or when a data set has been updated.\n\n## Limitations\n\n- Always needs some programming, as the project says itself.\n- Meant for work with a clear start and end, and not for a stream of separate records.\n\n## Architecture Role\n\nDirector of steps that run elsewhere.\n\n## Applicable Patterns\n\n[[Batch Extract-Transform-Load]], [[Start When Data Arrives]], [[Separate Orchestrator]], [[Start When Data Arrives]], [[Batch Extract-Transform-Load]]\n\n## Alternatives\n\n[[Workflow Inside the Platform]]; workflow services of cloud suppliers.\n\n## Integration\n\nStarts work in many other tools, and can report origins of data with [[OpenLineage]].\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Support dates were not looked up.\n"
+}

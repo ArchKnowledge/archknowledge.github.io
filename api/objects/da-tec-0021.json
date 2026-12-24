@@ -1,0 +1,51 @@
+{
+  "id": "DA-TEC-0021",
+  "type": "technology",
+  "title": "Great Expectations",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.2.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source Python library that tests data against rules that you write down.",
+  "path": "17-technology/integration/Great Expectations.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0068",
+      "title": "Data Quality Monitoring"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0010",
+      "title": "Data Quality Gate"
+    }
+  ],
+  "sources": [
+    "Great Expectations documentation, GX Core overview, https://docs.greatexpectations.io/docs/core/introduction/gx_overview"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Great Expectations, GX Core overview",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: rules about data as tests, checkpoints that run them in production, and actions such as a message after a result. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Great Expectations\n\n## Purpose\n\nCheck data at a fixed point in a flow, and act on the result.\n\n## Capabilities\n\n- Describes rules about data as tests.\n- Runs a set of tests at a checkpoint in a flow.\n- Starts an action after a result, such as a message.\n\n## Limitations\n\n- Somebody has to write and maintain the rules.\n- Whether the flow stops after a failure is up to your flow, and not to the library.\n\n## Architecture Role\n\nCheckpoint between two steps of a data flow.\n\n## Applicable Patterns\n\n[[Data Quality Monitoring]], [[Data Quality Gate]]\n\n## Alternatives\n\nChecks in the database itself; Soda.\n\n## Integration\n\nIs called from Python, for example from a step in [[Apache Airflow]].\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

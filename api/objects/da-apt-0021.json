@@ -1,0 +1,79 @@
+{
+  "id": "DA-APT-0021",
+  "type": "anti-pattern",
+  "title": "Guessing When the Previous Step Is Done",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.",
+  "aliases": [
+    "Time-Based Dependency",
+    "Schedule Guessing"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Guessing When the Previous Step Is Done.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0096",
+      "title": "Workflow Inside the Platform"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0097",
+      "title": "Separate Orchestrator"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0098",
+      "title": "Start When Data Arrives"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    }
+  ],
+  "sources": [
+    "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+    "Google, The Site Reliability Workbook, chapter 13: Data Processing Pipelines, https://sre.google/workbook/data-processing/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Dags",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: the alternative, in which the order of the steps is stated instead of guessed. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google SRE workbook, chapter 13",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a pipeline has to expect that the steps before it are late or fail. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Guessing When the Previous Step Is Done\n\n## Problem\n\nOne job needs the result of another, but only the clock connects them.\n\n## Symptoms\n\n- Reports sometimes show the figures of the day before, without a warning.\n- After each delay, somebody moves the starting times.\n- There is an hour of waiting between two jobs, \"to be safe\".\n\n## Root Causes\n\n- It began with one job, and others were added.\n- The two jobs belong to different teams.\n\n## Consequences\n\n- Wrong results that nobody notices, because no job failed.\n- The night becomes too short, although the computers mostly wait.\n\n## Detection\n\n- For each job, ask what it reads, and who makes that. Look whether the timetable knows it.\n- Compare the starting times with the longest running time of the job before it.\n\n## Remediation\n\n- State the order: [[Workflow Inside the Platform]] or [[Separate Orchestrator]].\n- Between teams: [[Start When Data Arrives]].\n- As a first step, let a job check whether its input is complete, and stop if it is not.\n\n## Alternative Patterns\n\n[[Workflow Inside the Platform]], [[Separate Orchestrator]], [[Start When Data Arrives]].\n\n## When It May Be Acceptable\n\nWhen the later job checks its input itself, and old figures do no harm.\n"
+}

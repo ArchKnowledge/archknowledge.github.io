@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0116",
+  "type": "pattern",
+  "title": "Servers Run by a Hosting Partner",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let a hosting company run servers that are only for you, in its own building.",
+  "aliases": [
+    "Managed Hosting",
+    "Hosted Private Cloud"
+  ],
+  "path": "19-architecture-patterns/Servers Run by a Hosting Partner.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0030",
+      "title": "Hosting Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0030",
+      "title": "Hosting Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, Government Cloud First policy, https://www.gov.uk/guidance/government-cloud-first-policy",
+    "UK National Cyber Security Centre, Cloud security shared responsibility model, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Government Cloud First policy",
+      "date": "2026-12-24",
+      "note": "Grade B, a government about its own organisations. Supports: private or shared environments are acceptable in specific cases where the public cloud is not possible. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NCSC, Shared responsibility model",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: with each form of outsourcing, supplier and customer share the responsibility for security; write down who does what. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Servers Run by a Hosting Partner\n\n## Problem\n\nThe application cannot go to a public cloud, or is cheaper on fixed servers, and you have nobody to run servers.\n\n## Context\n\nA steady load, or a rule that asks for equipment of your own in a known place.\n\n## Forces\n\n- Known costs and place vs. a contract that is less flexible.\n\n## Solution\n\nChoose a partner that runs the servers, network and backups. Write down who does updates, how fast a failure is solved, and how you get everything back at the end. Test restoring a backup together, every year. Keep the description of the environment yourself.\n\n## Architecture\n\n```text\nyour part: application, data, rights\npartner: servers only for you, network, backups, building\n```\n\n## Advantages\n\n- No building or night shift of your own.\n- The costs are known beforehand.\n\n## Disadvantages\n\n- Growing takes days or weeks.\n- Fewer ready-made services than in a public cloud.\n\n## Risks\n\n- You depend on one, often smaller, company.\n\n## When to Use\n\n- The public cloud is not possible or clearly more expensive, and you cannot run servers yourself.\n\n## When Not to Use\n\n- The load goes up and down a lot \u2192 [[Public Cloud with Managed Services]].\n\n## Alternatives\n\n[[Own Data Centre]]; [[Public Cloud with Managed Services]].\n\n## Examples\n\n- A housing association has its administration run by a regional company, on servers of its own.\n\n## Related Decisions\n\n- [[Select Cloud or Own Data Centre]]\n"
+}

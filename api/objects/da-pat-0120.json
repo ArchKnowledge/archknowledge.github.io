@@ -1,0 +1,92 @@
+{
+  "id": "DA-PAT-0120",
+  "type": "pattern",
+  "title": "Backup Kept Apart",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.",
+  "aliases": [
+    "Offline Backup",
+    "Immutable Backup"
+  ],
+  "path": "19-architecture-patterns/Backup Kept Apart.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0046",
+      "title": "Recovery Objectives"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0027",
+      "title": "A Second Copy Instead of a Backup"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0028",
+      "title": "restic"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0031",
+      "title": "Backup and Recovery Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0031",
+      "title": "Backup and Recovery Scoring Model"
+    }
+  ],
+  "sources": [
+    "CISA, StopRansomware Guide, https://www.cisa.gov/stopransomware/ransomware-guide",
+    "UK National Cyber Security Centre, Principles for ransomware-resistant cloud backups, https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups",
+    "Google, Site Reliability Engineering, chapter 26, Data integrity, https://sre.google/sre-book/data-integrity/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "CISA, StopRansomware Guide, preparation",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: keep backups offline and encrypted, and test them regularly, because attackers look for backups that they can reach. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NCSC, Principles for ransomware-resistant cloud backups",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: nobody should be able to change or delete a backup before its end date, and older versions stay usable when later ones are damaged. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google, Site Reliability Engineering, chapter 26",
+      "date": "2026-12-24",
+      "note": "Grade C, one company about its own practice. Supports: the goal is to recover data, and not to make backups. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Backup Kept Apart\n\n## Problem\n\nA mistake, a failure or an attacker destroys data, and the copy was in the same place.\n\n## Context\n\nAll data that you cannot build again.\n\n## Forces\n\n- Copy often vs. storage and time.\n- Easy to reach for recovery vs. out of reach for an attacker.\n\n## Solution\n\nMake a copy at fixed times. Keep it in another place, under another account with its own rights. Make sure that nobody, administrators included, can change or delete it before its end date. Keep several versions, because damage is often found days later. Encrypt the copy, and keep the key somewhere else. Restore a copy as a test at fixed times, and measure how long that takes.\n\n## Architecture\n\n```text\nsystem \u2500\u2500each night\u2500\u2500\u25ba backup in another account: Mon, Tue, Wed ... (cannot be deleted)\n                              \u2502\n                              \u2514\u2500\u2500each quarter\u2500\u2500\u25ba test: restore, compare, measure the time\n```\n\n## Advantages\n\n- Helps against mistakes, failures and attackers.\n- Simple, and offered by nearly every platform.\n\n## Disadvantages\n\n- Changes since the last copy are lost.\n- Restoring a large set can take hours or days.\n\n## Risks\n\n- The copy turns out to be incomplete on the day that you need it. Only a test shows that.\n- Deleted personal data comes back with a restore. Delete it again.\n\n## When to Use\n\n- Always, for data that cannot be built again. The other patterns come beside it.\n\n## When Not to Use\n\n- As the only measure when losing a day of changes is too much \u2192 [[Recovery to Any Moment]].\n\n## Alternatives\n\n[[Rebuild From the Source]] for derived data.\n\n## Examples\n\n- A school copies its records each night to another supplier, and restores one class every quarter.\n\n## Related Decisions\n\n- [[Select Backup and Recovery Approach]]\n"
+}

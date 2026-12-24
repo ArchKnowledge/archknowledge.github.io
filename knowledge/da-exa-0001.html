@@ -59,24 +59,39 @@
     <div class="object-body"><h2>Context</h2>
 <p><strong>Fictitious.</strong> An insurer replaces its policy administration. Requirement: <a class="ref t-concept" href="../knowledge/da-req-0001.html">Policy State Is Reproducible As Known At Any Past Date</a>. No real organisation, data or outcome is described.</p>
 <h2>Illustration</h2>
+<!-- BEGIN GENERATED -->
 <ol>
-<li><strong>Facts</strong> (decision-facts.yaml): history required, not analytical-only, operationally queried, retroactive corrections, reproducibility required.</li>
-<li><strong>Decision tree:</strong>
-   <code>text
-   dakb.py decide "Database History Pattern Decision Tree" --fact history.required=true \
-     --fact history.analytical_attributes_only=false --fact history.operational_queries=true \
-     --fact history.retroactive_corrections=true
-   → Bitemporal history: evaluate Bitemporal Data Model, System-Versioned History Table</code></li>
-<li><strong>Recommendation rule:</strong> <code>dakb.py recommend --fact history.retroactive_corrections=true --fact history.reproducibility_required=true</code> fires <a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a>.</li>
-<li><strong>Scoring:</strong> <a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a> compares the options. With its default weights the bitemporal model ranks third (system versioning and SCD2 score better on effort and query simplicity). Raising the weight of retroactive corrections to reflect this requirement (<code>--weight retroactive=5</code>) ranks it first. System versioning and SCD2 do not satisfy the requirement at all, which the tree already established; the scores only make the trade-off visible.</li>
-<li><strong>Decision:</strong> recorded as an ADR based on <a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a>, approved at the information-model and data-architecture levels (<a class="ref t-gov" href="../knowledge/da-grl-0002.html">Separate Decision per Governance Level</a>).</li>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></strong>. The insurer must be able to show a policy as it was known on any date. Changes are often entered late, and count from an earlier date.<ul>
+<li>Must historical states of this data be reconstructable? <strong>Yes</strong></li>
+<li>Must backdated business corrections be reconstructable 'as known at' a past time? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a></li>
+</ul>
+</li>
 </ol>
+<!-- END GENERATED -->
+
+<p>Two questions are enough. Three things support the answer or put it in doubt:</p>
+<ul>
+<li><strong>The rule.</strong> <a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a> gives the same advice when the past must also be reproducible, as it must here.</li>
+<li><strong>The scores.</strong> In the <a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a> with its normal weights, the bitemporal model is not first: <a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a> is, because it takes less effort. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.</li>
+<li><strong>The downsides.</strong> Writing and asking questions become harder, and more has to be stored. The insurer therefore uses it for policies only, and not for every table.</li>
+</ul>
+<p>The whole answer:</p>
+<pre><code class="language-bash">python 00-system/validation/dakb.py advise &quot;Select Historical Data Strategy&quot; \
+  --fact history.required=true --fact history.retroactive_corrections=true \
+  --fact history.reproducibility_required=true --weight retroactive=5
+</code></pre>
+<p>The <a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a> takes the decision and records it. <code>advise</code> can write a draft of that record with <code>--adr</code>.</p>
 <h2>Lessons</h2>
-<p>The tree narrows options, rules explain why, scores make trade-offs explicit, and the decision remains a human, recorded act.</p></div>
+<ul>
+<li>The questions remove options, the rule gives a reason, and the scores show what an option costs.</li>
+<li>An option that scores well can still miss the requirement.</li>
+<li>A person decides, and writes down why.</li>
+</ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0001</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Insurance%20Policy%20History%20Example.md">23-examples/Insurance Policy History Example.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0001</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Insurance%20Policy%20History%20Example.md">23-examples/Insurance Policy History Example.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a></td><td class="muted">Recommendation rule</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-req-0001.html">Policy State Is Reproducible As Known At Any Past Date</a></td><td class="muted">Requirement</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a></td><td class="muted">Recommendation rule</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></td><td class="muted">Decision</td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-req-0001.html">Policy State Is Reproducible As Known At Any Past Date</a></td><td class="muted">Requirement</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-EXA-0001%20-%20Insurance%20Policy%20History%20Example">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -90,7 +105,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start When Data Arrives · Architecture Knowledge Graph</title>
+<meta name="description" content="Start processing as soon as the data is there, instead of at a fixed time.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0098.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Start When Data Arrives">
+<meta property="og:description" content="Start processing as soon as the data is there, instead of at a fixed time.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0098.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Start When Data Arrives</h1>
+  <p class="lead">Start processing as soon as the data is there, instead of at a fixed time.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Data arrives at changing moments. A fixed time is too early on one day, and needlessly late on another.</p>
+<h2>Context</h2>
+<p>Files from partners, or data sets that another team finishes when it is ready.</p>
+<h2>Forces</h2>
+<ul>
+<li>No waiting for nothing vs. harder to see that something is missing.</li>
+</ul>
+<h2>Solution</h2>
+<p>Let the arrival of a complete data set start the processing. The sender says when it is complete, for example with a separate last file or a message. Decide what happens when the same data arrives twice, and when only a part arrives. Also set a latest moment: if nothing has arrived by then, somebody gets a message.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">data set complete → message → processing starts
+nothing by 08:00  → message to a person
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Results are ready as early as possible.</li>
+<li>Teams do not have to know each other's timetable.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Nothing happens when nothing arrives, and that is easy to miss.</li>
+<li>It is harder to see what will run today.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Processing starts on half a file.</li>
+<li>A chain of reactions grows that nobody can follow.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The moment of arrival changes, or depends on another team.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Each separate record needs a reaction → <a class="ref t-pattern" href="../knowledge/da-pat-0027.html">Stream Processing</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>A fixed time with a check whether everything is there; <a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>A hospital sends its figures somewhere between the first and the fifth of the month.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0033.html">Select Pipeline Orchestration</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0098</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Start%20When%20Data%20Arrives.md">19-architecture-patterns/Start When Data Arrives.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0025.html">Pipeline Orchestration Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0017.html">Apache Airflow</a></td><td class="muted">Technology</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Apache Airflow 3.4.1 documentation, Asset-Aware Scheduling, <a href="https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html">https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html</a></li><li>Microsoft, Choreography pattern, Azure Architecture Center, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography">https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0098%20-%20Start%20When%20Data%20Arrives">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

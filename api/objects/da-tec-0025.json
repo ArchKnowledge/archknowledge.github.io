@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0025",
+  "type": "technology",
+  "title": "Delta Sharing",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open protocol for giving other organisations access to live tables.",
+  "path": "17-technology/integration/Delta Sharing.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0092",
+      "title": "Live Data Share"
+    }
+  ],
+  "sources": [
+    "Delta Sharing, https://delta.io/sharing/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Delta Sharing, introduction and key features",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: an open protocol to share live data with other organisations without a copy to another system, readable from several programs. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Delta Sharing\n\n## Purpose\n\nShare tables with others who use another platform.\n\n## Capabilities\n\n- Gives access to live data, without a copy to another system first.\n- The receiver can read it from Python, Spark and other programs.\n\n## Limitations\n\n- Made for tables in Delta Lake.\n- Rules about what the receiver may do still belong in a contract.\n\n## Architecture Role\n\nWay out of a platform, for partners.\n\n## Applicable Patterns\n\n[[Live Data Share]]\n\n## Alternatives\n\nSharing functions within one platform; [[File Exchange]].\n\n## Integration\n\nThe receiver gets a file with access data. Protect it like a password.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

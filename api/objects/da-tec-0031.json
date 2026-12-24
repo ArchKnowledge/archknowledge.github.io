@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0031",
+  "type": "technology",
+  "title": "Haystack",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source framework for applications that let a language model answer from your documents.",
+  "path": "17-technology/integration/Haystack.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0040",
+      "title": "Retrieval from Documents"
+    }
+  ],
+  "sources": [
+    "Haystack documentation, Introduction and Retrievers, https://docs.haystack.deepset.ai/docs/intro"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Haystack, Introduction and Retrievers",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: building applications that look up documents for a language model, from parts that each do one step. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Haystack\n\n## Purpose\n\nBuild the steps between a question, your documents and an answer.\n\n## Capabilities\n\n- Selects the documents that fit a question.\n- Joins steps to a pipeline, with parts that you can replace.\n\n## Limitations\n\n- Good answers depend on the documents and the search, and not on the framework.\n- Whether a user may see a document is for you to arrange; see [[Answers Within User Rights]].\n\n## Architecture Role\n\nApplication between the user, a search store and a language model.\n\n## Applicable Patterns\n\n[[Retrieval from Documents]]\n\n## Alternatives\n\nYour own code for the few steps that you need.\n\n## Integration\n\nWorks with several stores for vectors and text.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

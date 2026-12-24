@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Pipeline Orchestration — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0033.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Pipeline Orchestration — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0033.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Pipeline Orchestration</h1>
+  <p class="lead">Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Can each step run again after a failure, without leaving double or half data?</strong> <code>pipeline.steps_repeatable</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Does the data arrive at changing moments, or when another team is ready?</strong> <code>pipeline.arrival_unpredictable</code><ul>
+<li><strong>YES</strong> → Start when the data arrives, with a latest moment: <a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a><ul>
+<li>then:<ul>
+<li><strong>q3. Do steps need the result of other steps?</strong> <code>pipeline.steps_depend</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Do the steps run in several tools or systems?</strong> <code>pipeline.several_tools</code><ul>
+<li><strong>YES</strong> → Let a separate orchestrator start the steps in all tools: <a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+<li><strong>NO</strong> → Use the workflow function of the platform that you already have: <a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → A fixed time for each job is enough: <a class="ref t-pattern" href="../knowledge/da-pat-0095.html">Separate Timers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Do steps need the result of other steps?</strong> <code>pipeline.steps_depend</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Do the steps run in several tools or systems?</strong> <code>pipeline.several_tools</code><ul>
+<li><strong>YES</strong> → Let a separate orchestrator start the steps in all tools: <a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+<li><strong>NO</strong> → Use the workflow function of the platform that you already have: <a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → A fixed time for each job is enough: <a class="ref t-pattern" href="../knowledge/da-pat-0095.html">Separate Timers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → First make each step safe to run again: <a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a><ul>
+<li>then:<ul>
+<li><strong>q2. Does the data arrive at changing moments, or when another team is ready?</strong> <code>pipeline.arrival_unpredictable</code><ul>
+<li><strong>YES</strong> → Start when the data arrives, with a latest moment: <a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a><ul>
+<li>then:<ul>
+<li><strong>q3. Do steps need the result of other steps?</strong> <code>pipeline.steps_depend</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Do the steps run in several tools or systems?</strong> <code>pipeline.several_tools</code><ul>
+<li><strong>YES</strong> → Let a separate orchestrator start the steps in all tools: <a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+<li><strong>NO</strong> → Use the workflow function of the platform that you already have: <a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → A fixed time for each job is enough: <a class="ref t-pattern" href="../knowledge/da-pat-0095.html">Separate Timers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Do steps need the result of other steps?</strong> <code>pipeline.steps_depend</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Do the steps run in several tools or systems?</strong> <code>pipeline.several_tools</code><ul>
+<li><strong>YES</strong> → Let a separate orchestrator start the steps in all tools: <a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+<li><strong>NO</strong> → Use the workflow function of the platform that you already have: <a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0021.html">Guessing When the Previous Step Is Done</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → A fixed time for each job is enough: <a class="ref t-pattern" href="../knowledge/da-pat-0095.html">Separate Timers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0033.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0033.html">Select Pipeline Orchestration</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0033", "title": "Select Pipeline Orchestration"}, "tree": {"id": "DA-DTR-0025", "title": "Pipeline Orchestration Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Solution Architect", "start": "q1", "facts": {"pipeline.steps_repeatable": {"fact": "pipeline.steps_repeatable", "question": "Can each step run again after a failure, without leaving double or half data?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "pipeline.arrival_unpredictable": {"fact": "pipeline.arrival_unpredictable", "question": "Does the data arrive at changing moments, or when another team is ready?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "pipeline.steps_depend": {"fact": "pipeline.steps_depend", "question": "Do steps need the result of other steps?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "pipeline.several_tools": {"fact": "pipeline.several_tools", "question": "Do the steps run in several tools or systems?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "pipeline.steps_repeatable", "question": "Can each step run again after a failure, without leaving double or half data?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "repeat"}}}, "q2": {"fact": "pipeline.arrival_unpredictable", "question": "Does the data arrive at changing moments, or when another team is ready?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "arrival"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "pipeline.steps_depend", "question": "Do steps need the result of other steps?", "test": null, "answers": {"yes": {"label": "yes", "next": "q4"}, "no": {"label": "no", "outcome": "timers"}}}, "q4": {"fact": "pipeline.several_tools", "question": "Do the steps run in several tools or systems?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "separate"}, "no": {"label": "no", "outcome": "inside"}}}}, "outcomes": {"repeat": {"label": "First make each step safe to run again", "next": "q2", "options": [{"id": "DA-PAT-0099", "title": "Repeatable Load Step", "status": "proposed", "href": "knowledge/da-pat-0099.html", "summary": "Build each step so that running it again gives the same result, without double or half data.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Replacing a period costs more than only adding the new records.", "Needs a source that still has the old period."], "risks": ["A step that also sends e-mails or payments cannot be repeated safely. Keep those apart; see Idempotent Receiver."]}], "avoid": []}, "arrival": {"label": "Start when the data arrives, with a latest moment", "next": "q3", "options": [{"id": "DA-PAT-0098", "title": "Start When Data Arrives", "status": "proposed", "href": "knowledge/da-pat-0098.html", "summary": "Start processing as soon as the data is there, instead of at a fixed time.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Nothing happens when nothing arrives, and that is easy to miss.", "It is harder to see what will run today."], "risks": ["Processing starts on half a file.", "A chain of reactions grows that nobody can follow."], "example_products": [{"title": "Apache Airflow", "href": "knowledge/da-tec-0017.html"}]}], "avoid": [{"id": "DA-APT-0021", "title": "Guessing When the Previous Step Is Done", "status": "proposed", "href": "knowledge/da-apt-0021.html", "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Wrong results that nobody notices, because no job failed.", "The night becomes too short, although the computers mostly wait."], "remediation": ["State the order: Workflow Inside the Platform or Separate Orchestrator.", "Between teams: Start When Data Arrives.", "As a first step, let a job check whether its input is complete, and stop if it is not."]}]}, "timers": {"label": "A fixed time for each job is enough", "next": null, "options": [{"id": "DA-PAT-0095", "title": "Separate Timers", "status": "proposed", "href": "knowledge/da-pat-0095.html", "summary": "Start each job at its own fixed time, independent of all others.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["No overview of all jobs in one place.", "Running again after a failure is done by hand."], "risks": ["Jobs start to depend on each other without anyone noticing; see Guessing When the Previous Step Is Done.", "A run is skipped, or starts twice."]}], "avoid": []}, "separate": {"label": "Let a separate orchestrator start the steps in all tools", "next": null, "options": [{"id": "DA-PAT-0097", "title": "Separate Orchestrator", "status": "proposed", "href": "knowledge/da-pat-0097.html", "summary": "Let one separate tool start the steps in all other tools, in the right order.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["An extra system, with updates, access rights and support.", "People have to learn it, and usually to write code."], "risks": ["When it stops, everything stops.", "It holds the keys to all other systems, which makes it a target."], "example_products": [{"title": "Apache Airflow", "href": "knowledge/da-tec-0017.html"}]}], "avoid": [{"id": "DA-APT-0021", "title": "Guessing When the Previous Step Is Done", "status": "proposed", "href": "knowledge/da-apt-0021.html", "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Wrong results that nobody notices, because no job failed.", "The night becomes too short, although the computers mostly wait."], "remediation": ["State the order: Workflow Inside the Platform or Separate Orchestrator.", "Between teams: Start When Data Arrives.", "As a first step, let a job check whether its input is complete, and stop if it is not."]}]}, "inside": {"label": "Use the workflow function of the platform that you already have", "next": null, "options": [{"id": "DA-PAT-0096", "title": "Workflow Inside the Platform", "status": "proposed", "href": "knowledge/da-pat-0096.html", "summary": "Use the workflow function of the data platform or tool that you already have, for steps that all run there.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Sees nothing outside the platform.", "Moving to another platform means building the workflows again."], "risks": ["Bit by bit, scripts are added that call other systems, until nobody understands the whole."]}], "avoid": [{"id": "DA-APT-0021", "title": "Guessing When the Previous Step Is Done", "status": "proposed", "href": "knowledge/da-apt-0021.html", "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Wrong results that nobody notices, because no job failed.", "The night becomes too short, although the computers mostly wait."], "remediation": ["State the order: Workflow Inside the Platform or Separate Orchestrator.", "Between teams: Start When Data Arrives.", "As a first step, let a job check whether its input is complete, and stop if it is not."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

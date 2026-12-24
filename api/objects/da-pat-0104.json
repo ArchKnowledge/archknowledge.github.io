@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0104",
+  "type": "pattern",
+  "title": "Keys Managed by the Platform",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let the platform encrypt all stored data, and look after the keys by itself.",
+  "aliases": [
+    "Platform-Managed Keys",
+    "Provider-Managed Keys"
+  ],
+  "path": "19-architecture-patterns/Keys Managed by the Platform.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0027",
+      "title": "Encryption Key Management Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0027",
+      "title": "Encryption Key Management Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models",
+    "UK National Cyber Security Centre, Choosing and configuring a KMS for secure key management in the cloud, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Data encryption models",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: encryption of stored data is on by default, with keys that the platform makes, replaces and backs up. The page says that this meets the essential need of most organisations. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NCSC, Choosing and configuring a KMS",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: use the key service of the platform when it meets your needs, and do not build your own. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Keys Managed by the Platform\n\n## Problem\n\nStored data must be encrypted, and nobody in the team is a specialist in keys.\n\n## Context\n\nA cloud platform, or a database product with encryption built in.\n\n## Forces\n\n- No work and no lost keys vs. no say over the keys.\n\n## Solution\n\nCheck that encryption of stored data is on for every store, also for backups. Leave making, replacing and backing up keys to the platform. Control who may read the data with rights; see [[Data Access Control]].\n\n## Architecture\n\n```text\napplication \u2192 platform (encrypts, keeps the key) \u2192 disk and backup\n```\n\n## Advantages\n\n- Nothing to set up, and no key that you can lose.\n- All functions of the platform keep working.\n\n## Disadvantages\n\n- You cannot block a key yourself, or see each use of it.\n\n## Risks\n\n- False safety. It protects against a stolen disk. It does not protect against somebody who logs in with too many rights.\n\n## When to Use\n\n- Always, as the minimum.\n\n## When Not to Use\n\n- You must be able to block the key yourself \u2192 [[Own Keys in the Key Service]].\n\n## Alternatives\n\n[[Own Keys in the Key Service]].\n\n## Examples\n\n- A webshop stores its orders in a managed database, with the standard encryption.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+}

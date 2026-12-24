@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0022",
+  "type": "technology",
+  "title": "Splink",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source Python library that calculates how likely it is that two records are about the same thing.",
+  "path": "17-technology/integration/Splink.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0079",
+      "title": "Matching by Score"
+    }
+  ],
+  "sources": [
+    "Splink documentation, https://moj-analytical-services.github.io/splink/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Splink, introduction",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: matching records without a shared number by calculating how likely a match is, with the Fellegi-Sunter model, in Python or on Spark. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Splink\n\n## Purpose\n\nMatch records of people or companies when there is no shared number.\n\n## Capabilities\n\n- Gives each pair of records a score.\n- Needs no examples of right matches to start.\n- Shows in charts why a pair gets its score.\n\n## Limitations\n\n- You choose from which score records are the same.\n- It finds pairs, and does not manage the merged records.\n\n## Architecture Role\n\nMatching step before a [[Master Data Hub]] or a report.\n\n## Applicable Patterns\n\n[[Matching by Score]]\n\n## Alternatives\n\nMatching in a product for master data; [[Matching with Fixed Rules]] when that is enough.\n\n## Integration\n\nRuns in Python on one computer, or on a cluster for very large sets.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

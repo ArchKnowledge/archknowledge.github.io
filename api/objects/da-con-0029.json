@@ -14,7 +14,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "created": "2026-09-29",
   "updated": "2026-12-24",
   "definition": "The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.",
@@ -39,6 +39,24 @@
       "title": "Select Data Integration Style"
     },
     {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0031",
+      "title": "Select Canonical Model or Direct Mappings"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0032",
+      "title": "Select Data Sharing Between Organisations"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0033",
+      "title": "Select Pipeline Orchestration"
+    },
+    {
       "type": "applicable-to",
       "direction": "in",
       "target": "DA-PRI-0008",
@@ -49,6 +67,12 @@
       "direction": "in",
       "target": "DA-CON-0038",
       "title": "Interaction Style"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0088",
+      "title": "Adopted Industry Exchange Model"
     },
     {
       "type": "realized-by",
@@ -65,8 +89,26 @@
     {
       "type": "realized-by",
       "direction": "in",
+      "target": "DA-PAT-0093",
+      "title": "Data Clean Room"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0094",
+      "title": "Data Space"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
       "target": "DA-PAT-0007",
       "title": "Data Virtualization"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0085",
+      "title": "Direct Mapping"
     },
     {
       "type": "realized-by",
@@ -83,8 +125,20 @@
     {
       "type": "realized-by",
       "direction": "in",
+      "target": "DA-PAT-0090",
+      "title": "File Exchange"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
       "target": "DA-PAT-0060",
       "title": "Idempotent Receiver"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0092",
+      "title": "Live Data Share"
     },
     {
       "type": "realized-by",
@@ -95,12 +149,82 @@
     {
       "type": "realized-by",
       "direction": "in",
+      "target": "DA-PAT-0091",
+      "title": "Partner Interface"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0086",
+      "title": "Published Source Format"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0099",
+      "title": "Repeatable Load Step"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0097",
+      "title": "Separate Orchestrator"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0095",
+      "title": "Separate Timers"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0087",
+      "title": "Shared Exchange Model"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0098",
+      "title": "Start When Data Arrives"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
       "target": "DA-PAT-0027",
       "title": "Stream Processing"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0089",
+      "title": "Translation Layer at the Border"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0096",
+      "title": "Workflow Inside the Platform"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "IBM, What is data integration?, https://www.ibm.com/think/topics/data-integration",
+    "AWS, What is data integration?, https://aws.amazon.com/what-is/data-integration/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "IBM, What is data integration?",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a wide subject. Supports the definition: combining data from several sources into one coherent form for a purpose. The table of styles is not from this source. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, What is data integration?",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a wide subject. Supports: data can be moved to one place, or combined virtually without moving it. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

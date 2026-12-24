@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Exchange Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0087.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Shared Exchange Model">
+<meta property="og:description" content="Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0087.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Shared Exchange Model</h1>
+  <p class="lead">Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Many systems send each other the same kind of data. With a translation for each pair, the work grows much faster than the number of systems.</p>
+<h2>Context</h2>
+<p>A group of systems within one subject, such as orders, and people who can agree on its meaning.</p>
+<h2>Forces</h2>
+<ul>
+<li>Fewer translations vs. the time it takes to agree.</li>
+</ul>
+<h2>Solution</h2>
+<p>Agree on a format that belongs to no single system. Cover one subject, and only what is really exchanged. Start from two or three connections that exist, not from an empty sheet. Give the model an owner, a version and a rule for changes; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>. Make a second model for another subject, and describe how the two connect.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">System A ⇄ translation ⇄ ┌─────────────────────┐ ⇄ translation ⇄ system C
+System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ system D
+                         └─────────────────────┘
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>A new system needs only its own translation: six systems need twelve instead of thirty.</li>
+<li>One place says what the exchanged data means.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Each message is translated twice.</li>
+<li>A change needs agreement from everybody who uses the model.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>It keeps growing until it is <a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a>.</li>
+<li>Everybody adds their own optional fields, and nobody knows which ones are filled.</li>
+<li>The owner leaves, and the model stands still.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>More than a few systems both send and receive the same data, and the parties agree on what it means.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Two or three systems. The model then costs more translations than it saves.</li>
+<li>A standard of the industry fits → <a class="ref t-pattern" href="../knowledge/da-pat-0088.html">Adopted Industry Exchange Model</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0086.html">Published Source Format</a>; <a class="ref t-pattern" href="../knowledge/da-pat-0088.html">Adopted Industry Exchange Model</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>Seven systems of a retailer exchange orders in one format of twenty fields.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0087</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Shared%20Exchange%20Model.md">19-architecture-patterns/Shared Exchange Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0023.html">Exchange Model Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0023.html">Exchange Model Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Hohpe &amp; Woolf, Canonical Data Model, Enterprise Integration Patterns, <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html</a></li><li>Fowler, Multiple Canonical Models, 2003, <a href="https://martinfowler.com/bliki/MultipleCanonicalModels.html">https://martinfowler.com/bliki/MultipleCanonicalModels.html</a></li><li>Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, <a href="https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/">https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0087%20-%20Shared%20Exchange%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

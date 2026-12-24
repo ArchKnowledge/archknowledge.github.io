@@ -1,0 +1,259 @@
+{
+  "decision": {
+    "id": "DA-ADR-0039",
+    "title": "Select Cloud or Own Data Centre"
+  },
+  "tree": {
+    "id": "DA-DTR-0030",
+    "title": "Hosting Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Platform Architect",
+  "start": "q1",
+  "facts": {
+    "hosting.cloud_not_possible": {
+      "fact": "hosting.cloud_not_possible",
+      "question": "Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "hosting.can_run_servers": {
+      "fact": "hosting.can_run_servers",
+      "question": "Do you have the people to run servers day and night, for years?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "hosting.proven_cheaper": {
+      "fact": "hosting.proven_cheaper",
+      "question": "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "hosting.needs_local_system": {
+      "fact": "hosting.needs_local_system",
+      "question": "Does the application need a system all the time that will stay in your own data centre?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "hosting.cloud_not_possible",
+      "question": "Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q2": {
+      "fact": "hosting.can_run_servers",
+      "question": "Do you have the people to run servers day and night, for years?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "own"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "partner"
+        }
+      }
+    },
+    "q3": {
+      "fact": "hosting.proven_cheaper",
+      "question": "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "hosting.needs_local_system",
+      "question": "Does the application need a system all the time that will stay in your own data centre?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "both"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "cloud"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "own": {
+      "label": "Run it on your own equipment, with your own people",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0117",
+          "title": "Own Data Centre",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0117.html",
+          "summary": "Run the application on your own equipment, in your own building or a rented room, with your own people.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Everything is your own task, day and night.",
+            "Buying beforehand for a load that you have to guess."
+          ],
+          "risks": [
+            "Updates are postponed because nobody has time.",
+            "The one person who knows everything leaves."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "partner": {
+      "label": "Let a hosting partner run servers that are only for you",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0116",
+          "title": "Servers Run by a Hosting Partner",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0116.html",
+          "summary": "Let a hosting company run servers that are only for you, in its own building.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Growing takes days or weeks.",
+            "Fewer ready-made services than in a public cloud."
+          ],
+          "risks": [
+            "You depend on one, often smaller, company."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "both": {
+      "label": "Run it in the cloud, with a planned connection to the systems that stay",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0118",
+          "title": "Cloud and Own Data Centre Together",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0118.html",
+          "summary": "Run some applications in the cloud and others in your own data centre, with a planned connection between them.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Two sets of knowledge, tools and bills.",
+            "Data travels, which takes time and often costs money."
+          ],
+          "risks": [
+            "The temporary situation lasts for ten years.",
+            "When the connection fails, both sides stand still."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0026",
+          "title": "Moved to the Cloud Unchanged",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0026.html",
+          "summary": "The old servers are copied to a cloud one by one, and everyone waits for the savings.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Double costs, and no benefit for users.",
+            "People conclude that the cloud does not work."
+          ],
+          "remediation": [
+            "Switch off what is not used, and choose smaller servers.",
+            "Replace the database and backups by managed services first. That often saves the most work.",
+            "Stop the old contract, or bring the application back when a calculation shows that this is better."
+          ]
+        }
+      ]
+    },
+    "cloud": {
+      "label": "Run it in a public cloud, and use the services that the supplier manages",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0115",
+          "title": "Public Cloud with Managed Services",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0115.html",
+          "summary": "Run the application at a large cloud supplier, and let that supplier manage as much as possible.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "With a steady, heavy load, it can cost more than servers of your own.",
+            "Some services exist at one supplier only."
+          ],
+          "risks": [
+            "A wrong setting makes data public. That part stays your own task.",
+            "Nobody watches the bill."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0026",
+          "title": "Moved to the Cloud Unchanged",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0026.html",
+          "summary": "The old servers are copied to a cloud one by one, and everyone waits for the savings.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Double costs, and no benefit for users.",
+            "People conclude that the cloud does not work."
+          ],
+          "remediation": [
+            "Switch off what is not used, and choose smaller servers.",
+            "Replace the database and backups by managed services first. That often saves the most work.",
+            "Stop the old contract, or bring the application back when a calculation shows that this is better."
+          ]
+        }
+      ]
+    }
+  }
+}

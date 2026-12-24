@@ -13,9 +13,9 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).",
   "aliases": [
     "ETL",
@@ -29,6 +29,12 @@
       "direction": "out",
       "target": "DA-CON-0029",
       "title": "Data Integration"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0017",
+      "title": "Apache Airflow"
     },
     {
       "type": "dependency-of",
@@ -93,5 +99,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Batch Extract-Transform-Load\n\n## Problem\n\nData from several sources must be combined and made available in a target on a predictable schedule.\n\n## Context\n\nAnalytical platforms, reporting, periodic interfaces, migrations.\n\n## Forces\n\n- Simplicity and robustness vs. latency.\n- Source load windows.\n\n## Solution\n\nScheduled jobs extract full or incremental data sets, transform them (before load: ETL; after load in the target: ELT), and load them into the target with restartable, idempotent steps.\n\n## Architecture\n\n```text\nSources \u2192 extract (full/incremental) \u2192 staging \u2192 transform \u2192 target \u2192 quality gate \u2192 publish\n```\n\n## Advantages\n\n- Simple, mature, easy to reason about and reconcile.\n- Low runtime coupling.\n\n## Disadvantages\n\n- Latency equals schedule.\n- Incremental extraction without CDC may miss deletes.\n\n## Risks\n\n- Growing batch windows; silent partial loads without reconciliation.\n\n## When to Use\n\n- Latency of hours is acceptable; large set-based transformations.\n\n## When Not to Use\n\n- Results may be at most some minutes old \u2192 [[Micro-Batch Processing]].\n- Near-real-time requirements \u2192 [[Change Data Capture]] to collect the changes, [[Stream Processing]] to process them.\n\n## Alternatives\n\n[[Change Data Capture]], [[Data Virtualization]].\n\n## Examples\n\n- Nightly load of finance ledgers into a warehouse.\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n- [[Select Data Processing Style]]\n"
+  "body_markdown": "# Batch Extract-Transform-Load\n\n## Problem\n\nData from several sources must be combined and made available in a target on a predictable schedule.\n\n## Context\n\nAnalytical platforms, reporting, periodic interfaces, migrations.\n\n## Forces\n\n- Simplicity and robustness vs. latency.\n- Source load windows.\n\n## Solution\n\nScheduled jobs extract full or incremental data sets, transform them (before load: ETL; after load in the target: ELT), and load them into the target with restartable, idempotent steps.\n\n## Architecture\n\n```text\nSources \u2192 extract (full/incremental) \u2192 staging \u2192 transform \u2192 target \u2192 quality gate \u2192 publish\n```\n\n## Advantages\n\n- Simple, mature, easy to reason about and reconcile.\n- Low runtime coupling.\n\n## Disadvantages\n\n- Latency equals schedule.\n- Incremental extraction without CDC may miss deletes.\n\n## Risks\n\n- Growing batch windows; silent partial loads without reconciliation.\n\n## When to Use\n\n- Latency of hours is acceptable; large set-based transformations.\n\n## When Not to Use\n\n- Results may be at most some minutes old \u2192 [[Micro-Batch Processing]].\n- Near-real-time requirements \u2192 [[Change Data Capture]] to collect the changes, [[Stream Processing]] to process them.\n\n## Alternatives\n\n[[Change Data Capture]], [[Data Virtualization]].\n\n## Examples\n\n- Nightly load of finance ledgers into a warehouse.\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n- [[Select Data Processing Style]]\n- [[Select Pipeline Orchestration]]: what starts each step, and what happens after a failure.\n"
 }

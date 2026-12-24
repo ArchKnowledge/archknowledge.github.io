@@ -1,0 +1,48 @@
+{
+  "id": "DA-ADR-0041",
+  "type": "decision",
+  "title": "Describe an Architecture in a Small YAML File",
+  "domain": "Decision Intelligence",
+  "layer": [
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let people describe the architecture they want to check in a small YAML file with systems, data and flows, which stays on their own computer.",
+  "path": "20-architecture-decisions/records/Describe an Architecture in a Small YAML File.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-ADR-0040",
+      "title": "Keep a Small Format for Architecture Rules"
+    }
+  ],
+  "sources": [
+    "The Open Group, ArchiMate Model Exchange File Format, https://www.opengroup.org/open-group-archimate-model-exchange-file-format"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "The Open Group, ArchiMate Model Exchange File Format, questions and answers",
+      "date": "2026-12-24",
+      "note": "Grade A for the format. Supports: the format is meant to carry a model from one tool to another, and to be read by a tool that knows ArchiMate. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Describe an Architecture in a Small YAML File\n\n## Context\n\nThe rules can check the architecture of an organisation. For that, somebody has to describe it in a form that a computer can read.\n\n## Problem\n\nWhich form asks the least of people, and says enough to check the rules?\n\n## Options\n\n1. A small YAML file made for this purpose.\n2. An ArchiMate exchange file from a modelling tool.\n3. Structured diagrams, written as text.\n4. An export from a data catalogue.\n\n## Evaluation Criteria\n\nCan be made without a special tool; contains what the rules need; changes can be followed; keeps confidential information inside.\n\n## Trade-offs\n\n| | 1. YAML | 2. ArchiMate | 3. Diagrams | 4. Catalogue |\n|---|---|---|---|---|\n| To make | by hand | with a modelling tool | by hand | needs a catalogue |\n| Owner, source, personal data | yes | only when the organisation added its own fields | not by itself | differs per product |\n| Already there | no | in some organisations | in some | in some |\n\nThis table is an estimate. No files of real organisations were compared.\n\n## Decision\n\nProposed: option 1, with three lists: `systems`, `data` and `flows`, and a list of `exceptions`. Files from other tools can be turned into this form later, when somebody has such a file and wants to use it.\n\n- The file stays outside this repository. `dakb.py conformance` reads it on the user's own computer, and stores or sends nothing.\n- A word that the checker does not know is refused, so that a typing mistake cannot hide a finding.\n- What the file does not say is reported as unknown.\n- An exception needs a reason, a person who decided it, and an end date.\n\n## Consequences\n\n- People have to type what a tool may already know.\n- The answer is as good as the file. A flow that nobody wrote down is not checked.\n\n## Assumptions\n\n- A first check of ten to thirty sets of data can be written down by hand.\n\n## Constraints\n\n- No real architecture is ever added to this repository.\n\n## Related Architecture\n\n- [[Architecture Check Example]]\n- [[Keep a Small Format for Architecture Rules]]\n\n## Open Questions\n\n- Which files do organisations have already? This needs people who want to try it with their own architecture.\n"
+}

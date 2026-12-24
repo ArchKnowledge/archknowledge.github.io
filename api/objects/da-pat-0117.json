@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0117",
+  "type": "pattern",
+  "title": "Own Data Centre",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Run the application on your own equipment, in your own building or a rented room, with your own people.",
+  "aliases": [
+    "On-Premises",
+    "Private Data Centre"
+  ],
+  "path": "19-architecture-patterns/Own Data Centre.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0030",
+      "title": "Hosting Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0030",
+      "title": "Hosting Scoring Model"
+    }
+  ],
+  "sources": [
+    "David Heinemeier Hansson, Why we're leaving the cloud, https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0",
+    "UK National Cyber Security Centre, Cloud security shared responsibility model, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Hansson, Why we're leaving the cloud",
+      "date": "2026-12-24",
+      "note": "Grade C, the experience and opinion of one company. Supports: with a steady load, renting cost this company much more than owning, and the cloud did not make its operations team smaller. It also says that the cloud suits a small start and a very irregular load. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NCSC, Shared responsibility model",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: in your own data centre, you are fully responsible for security. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Own Data Centre\n\n## Problem\n\nThe application must stay close, or runs so steadily and heavily that renting is a waste.\n\n## Context\n\nAn organisation with people who can run equipment, for years.\n\n## Forces\n\n- Full control vs. full responsibility.\n\n## Solution\n\nBuy equipment for the expected load, with reserve for failure. Use a second place for backups. Automate setting up and updating servers in the same way as in a cloud. Reserve money for replacing equipment every few years. Make sure that at least three people can do each task.\n\n## Architecture\n\n```text\nyour part: application, data, servers, network, building, power, security\nsecond place: backup and emergency\n```\n\n## Advantages\n\n- Short distance to machines and people on the spot.\n- Low costs for a steady and heavy load, when you do it well.\n\n## Disadvantages\n\n- Everything is your own task, day and night.\n- Buying beforehand for a load that you have to guess.\n\n## Risks\n\n- Updates are postponed because nobody has time.\n- The one person who knows everything leaves.\n\n## When to Use\n\n- A physical reason, a rule, or a complete calculation points to it, and the people are there.\n\n## When Not to Use\n\n- Out of habit \u2192 [[Public Cloud with Managed Services]].\n\n## Alternatives\n\n[[Servers Run by a Hosting Partner]].\n\n## Examples\n\n- A factory controls its machines from a room beside the hall, so that production goes on when the internet fails.\n\n## Related Decisions\n\n- [[Select Cloud or Own Data Centre]]\n"
+}

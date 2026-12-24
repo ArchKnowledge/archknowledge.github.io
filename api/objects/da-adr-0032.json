@@ -1,0 +1,63 @@
+{
+  "id": "DA-ADR-0032",
+  "type": "decision",
+  "title": "Select Data Sharing Between Organisations",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing how another organisation gets data \u2014 as a file, through an interface, by reading along, in a clean room or in a data space.",
+  "aliases": [
+    "External Data Sharing",
+    "Data Exchange with Partners"
+  ],
+  "path": "20-architecture-decisions/records/Select Data Sharing Between Organisations.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0001",
+      "title": "Data Owner"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0024",
+      "title": "Data Sharing Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0024",
+      "title": "Data Sharing Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Data Sharing Between Organisations\n\n## Context\n\nA partner, customer, supplier or authority needs data that you have. Once it has left, you control it only as far as the agreement and the technology allow. Decision archetype.\n\n## Problem\n\nHow does another organisation get the data it needs, and no more than that?\n\n## Options\n\n1. [[File Exchange]]\n2. [[Partner Interface]]\n3. [[Live Data Share]]\n4. [[Data Clean Room]]\n5. [[Data Space]]\n\nFirst ask whether separate records are needed at all. Often a few totals are enough.\n\n## Evaluation Criteria\n\nControl after delivery; how recent the data is; how easily a partner can join; how little is shown; how much work it is.\n\n## Trade-offs\n\nA file works with everyone, but leaves a complete copy outside. An interface shows little, but has to be available all the time. Reading along is always up to date, but asks for technology that fits. A clean room shows the least, and answers only a few questions.\n\n## Decision\n\nPending \u2014 per partner and purpose. The [[Data Owner]] decides, with the [[Security Architect]], and with a [[Privacy Specialist]] when it is about people.\n\n## Consequences\n\n- Every sharing has a [[Data Sharing Agreement]] and an end date.\n- There is a list of who gets which data.\n- What is shared has a fixed form; see [[Data Contract]].\n\n## Assumptions\n\n- The data may be shared. For personal data, the [[GDPR]] or other law sets conditions. This record is no legal advice.\n\n## Constraints\n\n- A law or an authority that prescribes the way of delivery.\n- Data that may not leave the country.\n\n## Related Architecture\n\n- [[Select Interaction Style Between Systems]]: when it is about an order or a message instead of data.\n- [[Select Canonical Model or Direct Mappings]]: the format of the data.\n- [[Select Personal Data Protection Technique]]\n\n## Open Questions\n\n- Not covered: selling data, and making it public for everyone.\n- Should data that is processed by a supplier on your behalf be a separate decision? The agreement is then different, but the technology is often the same.\n"
+}

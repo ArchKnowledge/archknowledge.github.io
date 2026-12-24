@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0026",
+  "type": "technology",
+  "title": "Cube",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Semantic layer in which you define metrics once for several tools.",
+  "path": "17-technology/integration/Cube.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0038",
+      "title": "Metrics in a Shared Semantic Layer"
+    }
+  ],
+  "sources": [
+    "Cube documentation, Data modeling, https://cube.dev/docs/product/data-modeling/overview"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Cube, Data modeling",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: each metric is defined once in a data model, and reports, applications and AI assistants get the same answer from it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Cube\n\n## Purpose\n\nGive every report the same number for the same question.\n\n## Capabilities\n\n- Defines metrics in a data model, which is kept as code.\n- Reports, applications and AI assistants ask their questions there.\n\n## Limitations\n\n- Tools that skip the layer still make their own numbers.\n- It is one more system between the data and the report.\n\n## Architecture Role\n\nLayer between the [[Data Warehouse]] and the tools that show data.\n\n## Applicable Patterns\n\n[[Metrics in a Shared Semantic Layer]]\n\n## Alternatives\n\nThe semantic layer of a reporting tool or data platform.\n\n## Integration\n\nTools connect through SQL or a web interface.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "DA-ARL-0005",
+  "type": "architecture-rule",
+  "title": "Every Copy Comes From the Source",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Every system with a copy of data received it from the authoritative source, directly or through other systems.",
+  "path": "25-decision-intelligence/architecture-rules/Every Copy Comes From the Source.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0008",
+      "title": "Each Data Element Has an Authoritative Source"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0005",
+      "title": "Architecture Check Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Every Copy Comes From the Source\n\n## Rule\n\nFollow the flows from the source. Every system that has the data is reached.\n\n## Rationale\n\n[[Each Data Element Has an Authoritative Source]]: a copy that does not come from the source is a second truth, which nobody corrects.\n\n## Enforcement\n\n`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.\n\n## Exceptions\n\nData that you buy from another party can come in twice. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.\n",
+  "rule": {
+    "scope": "architecture",
+    "for_type": "data",
+    "assert": {
+      "traceable_to": "source"
+    },
+    "severity": "error"
+  }
+}

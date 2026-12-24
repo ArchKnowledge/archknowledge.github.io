@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Vector Search Placement · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing where vectors for search by meaning are stored and compared.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0037.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Vector Search Placement">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing where vectors for search by meaning are stored and compared.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0037.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Vector Search Placement</h1>
+  <p class="lead">Is this good advice for choosing where vectors for search by meaning are stored and compared?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0037 version 0.1.0, DA-DTR-0028 version 0.1.0, DA-SCM-0028 version 0.1.0" data-object="DA-ADR-0037 Select Vector Search Placement" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Stay with search on words, and collect the questions that it misses"><legend>A team wants a vector database for its handbook. It has not tried normal search yet.</legend><p><strong>Advice: Stay with search on words, and collect the questions that it misses.</strong> No proof yet that words are not enough.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Compare the question with all vectors, without an extra database"><legend>A handbook has two thousand passages. A test shows that search on words misses a third of the questions.</legend><p><strong>Advice: Compare the question with all vectors, without an extra database.</strong> Small enough to compare everything.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Put the vectors in the search engine, and combine both ways of searching"><legend>Technicians search in manuals, tickets and mails, with codes as well as whole sentences. There is a search engine.</legend><p><strong>Advice: Put the vectors in the search engine, and combine both ways of searching.</strong> Codes need words, sentences need meaning.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Put the vectors in the database that already holds the text"><legend>A help desk has 300,000 solved questions in PostgreSQL. A test with vectors is fast enough.</legend><p><strong>Advice: Put the vectors in the database that already holds the text.</strong> No extra system needed.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Use a separate database that is made for vectors"><legend>A photo service wants to find similar pictures among 200 million. The database is too slow in a test.</legend><p><strong>Advice: Use a separate database that is made for vectors.</strong> The test shows that a special system is needed.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?</li><li>Are there fewer than about ten thousand passages, and few searches at the same time?</li><li>Do you already have a search engine that supports vectors, or do you need one search over several sources?</li><li>Does your existing database support vectors, and is it fast enough in a test with your own numbers?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Compare All Vectors</summary><ul><li>Finds exact words and codes too: <strong>1</strong>. Only by meaning, unless you build the rest.</li><li>Always up to date: <strong>2</strong>. Calculated again after a change.</li><li>Room to grow: <strong>1</strong>. Slower with each passage.</li><li>Few extra systems: <strong>5</strong>. A file is enough.</li><li>Quick to start: <strong>5</strong>. A small program.</li></ul></details><details><summary>Vectors in the Existing Database</summary><ul><li>Finds exact words and codes too: <strong>3</strong>. Next to the text search of the database.</li><li>Always up to date: <strong>5</strong>. Written together with the record.</li><li>Room to grow: <strong>3</strong>. Until the database gets too busy.</li><li>Few extra systems: <strong>5</strong>. The database that you have.</li><li>Quick to start: <strong>4</strong>. A column and a job.</li></ul></details><details><summary>Vectors in the Search Index</summary><ul><li>Finds exact words and codes too: <strong>5</strong>. Made to combine both.</li><li>Always up to date: <strong>3</strong>. A copy that runs a little behind.</li><li>Room to grow: <strong>4</strong>. Spreads over several servers.</li><li>Few extra systems: <strong>3</strong>. None extra if you already have one.</li><li>Quick to start: <strong>3</strong>. Fill and tune an index.</li></ul></details><details><summary>Separate Vector Database</summary><ul><li>Finds exact words and codes too: <strong>3</strong>. Some products also search on words.</li><li>Always up to date: <strong>3</strong>. A copy that runs a little behind.</li><li>Room to grow: <strong>5</strong>. Made for very large numbers.</li><li>Few extra systems: <strong>1</strong>. A new system to run and secure.</li><li>Quick to start: <strong>2</strong>. Set up, fill and connect.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Search Index</summary><ul><li><strong>Microsoft, Understand data models.</strong> Grade A for Azure services, grade C in general. Supports: search in text with ranking and tolerance for spelling; the index is filled separately and runs behind; using it as the main store is misuse. Checked by an AI assistant.</li><li><strong>PostgreSQL, Full Text Search.</strong> Grade A for PostgreSQL. Supports: ordinary comparison of text knows no word forms and no ranking, and a relational database can offer real text search itself. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, <a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models">https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models</a></li><li>PostgreSQL documentation, Full Text Search, introduction, <a href="https://www.postgresql.org/docs/current/textsearch-intro.html">https://www.postgresql.org/docs/current/textsearch-intro.html</a></li></ul></details><details><summary>Compare All Vectors</summary><ul><li><strong>Microsoft, About exhaustive KNN.</strong> Grade A for this product. Supports: comparing with all vectors gives the exact nearest ones, and suits small to medium collections, or cases where being right matters more than speed. Checked by an AI assistant.</li><li><strong>Qdrant, Indexing, full_scan_threshold.</strong> Grade A for this product. Supports: with a small collection, going through everything is faster than an index. The standard border is 10,000 kilobytes, which is about 10,000 vectors of 256 numbers. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Relevance in vector search, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-ranking">https://learn.microsoft.com/en-us/azure/search/vector-search-ranking</a></li><li>Qdrant, Indexing, <a href="https://qdrant.tech/documentation/manage-data/indexing/">https://qdrant.tech/documentation/manage-data/indexing/</a></li></ul></details><details><summary>Vectors in the Search Index</summary><ul><li><strong>Microsoft, Why use hybrid search.</strong> Grade A for this product. Supports: a search on words and on vectors at the same time, with one combined list. Words do better for product codes, special terms, dates and names of people. Checked by an AI assistant.</li><li><strong>Microsoft, Choose an Azure service for vector search.</strong> Grade A for this platform. Supports: a managed search service fits when content comes from several sources and changes do not have to be found at once. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Hybrid search, <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview</a></li><li>Microsoft, Choose an Azure service for vector search, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search</a></li></ul></details><details><summary>Vectors in the Existing Database</summary><ul><li><strong>Microsoft, Choose an Azure service for vector search.</strong> Grade A for this platform. Supports: when you already run a database with vector search, using it can cost less than a separate service. A record and its vector are written together, so there is no second index to keep equal. Checked by an AI assistant.</li><li><strong>Supabase, Vector indexes in PostgreSQL.</strong> Grade A for this product. Supports: PostgreSQL with an extension searches vectors. Without an index it reads everything; with an index the result is approximate. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Choose an Azure service for vector search, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search</a></li><li>Supabase, Vector indexes, <a href="https://supabase.com/docs/guides/ai/vector-indexes">https://supabase.com/docs/guides/ai/vector-indexes</a></li></ul></details><details><summary>Separate Vector Database</summary><ul><li><strong>Qdrant, Overview.</strong> Grade C, a supplier about its own product. Supports: what a database that is made for vectors offers, such as filters, search on words as well, and spreading over several servers. Checked by an AI assistant.</li><li><strong>Microsoft, Choose an Azure service for vector search.</strong> Grade A for this platform. Supports: a new service or extra database adds cost and complexity, so first look at what you already have. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Qdrant, Overview, <a href="https://qdrant.tech/documentation/overview/">https://qdrant.tech/documentation/overview/</a></li><li>Microsoft, Choose an Azure service for vector search, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0037%20-%20Select%20Vector%20Search%20Placement" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

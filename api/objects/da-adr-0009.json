@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-24",
   "summary": "Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.",
   "path": "20-architecture-decisions/records/Select Data Migration Approach.md",
   "relationships": [
@@ -55,5 +55,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Data Migration Approach\n\n## Context\n\nData must be moved to a new system. Decision archetype.\n\n## Problem\n\nWhich cut-over approach and which scope of history migration?\n\n## Options\n\n1. [[Big Bang Data Migration]]\n2. [[Phased Data Migration]]\nSub-decision on history: migrate full history / recent history + archive / current state + archive.\n\n## Evaluation Criteria\n\nDowntime tolerance; partitionability of data; volume; coexistence feasibility; regulatory history obligations; reconciliation effort.\n\n## Trade-offs\n\nBig bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost.\n\n## Decision\n\nPending \u2014 per context; [[Data Architect]] proposes, business owner accepts the risk.\n\n## Consequences\n\nReconciliation and [[Data Quality Gate|quality gates]] are mandatory in both approaches.\n\n## Assumptions\n\n- Source data is profiled (avoid [[Migration Without Data Profiling]]).\n\n## Constraints\n\n- Contractual end dates of legacy systems.\n\n## Related Architecture\n\n- None yet; candidate reference architecture \"Data Migration Factory\" (next batch).\n"
+  "body_markdown": "# Select Data Migration Approach\n\n## Context\n\nData must be moved to a new system. Decision archetype.\n\n## Problem\n\nWhich cut-over approach and which scope of history migration?\n\n## Options\n\n1. [[Big Bang Data Migration]]\n2. [[Phased Data Migration]]\nSub-decision on history: migrate full history / recent history + archive / current state + archive.\n\n## Evaluation Criteria\n\nDowntime tolerance; partitionability of data; volume; coexistence feasibility; regulatory history obligations; reconciliation effort.\n\n## Trade-offs\n\nBig bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost.\n\n## Decision\n\nPending \u2014 per context; [[Data Architect]] proposes, business owner accepts the risk.\n\n## Consequences\n\nReconciliation and [[Data Quality Gate|quality gates]] are mandatory in both approaches.\n\n## Assumptions\n\n- Source data is profiled (avoid [[Migration Without Data Profiling]]).\n\n## Constraints\n\n- Contractual end dates of legacy systems.\n\n## Related Architecture\n\n- [[Data Migration Reference Architecture]]: the steps and building blocks that every approach needs.\n"
 }

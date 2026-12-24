@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Vector Search Placement — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing where vectors for search by meaning are stored and compared.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0037.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Vector Search Placement — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing where vectors for search by meaning are stored and compared.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0037.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Vector Search Placement</h1>
+  <p class="lead">Reusable decision record for choosing where vectors for search by meaning are stored and compared.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?</strong> <code>vector.words_miss_too_much</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Are there fewer than about ten thousand passages, and few searches at the same time?</strong> <code>vector.small_collection</code><ul>
+<li><strong>YES</strong> → Compare the question with all vectors, without an extra database: <a class="ref t-pattern" href="../knowledge/da-pat-0108.html">Compare All Vectors</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0024.html">Search by Meaning Alone</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Do you already have a search engine that supports vectors, or do you need one search over several sources?</strong> <code>vector.search_engine</code><ul>
+<li><strong>YES</strong> → Put the vectors in the search engine, and combine both ways of searching: <a class="ref t-pattern" href="../knowledge/da-pat-0110.html">Vectors in the Search Index</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0024.html">Search by Meaning Alone</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Does your existing database support vectors, and is it fast enough in a test with your own numbers?</strong> <code>vector.database_fast_enough</code><ul>
+<li><strong>YES</strong> → Put the vectors in the database that already holds the text: <a class="ref t-pattern" href="../knowledge/da-pat-0109.html">Vectors in the Existing Database</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0024.html">Search by Meaning Alone</a></li>
+<li><strong>NO</strong> → Use a separate database that is made for vectors: <a class="ref t-pattern" href="../knowledge/da-pat-0111.html">Separate Vector Database</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0024.html">Search by Meaning Alone</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Stay with search on words, and collect the questions that it misses: <a class="ref t-pattern" href="../knowledge/da-pat-0054.html">Search Index</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0024.html">Search by Meaning Alone</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0037.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0028.html">Vector Search Placement Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0037.html">Select Vector Search Placement</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0037", "title": "Select Vector Search Placement"}, "tree": {"id": "DA-DTR-0028", "title": "Vector Search Placement Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Solution Architect", "start": "q1", "facts": {"vector.words_miss_too_much": {"fact": "vector.words_miss_too_much", "question": "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "vector.small_collection": {"fact": "vector.small_collection", "question": "Are there fewer than about ten thousand passages, and few searches at the same time?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "vector.search_engine": {"fact": "vector.search_engine", "question": "Do you already have a search engine that supports vectors, or do you need one search over several sources?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "vector.database_fast_enough": {"fact": "vector.database_fast_enough", "question": "Does your existing database support vectors, and is it fast enough in a test with your own numbers?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "vector.words_miss_too_much", "question": "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "words"}}}, "q2": {"fact": "vector.small_collection", "question": "Are there fewer than about ten thousand passages, and few searches at the same time?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "all"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "vector.search_engine", "question": "Do you already have a search engine that supports vectors, or do you need one search over several sources?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "engine"}, "no": {"label": "no", "next": "q4"}}}, "q4": {"fact": "vector.database_fast_enough", "question": "Does your existing database support vectors, and is it fast enough in a test with your own numbers?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "database"}, "no": {"label": "no", "outcome": "separate"}}}}, "outcomes": {"words": {"label": "Stay with search on words, and collect the questions that it misses", "next": null, "options": [{"id": "DA-PAT-0054", "title": "Search Index", "status": "proposed", "href": "knowledge/da-pat-0054.html", "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["The index runs behind.", "One more system to run and secure."], "risks": ["The index becomes the only place where data is.", "People find things in it that they may not see. Filter on their rights."], "example_products": [{"title": "OpenSearch", "href": "knowledge/da-tec-0007.html"}]}], "avoid": [{"id": "DA-APT-0024", "title": "Search by Meaning Alone", "status": "proposed", "href": "knowledge/da-apt-0024.html", "summary": "Search by meaning replaces search by words, without a test, because it is newer.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["People lose trust in the search, or an AI assistant answers from the wrong text."], "remediation": ["Put search by words back beside it; see Vectors in the Search Index.", "Leave out results that are not similar enough, so that the search can say that there is nothing."]}]}, "all": {"label": "Compare the question with all vectors, without an extra database", "next": null, "options": [{"id": "DA-PAT-0108", "title": "Compare All Vectors", "status": "proposed", "href": "knowledge/da-pat-0108.html", "summary": "Keep the vectors in a file or in memory, and compare the question with every one of them.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["The time grows with the number of passages.", "Each program has its own copy in memory."], "risks": ["The collection grows unnoticed until the answers become slow. Measure the time."], "example_products": [{"title": "pgvector", "href": "knowledge/da-tec-0019.html"}]}], "avoid": [{"id": "DA-APT-0024", "title": "Search by Meaning Alone", "status": "proposed", "href": "knowledge/da-apt-0024.html", "summary": "Search by meaning replaces search by words, without a test, because it is newer.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["People lose trust in the search, or an AI assistant answers from the wrong text."], "remediation": ["Put search by words back beside it; see Vectors in the Search Index.", "Leave out results that are not similar enough, so that the search can say that there is nothing."]}]}, "engine": {"label": "Put the vectors in the search engine, and combine both ways of searching", "next": null, "options": [{"id": "DA-PAT-0110", "title": "Vectors in the Search Index", "status": "proposed", "href": "knowledge/da-pat-0110.html", "summary": "Store the vectors in the search engine, and combine search by words with search by meaning in one result.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["A copy of the data that has to be kept up to date.", "Two methods to tune."], "risks": ["A document that somebody may no longer see is still in the index."], "example_products": [{"title": "OpenSearch", "href": "knowledge/da-tec-0007.html"}]}], "avoid": [{"id": "DA-APT-0024", "title": "Search by Meaning Alone", "status": "proposed", "href": "knowledge/da-apt-0024.html", "summary": "Search by meaning replaces search by words, without a test, because it is newer.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["People lose trust in the search, or an AI assistant answers from the wrong text."], "remediation": ["Put search by words back beside it; see Vectors in the Search Index.", "Leave out results that are not similar enough, so that the search can say that there is nothing."]}]}, "database": {"label": "Put the vectors in the database that already holds the text", "next": null, "options": [{"id": "DA-PAT-0109", "title": "Vectors in the Existing Database", "status": "proposed", "href": "knowledge/da-pat-0109.html", "summary": "Store the vector in the same database as the record, and search it there.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Fewer functions for ranking than a search engine.", "Vectors take much room, and searching them takes much computing power."], "risks": ["Heavy searches slow down the normal work. Use a copy for reading when that happens.", "With a strict filter, an index can return too few results. Test with real filters."], "example_products": [{"title": "pgvector", "href": "knowledge/da-tec-0019.html"}]}], "avoid": [{"id": "DA-APT-0024", "title": "Search by Meaning Alone", "status": "proposed", "href": "knowledge/da-apt-0024.html", "summary": "Search by meaning replaces search by words, without a test, because it is newer.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["People lose trust in the search, or an AI assistant answers from the wrong text."], "remediation": ["Put search by words back beside it; see Vectors in the Search Index.", "Leave out results that are not similar enough, so that the search can say that there is nothing."]}]}, "separate": {"label": "Use a separate database that is made for vectors", "next": null, "options": [{"id": "DA-PAT-0111", "title": "Separate Vector Database", "status": "proposed", "href": "knowledge/da-pat-0111.html", "summary": "Run a database that is made for vectors, beside the database that holds the records.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["One more system, supplier and security check.", "A copy that runs behind."], "risks": ["Deleted personal data stays in the vectors. Delete there as well."], "example_products": [{"title": "Qdrant", "href": "knowledge/da-tec-0020.html"}]}], "avoid": [{"id": "DA-APT-0024", "title": "Search by Meaning Alone", "status": "proposed", "href": "knowledge/da-apt-0024.html", "summary": "Search by meaning replaces search by words, without a test, because it is newer.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["People lose trust in the search, or an AI assistant answers from the wrong text."], "remediation": ["Put search by words back beside it; see Vectors in the Search Index.", "Leave out results that are not similar enough, so that the search can say that there is nothing."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

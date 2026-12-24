@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Canonical Model or Direct Mappings — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing the format in which systems exchange data — translated directly, published by the source, a shared model or a standard of the industry.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0031.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Canonical Model or Direct Mappings — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing the format in which systems exchange data — translated directly, published by the source, a shared model or a standard of the industry.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0031.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Canonical Model or Direct Mappings</h1>
+  <p class="lead">Reusable decision record for choosing the format in which systems exchange data — translated directly, published by the source, a shared model or a standard of the industry.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Is there an industry standard for this data that most of the parties already use, or that a law asks for?</strong> <code>exchange.industry_standard</code><ul>
+<li><strong>YES</strong> → Exchange the data in the format of the industry standard: <a class="ref t-pattern" href="../knowledge/da-pat-0088.html">Adopted Industry Exchange Model</a><ul>
+<li>then:<ul>
+<li><strong>q5. Would the format of the other side bring an old or strange structure into your own system?</strong> <code>exchange.strange_structure</code><ul>
+<li><strong>YES</strong> → Put the translation in a separate layer around your own system: <a class="ref t-pattern" href="../knowledge/da-pat-0089.html">Translation Layer at the Border</a></li>
+<li><strong>NO</strong> → A simple translation is enough: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Do more than three systems both send and receive this data?</strong> <code>exchange.many_send_and_receive</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Do those parties agree on what the data means, and is somebody available to look after a shared model?</strong> <code>exchange.agree_on_meaning</code><ul>
+<li><strong>YES</strong> → Agree on one small model for this subject: <a class="ref t-pattern" href="../knowledge/da-pat-0087.html">Shared Exchange Model</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a><ul>
+<li>then:<ul>
+<li><strong>q5. Would the format of the other side bring an old or strange structure into your own system?</strong> <code>exchange.strange_structure</code><ul>
+<li><strong>YES</strong> → Put the translation in a separate layer around your own system: <a class="ref t-pattern" href="../knowledge/da-pat-0089.html">Translation Layer at the Border</a></li>
+<li><strong>NO</strong> → A simple translation is enough: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Let the source publish one format, and let each receiver translate it: <a class="ref t-pattern" href="../knowledge/da-pat-0086.html">Published Source Format</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a><ul>
+<li>then:<ul>
+<li><strong>q5. Would the format of the other side bring an old or strange structure into your own system?</strong> <code>exchange.strange_structure</code><ul>
+<li><strong>YES</strong> → Put the translation in a separate layer around your own system: <a class="ref t-pattern" href="../knowledge/da-pat-0089.html">Translation Layer at the Border</a></li>
+<li><strong>NO</strong> → A simple translation is enough: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Do several systems receive this data from the same source?</strong> <code>exchange.several_receivers</code><ul>
+<li><strong>YES</strong> → Let the source publish one format, and let each receiver translate it: <a class="ref t-pattern" href="../knowledge/da-pat-0086.html">Published Source Format</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a><ul>
+<li>then:<ul>
+<li><strong>q5. Would the format of the other side bring an old or strange structure into your own system?</strong> <code>exchange.strange_structure</code><ul>
+<li><strong>YES</strong> → Put the translation in a separate layer around your own system: <a class="ref t-pattern" href="../knowledge/da-pat-0089.html">Translation Layer at the Border</a></li>
+<li><strong>NO</strong> → A simple translation is enough: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Make one translation for this connection: <a class="ref t-pattern" href="../knowledge/da-pat-0085.html">Direct Mapping</a><ul>
+<li>then:<ul>
+<li><strong>q5. Would the format of the other side bring an old or strange structure into your own system?</strong> <code>exchange.strange_structure</code><ul>
+<li><strong>YES</strong> → Put the translation in a separate layer around your own system: <a class="ref t-pattern" href="../knowledge/da-pat-0089.html">Translation Layer at the Border</a></li>
+<li><strong>NO</strong> → A simple translation is enough: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0031.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0023.html">Exchange Model Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0031", "title": "Select Canonical Model or Direct Mappings"}, "tree": {"id": "DA-DTR-0023", "title": "Exchange Model Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"exchange.industry_standard": {"fact": "exchange.industry_standard", "question": "Is there an industry standard for this data that most of the parties already use, or that a law asks for?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "exchange.many_send_and_receive": {"fact": "exchange.many_send_and_receive", "question": "Do more than three systems both send and receive this data?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "exchange.agree_on_meaning": {"fact": "exchange.agree_on_meaning", "question": "Do those parties agree on what the data means, and is somebody available to look after a shared model?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "exchange.several_receivers": {"fact": "exchange.several_receivers", "question": "Do several systems receive this data from the same source?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "exchange.strange_structure": {"fact": "exchange.strange_structure", "question": "Would the format of the other side bring an old or strange structure into your own system?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "exchange.industry_standard", "question": "Is there an industry standard for this data that most of the parties already use, or that a law asks for?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "standard"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "exchange.many_send_and_receive", "question": "Do more than three systems both send and receive this data?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "next": "q4"}}}, "q3": {"fact": "exchange.agree_on_meaning", "question": "Do those parties agree on what the data means, and is somebody available to look after a shared model?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "shared"}, "no": {"label": "no", "outcome": "source"}}}, "q4": {"fact": "exchange.several_receivers", "question": "Do several systems receive this data from the same source?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "source"}, "no": {"label": "no", "outcome": "direct"}}}, "q5": {"fact": "exchange.strange_structure", "question": "Would the format of the other side bring an old or strange structure into your own system?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "layer"}, "no": {"label": "no", "outcome": "simple"}}}}, "outcomes": {"standard": {"label": "Exchange the data in the format of the industry standard", "next": "q5", "options": [{"id": "DA-PAT-0088", "title": "Adopted Industry Exchange Model", "status": "proposed", "href": "knowledge/da-pat-0088.html", "summary": "Exchange data in the format that the industry has already agreed on, and add only what is missing.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["It covers more than you need, and takes time to learn.", "You follow the pace of the body that manages it."], "risks": ["Partners use another version or other optional fields.", "Own additions pile up until only you can read the messages."]}], "avoid": []}, "shared": {"label": "Agree on one small model for this subject", "next": "q5", "options": [{"id": "DA-PAT-0087", "title": "Shared Exchange Model", "status": "proposed", "href": "knowledge/da-pat-0087.html", "summary": "Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Each message is translated twice.", "A change needs agreement from everybody who uses the model."], "risks": ["It keeps growing until it is One Model for the Whole Enterprise.", "Everybody adds their own optional fields, and nobody knows which ones are filled.", "The owner leaves, and the model stands still."]}], "avoid": [{"id": "DA-APT-0019", "title": "One Model for the Whole Enterprise", "status": "proposed", "href": "knowledge/da-apt-0019.html", "summary": "One model has to describe every customer, order and product for all departments, before systems may exchange data.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["A small change needs agreement from people who do not use the data.", "The model is either too large or too vague to help anyone."], "remediation": ["Cut the model up by subject, along the borders of meaning: Bounded Context.", "Keep only what is really exchanged: Shared Exchange Model.", "Let the owner of the data describe it: Published Source Format."]}]}, "source": {"label": "Let the source publish one format, and let each receiver translate it", "next": "q5", "options": [{"id": "DA-PAT-0086", "title": "Published Source Format", "status": "proposed", "href": "knowledge/da-pat-0086.html", "summary": "The owner of the data publishes it in one described format, and each receiver translates that to its own.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Each receiver has to understand and translate the words of the source.", "Somebody who combines ten sources meets ten formats."], "risks": ["The tables are published as they are, and can never change again.", "The published words stay vague, and each receiver reads them differently."]}], "avoid": [{"id": "DA-APT-0019", "title": "One Model for the Whole Enterprise", "status": "proposed", "href": "knowledge/da-apt-0019.html", "summary": "One model has to describe every customer, order and product for all departments, before systems may exchange data.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources", "consequences": ["A small change needs agreement from people who do not use the data.", "The model is either too large or too vague to help anyone."], "remediation": ["Cut the model up by subject, along the borders of meaning: Bounded Context.", "Keep only what is really exchanged: Shared Exchange Model.", "Let the owner of the data describe it: Published Source Format."]}]}, "direct": {"label": "Make one translation for this connection", "next": "q5", "options": [{"id": "DA-PAT-0085", "title": "Direct Mapping", "status": "proposed", "href": "knowledge/da-pat-0085.html", "summary": "Translate straight from the format of one system to that of the other, with one translation per connection.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Two systems that send to each other need two translations; six need thirty.", "A change in one system touches every translation it is part of."], "risks": ["The connections grow into Point-to-Point Integration Sprawl without anyone deciding so."]}], "avoid": []}, "layer": {"label": "Put the translation in a separate layer around your own system", "next": null, "options": [{"id": "DA-PAT-0089", "title": "Translation Layer at the Border", "status": "proposed", "href": "knowledge/da-pat-0089.html", "summary": "Put one separate part between your system and a system with a strange structure, and translate only there.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Some delay, and one more part to watch."], "risks": ["Business rules creep into the layer, and nobody knows where they are.", "Several teams each build their own layer around the same system."]}], "avoid": []}, "simple": {"label": "A simple translation is enough", "next": null, "options": [], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

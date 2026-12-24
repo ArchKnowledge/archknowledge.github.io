@@ -1,0 +1,86 @@
+{
+  "id": "DA-PAT-0105",
+  "type": "pattern",
+  "title": "Own Keys in the Key Service",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.",
+  "aliases": [
+    "Customer-Managed Keys",
+    "Bring Your Own Key"
+  ],
+  "path": "19-architecture-patterns/Own Keys in the Key Service.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0023",
+      "title": "Key Stored Beside the Data"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0027",
+      "title": "Encryption Key Management Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0027",
+      "title": "Encryption Key Management Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models",
+    "Amazon Web Services, AWS KMS concepts, https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+    "UK National Cyber Security Centre, Choosing and configuring a KMS for secure key management in the cloud, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Data encryption models",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: you control the key in the key service, while the platform still encrypts. Losing the key means losing the data. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS KMS, customer managed and AWS managed keys",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: own keys give full control over the life and use of a key, for a cost per month and per use. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NCSC, Choosing and configuring a KMS",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: rights per key, role and action; a log of each use; a waiting time before a key is really deleted. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Own Keys in the Key Service\n\n## Problem\n\nAn auditor asks who used the key and who can block it. With the keys of the platform, you have no answer.\n\n## Context\n\nA cloud platform with a key service, and data that needs more care.\n\n## Forces\n\n- Control and evidence vs. the chance to lock yourself out.\n\n## Solution\n\nMake a key per system or kind of data in the key service. Give each application only the right to use its own key. Let other people manage keys than those who read the data. Log each use. Set a waiting time before a key is deleted. Practise what happens when a key is blocked.\n\n## Architecture\n\n```text\napplication \u2192 database \u2192 key service (your key, your rights, your log)\n                              \u2514\u2500 block the key = data cannot be read\n```\n\n## Advantages\n\n- You can block access to all data at once, also in copies that use the key.\n- Shows who used which key and when.\n\n## Disadvantages\n\n- Costs money and work for every key.\n- The platform still does the encryption, so it handles the data in readable form.\n\n## Risks\n\n- A deleted key means that the data is lost, also in the backups.\n- A mistake in the rights stops the application.\n\n## When to Use\n\n- A rule or customer asks for control over the keys, or for a log of their use.\n\n## When Not to Use\n\n- Nobody can look after keys \u2192 [[Keys Managed by the Platform]].\n- The platform may never see the data \u2192 [[Encryption Before Storing]].\n\n## Alternatives\n\n[[Keys Managed by the Platform]]; [[Keys Kept Outside the Platform]].\n\n## Examples\n\n- An insurer has one key for each application with health data, and tests every year what happens when it is blocked.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+}

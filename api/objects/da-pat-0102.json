@@ -1,0 +1,92 @@
+{
+  "id": "DA-PAT-0102",
+  "type": "pattern",
+  "title": "Data Catalogue",
+  "domain": "Metadata Management",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Use a product that collects technical facts from all systems by itself, and lets people add the meaning.",
+  "aliases": [
+    "Data Catalog",
+    "Metadata Catalogue"
+  ],
+  "path": "19-architecture-patterns/Data Catalogue.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0011",
+      "title": "Metadata Harvesting"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0018",
+      "title": "DataHub"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0026",
+      "title": "Metadata Catalogue Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0026",
+      "title": "Metadata Catalogue Scoring Model"
+    }
+  ],
+  "sources": [
+    "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://research.google/pubs/goods-organizing-googles-datasets/",
+    "OpenMetadata documentation, version 2.1, Data Discovery, https://docs.open-metadata.org/latest/how-to-guides/data-discovery",
+    "Microsoft, Learn about Microsoft Purview Unified Catalog, https://learn.microsoft.com/en-us/purview/unified-catalog"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Goods, SIGMOD 2016, abstract",
+      "date": "2026-12-24",
+      "note": "Grade B, a paper from practice by the makers; only the abstract was read. Supports: collecting metadata automatically from many systems, so that people can find, watch, describe and relate data sets. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenMetadata, Data Discovery",
+      "date": "2026-12-24",
+      "note": "Grade C, the documentation of a product. Supports: one catalogue that collects metadata about all data, with search and filters. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Purview Unified Catalog",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: a catalogue product can be stopped. This one is being retired and is in maintenance mode until 12 November 2027. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Catalogue\n\n## Problem\n\nThere are hundreds of tables in many systems. No list by hand can keep up.\n\n## Context\n\nMany teams that make and use data.\n\n## Forces\n\n- Always current for technical facts vs. meaning that only people can add.\n\n## Solution\n\nCollect tables, columns and use automatically; see [[Metadata Harvesting]]. Let the people who know the data add the meaning and the owner, starting with what is used most. Offer search, and show where data comes from. Put it in the way of daily work, for example where people ask for access. Check beforehand that you can take your descriptions with you to another product.\n\n## Architecture\n\n```text\ndatabases, pipelines, reports \u2192 collected every night \u2500\u2510\nowners and experts \u2192 meaning, owner, rules            \u2500\u2534\u2192 catalogue \u2192 search, origin, ask for access\n```\n\n## Advantages\n\n- Technical facts are current without work by hand.\n- Shows what is affected when a table changes.\n\n## Disadvantages\n\n- A product to pay for or maintain, with a connection to each system.\n- Adding the meaning remains work for people.\n\n## Risks\n\n- Thousands of tables without an explanation; see [[Catalogue That Nobody Uses]].\n- The supplier stops the product.\n- The catalogue shows where sensitive data is. Limit who sees that.\n\n## When to Use\n\n- Many systems that change often, and people from many teams who search.\n\n## When Not to Use\n\n- A few dozen data sets \u2192 [[Shared List of Data Sets]].\n\n## Alternatives\n\n[[Shared List of Data Sets]]; [[Connected Catalogues]].\n\n## Examples\n\n- An analyst searches for \"turnover\", sees which of nine tables is approved, and asks for access there.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0091",
+  "type": "pattern",
+  "title": "Partner Interface",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let the partner ask a question and get just the answer it is allowed to see.",
+  "aliases": [
+    "Partner API",
+    "Data Interface for Partners"
+  ],
+  "path": "19-architecture-patterns/Partner Interface.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-CON-0045",
+      "title": "Data Sharing Agreement"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0024",
+      "title": "Data Sharing Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0024",
+      "title": "Data Sharing Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, API technical and data standards, https://www.gov.uk/guidance/gds-api-technical-and-data-standards"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, API technical and data standards",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: users prove who they are, get only the data they are allowed to see, and the use is limited and described; changes need care, because others build on it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Partner Interface\n\n## Problem\n\nA partner needs one item at a time, such as the status of an order, and needs it now.\n\n## Context\n\nThe partner has its own system and people who can connect it.\n\n## Forces\n\n- Little data per question vs. a service that always has to be available.\n\n## Solution\n\nOffer an interface that answers a few clear questions. Every partner signs in with its own identity, and sees only the records that are meant for it. Check that for each question, not only at the door. Limit the number of questions, and keep a record of who asked for what. Describe the interface, and announce changes; see [[Select Schema Change Policy]].\n\n## Architecture\n\n```text\nPartner \u2192 question + own identity \u2192 interface: may this partner see this record? \u2192 answer\n```\n\n## Advantages\n\n- No complete copy outside.\n- You see who asks for what, and can stop it at once.\n\n## Disadvantages\n\n- It has to work day and night, and be maintained for every partner.\n- Slow for large sets.\n\n## Risks\n\n- A partner changes a number in the question and sees the order of someone else.\n- A partner asks for everything, one by one, and ends up with a copy after all.\n\n## When to Use\n\n- One item at a time, with a fresh answer.\n\n## When Not to Use\n\n- Whole sets for analysis \u2192 [[Live Data Share]] or [[File Exchange]].\n- You want to tell the partner that something happened \u2192 [[Webhook]].\n\n## Alternatives\n\n[[Webhook]]; [[File Exchange]].\n\n## Examples\n\n- A shop asks a carrier where a parcel is.\n\n## Related Decisions\n\n- [[Select Data Sharing Between Organisations]]\n"
+}

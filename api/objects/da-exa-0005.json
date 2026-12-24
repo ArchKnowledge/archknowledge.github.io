@@ -1,0 +1,54 @@
+{
+  "id": "DA-EXA-0005",
+  "type": "example",
+  "title": "Architecture Check Example",
+  "domain": "Examples & Case Studies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "hypothesis",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Fictitious worked example of checking the systems, data and flows of a web shop against four architecture rules.",
+  "path": "23-examples/Architecture Check Example.md",
+  "relationships": [
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ARL-0003",
+      "title": "Data Set Names One Owner"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ARL-0004",
+      "title": "Data Set Names One Source"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ARL-0005",
+      "title": "Every Copy Comes From the Source"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ARL-0006",
+      "title": "Personal Data Stays in Approved Systems"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Architecture Check Example\n\n## Context\n\n**Fictitious.** A web shop has six systems and four sets of data. It wrote down on one page which data goes where. No real organisation or data is described.\n\n## Illustration\n\nThe description is in `23-examples/architecture-check/web-shop.yaml`. Three lines from it:\n\n```yaml\ndata:\n  Customer: {personal: true, owner: Head of Sales, source: Shop}\nflows:\n- {from: Reporting, to: Newsletter tool, data: [Customer]}\n```\n\nThis command checks it:\n\n```bash\npython 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml\n```\n\nThe answer:\n\n```text\nDA-ARL-0003 Data Set Names One Owner\n  ERROR: Stock: `owner` is empty; needed: exactly 1\nDA-ARL-0004 Data Set Names One Source\n  ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1\nDA-ARL-0005 Every Copy Comes From the Source\n  EXCEPTED: Price: the copy in Old price list does not come from the source, Shop. Exception until 2099-12-31, decided by Head of Purchasing: The old list is switched off after the summer sale\n  ERROR: Price: the copy in Reporting does not come from the source, Shop\nDA-ARL-0006 Personal Data Stays in Approved Systems\n  ERROR: Customer: is in Newsletter tool, where `may_hold_personal_data` is false\n  UNKNOWN: Order: the file does not say whether `may_hold_personal_data` is true for Parcel service\n4 rules checked: 4 violations, 1 accepted exceptions, 1 unknown\n```\n\nA test compares this answer with the real one after each change.\n\n## Lessons\n\n- Customer data reached the newsletter tool through a report. Nobody decided that, and each step looked harmless.\n- \"Unknown\" is useful as well: it shows the next question to ask, here about the parcel service.\n- An exception with an end date keeps the list short without hiding anything.\n- The check only knows the flows that somebody wrote down. A file sent by e-mail each month is not in it.\n"
+}

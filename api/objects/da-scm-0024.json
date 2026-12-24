@@ -1,0 +1,192 @@
+{
+  "id": "DA-SCM-0024",
+  "type": "scoring-model",
+  "title": "Data Sharing Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of five ways to share data with other organisations on control, freshness, ease for the partner, how little is shown and work.",
+  "path": "25-decision-intelligence/scoring-models/Data Sharing Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0090",
+      "title": "File Exchange"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0091",
+      "title": "Partner Interface"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0092",
+      "title": "Live Data Share"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0093",
+      "title": "Data Clean Room"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0094",
+      "title": "Data Space"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0032",
+      "title": "Select Data Sharing Between Organisations"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Sharing Scoring Model\n\n## Purpose\n\nMake the trade-offs between five ways to give another organisation data explicit. The [[Data Sharing Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Control after delivery (w1) | Up-to-date data (w1) | Easy for a new partner (w1) | Shows as little as possible (w1) | Little work (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[File Exchange]] | 1 | 2 | 5 | 2 | 4 | 56.0% |\n| [[Partner Interface]] | 4 | 5 | 3 | 4 | 2 | 72.0% |\n| [[Live Data Share]] | 3 | 5 | 2 | 3 | 4 | 68.0% |\n| [[Data Clean Room]] | 5 | 3 | 1 | 5 | 2 | 64.0% |\n| [[Data Space]] | 3 | 4 | 3 | 3 | 1 | 56.0% |\n\nWhy these scores:\n\n- **[[File Exchange]]**\n    - Control after delivery, 1: A complete copy is outside.\n    - Up-to-date data, 2: As old as the last file.\n    - Easy for a new partner, 5: Everyone can read a file.\n    - Shows as little as possible, 2: The whole set, unless you leave fields out.\n    - Little work, 4: Making, placing and checking a file.\n- **[[Partner Interface]]**\n    - Control after delivery, 4: You see each question and can stop access.\n    - Up-to-date data, 5: Each answer is current.\n    - Easy for a new partner, 3: The partner has to build a connection.\n    - Shows as little as possible, 4: One item per question.\n    - Little work, 2: A service that must always be available.\n- **[[Live Data Share]]**\n    - Control after delivery, 3: Access can end, but what was saved is gone.\n    - Up-to-date data, 5: The partner reads the present data.\n    - Easy for a new partner, 2: Only with technology that fits.\n    - Shows as little as possible, 3: All records in the chosen part.\n    - Little work, 4: A view and a right to read.\n- **[[Data Clean Room]]**\n    - Control after delivery, 5: Only approved results come out.\n    - Up-to-date data, 3: As recent as the data that both sides bring in.\n    - Easy for a new partner, 1: Both sides have to prepare a lot.\n    - Shows as little as possible, 5: No separate records.\n    - Little work, 2: Rules, questions and tests for each case.\n- **[[Data Space]]**\n    - Control after delivery, 3: Conditions are recorded, but hard to check.\n    - Up-to-date data, 4: Members get the data from the source.\n    - Easy for a new partner, 3: Join once, and then share with many.\n    - Shows as little as possible, 3: Depends on the conditions of each member.\n    - Little work, 1: Rules, members and technology have to be set up.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Data Sharing Scoring Model\" --weight control=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "control",
+        "name": "Control after delivery",
+        "weight": 1
+      },
+      {
+        "id": "fresh",
+        "name": "Up-to-date data",
+        "weight": 1
+      },
+      {
+        "id": "easy",
+        "name": "Easy for a new partner",
+        "weight": 1
+      },
+      {
+        "id": "little",
+        "name": "Shows as little as possible",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[File Exchange]]",
+        "scores": {
+          "control": 1,
+          "fresh": 2,
+          "easy": 5,
+          "little": 2,
+          "effort": 4
+        },
+        "because": {
+          "control": "A complete copy is outside.",
+          "fresh": "As old as the last file.",
+          "easy": "Everyone can read a file.",
+          "little": "The whole set, unless you leave fields out.",
+          "effort": "Making, placing and checking a file."
+        }
+      },
+      {
+        "option": "[[Partner Interface]]",
+        "scores": {
+          "control": 4,
+          "fresh": 5,
+          "easy": 3,
+          "little": 4,
+          "effort": 2
+        },
+        "because": {
+          "control": "You see each question and can stop access.",
+          "fresh": "Each answer is current.",
+          "easy": "The partner has to build a connection.",
+          "little": "One item per question.",
+          "effort": "A service that must always be available."
+        }
+      },
+      {
+        "option": "[[Live Data Share]]",
+        "scores": {
+          "control": 3,
+          "fresh": 5,
+          "easy": 2,
+          "little": 3,
+          "effort": 4
+        },
+        "because": {
+          "control": "Access can end, but what was saved is gone.",
+          "fresh": "The partner reads the present data.",
+          "easy": "Only with technology that fits.",
+          "little": "All records in the chosen part.",
+          "effort": "A view and a right to read."
+        }
+      },
+      {
+        "option": "[[Data Clean Room]]",
+        "scores": {
+          "control": 5,
+          "fresh": 3,
+          "easy": 1,
+          "little": 5,
+          "effort": 2
+        },
+        "because": {
+          "control": "Only approved results come out.",
+          "fresh": "As recent as the data that both sides bring in.",
+          "easy": "Both sides have to prepare a lot.",
+          "little": "No separate records.",
+          "effort": "Rules, questions and tests for each case."
+        }
+      },
+      {
+        "option": "[[Data Space]]",
+        "scores": {
+          "control": 3,
+          "fresh": 4,
+          "easy": 3,
+          "little": 3,
+          "effort": 1
+        },
+        "because": {
+          "control": "Conditions are recorded, but hard to check.",
+          "fresh": "Members get the data from the source.",
+          "easy": "Join once, and then share with many.",
+          "little": "Depends on the conditions of each member.",
+          "effort": "Rules, members and technology have to be set up."
+        }
+      }
+    ]
+  }
+}

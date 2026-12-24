@@ -1,0 +1,65 @@
+{
+  "id": "DA-TEC-0005",
+  "type": "technology",
+  "title": "MongoDB",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.2.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Document database that stores each item as a JSON-like document with a flexible structure.",
+  "path": "17-technology/databases/MongoDB.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0032",
+      "title": "Document Model"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0050",
+      "title": "Document Database"
+    }
+  ],
+  "sources": [
+    "MongoDB, What is MongoDB?, https://www.mongodb.com/docs/manual/introduction/",
+    "MongoDB, Software Lifecycle Schedules, https://www.mongodb.com/legal/support-policy/lifecycles",
+    "MongoDB documentation, Documents, https://www.mongodb.com/docs/manual/core/document/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "MongoDB manual, introduction",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: documents with a flexible structure, transactions over several documents, copies for availability and spreading over servers. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "MongoDB, Software Lifecycle Schedules",
+      "date": "2026-12-24",
+      "note": "Grade A. Supports: the end date per version of MongoDB Server. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "MongoDB, Documents",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: a document is the basic unit of data, and is structured like the objects in the application. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# MongoDB\n\n## Purpose\n\nStore items that differ from each other, without changing a table for each new property.\n\n## Capabilities\n\n- Keeps what belongs together in one document.\n- Documents may contain other documents and lists.\n- Transactions over several documents.\n- Copies on several servers, and spreading of large sets.\n\n## Limitations\n\n- The flexible structure moves the task of guarding it to you.*\n- Versions between the main ones have a shorter life; check the schedule before you choose one.\n\n## Architecture Role\n\nMain database for items with a varying structure.\n\n## Applicable Patterns\n\n[[Document Model]], [[Document Database]], [[Document Model]]\n\n## Alternatives\n\nA JSON column in a [[Relational Database]]; other document databases.\n\n## Integration\n\nLibraries for many languages; also offered as a service in the cloud.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+}

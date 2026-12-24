@@ -1,0 +1,91 @@
+{
+  "id": "DA-PAT-0110",
+  "type": "pattern",
+  "title": "Vectors in the Search Index",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Store the vectors in the search engine, and combine search by words with search by meaning in one result.",
+  "aliases": [
+    "Hybrid Search",
+    "Hybrid Retrieval"
+  ],
+  "path": "19-architecture-patterns/Vectors in the Search Index.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "specializes",
+      "direction": "out",
+      "target": "DA-PAT-0054",
+      "title": "Search Index"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0024",
+      "title": "Search by Meaning Alone"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0007",
+      "title": "OpenSearch"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0028",
+      "title": "Vector Search Placement Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Hybrid search, https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+    "Microsoft, Choose an Azure service for vector search, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Why use hybrid search",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: a search on words and on vectors at the same time, with one combined list. Words do better for product codes, special terms, dates and names of people. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Choose an Azure service for vector search",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: a managed search service fits when content comes from several sources and changes do not have to be found at once. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Vectors in the Search Index\n\n## Problem\n\nSearch by words misses other words for the same thing. Search by meaning misses article numbers and names.\n\n## Context\n\nAn organisation that has a search engine, or needs one for content from several sources.\n\n## Forces\n\n- The best results of both methods vs. a copy of the data that runs behind.\n\n## Solution\n\nSend each document to the search engine with its words and its vector. Search in both ways for each question. Combine the two lists by the place of each result, and not by their scores, because these cannot be compared. Send the rights along, and filter on them.\n\n## Architecture\n\n```text\nsources \u2192 words + vector \u2192 search index\nquestion \u2500\u252c\u2192 by words   \u2500\u2510\n          \u2514\u2192 by meaning \u2500\u2534\u2192 combine the places \u2192 one list\n```\n\n## Advantages\n\n- Finds exact codes as well as other words for the same thing.\n- Filters, counts per group and highlighted words are there already.\n\n## Disadvantages\n\n- A copy of the data that has to be kept up to date.\n- Two methods to tune.\n\n## Risks\n\n- A document that somebody may no longer see is still in the index.\n\n## When to Use\n\n- People search with codes and names as well as with whole questions.\n\n## When Not to Use\n\n- One small collection in one database \u2192 [[Vectors in the Existing Database]].\n\n## Alternatives\n\n[[Vectors in the Existing Database]] with its own text search.\n\n## Examples\n\n- A technician searches for \"E-417 pump leaks\", and finds the page about this code as well as pages about leaking pumps.\n\n## Related Decisions\n\n- [[Select Vector Search Placement]]\n"
+}

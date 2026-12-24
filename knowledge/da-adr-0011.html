@@ -63,7 +63,7 @@
 <h2>Options</h2>
 <ol>
 <li>Keyword search, as it was.</li>
-<li>Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first. Since 24 December 2026 a decision is also found by its example situations, and a list of everyday words links what people say to what the graph calls it.</li>
+<li>Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first. Since 24 December 2026 a decision is also found by its example situations, and a list of everyday words links what people say to what the graph calls it. When nobody asked for a decision, the words that a decision borrows from its options and situations count for 70%, and decision trees are left out, because they repeat their decision.</li>
 <li>Option 2 combined with a small embedding model (all-MiniLM-L6-v2) that runs locally.</li>
 </ol>
 <p>BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2 at first. When the graph had grown to 195 objects, counting how often a word occurs, as BM25 does, did better. It is now part of option 2.</p>
@@ -209,6 +209,45 @@
 </table>
 <p>The list of everyday words was made after those 52 questions, by the same assistant, so part of the gain may not hold for other people. Without the list, option 2 has 125 of 165 right.</p>
 <p>As a check from outside, 60 questions that people asked on Stack Exchange were labelled before search was run on them. An answer counted when one fitting object was in the first five. Option 2 went from 39 to 40 right and option 3 from 45 to 47. These questions already use technical words, so the list hardly helps there.</p>
+<p>With 307 objects and 22 decisions, keyword search had become worse again: decisions took up more and more of the first five places, because each one is also found by the words of all its options. Making those words count for less, and leaving out decision trees, helps. Before the change, 29 new questions on randomly drawn topics were written. All 221 questions, before and after:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>To explain something</th>
+<th>Of which new</th>
+<th>To decide something</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Keyword, before</td>
+<td>118 of 163</td>
+<td>22 of 29</td>
+<td>48 of 58</td>
+</tr>
+<tr>
+<td>2. Keyword, after</td>
+<td>125 of 163</td>
+<td>23 of 29</td>
+<td>48 of 58</td>
+</tr>
+<tr>
+<td>3. With embeddings, before</td>
+<td>144 of 163</td>
+<td>not measured</td>
+<td>47 of 58</td>
+</tr>
+<tr>
+<td>3. With embeddings, after</td>
+<td>143 of 163</td>
+<td>not measured</td>
+<td>47 of 58</td>
+</tr>
+</tbody>
+</table>
+<p>On the new questions the gain is only one, so most of it comes from questions that were already known. The 60 questions from Stack Exchange stayed at 41 with option 2. A stronger reason is what happens while the graph grows. With only the first 8 decisions in the graph, 128 of the 163 questions were right before the change; with all 22 it was 118. After the change this is 129 and 125.</p>
+<p>Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.</p>
 <h2>Decision</h2>
 <p>Proposed: option 2 for everyone, and option 3 as an optional extra for people who run the MCP server.</p>
 <ul>
@@ -242,9 +281,9 @@
 <li>Measure again when there are real questions from users, or when the graph has grown to several hundred objects.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.4.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.5.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr><tr><td><code>related-to</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a></td><td class="muted">Decision</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0011%20-%20Search%20by%20Keyword%20Before%20Adding%20Embeddings">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -258,7 +297,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-24: 307 objects, 803 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

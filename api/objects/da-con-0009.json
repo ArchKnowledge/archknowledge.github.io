@@ -12,9 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "definition": "A data model that specifies how a logical data model is realized in a specific data store, including data types, storage structures, indexing, partitioning and physical history mechanisms.",
   "aliases": [
     "PDM"
@@ -64,8 +64,24 @@
       "title": "Apache Iceberg"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "IBM, What is data modeling?, https://www.ibm.com/think/topics/data-modeling",
+    "Oracle, Database Data Warehousing Guide 19c, Physical design, https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/data-warehouse-physical-design.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "IBM, What is data modeling?, physical data models",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a wide subject. Supports: a physical model describes how data is stored, and can contain properties of one database product. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Oracle, Data Warehousing Guide, 3.1 and 3.2",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a subject wider than its product. Supports: physical design turns the logical design into tables, partitions, indexes and constraints. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

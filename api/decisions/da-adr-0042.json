@@ -1,0 +1,251 @@
+{
+  "decision": {
+    "id": "DA-ADR-0042",
+    "title": "Select Backup and Recovery Approach"
+  },
+  "tree": {
+    "id": "DA-DTR-0031",
+    "title": "Backup and Recovery Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Solution Architect",
+  "start": "q1",
+  "facts": {
+    "recovery.can_be_rebuilt": {
+      "fact": "recovery.can_be_rebuilt",
+      "question": "Can you build this data again from another source, completely and fast enough, and has somebody tried that?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "recovery.day_may_be_lost": {
+      "fact": "recovery.day_may_be_lost",
+      "question": "May the changes of a whole day be lost after an accident?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "recovery.must_continue": {
+      "fact": "recovery.must_continue",
+      "question": "Must people be able to continue within minutes when the system or its location fails?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "recovery.can_be_rebuilt",
+      "question": "Can you build this data again from another source, completely and fast enough, and has somebody tried that?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "rebuild"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q2": {
+      "fact": "recovery.day_may_be_lost",
+      "question": "May the changes of a whole day be lost after an accident?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "daily"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "moment"
+        }
+      }
+    },
+    "q3": {
+      "fact": "recovery.must_continue",
+      "question": "Must people be able to continue within minutes when the system or its location fails?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "standby"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "restore"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "rebuild": {
+      "label": "Keep the source and the steps, and build the data again",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0123",
+          "title": "Rebuild From the Source",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0123.html",
+          "summary": "Do not make backups of derived data, but keep the source and the steps, and build it again.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Building again can take long, and costs computing time."
+          ],
+          "risks": [
+            "The source has deleted or changed old data, so the result is different.",
+            "Somebody corrected the derived data by hand, and that correction is gone."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "daily": {
+      "label": "Make a backup at fixed times, in another place that nobody can delete",
+      "next": "q3",
+      "options": [
+        {
+          "id": "DA-PAT-0120",
+          "title": "Backup Kept Apart",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0120.html",
+          "summary": "Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Changes since the last copy are lost.",
+            "Restoring a large set can take hours or days."
+          ],
+          "risks": [
+            "The copy turns out to be incomplete on the day that you need it. Only a test shows that.",
+            "Deleted personal data comes back with a restore. Delete it again."
+          ],
+          "example_products": [
+            {
+              "title": "restic",
+              "href": "knowledge/da-tec-0028.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0027",
+          "title": "A Second Copy Instead of a Backup",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0027.html",
+          "summary": "A running second copy counts as the backup, until a mistake is copied along.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "A mistake, a faulty update or an attacker destroys everything at once."
+          ],
+          "remediation": [
+            "Add a copy in another place that nobody can change or delete.",
+            "Restore it as a test before you trust it."
+          ]
+        }
+      ]
+    },
+    "moment": {
+      "label": "Keep a full copy and all changes since, in another place",
+      "next": "q3",
+      "options": [
+        {
+          "id": "DA-PAT-0121",
+          "title": "Recovery to Any Moment",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0121.html",
+          "summary": "Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "More storage, and more steps when it matters.",
+            "Replaying a long log takes time."
+          ],
+          "risks": [
+            "One missing piece of the log stops the replay. Watch that every piece arrives.",
+            "The log is stored beside the database, and is lost with it."
+          ],
+          "example_products": [
+            {
+              "title": "PostgreSQL",
+              "href": "knowledge/da-tec-0004.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0027",
+          "title": "A Second Copy Instead of a Backup",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0027.html",
+          "summary": "A running second copy counts as the backup, until a mistake is copied along.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "A mistake, a faulty update or an attacker destroys everything at once."
+          ],
+          "remediation": [
+            "Add a copy in another place that nobody can change or delete.",
+            "Restore it as a test before you trust it."
+          ]
+        }
+      ]
+    },
+    "standby": {
+      "label": "Add a running copy that takes over, beside the backup",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0122",
+          "title": "Standby Copy That Takes Over",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0122.html",
+          "summary": "Keep a second, running copy up to date in another place, so that it can take over within minutes.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Nearly twice the costs.",
+            "Switching over is a complicated moment."
+          ],
+          "risks": [
+            "The last changes are missing in the standby copy, unless the first one waits for it.",
+            "It has never been tested, and does not start."
+          ],
+          "example_products": [
+            {
+              "title": "PostgreSQL",
+              "href": "knowledge/da-tec-0004.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "restore": {
+      "label": "No running copy is needed. Restore after a failure",
+      "next": null,
+      "options": [],
+      "avoid": []
+    }
+  }
+}

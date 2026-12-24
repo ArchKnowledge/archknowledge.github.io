@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0101",
+  "type": "pattern",
+  "title": "Shared List of Data Sets",
+  "domain": "Metadata Management",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep one simple list with a few facts about each important data set, and a person who answers questions.",
+  "aliases": [
+    "Data Set Register",
+    "Data Inventory"
+  ],
+  "path": "19-architecture-patterns/Shared List of Data Sets.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0022",
+      "title": "Catalogue That Nobody Uses"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0026",
+      "title": "Metadata Catalogue Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0026",
+      "title": "Metadata Catalogue Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government Data Quality Hub, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Data Quality Framework guidance, metadata section",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a small set of facts per data set, such as name, content, period and frequency, helps people to find and understand it, and saves searching. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Shared List of Data Sets\n\n## Problem\n\nPeople ask around for weeks before they find data that already exists.\n\n## Context\n\nA limited number of data sets that do not change every week.\n\n## Forces\n\n- Ready this month vs. maintained by hand.\n\n## Solution\n\nMake a list that everybody may read. Start with the data sets that people ask for most. Write down for each: the name, what it is about, which period, how often it is updated, who may use it, and whom to ask. Let the [[Data Owner]] confirm the entry each year, and show the date of the last confirmation.\n\n## Architecture\n\n```text\nname | about | period | updated | who may use it | whom to ask | confirmed on\n```\n\n## Advantages\n\n- Starts at once, without a product.\n- Shows what people really search for, before you buy something.\n\n## Disadvantages\n\n- Maintained by hand, so it stays small.\n- Shows no columns, and no origin of data.\n\n## Risks\n\n- After a year, nobody knows whether it is still right.\n\n## When to Use\n\n- Up to some dozens of data sets that do not change much.\n\n## When Not to Use\n\n- Tables change every week, or there are hundreds \u2192 [[Data Catalogue]].\n\n## Alternatives\n\n[[Descriptions Beside the Data]]; [[Data Catalogue]].\n\n## Examples\n\n- A municipality lists its forty most used data sets, each with a contact person.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "DA-PAT-0107",
+  "type": "pattern",
+  "title": "Encryption Before Storing",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.",
+  "aliases": [
+    "Client-Side Encryption",
+    "Application-Level Encryption",
+    "Field-Level Encryption"
+  ],
+  "path": "19-architecture-patterns/Encryption Before Storing.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0023",
+      "title": "OpenBao"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0025",
+      "title": "Crypto-Shredding"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0027",
+      "title": "Encryption Key Management Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0027",
+      "title": "Encryption Key Management Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models",
+    "OWASP, Cryptographic Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Data encryption models",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: with encryption by the application, the platform receives data that it cannot read, you look after the keys, and fewer functions of the cloud work. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OWASP, Cryptographic Storage Cheat Sheet",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: the layer at which you encrypt decides what you are protected against. Encryption by hardware does not help against an attacker who enters the server from a distance. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Encryption Before Storing\n\n## Problem\n\nThe supplier of the store, or an administrator of the database, may not be able to read the data.\n\n## Context\n\nA few very sensitive fields, and an application that you can change.\n\n## Forces\n\n- Nobody else can read it vs. the store can do nothing with it.\n\n## Solution\n\nChoose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work.\n\n## Architecture\n\n```text\napplication (encrypts, has the right to use the key) \u2192 unreadable field \u2192 store and backup\n        \u2514\u2500 key in another system\n```\n\n## Advantages\n\n- A stolen copy, a curious administrator and the supplier all see nothing.\n- Works the same with every store.\n\n## Disadvantages\n\n- The store cannot search, sort or add up the field.\n- Every application that reads the field needs the key.\n\n## Risks\n\n- A lost key means lost data.\n- Replacing a key later is hard when nobody thought of it at the start.\n\n## When to Use\n\n- The party that stores the data must not be able to read it.\n- Deletion by destroying a key; see [[Crypto-Shredding]].\n\n## When Not to Use\n\n- People search or count on the field every day \u2192 [[Own Keys in the Key Service]] with strict rights.\n\n## Alternatives\n\nDo not store the field at all; [[Pseudonymisation]].\n\n## Examples\n\n- A care app encrypts the notes of the doctor on the phone, before they go to the server.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+}

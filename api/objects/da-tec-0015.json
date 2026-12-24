@@ -1,0 +1,61 @@
+{
+  "id": "DA-TEC-0015",
+  "type": "technology",
+  "title": "Open Policy Agent",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.2.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source engine that decides on access with rules, separate from the application that asks.",
+  "aliases": [
+    "OPA"
+  ],
+  "path": "17-technology/integration/Open Policy Agent.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0119",
+      "title": "Architecture Checks in the Delivery Pipeline"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0021",
+      "title": "Attribute-Based Access Control"
+    }
+  ],
+  "sources": [
+    "Open Policy Agent, documentation, https://www.openpolicyagent.org/docs",
+    "Open Policy Agent documentation, Using OPA in CI/CD pipelines, https://www.openpolicyagent.org/docs/cicd"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Open Policy Agent, documentation",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: rules as text in their own language, decisions based on any structured input, separate from the software that carries them out. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Open Policy Agent, Using OPA in CI/CD pipelines",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: checking configurations against rules before code reaches production. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Open Policy Agent\n\n## Purpose\n\nKeep the rules for access in one place, instead of in every application.\n\n## Capabilities\n\n- Checks files against rules in a delivery pipeline.\n- Compares properties of the user, the data and the situation.\n- Rules are text, so you can review and test them like code.*\n\n## Limitations\n\n- It only decides. The application still has to ask, and to obey the answer.\n- The rules have their own language, Rego, which people have to learn.\n\n## Architecture Role\n\nDecision point for access, beside applications and interfaces.\n\n## Applicable Patterns\n\n[[Architecture Checks in the Delivery Pipeline]], [[Attribute-Based Access Control]], [[Role-Based Access Control]]\n\n## Alternatives\n\nRules inside a database; services of cloud suppliers.\n\n## Integration\n\nAn application sends the facts as JSON, and gets the decision back.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked. Versions and support dates were not looked up.\n"
+}

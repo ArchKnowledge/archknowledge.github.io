@@ -1,0 +1,60 @@
+{
+  "id": "DA-EXA-0002",
+  "type": "example",
+  "title": "Growing Web Shop Example",
+  "domain": "Examples & Case Studies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "hypothesis",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Fictitious worked example of a web shop with one team that keeps its architecture simple while it grows, in five decisions.",
+  "path": "23-examples/Growing Web Shop Example.md",
+  "relationships": [
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0038",
+      "title": "Select One Application or Separate Services"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0023",
+      "title": "Select Data Store"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0022",
+      "title": "Select Identifier Strategy"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0024",
+      "title": "Select Interaction Style Between Systems"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0037",
+      "title": "Select Vector Search Placement"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Growing Web Shop Example\n\n## Context\n\n**Fictitious.** A web shop for garden furniture has one team of five people. It grows fast, and also sells at markets, where the connection is often bad. The team has read a lot about microservices, special databases and AI search, and wonders what it needs. No real organisation, data or outcome is described.\n\n## Illustration\n\nEach step takes one decision. The answers come from the situation, and the advice from the decision tree. A test runs every step again after each change of this knowledge base.\n\n<!-- BEGIN GENERATED -->\n1. **[[Select One Application or Separate Services]]**. There is one team, and no part needs anything special.\n    - Do several teams regularly wait for each other to release their work? **No**\n    - Does one part need something very different from the rest, such as much more load or stricter security? **No**\n    - Advice: [[One Application with Modules]]\n2. **[[Select Data Store]]**. Orders, customers and products are records. Nobody has tested whether a normal database is too slow.\n    - Is this about large files, such as photos, scans or videos? **No**\n    - Is the model mainly for reports and analysis? **No**\n    - Is there proof, such as a test with realistic data, that a relational database is not enough for this? **No**\n    - Advice: [[Relational Database]]\n3. **[[Select Identifier Strategy]]**. Orders are also made at a market without a connection. Customers see the order number in a web address.\n    - Does a recognised body already give every item a code that never changes and is never reused, such as a country code? **No**\n    - Are records created in several places that cannot ask one database for a number, such as offline apps or several systems? **Yes**\n    - Will people outside the organisation see the identifier, for example in a web address? **Yes**\n    - Advice: [[Time-Ordered UUID]]\n4. **[[Select Interaction Style Between Systems]]**. After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that.\n    - Does the sender need the result before the process can go on? **No**\n    - Is the receiver another organisation, connected over the internet? **No**\n    - Must several systems react to the same message, now or later? **Yes**\n    - Advice: [[Event-Driven Integration]]\n5. **[[Select Vector Search Placement]]**. Customers search for products. The team has not tested how often search on words fails.\n    - Did a test with real questions show that search on words misses too much, or are you searching pictures or sound? **No**\n    - Advice: [[Search Index]]\n<!-- END GENERATED -->\n\n## Lessons\n\n- Three of the five answers are simply the most ordinary option. The team saves its time for the shop itself.\n- The market is the exception: working without a connection asks for another kind of number. One special need does not make the rest special.\n- Two answers rest on \"nobody has tested it\". A test can change them later, so write down when to look again.\n"
+}

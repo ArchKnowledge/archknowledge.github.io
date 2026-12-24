@@ -1,0 +1,60 @@
+{
+  "id": "DA-PAT-0089",
+  "type": "pattern",
+  "title": "Translation Layer at the Border",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Put one separate part between your system and a system with a strange structure, and translate only there.",
+  "aliases": [
+    "Anti-Corruption Layer",
+    "Adapter Layer"
+  ],
+  "path": "19-architecture-patterns/Translation Layer at the Border.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0023",
+      "title": "Exchange Model Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Anti-Corruption Layer pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Anti-Corruption Layer pattern",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier, after the book by Evans. Supports: a layer between two systems with different meanings translates both ways, so that one side does not have to change its design; it adds delay and something to maintain, and should hold no business rules. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Translation Layer at the Border\n\n## Problem\n\nYou depend on a system with an old or strange structure. Its codes and names slowly spread through your own system.\n\n## Context\n\nAn old system that will be replaced step by step, or a bought product or partner that you cannot change.\n\n## Forces\n\n- A clean own design vs. one more part to maintain.\n\n## Solution\n\nLet only one part of your system talk to the other one. That part translates words, codes and structure in both directions, and checks what comes in. The rest of your system knows only your own words. Keep business rules out of it. Decide whether it stays, or disappears together with the old system.\n\n## Architecture\n\n```text\nOwn system (own words) \u21c4 [ translation layer ] \u21c4 old or outside system (its words)\n```\n\n## Advantages\n\n- When the other system changes or is replaced, you change one part.\n- Own code stays readable.\n\n## Disadvantages\n\n- Some delay, and one more part to watch.\n\n## Risks\n\n- Business rules creep into the layer, and nobody knows where they are.\n- Several teams each build their own layer around the same system.\n\n## When to Use\n\n- The format of the other side would bring its structure into your own system.\n- During a step-by-step replacement; see [[Select Data Migration Approach]].\n\n## When Not to Use\n\n- Both sides use nearly the same words. A simple translation is then enough.\n\n## Alternatives\n\nA [[Direct Mapping]] in the connection itself.\n\n## Examples\n\n- A new claims system reads policies from a mainframe. Only the layer knows that status \"7Q\" means \"ended\".\n\n## Related Decisions\n\n- [[Select Canonical Model or Direct Mappings]]\n"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "DA-EXA-0004",
+  "type": "example",
+  "title": "Municipal Reporting Example",
+  "domain": "Examples & Case Studies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "hypothesis",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.",
+  "path": "23-examples/Municipal Reporting Example.md",
+  "relationships": [
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0034",
+      "title": "Select Metadata Catalogue Approach"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0017",
+      "title": "Select Data Ownership Model"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0012",
+      "title": "Select Data Platform Architecture"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0015",
+      "title": "Select Data Processing Style"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0033",
+      "title": "Select Pipeline Orchestration"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0026",
+      "title": "Select Where Data Quality Is Checked"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0018",
+      "title": "Select Where Metrics Are Defined"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Municipal Reporting Example\n\n## Context\n\n**Fictitious.** A municipality has forty data sets in ten systems, and a data team of four people. Managers get different figures for the same question. The team may set up a new reporting environment. No real organisation, data or outcome is described.\n\n## Illustration\n\nEach step takes one decision. The answers come from the situation, and the advice from the decision tree. A test runs every step again after each change of this knowledge base.\n\n<!-- BEGIN GENERATED -->\n1. **[[Select Metadata Catalogue Approach]]**. Colleagues ask every week which data exists, and what it means. There are about forty data sets that seldom change.\n    - Do you know which questions people have about data that they cannot answer now? **Yes**\n    - Do people outside the team that makes the data search for it? **Yes**\n    - Do several parts already have their own catalogue, which will remain? **No**\n    - Are there more than about fifty data sets, or do they change nearly every week? **No**\n    - Advice: [[Shared List of Data Sets]]\n2. **[[Select Data Ownership Model]]**. The data team keeps up with the questions.\n    - Do people wait too long because one central team does all data work? **No**\n    - Advice: [[Central Data Team]]\n3. **[[Select Data Platform Architecture]]**. Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product.\n    - May the data be physically copied to the consumer's environment? **Yes**\n    - Do the analyses read large amounts of data, or need history that the sources do not keep? **Yes**\n    - Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning? **No**\n    - Must several engines or products read the same stored data directly, in an open format? **No**\n    - Advice: [[Data Warehouse]]\n4. **[[Select Data Processing Style]]**. Figures of yesterday are early enough.\n    - How old may the result be at most? **1440**\n    - Advice: [[Batch Extract-Transform-Load]]\n5. **[[Select Pipeline Orchestration]]**. The steps need each other's results, and all run on the new platform. Each step can safely run again. The data is ready at fixed times.\n    - Can each step run again after a failure, without leaving double or half data? **Yes**\n    - Does the data arrive at changing moments, or when another team is ready? **No**\n    - Do steps need the result of other steps? **Yes**\n    - Do the steps run in several tools or systems? **No**\n    - Advice: [[Workflow Inside the Platform]]\n6. **[[Select Where Data Quality Is Checked]]**. Mistakes come from old systems that the municipality cannot change. A wrong record is annoying in a report, but not harmful.\n    - Can the mistake be prevented where the data is created, for example with a check in a form of a system that you can change? **No**\n    - Does wrong data do so much harm that older or incomplete data is better? **No**\n    - Advice: [[Data Quality Monitoring]]\n7. **[[Select Where Metrics Are Defined]]**. There is one reporting tool.\n    - Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant? **No**\n    - Advice: [[Metrics in the Reporting Tool]]\n<!-- END GENERATED -->\n\n## Lessons\n\n- Nearly every time, the small team gets the option with the least to look after. That is a strategy as well.\n- The different figures are not solved by the platform. That takes one definition per figure, with an owner.\n- Three answers change when the municipality grows: more data sets, a second reporting tool, or a team that cannot keep up. Look at them again once a year.\n"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "DA-PAT-0113",
+  "type": "pattern",
+  "title": "One Part as a Separate Service",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep one application, and move only the part that has very different needs to a service of its own.",
+  "aliases": [
+    "Extracted Service"
+  ],
+  "path": "19-architecture-patterns/One Part as a Separate Service.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0044",
+      "title": "Bounded Context"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0029",
+      "title": "Application Division Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0029",
+      "title": "Application Division Scoring Model"
+    }
+  ],
+  "sources": [
+    "Martin Fowler, Monolith First, https://martinfowler.com/bliki/MonolithFirst.html",
+    "Microsoft, Microservices architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Martin Fowler, Monolith First",
+      "date": "2026-12-24",
+      "note": "Grade C, an expert's opinion. Supports: it is common to begin with one application and to take off services at the edges step by step. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Microservices architecture style, benefits and challenges",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: a service can be scaled and released on its own, and brings more moving parts. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# One Part as a Separate Service\n\n## Problem\n\nOne part of the application needs something that the rest does not need, and the rest suffers from it.\n\n## Context\n\nAn application that works well, except for one part: much busier, more sensitive, or in need of another technique.\n\n## Forces\n\n- Solve the real problem vs. keep the number of systems small.\n\n## Solution\n\nChoose the part with the clearest border. Give it its own data and its own release. Let the application use it through an agreed interface. Decide what the application does when the service does not answer. Remove the old code and tables when it works. See after half a year whether it helped, before you split off another part.\n\n## Architecture\n\n```text\n[ application: orders | customers | invoices ] \u2500\u2500 agreed interface \u2500\u2500\u25ba [ image processing ]\n```\n\n## Advantages\n\n- Solves the problem without dividing everything.\n- The team learns to run a service, with little at stake.\n\n## Disadvantages\n\n- From now on, a call can fail or be slow.\n- Two things to release and watch.\n\n## Risks\n\n- The service still reads the tables of the application, so nothing is really apart.\n\n## When to Use\n\n- One part clearly differs in load, security or technique.\n- As a first step for an organisation that wants more services.\n\n## When Not to Use\n\n- The part changes together with the rest nearly every time \u2192 [[One Application with Modules]].\n\n## Alternatives\n\nRun a second copy of the whole application, only for the busy part.\n\n## Examples\n\n- A photo site moves making small pictures to a service, because that work takes most of the computing power.\n\n## Related Decisions\n\n- [[Select One Application or Separate Services]]\n"
+}

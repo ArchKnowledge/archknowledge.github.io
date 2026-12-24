@@ -1,0 +1,333 @@
+{
+  "decision": {
+    "id": "DA-ADR-0038",
+    "title": "Select One Application or Separate Services"
+  },
+  "tree": {
+    "id": "DA-DTR-0029",
+    "title": "Application Division Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Solution Architect",
+  "start": "q1",
+  "facts": {
+    "division.teams_wait": {
+      "fact": "division.teams_wait",
+      "question": "Do several teams regularly wait for each other to release their work?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "division.borders_stable": {
+      "fact": "division.borders_stable",
+      "question": "Are the borders between the parts clear, and have they hardly moved in the past year?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "division.releases_automatic": {
+      "fact": "division.releases_automatic",
+      "question": "Can a team test, release and watch its own software within a day, mostly automated?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "division.part_differs": {
+      "fact": "division.part_differs",
+      "question": "Does one part need something very different from the rest, such as much more load or stricter security?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "division.teams_wait",
+      "question": "Do several teams regularly wait for each other to release their work?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q2": {
+      "fact": "division.borders_stable",
+      "question": "Are the borders between the parts clear, and have they hardly moved in the past year?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "borders"
+        }
+      }
+    },
+    "q3": {
+      "fact": "division.releases_automatic",
+      "question": "Can a team test, release and watch its own software within a day, mostly automated?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "services"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "practise"
+        }
+      }
+    },
+    "q4": {
+      "fact": "division.part_differs",
+      "question": "Does one part need something very different from the rest, such as much more load or stricter security?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "part"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "one"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "services": {
+      "label": "Give each part of the business its own service, data and team",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0114",
+          "title": "Separate Services per Domain",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0114.html",
+          "summary": "Give each part of the business its own service, with its own data, team and release.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "A process over several services has no single transaction.",
+            "Much more to set up, watch and secure."
+          ],
+          "risks": [
+            "Wrong borders are expensive to move.",
+            "The services depend on each other so much that you get only the disadvantages; see Services That Must Be Released Together."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0025",
+          "title": "Services That Must Be Released Together",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0025.html",
+          "summary": "The application has been divided into services, but one change still touches many of them, so they are released on the same evening.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Each change costs more than before.",
+            "Errors are harder to find, because a request goes through many services."
+          ],
+          "remediation": [
+            "Join services that always change together. That is progress, not failure.",
+            "Give each table one owner, and let others use its interface or events.",
+            "Move work that can wait to messages; see Select Interaction Style Between Systems."
+          ]
+        }
+      ]
+    },
+    "practise": {
+      "label": "Split off one part first, and learn to release and watch it",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0113",
+          "title": "One Part as a Separate Service",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0113.html",
+          "summary": "Keep one application, and move only the part that has very different needs to a service of its own.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "From now on, a call can fail or be slow.",
+            "Two things to release and watch."
+          ],
+          "risks": [
+            "The service still reads the tables of the application, so nothing is really apart."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0025",
+          "title": "Services That Must Be Released Together",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0025.html",
+          "summary": "The application has been divided into services, but one change still touches many of them, so they are released on the same evening.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Each change costs more than before.",
+            "Errors are harder to find, because a request goes through many services."
+          ],
+          "remediation": [
+            "Join services that always change together. That is progress, not failure.",
+            "Give each table one owner, and let others use its interface or events.",
+            "Move work that can wait to messages; see Select Interaction Style Between Systems."
+          ]
+        }
+      ]
+    },
+    "borders": {
+      "label": "Stay with one application, and make the borders inside it firm first",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0112",
+          "title": "One Application with Modules",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0112.html",
+          "summary": "Build and release one application, with firm borders between the parts inside it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "One mistake can stop everything.",
+            "All parts grow together, also when only one part is busy."
+          ],
+          "risks": [
+            "Without a check, the borders disappear within a year."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0025",
+          "title": "Services That Must Be Released Together",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0025.html",
+          "summary": "The application has been divided into services, but one change still touches many of them, so they are released on the same evening.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Each change costs more than before.",
+            "Errors are harder to find, because a request goes through many services."
+          ],
+          "remediation": [
+            "Join services that always change together. That is progress, not failure.",
+            "Give each table one owner, and let others use its interface or events.",
+            "Move work that can wait to messages; see Select Interaction Style Between Systems."
+          ]
+        }
+      ]
+    },
+    "part": {
+      "label": "Move only the part with different needs to a service of its own",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0113",
+          "title": "One Part as a Separate Service",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0113.html",
+          "summary": "Keep one application, and move only the part that has very different needs to a service of its own.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "From now on, a call can fail or be slow.",
+            "Two things to release and watch."
+          ],
+          "risks": [
+            "The service still reads the tables of the application, so nothing is really apart."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0025",
+          "title": "Services That Must Be Released Together",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0025.html",
+          "summary": "The application has been divided into services, but one change still touches many of them, so they are released on the same evening.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Each change costs more than before.",
+            "Errors are harder to find, because a request goes through many services."
+          ],
+          "remediation": [
+            "Join services that always change together. That is progress, not failure.",
+            "Give each table one owner, and let others use its interface or events.",
+            "Move work that can wait to messages; see Select Interaction Style Between Systems."
+          ]
+        }
+      ]
+    },
+    "one": {
+      "label": "Keep one application, with clear modules inside",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0112",
+          "title": "One Application with Modules",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0112.html",
+          "summary": "Build and release one application, with firm borders between the parts inside it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "One mistake can stop everything.",
+            "All parts grow together, also when only one part is busy."
+          ],
+          "risks": [
+            "Without a check, the borders disappear within a year."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0025",
+          "title": "Services That Must Be Released Together",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0025.html",
+          "summary": "The application has been divided into services, but one change still touches many of them, so they are released on the same evening.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Each change costs more than before.",
+            "Errors are harder to find, because a request goes through many services."
+          ],
+          "remediation": [
+            "Join services that always change together. That is progress, not failure.",
+            "Give each table one owner, and let others use its interface or events.",
+            "Move work that can wait to messages; see Select Interaction Style Between Systems."
+          ]
+        }
+      ]
+    }
+  }
+}

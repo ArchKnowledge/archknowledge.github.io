@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0095",
+  "type": "pattern",
+  "title": "Separate Timers",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Start each job at its own fixed time, independent of all others.",
+  "aliases": [
+    "Scheduled Jobs",
+    "Cron Jobs"
+  ],
+  "path": "19-architecture-patterns/Separate Timers.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model"
+    }
+  ],
+  "sources": [
+    "Google, Site Reliability Engineering, chapter 24: Distributed Periodic Scheduling with Cron, https://sre.google/sre-book/distributed-periodic-scheduling/",
+    "Kubernetes documentation, CronJob, https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google SRE book, chapter 24",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a timer can skip a run or start it twice; which of the two is worse depends on the job, and the owner should watch the result. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Kubernetes documentation, CronJob",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: what happens when a run is not finished before the next one starts is a choice, and jobs should be safe to repeat. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Separate Timers\n\n## Problem\n\nA job has to run every night or every hour.\n\n## Context\n\nThe job needs nothing from other jobs.\n\n## Forces\n\n- Very simple vs. nobody sees the whole.\n\n## Solution\n\nGive each job its own time. Decide what happens when the last run is not finished yet: wait, skip or stop the old one. Let someone know when a run failed, and also when a run did not start at all.\n\n## Architecture\n\n```text\n02:00 \u2192 job A          03:00 \u2192 job B          (A and B do not need each other)\n```\n\n## Advantages\n\n- Every system can do it, without an extra product.\n- A problem with one job does not touch the others.\n\n## Disadvantages\n\n- No overview of all jobs in one place.\n- Running again after a failure is done by hand.\n\n## Risks\n\n- Jobs start to depend on each other without anyone noticing; see [[Guessing When the Previous Step Is Done]].\n- A run is skipped, or starts twice.\n\n## When to Use\n\n- A few jobs that do not need each other.\n\n## When Not to Use\n\n- A job needs the result of another job \u2192 [[Workflow Inside the Platform]] or [[Separate Orchestrator]].\n\n## Alternatives\n\n[[Start When Data Arrives]].\n\n## Examples\n\n- Clean up old temporary files every night.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Migration Reference Architecture · Architecture Knowledge Graph</title>
+<meta name="description" content="Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-rar-0004.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Data Migration Reference Architecture">
+<meta property="og:description" content="Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-rar-0004.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/data-migration.html">Data Migration</a></p>
+  <h1>Data Migration Reference Architecture</h1>
+  <p class="lead">Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Move data to a new system in such a way that you can run the move again and again, prove that everything arrived, and go back if it did not.</p>
+<h2>Scope</h2>
+<p>One move from one or more old systems to a new one, all at once or in parts. Links that stay after the move belong to <a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a>.</p>
+<h2>Context</h2>
+<p>An old system is replaced. Its data has grown over many years, and the documentation is incomplete. The move is done once for real, but practised many times before.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">old system
+   │ 1 copy, change nothing
+   ▼
+landing area ──2 look──► profile: what is really in it?
+   │ 3 check and translate (rules in version control)
+   ▼
+prepared data ──► set aside: records that break a rule ──► owner decides
+   │ 4 load, can be repeated
+   ▼
+new system
+   │ 5 compare with the old system: numbers, totals, samples
+   ▼
+6 go or stop ──► users switch      or      back to the old system
+</code></pre>
+<h2>Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing area</td>
+<td>keeps an unchanged copy of each run, so that you can explain every difference</td>
+</tr>
+<tr>
+<td>Profile</td>
+<td>shows what is really in the data; without it, see <a class="ref t-anti" href="../knowledge/da-apt-0005.html">Migration Without Data Profiling</a></td>
+</tr>
+<tr>
+<td>Translation rules</td>
+<td>say per field where it comes from and how it changes, as files in version control</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a></td>
+<td>stops records that break a rule, before they reach the new system</td>
+</tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a></td>
+<td>gives the same result when it runs again</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>proves completeness; see <a class="ref t-tool" href="../knowledge/da-acr-0010.html">Migration Is Reconciled</a></td>
+</tr>
+<tr>
+<td>Run list</td>
+<td>the steps of the real move, with times, names, and the moment after which there is no way back</td>
+</tr>
+</tbody>
+</table>
+<h2>Interfaces</h2>
+<ul>
+<li>With the old system: read only.</li>
+<li>With the new system: preferably the way in that the supplier offers, and not directly into its tables.</li>
+<li>With other systems: a list of every link that has to switch as well.</li>
+</ul>
+<h2>Data Flows</h2>
+<ol>
+<li>Copy the data out of the old system.</li>
+<li>Profile it, and discuss surprises with the <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a>.</li>
+<li>Check and translate.</li>
+<li>Load.</li>
+<li>Compare.</li>
+<li>Decide to go or stop.</li>
+</ol>
+<p>Repeat 1 to 5 in every rehearsal, with the real amount of data. When the move goes in parts, or when hardly any downtime is possible, keep both systems equal in the meantime with <a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a>.</p>
+<h2>Governance</h2>
+<ul>
+<li>The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> decides about records that do not fit, and signs the comparison.</li>
+<li>Agree beforehand which differences are acceptable, and who says "go".</li>
+<li>Write down for each rule who approved it.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li>The landing area holds a full copy of the data, often with personal data. Give it the same protection as the old system, and delete it on an agreed date.</li>
+<li>Rehearsals use real data or data without persons; see <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a>.</li>
+</ul>
+<h2>Operational Considerations</h2>
+<ul>
+<li>Measure the time of each step in every rehearsal. The last rehearsal has to fit in the time that you have.</li>
+<li>Test also that the new system can carry the real number of users, and not only that the data is right.</li>
+<li>Have extra people ready after the switch, and plan for several problems at the same time.</li>
+</ul>
+<h2>Variants</h2>
+<ul>
+<li>All at once: <a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a>.</li>
+<li>In parts: <a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a>.</li>
+<li>Old data not moved, but kept in a <a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a>.</li>
+</ul>
+<p>The choice is made in <a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a>.</p>
+<h2>Trade-offs</h2>
+<p>Building a repeatable run costs more at the start than a one-time script. It pays off at the second rehearsal, and when the real move has to be stopped halfway.</p>
+<h2>Implementation Considerations</h2>
+<ul>
+<li>Start with the profile and one difficult group of records, and not with the easiest one.</li>
+<li>Take a backup of the new system just before the real move; see <a class="ref t-decision" href="../knowledge/da-adr-0042.html">Select Backup and Recovery Approach</a>.</li>
+<li>Set a date on which the old system and all temporary parts are switched off.</li>
+</ul>
+<p>A warning from practice: in 2018 a British bank moved nearly everything in one weekend. After going live it could not return to the old platform, and it was not prepared for several incidents at once. The regulators later wrote that planning, testing, risk management and outsourcing had fallen short.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0004</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Data%20Migration%20Reference%20Architecture.md">18-reference-architectures/Data Migration Reference Architecture.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0010.html">Migration Is Reconciled</a></td><td class="muted">Assessment criterion</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a></td><td class="muted">Role</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a></td><td class="muted">Concept</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, <a href="https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf">https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf</a></li><li>Microsoft, Cloud Adoption Framework, Migration execution, <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration</a></li><li>Ian Cartwright, Rob Horn and James Lewis, Patterns of Legacy Displacement, <a href="https://martinfowler.com/articles/patterns-legacy-displacement/">https://martinfowler.com/articles/patterns-legacy-displacement/</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0004%20-%20Data%20Migration%20Reference%20Architecture">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

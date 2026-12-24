@@ -1,0 +1,58 @@
+{
+  "id": "DA-TEC-0009",
+  "type": "technology",
+  "title": "ClickHouse",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.2.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Database that stores tables by column, for adding up very many rows quickly.",
+  "path": "17-technology/databases/ClickHouse.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0017",
+      "title": "Data Warehouse"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0053",
+      "title": "Column-Oriented Database"
+    }
+  ],
+  "sources": [
+    "ClickHouse, What is ClickHouse?, https://clickhouse.com/docs/intro",
+    "ClickHouse documentation, What is ClickHouse, https://clickhouse.com/docs/intro"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "ClickHouse, What is ClickHouse?",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: storage by column, SQL, meant for analysis; getting single rows is harder in this layout. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "ClickHouse, What is ClickHouse",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: a database made for analysis, as open-source software and as a cloud service. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# ClickHouse\n\n## Purpose\n\nCalculate totals over many millions of rows while someone waits.\n\n## Capabilities\n\n- Can be the database under a data warehouse.\n- SQL on tables that are stored by column.\n- Reads only the columns that a question needs.\n\n## Limitations\n\n- Getting or changing single rows is harder than in a database that stores by row.\n- The speeds that the supplier shows depend on its own example.\n\n## Architecture Role\n\nDatabase for analysis, filled from the daily systems.\n\n## Applicable Patterns\n\n[[Data Warehouse]], [[Column-Oriented Database]], [[Dimensional Model]]\n\n## Alternatives\n\nOther databases that store by column; [[Data Lakehouse]].\n\n## Integration\n\nLoad in groups of rows; see [[Batch Extract-Transform-Load]].\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

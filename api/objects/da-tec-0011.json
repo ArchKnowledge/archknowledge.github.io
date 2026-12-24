@@ -1,0 +1,52 @@
+{
+  "id": "DA-TEC-0011",
+  "type": "technology",
+  "title": "RabbitMQ",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source message broker that keeps messages in queues until a receiver has handled them.",
+  "path": "17-technology/integration/RabbitMQ.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0058",
+      "title": "Message Queue"
+    }
+  ],
+  "sources": [
+    "RabbitMQ, Queues, https://www.rabbitmq.com/docs/queues",
+    "RabbitMQ, Release Information, https://www.rabbitmq.com/release-information"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "RabbitMQ, Queues",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: messages in order, confirmation by the receiver, limits on length and age, and copies of a queue. Repeated delivery can change the order. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RabbitMQ, Release Information",
+      "date": "2026-12-24",
+      "note": "Grade A. Supports: the end dates per version. The page calls the dates of paid support indicative. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# RabbitMQ\n\n## Purpose\n\nLet a sender go on while a receiver works through the messages.\n\n## Capabilities\n\n- The receiver confirms a message when the work is done.\n- Queues can be copied to several servers.\n- Limits on the length of a queue and the age of a message.\n\n## Limitations\n\n- Free support for a version is short: 4.4 gets it until 31 July 2027. Plan to upgrade about twice a year, or pay for longer support.\n- A message that is delivered again can arrive in another order, or twice; see [[Idempotent Receiver]].\n\n## Architecture Role\n\nQueue between two systems.\n\n## Applicable Patterns\n\n[[Message Queue]], [[Asynchronous Request and Reply]]\n\n## Alternatives\n\n[[Apache Kafka]] when several systems need the same events; queues of cloud suppliers.\n\n## Integration\n\nSupports several open protocols, among them AMQP and MQTT.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The end dates above are for paid support, and the supplier calls them indicative.\n"
+}

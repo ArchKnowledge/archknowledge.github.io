@@ -1,0 +1,86 @@
+{
+  "id": "DA-PAT-0115",
+  "type": "pattern",
+  "title": "Public Cloud with Managed Services",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Run the application at a large cloud supplier, and let that supplier manage as much as possible.",
+  "aliases": [
+    "Public Cloud",
+    "Cloud Hosting"
+  ],
+  "path": "19-architecture-patterns/Public Cloud with Managed Services.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0028",
+      "title": "Data Platform"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0026",
+      "title": "Moved to the Cloud Unchanged"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0030",
+      "title": "Hosting Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0030",
+      "title": "Hosting Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, Use cloud first, last updated 17 December 2026, https://www.gov.uk/guidance/use-cloud-first",
+    "UK National Cyber Security Centre, Cloud security shared responsibility model, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model",
+    "European Commission, Data Act explained, https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Use cloud first",
+      "date": "2026-12-24",
+      "note": "Grade B, a government about its own organisations. Supports: nothing to buy beforehand, pay for what you use, and managed services bring updates and protection that are hard to reach in a data centre of your own. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NCSC, Shared responsibility model",
+      "date": "2026-12-24",
+      "note": "Grade B, a government agency. Supports: security is a shared task; the more the supplier manages, the smaller your own part, but it never becomes zero. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "European Commission, Data Act explained, chapter VI",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: in the EU, the Data Act sets minimum requirements for cloud suppliers so that customers can switch. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Public Cloud with Managed Services\n\n## Problem\n\nA team spends more time on servers, updates and backups than on the application itself.\n\n## Context\n\nAn application without a reason to stay in the building, and a load that is unknown or goes up and down.\n\n## Forces\n\n- Less work and room to grow vs. a bill that grows along, and a supplier that is hard to leave.\n\n## Solution\n\nUse services that the supplier manages, such as a database and a queue, instead of renting servers and doing everything yourself. Describe the whole environment in files, so that you can build it again. Set a limit and a warning on the costs. Write down what leaving would take, and decide which parts may depend on this supplier. Choose the region where the data may be.\n\n## Architecture\n\n```text\nyour part: application, rights, settings, data\nsupplier: database, queue, servers, building, power\n```\n\n## Advantages\n\n- Start within a day, and grow or shrink with the load.\n- Updates and repairs of the base are done for you.\n\n## Disadvantages\n\n- With a steady, heavy load, it can cost more than servers of your own.\n- Some services exist at one supplier only.\n\n## Risks\n\n- A wrong setting makes data public. That part stays your own task.\n- Nobody watches the bill.\n\n## When to Use\n\n- No written rule or physical reason against it, and no calculation that shows another option is clearly cheaper.\n\n## When Not to Use\n\n- A machine needs an answer within milliseconds, or a rule forbids it \u2192 [[Own Data Centre]] or [[Servers Run by a Hosting Partner]].\n\n## Alternatives\n\n[[Servers Run by a Hosting Partner]].\n\n## Examples\n\n- A ticket shop pays for ten times as many servers on one day a year, and not on the other days.\n\n## Related Decisions\n\n- [[Select Cloud or Own Data Centre]]\n"
+}

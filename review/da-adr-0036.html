@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Encryption Key Management · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing who looks after the keys with which stored data is encrypted.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0036.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Encryption Key Management">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing who looks after the keys with which stored data is encrypted.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0036.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Encryption Key Management</h1>
+  <p class="lead">Is this good advice for choosing who looks after the keys with which stored data is encrypted?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0036 version 0.1.0, DA-DTR-0027 version 0.1.0, DA-SCM-0027 version 0.1.0" data-object="DA-ADR-0036 Select Encryption Key Management" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Use the encryption and the keys of the platform"><legend>A webshop moves its orders to a managed database. There is no special rule about keys.</legend><p><strong>Advice: Use the encryption and the keys of the platform.</strong> The standard encryption is enough, with good access rights.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Make your own keys in the key service of the platform"><legend>An insurer must show auditors who used the keys for health data, and be able to block them. It has a security team.</legend><p><strong>Advice: Make your own keys in the key service of the platform.</strong> Control and a log, without a second system.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Use the keys of the platform until somebody can look after your own keys"><legend>A small company would like its own keys, but nobody can look after them.</legend><p><strong>Advice: Use the keys of the platform until somebody can look after your own keys.</strong> A lost key is worse than less control.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Keep the keys outside the platform that stores the data"><legend>A contract says that the keys may not be with the cloud supplier. A partner can run a key system.</legend><p><strong>Advice: Keep the keys outside the platform that stores the data.</strong> The contract asks for it.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Let the application encrypt the sensitive fields before storing them"><legend>A care app may not let the hosting company read the notes of doctors. The team has a key specialist.</legend><p><strong>Advice: Let the application encrypt the sensitive fields before storing them.</strong> Only then the store never sees the notes.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Must the party that stores the data be unable to read it, even its administrators?</li><li>Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss?</li><li>Does a law or contract say that the keys must stay outside the platform that stores the data?</li><li>Must you be able to block the key yourself, or show who used it?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Keys Managed by the Platform</summary><ul><li>The supplier cannot read the data: <strong>1</strong>. The supplier has data and key.</li><li>You can block access and see the use: <strong>1</strong>. Only through rights on the data.</li><li>Small chance of losing the key: <strong>5</strong>. The platform makes backups of the keys.</li><li>Functions of the store keep working: <strong>5</strong>. Everything works.</li><li>Little work: <strong>5</strong>. On by default.</li></ul></details><details><summary>Own Keys in the Key Service</summary><ul><li>The supplier cannot read the data: <strong>2</strong>. The platform still handles readable data.</li><li>You can block access and see the use: <strong>4</strong>. Block a key and see each use.</li><li>Small chance of losing the key: <strong>3</strong>. Deleting is possible, with a waiting time.</li><li>Functions of the store keep working: <strong>5</strong>. Nearly everything works.</li><li>Little work: <strong>3</strong>. Rights, log and practice for each key.</li></ul></details><details><summary>Keys Kept Outside the Platform</summary><ul><li>The supplier cannot read the data: <strong>3</strong>. You can refuse, but data in use is readable.</li><li>You can block access and see the use: <strong>5</strong>. Fully outside the platform.</li><li>Small chance of losing the key: <strong>2</strong>. Nobody else can recover it.</li><li>Functions of the store keep working: <strong>3</strong>. Not with every service, and slower.</li><li>Little work: <strong>1</strong>. A second system, day and night.</li></ul></details><details><summary>Encryption Before Storing</summary><ul><li>The supplier cannot read the data: <strong>5</strong>. The store only gets unreadable data.</li><li>You can block access and see the use: <strong>4</strong>. Without your key nobody reads it.</li><li>Small chance of losing the key: <strong>2</strong>. Nobody else can recover it.</li><li>Functions of the store keep working: <strong>1</strong>. No searching or adding up on the field.</li><li>Little work: <strong>2</strong>. Changes in every application that uses the field.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Encryption Before Storing</summary><ul><li><strong>Microsoft, Data encryption models.</strong> Grade A for this platform. Supports: with encryption by the application, the platform receives data that it cannot read, you look after the keys, and fewer functions of the cloud work. Checked by an AI assistant.</li><li><strong>OWASP, Cryptographic Storage Cheat Sheet.</strong> Grade B. Supports: the layer at which you encrypt decides what you are protected against. Encryption by hardware does not help against an attacker who enters the server from a distance. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li><li>OWASP, Cryptographic Storage Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html</a></li></ul></details><details><summary>Keys Kept Outside the Platform</summary><ul><li><strong>Google Cloud, External Key Manager, considerations.</strong> Grade A for this platform. Supports: keys stay with an outside partner; the platform cannot guarantee that they are available, and cannot get data back when they are lost; the connection can make things slower or fail. Checked by an AI assistant.</li><li><strong>Microsoft, Data encryption models.</strong> Grade A for this platform. Supports: keys on hardware of the customer are complex to set up and work with a limited number of services. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Google Cloud, Cloud External Key Manager, <a href="https://cloud.google.com/kms/docs/ekm">https://cloud.google.com/kms/docs/ekm</a></li><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li></ul></details><details><summary>Own Keys in the Key Service</summary><ul><li><strong>Microsoft, Data encryption models.</strong> Grade A for this platform. Supports: you control the key in the key service, while the platform still encrypts. Losing the key means losing the data. Checked by an AI assistant.</li><li><strong>AWS KMS, customer managed and AWS managed keys.</strong> Grade A for this platform. Supports: own keys give full control over the life and use of a key, for a cost per month and per use. Checked by an AI assistant.</li><li><strong>NCSC, Choosing and configuring a KMS.</strong> Grade B, a government agency. Supports: rights per key, role and action; a log of each use; a waiting time before a key is really deleted. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li><li>Amazon Web Services, AWS KMS concepts, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html">https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html</a></li><li>UK National Cyber Security Centre, Choosing and configuring a KMS for secure key management in the cloud, <a href="https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud">https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud</a></li></ul></details><details><summary>Keys Managed by the Platform</summary><ul><li><strong>Microsoft, Data encryption models.</strong> Grade A for this platform. Supports: encryption of stored data is on by default, with keys that the platform makes, replaces and backs up. The page says that this meets the essential need of most organisations. Checked by an AI assistant.</li><li><strong>NCSC, Choosing and configuring a KMS.</strong> Grade B, a government agency. Supports: use the key service of the platform when it meets your needs, and do not build your own. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li><li>UK National Cyber Security Centre, Choosing and configuring a KMS for secure key management in the cloud, <a href="https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud">https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0036%20-%20Select%20Encryption%20Key%20Management" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

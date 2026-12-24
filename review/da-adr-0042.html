@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Backup and Recovery Approach · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing how to get data back after a mistake, a failure or an attack.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0042.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Backup and Recovery Approach">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing how to get data back after a mistake, a failure or an attack.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0042.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Backup and Recovery Approach</h1>
+  <p class="lead">Is this good advice for choosing how to get data back after a mistake, a failure or an attack?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0042 version 0.1.0, DA-DTR-0031 version 0.1.0, DA-SCM-0031 version 0.1.0" data-object="DA-ADR-0042 Select Backup and Recovery Approach" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Keep the source and the steps, and build the data again"><legend>A search index is filled from the shop database. Filling it again takes twenty minutes, and was done last month.</legend><p><strong>Advice: Keep the source and the steps, and build the data again.</strong> Everything in it comes from somewhere else.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Make a backup at fixed times, in another place that nobody can delete"><legend>A school changes its records a few times a day, and can type one day again. A day without the system is no disaster.</legend><p><strong>Advice: Make a backup at fixed times, in another place that nobody can delete.</strong> One day of loss is acceptable.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Keep a full copy and all changes since, in another place"><legend>A web shop may not lose a day of orders. It can be closed for a few hours.</legend><p><strong>Advice: Keep a full copy and all changes since, in another place.</strong> Loss matters more than time.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Keep a full copy and all changes since, in another place; or: Add a running copy that takes over, beside the backup"><legend>An emergency room may not lose any treatment data, and has to continue within minutes.</legend><p><strong>Advice: Keep a full copy and all changes since, in another place; or: Add a running copy that takes over, beside the backup.</strong> Two limits, so two measures beside each other.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Make a backup at fixed times, in another place that nobody can delete; or: Add a running copy that takes over, beside the backup"><legend>A public website with opening hours changes once a week, and must always be reachable.</legend><p><strong>Advice: Make a backup at fixed times, in another place that nobody can delete; or: Add a running copy that takes over, beside the backup.</strong> Little to lose, but it has to continue.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Can you build this data again from another source, completely and fast enough, and has somebody tried that?</li><li>May the changes of a whole day be lost after an accident?</li><li>Must people be able to continue within minutes when the system or its location fails?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Backup Kept Apart</summary><ul><li>Helps against mistakes and attackers: <strong>5</strong>. Older versions stay, out of reach.</li><li>Loses little: <strong>2</strong>. Everything since the last copy is gone.</li><li>Works again quickly: <strong>2</strong>. Restoring can take hours.</li><li>Low costs: <strong>4</strong>. Only storage.</li><li>Easy to practise: <strong>4</strong>. Restore a part in a test system.</li></ul></details><details><summary>Recovery to Any Moment</summary><ul><li>Helps against mistakes and attackers: <strong>4</strong>. Returns to just before the mistake, if the log is out of reach.</li><li>Loses little: <strong>5</strong>. Loses minutes at most.</li><li>Works again quickly: <strong>2</strong>. Restoring and replaying take time.</li><li>Low costs: <strong>3</strong>. More storage and watching.</li><li>Easy to practise: <strong>3</strong>. More steps.</li></ul></details><details><summary>Standby Copy That Takes Over</summary><ul><li>Helps against mistakes and attackers: <strong>1</strong>. Mistakes are copied along.</li><li>Loses little: <strong>4</strong>. Only the last seconds.</li><li>Works again quickly: <strong>5</strong>. Takes over within minutes.</li><li>Low costs: <strong>1</strong>. Nearly a second system.</li><li>Easy to practise: <strong>2</strong>. Switching over and back is exciting.</li></ul></details><details><summary>Rebuild From the Source</summary><ul><li>Helps against mistakes and attackers: <strong>4</strong>. The source is somewhere else.</li><li>Loses little: <strong>4</strong>. Nothing, if the source is complete.</li><li>Works again quickly: <strong>2</strong>. Depends on the amount.</li><li>Low costs: <strong>5</strong>. No extra storage.</li><li>Easy to practise: <strong>4</strong>. Can be done beside the live set.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Rebuild From the Source</summary><ul><li><strong>Google, Site Reliability Engineering, chapter 26.</strong> Grade C, one company about its own practice. Supports in part: recovery is the goal, whichever way it is reached. Rebuilding derived data is our own addition. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Google, Site Reliability Engineering, chapter 26, Data integrity, <a href="https://sre.google/sre-book/data-integrity/">https://sre.google/sre-book/data-integrity/</a></li></ul></details><details><summary>Backup Kept Apart</summary><ul><li><strong>CISA, StopRansomware Guide, preparation.</strong> Grade B, a government agency. Supports: keep backups offline and encrypted, and test them regularly, because attackers look for backups that they can reach. Checked by an AI assistant.</li><li><strong>NCSC, Principles for ransomware-resistant cloud backups.</strong> Grade B, a government agency. Supports: nobody should be able to change or delete a backup before its end date, and older versions stay usable when later ones are damaged. Checked by an AI assistant.</li><li><strong>Google, Site Reliability Engineering, chapter 26.</strong> Grade C, one company about its own practice. Supports: the goal is to recover data, and not to make backups. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>CISA, StopRansomware Guide, <a href="https://www.cisa.gov/stopransomware/ransomware-guide">https://www.cisa.gov/stopransomware/ransomware-guide</a></li><li>UK National Cyber Security Centre, Principles for ransomware-resistant cloud backups, <a href="https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups">https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups</a></li><li>Google, Site Reliability Engineering, chapter 26, Data integrity, <a href="https://sre.google/sre-book/data-integrity/">https://sre.google/sre-book/data-integrity/</a></li></ul></details><details><summary>Recovery to Any Moment</summary><ul><li><strong>PostgreSQL, Continuous archiving and point-in-time recovery.</strong> Grade A for PostgreSQL. Supports: a base copy with the log of all changes makes it possible to restore the database to its state at any time since that copy. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>PostgreSQL documentation, Continuous archiving and point-in-time recovery, <a href="https://www.postgresql.org/docs/current/continuous-archiving.html">https://www.postgresql.org/docs/current/continuous-archiving.html</a></li></ul></details><details><summary>Standby Copy That Takes Over</summary><ul><li><strong>PostgreSQL, High availability.</strong> Grade A for PostgreSQL. Supports: a second server can take over quickly when the first one fails. Checked by an AI assistant.</li><li><strong>AWS, Disaster recovery options in the cloud.</strong> Grade C, a vendor on a subject wider than its product. Supports: continuous copying loses almost nothing, but may not protect against damaged or deleted data as a backup does. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>PostgreSQL documentation, High availability, load balancing, and replication, <a href="https://www.postgresql.org/docs/current/high-availability.html">https://www.postgresql.org/docs/current/high-availability.html</a></li><li>AWS, Disaster recovery options in the cloud, <a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0042%20-%20Select%20Backup%20and%20Recovery%20Approach" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

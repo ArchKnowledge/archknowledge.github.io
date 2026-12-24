@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0028",
+  "type": "technology",
+  "title": "restic",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source program that makes encrypted backups of files.",
+  "path": "17-technology/databases/restic.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0120",
+      "title": "Backup Kept Apart"
+    }
+  ],
+  "sources": [
+    "restic documentation, Introduction and Removing backup snapshots, https://restic.readthedocs.io/en/stable/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "restic, Introduction and Removing backup snapshots",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: backups as snapshots, a rule for how many to keep, and use with storage to which can only be added. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# restic\n\n## Purpose\n\nCopy files to another place at fixed times.\n\n## Capabilities\n\n- Keeps several versions as snapshots.\n- Removes old versions by a rule that you set.\n\n## Limitations\n\n- It copies files. Export a running database first, or use the tool of the database.\n- That nobody can delete a backup has to be arranged in the storage as well.\n\n## Architecture Role\n\nStep between a system and storage in another place.\n\n## Applicable Patterns\n\n[[Backup Kept Apart]]\n\n## Alternatives\n\nThe backup function of a platform or database.\n\n## Integration\n\nIs started by a timer, and writes to a disk, a server or [[Object Storage]].\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

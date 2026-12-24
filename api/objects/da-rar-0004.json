@@ -1,0 +1,91 @@
+{
+  "id": "DA-RAR-0004",
+  "type": "reference-architecture",
+  "title": "Data Migration Reference Architecture",
+  "domain": "Data Migration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.",
+  "aliases": [
+    "Data Migration Factory"
+  ],
+  "path": "18-reference-architectures/Data Migration Reference Architecture.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0024",
+      "title": "Data Migration"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-ROL-0001",
+      "title": "Data Owner"
+    },
+    {
+      "type": "constrained-by",
+      "direction": "out",
+      "target": "DA-ACR-0010",
+      "title": "Migration Is Reconciled"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-PAT-0010",
+      "title": "Data Quality Gate"
+    },
+    {
+      "type": "has-part",
+      "direction": "in",
+      "target": "DA-PAT-0099",
+      "title": "Repeatable Load Step"
+    }
+  ],
+  "sources": [
+    "Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf",
+    "Microsoft, Cloud Adoption Framework, Migration execution, https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration",
+    "Ian Cartwright, Rob Horn and James Lewis, Patterns of Legacy Displacement, https://martinfowler.com/articles/patterns-legacy-displacement/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Final Notice 2022, paragraphs 2.28, 4.46 to 4.50",
+      "date": "2026-12-24",
+      "note": "Grade B, a finding of a public authority. Supports the phases: understand the sources, map, cleanse, extract, transform and load, test these steps, rehearse, and go live. In a single move without a way back, the plans for several incidents at once were not good enough. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Migration execution",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a subject wider than its product. Supports: stop or synchronise the source, move, check before users return, and agree beforehand who decides to continue or go back. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Patterns of Legacy Displacement",
+      "date": "2026-12-24",
+      "note": "Grade C, named authors. Supports: agree on the goal first, break the move into parts, and use temporary building blocks that are removed afterwards. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Migration Reference Architecture\n\n## Purpose\n\nMove data to a new system in such a way that you can run the move again and again, prove that everything arrived, and go back if it did not.\n\n## Scope\n\nOne move from one or more old systems to a new one, all at once or in parts. Links that stay after the move belong to [[Data Integration]].\n\n## Context\n\nAn old system is replaced. Its data has grown over many years, and the documentation is incomplete. The move is done once for real, but practised many times before.\n\n## Architecture\n\n```text\nold system\n   \u2502 1 copy, change nothing\n   \u25bc\nlanding area \u2500\u25002 look\u2500\u2500\u25ba profile: what is really in it?\n   \u2502 3 check and translate (rules in version control)\n   \u25bc\nprepared data \u2500\u2500\u25ba set aside: records that break a rule \u2500\u2500\u25ba owner decides\n   \u2502 4 load, can be repeated\n   \u25bc\nnew system\n   \u2502 5 compare with the old system: numbers, totals, samples\n   \u25bc\n6 go or stop \u2500\u2500\u25ba users switch      or      back to the old system\n```\n\n## Components\n\n| Component | Task |\n|---|---|\n| Landing area | keeps an unchanged copy of each run, so that you can explain every difference |\n| Profile | shows what is really in the data; without it, see [[Migration Without Data Profiling]] |\n| Translation rules | say per field where it comes from and how it changes, as files in version control |\n| [[Data Quality Gate]] | stops records that break a rule, before they reach the new system |\n| [[Repeatable Load Step]] | gives the same result when it runs again |\n| Comparison | proves completeness; see [[Migration Is Reconciled]] |\n| Run list | the steps of the real move, with times, names, and the moment after which there is no way back |\n\n## Interfaces\n\n- With the old system: read only.\n- With the new system: preferably the way in that the supplier offers, and not directly into its tables.\n- With other systems: a list of every link that has to switch as well.\n\n## Data Flows\n\n1. Copy the data out of the old system.\n2. Profile it, and discuss surprises with the [[Data Owner]].\n3. Check and translate.\n4. Load.\n5. Compare.\n6. Decide to go or stop.\n\nRepeat 1 to 5 in every rehearsal, with the real amount of data. When the move goes in parts, or when hardly any downtime is possible, keep both systems equal in the meantime with [[Change Data Capture]].\n\n## Governance\n\n- The [[Data Owner]] decides about records that do not fit, and signs the comparison.\n- Agree beforehand which differences are acceptable, and who says \"go\".\n- Write down for each rule who approved it.\n\n## Security\n\n- The landing area holds a full copy of the data, often with personal data. Give it the same protection as the old system, and delete it on an agreed date.\n- Rehearsals use real data or data without persons; see [[Select Personal Data Protection Technique]].\n\n## Operational Considerations\n\n- Measure the time of each step in every rehearsal. The last rehearsal has to fit in the time that you have.\n- Test also that the new system can carry the real number of users, and not only that the data is right.\n- Have extra people ready after the switch, and plan for several problems at the same time.\n\n## Variants\n\n- All at once: [[Big Bang Data Migration]].\n- In parts: [[Phased Data Migration]].\n- Old data not moved, but kept in a [[Separate Archive]].\n\nThe choice is made in [[Select Data Migration Approach]].\n\n## Trade-offs\n\nBuilding a repeatable run costs more at the start than a one-time script. It pays off at the second rehearsal, and when the real move has to be stopped halfway.\n\n## Implementation Considerations\n\n- Start with the profile and one difficult group of records, and not with the easiest one.\n- Take a backup of the new system just before the real move; see [[Select Backup and Recovery Approach]].\n- Set a date on which the old system and all temporary parts are switched off.\n\nA warning from practice: in 2018 a British bank moved nearly everything in one weekend. After going live it could not return to the old platform, and it was not prepared for several incidents at once. The regulators later wrote that planning, testing, risk management and outsourcing had fallen short.\n"
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Cloud or Own Data Centre — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0039.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Cloud or Own Data Centre — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0039.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Cloud or Own Data Centre</h1>
+  <p class="lead">Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?</strong> <code>hosting.cloud_not_possible</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Do you have the people to run servers day and night, for years?</strong> <code>hosting.can_run_servers</code><ul>
+<li><strong>YES</strong> → Run it on your own equipment, with your own people: <a class="ref t-pattern" href="../knowledge/da-pat-0117.html">Own Data Centre</a></li>
+<li><strong>NO</strong> → Let a hosting partner run servers that are only for you: <a class="ref t-pattern" href="../knowledge/da-pat-0116.html">Servers Run by a Hosting Partner</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?</strong> <code>hosting.proven_cheaper</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Do you have the people to run servers day and night, for years?</strong> <code>hosting.can_run_servers</code><ul>
+<li><strong>YES</strong> → Run it on your own equipment, with your own people: <a class="ref t-pattern" href="../knowledge/da-pat-0117.html">Own Data Centre</a></li>
+<li><strong>NO</strong> → Let a hosting partner run servers that are only for you: <a class="ref t-pattern" href="../knowledge/da-pat-0116.html">Servers Run by a Hosting Partner</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Does the application need a system all the time that will stay in your own data centre?</strong> <code>hosting.needs_local_system</code><ul>
+<li><strong>YES</strong> → Run it in the cloud, with a planned connection to the systems that stay: <a class="ref t-pattern" href="../knowledge/da-pat-0118.html">Cloud and Own Data Centre Together</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0026.html">Moved to the Cloud Unchanged</a></li>
+<li><strong>NO</strong> → Run it in a public cloud, and use the services that the supplier manages: <a class="ref t-pattern" href="../knowledge/da-pat-0115.html">Public Cloud with Managed Services</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0026.html">Moved to the Cloud Unchanged</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0039.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0030.html">Hosting Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0039.html">Select Cloud or Own Data Centre</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0039", "title": "Select Cloud or Own Data Centre"}, "tree": {"id": "DA-DTR-0030", "title": "Hosting Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Platform Architect", "start": "q1", "facts": {"hosting.cloud_not_possible": {"fact": "hosting.cloud_not_possible", "question": "Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "hosting.can_run_servers": {"fact": "hosting.can_run_servers", "question": "Do you have the people to run servers day and night, for years?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "hosting.proven_cheaper": {"fact": "hosting.proven_cheaper", "question": "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "hosting.needs_local_system": {"fact": "hosting.needs_local_system", "question": "Does the application need a system all the time that will stay in your own data centre?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "hosting.cloud_not_possible", "question": "Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "next": "q3"}}}, "q2": {"fact": "hosting.can_run_servers", "question": "Do you have the people to run servers day and night, for years?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "own"}, "no": {"label": "no", "outcome": "partner"}}}, "q3": {"fact": "hosting.proven_cheaper", "question": "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "next": "q4"}}}, "q4": {"fact": "hosting.needs_local_system", "question": "Does the application need a system all the time that will stay in your own data centre?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "both"}, "no": {"label": "no", "outcome": "cloud"}}}}, "outcomes": {"own": {"label": "Run it on your own equipment, with your own people", "next": null, "options": [{"id": "DA-PAT-0117", "title": "Own Data Centre", "status": "proposed", "href": "knowledge/da-pat-0117.html", "summary": "Run the application on your own equipment, in your own building or a rented room, with your own people.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Everything is your own task, day and night.", "Buying beforehand for a load that you have to guess."], "risks": ["Updates are postponed because nobody has time.", "The one person who knows everything leaves."]}], "avoid": []}, "partner": {"label": "Let a hosting partner run servers that are only for you", "next": null, "options": [{"id": "DA-PAT-0116", "title": "Servers Run by a Hosting Partner", "status": "proposed", "href": "knowledge/da-pat-0116.html", "summary": "Let a hosting company run servers that are only for you, in its own building.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Growing takes days or weeks.", "Fewer ready-made services than in a public cloud."], "risks": ["You depend on one, often smaller, company."]}], "avoid": []}, "both": {"label": "Run it in the cloud, with a planned connection to the systems that stay", "next": null, "options": [{"id": "DA-PAT-0118", "title": "Cloud and Own Data Centre Together", "status": "proposed", "href": "knowledge/da-pat-0118.html", "summary": "Run some applications in the cloud and others in your own data centre, with a planned connection between them.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Two sets of knowledge, tools and bills.", "Data travels, which takes time and often costs money."], "risks": ["The temporary situation lasts for ten years.", "When the connection fails, both sides stand still."]}], "avoid": [{"id": "DA-APT-0026", "title": "Moved to the Cloud Unchanged", "status": "proposed", "href": "knowledge/da-apt-0026.html", "summary": "The old servers are copied to a cloud one by one, and everyone waits for the savings.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["Double costs, and no benefit for users.", "People conclude that the cloud does not work."], "remediation": ["Switch off what is not used, and choose smaller servers.", "Replace the database and backups by managed services first. That often saves the most work.", "Stop the old contract, or bring the application back when a calculation shows that this is better."]}]}, "cloud": {"label": "Run it in a public cloud, and use the services that the supplier manages", "next": null, "options": [{"id": "DA-PAT-0115", "title": "Public Cloud with Managed Services", "status": "proposed", "href": "knowledge/da-pat-0115.html", "summary": "Run the application at a large cloud supplier, and let that supplier manage as much as possible.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["With a steady, heavy load, it can cost more than servers of your own.", "Some services exist at one supplier only."], "risks": ["A wrong setting makes data public. That part stays your own task.", "Nobody watches the bill."]}], "avoid": [{"id": "DA-APT-0026", "title": "Moved to the Cloud Unchanged", "status": "proposed", "href": "knowledge/da-apt-0026.html", "summary": "The old servers are copied to a cloud one by one, and everyone waits for the savings.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["Double costs, and no benefit for users.", "People conclude that the cloud does not work."], "remediation": ["Switch off what is not used, and choose smaller servers.", "Replace the database and backups by managed services first. That often saves the most work.", "Stop the old contract, or bring the application back when a calculation shows that this is better."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "id": "DA-TEC-0019",
+  "type": "technology",
+  "title": "pgvector",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source extension that stores and searches vectors in PostgreSQL.",
+  "path": "17-technology/databases/pgvector.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0109",
+      "title": "Vectors in the Existing Database"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0108",
+      "title": "Compare All Vectors"
+    }
+  ],
+  "sources": [
+    "pgvector, README, https://github.com/pgvector/pgvector"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "pgvector, README",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: vectors in PostgreSQL beside the other data, exact search by default, and faster approximate search with an index that can miss results. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# pgvector\n\n## Purpose\n\nSearch by meaning without a second database.\n\n## Capabilities\n\n- Keeps vectors beside the other data, so one query can use both.\n- Compares all vectors by default, which misses nothing.\n- Can use an index that is faster, and that can miss some results.\n\n## Limitations\n\n- After you add an approximate index, the same question can give other results.\n- It uses the same machine as your other queries.\n\n## Architecture Role\n\nExtension of a [[PostgreSQL]] database that already exists.\n\n## Applicable Patterns\n\n[[Vectors in the Existing Database]], [[Compare All Vectors]]\n\n## Alternatives\n\n[[Qdrant]] as a database of its own; [[OpenSearch]] when you search on words as well.\n\n## Integration\n\nWorks through every program that can talk to PostgreSQL.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

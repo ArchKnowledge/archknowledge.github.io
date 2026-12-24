@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "definition": "The integrated set of technical capabilities \u2014 storage, processing, integration, metadata, security and operations \u2014 on which data is stored, transformed and served.",
   "path": "08-data-platforms/Data Platform.md",
   "relationships": [
@@ -38,6 +38,12 @@
       "title": "Technology-Neutral Architecture First"
     },
     {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0039",
+      "title": "Select Cloud or Own Data Centre"
+    },
+    {
       "type": "has-part",
       "direction": "in",
       "target": "DA-CON-0037",
@@ -48,6 +54,12 @@
       "direction": "in",
       "target": "DA-RAR-0001",
       "title": "Governed Analytical Data Platform"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0118",
+      "title": "Cloud and Own Data Centre Together"
     },
     {
       "type": "realized-by",
@@ -72,10 +84,37 @@
       "direction": "in",
       "target": "DA-PAT-0009",
       "title": "Layered Data Refinement"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0117",
+      "title": "Own Data Centre"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0115",
+      "title": "Public Cloud with Managed Services"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0116",
+      "title": "Servers Run by a Hosting Partner"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "IBM, What is a data platform?, https://www.ibm.com/think/topics/data-platform"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "IBM, What is a data platform?",
+      "date": "2026-12-24",
+      "note": "Grade C, a vendor on a wide subject. Supports the definition for the largest part: a technology solution to collect, store, transform, analyse and govern data. It names five layers, and our list of capabilities is longer. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

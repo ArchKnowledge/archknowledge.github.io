@@ -1,0 +1,79 @@
+{
+  "id": "DA-APT-0019",
+  "type": "anti-pattern",
+  "title": "One Model for the Whole Enterprise",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "One model has to describe every customer, order and product for all departments, before systems may exchange data.",
+  "aliases": [
+    "Enterprise-Wide Canonical Model"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/One Model for the Whole Enterprise.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0087",
+      "title": "Shared Exchange Model"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0086",
+      "title": "Published Source Format"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0023",
+      "title": "Exchange Model Decision Tree"
+    }
+  ],
+  "sources": [
+    "Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/",
+    "Fowler, Multiple Canonical Models, 2003, https://martinfowler.com/bliki/MultipleCanonicalModels.html",
+    "Fowler, Bounded Context, 2014, https://martinfowler.com/bliki/BoundedContext.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Tilkov, Why You Should Avoid a Canonical Data Model",
+      "date": "2026-12-24",
+      "note": "Grade C, a consultant with a strong opinion. Supports: one model for everybody takes endless meetings, collects optional fields, and is liked by nobody. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Fowler, Multiple Canonical Models",
+      "date": "2026-12-24",
+      "note": "Grade C, a recognised author. Supports: a model of a whole large enterprise becomes very large, very abstract, or both, and hardly anyone understands it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Fowler, Bounded Context",
+      "date": "2026-12-24",
+      "note": "Grade C, a recognised author who summarises the book by Evans. Supports: complete unification of the model of a large system is not feasible or not worth its cost. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# One Model for the Whole Enterprise\n\n## Problem\n\nOne team designs a model for everything the organisation does. Each connection has to use it.\n\n## Symptoms\n\n- The word \"customer\" has been discussed for months.\n- Most fields are optional, and nobody dares to remove one.\n- Projects wait for the model, or quietly work around it.\n\n## Root Causes\n\n- The idea that differences in meaning are mistakes, while they often belong to the work of a department.\n- A drawing of everything looks like control.\n\n## Consequences\n\n- A small change needs agreement from people who do not use the data.\n- The model is either too large or too vague to help anyone.\n\n## Detection\n\n- Count the fields that are filled in fewer than half of the messages.\n- Ask two departments what a central word means.\n\n## Remediation\n\n- Cut the model up by subject, along the borders of meaning: [[Bounded Context]].\n- Keep only what is really exchanged: [[Shared Exchange Model]].\n- Let the owner of the data describe it: [[Published Source Format]].\n\n## Alternative Patterns\n\n[[Shared Exchange Model]], [[Published Source Format]], [[Adopted Industry Exchange Model]].\n\n## When It May Be Acceptable\n\nA small organisation with one kind of work. A [[Conceptual Data Model]] of the main words is also fine, as long as systems do not have to copy it.\n"
+}

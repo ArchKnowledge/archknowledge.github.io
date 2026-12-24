@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0024",
+  "type": "technology",
+  "title": "Ceph",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source storage system that offers object storage on your own servers.",
+  "path": "17-technology/databases/Ceph.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0055",
+      "title": "Object Storage"
+    }
+  ],
+  "sources": [
+    "Ceph documentation, Ceph Object Gateway, https://docs.ceph.com/en/latest/radosgw/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Ceph, Object Gateway",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: storage of objects on your own servers, with an interface that works like a large part of Amazon S3. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Ceph\n\n## Purpose\n\nKeep large files outside a cloud, in the same way as in one.\n\n## Capabilities\n\n- Stores and returns objects over the web.\n- Understands a large part of the interface of Amazon S3.\n\n## Limitations\n\n- Runs on several servers, and needs people who know it.\n- Not every function of Amazon S3 is there.\n\n## Architecture Role\n\nStorage for files, archives and a data lake in an [[Own Data Centre]].\n\n## Applicable Patterns\n\n[[Object Storage]]\n\n## Alternatives\n\nThe object storage of a cloud supplier.\n\n## Integration\n\nMost programs that can use Amazon S3 can use it.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

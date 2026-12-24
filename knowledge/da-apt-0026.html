@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved to the Cloud Unchanged · Architecture Knowledge Graph</title>
+<meta name="description" content="The old servers are copied to a cloud one by one, and everyone waits for the savings.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-apt-0026.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Moved to the Cloud Unchanged">
+<meta property="og:description" content="The old servers are copied to a cloud one by one, and everyone waits for the savings.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-apt-0026.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
+  <h1>Moved to the Cloud Unchanged</h1>
+  <p class="lead">The old servers are copied to a cloud one by one, and everyone waits for the savings.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>The application runs in the cloud, works the same as before, and costs more.</p>
+<h2>Symptoms</h2>
+<ul>
+<li>Servers are on day and night, also when nobody works.</li>
+<li>The team still installs updates and makes backups by hand.</li>
+<li>The contract of the old data centre continues.</li>
+</ul>
+<h2>Root Causes</h2>
+<ul>
+<li>"To the cloud" was the goal, with a date, and without a reason.</li>
+<li>There was no money for the second step.</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li>Double costs, and no benefit for users.</li>
+<li>People conclude that the cloud does not work.</li>
+</ul>
+<h2>Detection</h2>
+<ul>
+<li>Compare the bill with the costs before the move, including the work of people.</li>
+<li>Count how many servers still have a name that somebody knows by heart.</li>
+</ul>
+<h2>Remediation</h2>
+<ul>
+<li>Switch off what is not used, and choose smaller servers.</li>
+<li>Replace the database and backups by managed services first. That often saves the most work.</li>
+<li>Stop the old contract, or bring the application back when a calculation shows that this is better.</li>
+</ul>
+<h2>Alternative Patterns</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0115.html">Public Cloud with Managed Services</a>; <a class="ref t-pattern" href="../knowledge/da-pat-0118.html">Cloud and Own Data Centre Together</a>.</p>
+<h2>When It May Be Acceptable</h2>
+<p>When a data centre closes on a fixed date. Plan and pay for the second step before you start.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0026</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Moved%20to%20the%20Cloud%20Unchanged.md">19-architecture-patterns/anti-patterns/Moved to the Cloud Unchanged.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0115.html">Public Cloud with Managed Services</a></td><td class="muted">Pattern</td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0030.html">Hosting Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, Government Cloud First policy, <a href="https://www.gov.uk/guidance/government-cloud-first-policy">https://www.gov.uk/guidance/government-cloud-first-policy</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-APT-0026%20-%20Moved%20to%20the%20Cloud%20Unchanged">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

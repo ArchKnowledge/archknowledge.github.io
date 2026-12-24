@@ -1,0 +1,69 @@
+{
+  "id": "DA-ADR-0033",
+  "type": "decision",
+  "title": "Select Pipeline Orchestration",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.",
+  "aliases": [
+    "Pipeline Scheduling",
+    "Workflow Orchestration"
+  ],
+  "path": "20-architecture-decisions/records/Select Pipeline Orchestration.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0004",
+      "title": "Municipal Reporting Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Pipeline Orchestration\n\n## Context\n\nData goes through several steps: collect, check, transform, publish. Something has to start each step at the right moment, and react when one fails. Decision archetype.\n\n## Problem\n\nWho or what starts each step, and what happens when a step fails or is late?\n\n## Options\n\n1. [[Separate Timers]]\n2. [[Workflow Inside the Platform]]\n3. [[Separate Orchestrator]]\n4. [[Start When Data Arrives]]\n\nIn every case: add [[Repeatable Load Step]], so that a failed step can simply run again.\n\n## Evaluation Criteria\n\nOrder between steps; overview; repair after a failure; early results; little to maintain.\n\n## Trade-offs\n\nThe more tools and dependencies, the more a separate orchestrator helps. It is also one more system that everything depends on. Begin with what your platform already offers.\n\n## Decision\n\nPending \u2014 per platform, not per pipeline. The [[Solution Architect]] decides together with the people who repair failures.\n\n## Consequences\n\n- Each pipeline has an owner who gets the message when it fails.\n- The order of steps is written down where the machine reads it.\n\n## Assumptions\n\n- The work has a clear start and end. For records that never stop coming, see [[Stream Processing]].\n\n## Constraints\n\n- Which tools may start work in other systems.\n\n## Related Architecture\n\n- [[Select Data Processing Style]]: how quickly the result must be there.\n- [[Select Where Data Quality Is Checked]]: which checks stop the pipeline.\n- [[Governed Analytical Data Platform]]\n\n## Open Questions\n\n- Not covered: the steps of a business process, such as an approval by a person. That needs other tools.\n"
+}

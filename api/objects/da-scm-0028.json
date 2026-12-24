@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0028",
+  "type": "scoring-model",
+  "title": "Vector Search Placement Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four places for vectors on exact words, being up to date, growth, extra systems and start.",
+  "path": "25-decision-intelligence/scoring-models/Vector Search Placement Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0108",
+      "title": "Compare All Vectors"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0109",
+      "title": "Vectors in the Existing Database"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0110",
+      "title": "Vectors in the Search Index"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0111",
+      "title": "Separate Vector Database"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0037",
+      "title": "Select Vector Search Placement"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Vector Search Placement Scoring Model\n\n## Purpose\n\nMake the trade-offs between four places for vectors explicit. The [[Vector Search Placement Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Finds exact words and codes too (w1) | Always up to date (w1) | Room to grow (w1) | Few extra systems (w1) | Quick to start (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Compare All Vectors]] | 1 | 2 | 1 | 5 | 5 | 56.0% |\n| [[Vectors in the Existing Database]] | 3 | 5 | 3 | 5 | 4 | 80.0% |\n| [[Vectors in the Search Index]] | 5 | 3 | 4 | 3 | 3 | 72.0% |\n| [[Separate Vector Database]] | 3 | 3 | 5 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[Compare All Vectors]]**\n    - Finds exact words and codes too, 1: Only by meaning, unless you build the rest.\n    - Always up to date, 2: Calculated again after a change.\n    - Room to grow, 1: Slower with each passage.\n    - Few extra systems, 5: A file is enough.\n    - Quick to start, 5: A small program.\n- **[[Vectors in the Existing Database]]**\n    - Finds exact words and codes too, 3: Next to the text search of the database.\n    - Always up to date, 5: Written together with the record.\n    - Room to grow, 3: Until the database gets too busy.\n    - Few extra systems, 5: The database that you have.\n    - Quick to start, 4: A column and a job.\n- **[[Vectors in the Search Index]]**\n    - Finds exact words and codes too, 5: Made to combine both.\n    - Always up to date, 3: A copy that runs a little behind.\n    - Room to grow, 4: Spreads over several servers.\n    - Few extra systems, 3: None extra if you already have one.\n    - Quick to start, 3: Fill and tune an index.\n- **[[Separate Vector Database]]**\n    - Finds exact words and codes too, 3: Some products also search on words.\n    - Always up to date, 3: A copy that runs a little behind.\n    - Room to grow, 5: Made for very large numbers.\n    - Few extra systems, 1: A new system to run and secure.\n    - Quick to start, 2: Set up, fill and connect.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Vector Search Placement Scoring Model\" --weight words=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "words",
+        "name": "Finds exact words and codes too",
+        "weight": 1
+      },
+      {
+        "id": "fresh",
+        "name": "Always up to date",
+        "weight": 1
+      },
+      {
+        "id": "growth",
+        "name": "Room to grow",
+        "weight": 1
+      },
+      {
+        "id": "systems",
+        "name": "Few extra systems",
+        "weight": 1
+      },
+      {
+        "id": "start",
+        "name": "Quick to start",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Compare All Vectors]]",
+        "scores": {
+          "words": 1,
+          "fresh": 2,
+          "growth": 1,
+          "systems": 5,
+          "start": 5
+        },
+        "because": {
+          "words": "Only by meaning, unless you build the rest.",
+          "fresh": "Calculated again after a change.",
+          "growth": "Slower with each passage.",
+          "systems": "A file is enough.",
+          "start": "A small program."
+        }
+      },
+      {
+        "option": "[[Vectors in the Existing Database]]",
+        "scores": {
+          "words": 3,
+          "fresh": 5,
+          "growth": 3,
+          "systems": 5,
+          "start": 4
+        },
+        "because": {
+          "words": "Next to the text search of the database.",
+          "fresh": "Written together with the record.",
+          "growth": "Until the database gets too busy.",
+          "systems": "The database that you have.",
+          "start": "A column and a job."
+        }
+      },
+      {
+        "option": "[[Vectors in the Search Index]]",
+        "scores": {
+          "words": 5,
+          "fresh": 3,
+          "growth": 4,
+          "systems": 3,
+          "start": 3
+        },
+        "because": {
+          "words": "Made to combine both.",
+          "fresh": "A copy that runs a little behind.",
+          "growth": "Spreads over several servers.",
+          "systems": "None extra if you already have one.",
+          "start": "Fill and tune an index."
+        }
+      },
+      {
+        "option": "[[Separate Vector Database]]",
+        "scores": {
+          "words": 3,
+          "fresh": 3,
+          "growth": 5,
+          "systems": 1,
+          "start": 2
+        },
+        "because": {
+          "words": "Some products also search on words.",
+          "fresh": "A copy that runs a little behind.",
+          "growth": "Made for very large numbers.",
+          "systems": "A new system to run and secure.",
+          "start": "Set up, fill and connect."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "DA-ARL-0003",
+  "type": "architecture-rule",
+  "title": "Data Set Names One Owner",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Every set of data in a described architecture names exactly one accountable owner.",
+  "path": "25-decision-intelligence/architecture-rules/Data Set Names One Owner.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0001",
+      "title": "Data Has an Accountable Owner"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0005",
+      "title": "Architecture Check Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Set Names One Owner\n\n## Rule\n\nEvery set of data has exactly one value in `owner`.\n\n## Rationale\n\n[[Data Has an Accountable Owner]]: without one owner, nobody decides what the data means and who may use it.\n\n## Enforcement\n\n`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.\n\n## Exceptions\n\nNo good reason is known for having no owner. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.\n",
+  "rule": {
+    "scope": "architecture",
+    "for_type": "data",
+    "assert": {
+      "field": "owner",
+      "min": 1,
+      "max": 1
+    },
+    "severity": "error"
+  }
+}

@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.",
   "aliases": [
     "Retrieval-Augmented Generation",
@@ -34,6 +34,12 @@
       "direction": "out",
       "target": "DA-APT-0010",
       "title": "Training a Model to Teach It Facts"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0031",
+      "title": "Haystack"
     },
     {
       "type": "recommended-by",
@@ -75,5 +81,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Retrieval from Documents\n\n## Problem\n\nPeople ask questions whose answer is somewhere in a large pile of documents.\n\n## Context\n\nHandbooks, contracts, manuals and reports: too much to give to the model at once.\n\n## Forces\n\n- Enough text to answer vs. so much that the answer gets lost.\n\n## Solution\n\nSplit the documents into passages and make them searchable, by word and by meaning. For each question, fetch the best passages and ask the model to answer only from them, with a reference, or to say that the answer is not there.\n\n## Architecture\n\n```text\nDocuments \u2192 passages \u2192 search index\nQuestion \u2192 search (within the user's rights) \u2192 passages + question \u2192 model \u2192 answer with references\n```\n\n## Advantages\n\n- A changed document counts as soon as it is indexed again.\n- The reader can open the source.\n\n## Disadvantages\n\n- If the search misses the passage, the answer is wrong or empty.\n- Weak at questions about the whole collection, and at counting.\n\n## Risks\n\n- Old and new versions of a document are both found. Keep the date and status with each passage.\n- A document can contain hidden instructions to the model.\n\n## When to Use\n\n- The answer is written down in one or a few passages.\n\n## When Not to Use\n\n- Figures and records \u2192 [[Questions Turned into Queries]].\n- A handful of short documents \u2192 [[All Sources in the Prompt]].\n\n## Alternatives\n\n[[Retrieval over a Knowledge Graph]], [[All Sources in the Prompt]].\n\n## Examples\n\n- \"How many days of notice does this contract ask for?\" The answer quotes the clause and links to it.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+  "body_markdown": "# Retrieval from Documents\n\n## Problem\n\nPeople ask questions whose answer is somewhere in a large pile of documents.\n\n## Context\n\nHandbooks, contracts, manuals and reports: too much to give to the model at once.\n\n## Forces\n\n- Enough text to answer vs. so much that the answer gets lost.\n\n## Solution\n\nSplit the documents into passages and make them searchable, by word and by meaning. For each question, fetch the best passages and ask the model to answer only from them, with a reference, or to say that the answer is not there.\n\n## Architecture\n\n```text\nDocuments \u2192 passages \u2192 search index\nQuestion \u2192 search (within the user's rights) \u2192 passages + question \u2192 model \u2192 answer with references\n```\n\n## Advantages\n\n- A changed document counts as soon as it is indexed again.\n- The reader can open the source.\n\n## Disadvantages\n\n- If the search misses the passage, the answer is wrong or empty.\n- Weak at questions about the whole collection, and at counting.\n\n## Risks\n\n- Old and new versions of a document are both found. Keep the date and status with each passage.\n- A document can contain hidden instructions to the model.\n\n## When to Use\n\n- The answer is written down in one or a few passages.\n\n## When Not to Use\n\n- Figures and records \u2192 [[Questions Turned into Queries]].\n- A handful of short documents \u2192 [[All Sources in the Prompt]].\n\n## Alternatives\n\n[[Retrieval over a Knowledge Graph]], [[All Sources in the Prompt]].\n\n## Examples\n\n- \"How many days of notice does this contract ask for?\" The answer quotes the clause and links to it.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n- [[Select Vector Search Placement]]\n"
 }

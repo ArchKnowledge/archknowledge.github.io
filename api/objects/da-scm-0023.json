@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0023",
+  "type": "scoring-model",
+  "title": "Exchange Model Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four ways to choose an exchange format on translations, agreement, freedom to change, use outside and speed.",
+  "path": "25-decision-intelligence/scoring-models/Exchange Model Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0085",
+      "title": "Direct Mapping"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0086",
+      "title": "Published Source Format"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0087",
+      "title": "Shared Exchange Model"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0088",
+      "title": "Adopted Industry Exchange Model"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0031",
+      "title": "Select Canonical Model or Direct Mappings"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Exchange Model Scoring Model\n\n## Purpose\n\nMake the trade-offs between four ways to agree on an exchange format explicit. The [[Exchange Model Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Few translations with many systems (w1) | Little to agree on (w1) | A system can change on its own (w1) | Understood by other organisations (w1) | First connection works quickly (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Direct Mapping]] | 1 | 4 | 2 | 2 | 5 | 56.0% |\n| [[Published Source Format]] | 3 | 5 | 4 | 2 | 4 | 72.0% |\n| [[Shared Exchange Model]] | 5 | 1 | 3 | 2 | 2 | 52.0% |\n| [[Adopted Industry Exchange Model]] | 5 | 3 | 3 | 5 | 2 | 72.0% |\n\nWhy these scores:\n\n- **[[Direct Mapping]]**\n    - Few translations with many systems, 1: One for each pair and direction.\n    - Little to agree on, 4: Only the two teams involved.\n    - A system can change on its own, 2: A change touches every translation of that system.\n    - Understood by other organisations, 2: Only by the partner it was made for.\n    - First connection works quickly, 5: Nothing to set up first.\n- **[[Published Source Format]]**\n    - Few translations with many systems, 3: One for each receiver of each source.\n    - Little to agree on, 5: The source decides, after listening to the receivers.\n    - A system can change on its own, 4: The source can change inside, as long as the published format stays.\n    - Understood by other organisations, 2: Partners have to learn the words of the source.\n    - First connection works quickly, 4: The source has to design one format first.\n- **[[Shared Exchange Model]]**\n    - Few translations with many systems, 5: Two for each system at most.\n    - Little to agree on, 1: All parties have to agree on the meaning.\n    - A system can change on its own, 3: Free inside, but a change to the model needs everybody.\n    - Understood by other organisations, 2: Partners have to learn your model.\n    - First connection works quickly, 2: The model has to be agreed first.\n- **[[Adopted Industry Exchange Model]]**\n    - Few translations with many systems, 5: Two for each system at most.\n    - Little to agree on, 3: The standard is given, but the choices in it are not.\n    - A system can change on its own, 3: Free inside, but the standard changes slowly.\n    - Understood by other organisations, 5: Many partners know it already.\n    - First connection works quickly, 2: Takes time to learn and to test.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Exchange Model Scoring Model\" --weight translations=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "translations",
+        "name": "Few translations with many systems",
+        "weight": 1
+      },
+      {
+        "id": "agreement",
+        "name": "Little to agree on",
+        "weight": 1
+      },
+      {
+        "id": "change",
+        "name": "A system can change on its own",
+        "weight": 1
+      },
+      {
+        "id": "outside",
+        "name": "Understood by other organisations",
+        "weight": 1
+      },
+      {
+        "id": "speed",
+        "name": "First connection works quickly",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Direct Mapping]]",
+        "scores": {
+          "translations": 1,
+          "agreement": 4,
+          "change": 2,
+          "outside": 2,
+          "speed": 5
+        },
+        "because": {
+          "translations": "One for each pair and direction.",
+          "agreement": "Only the two teams involved.",
+          "change": "A change touches every translation of that system.",
+          "outside": "Only by the partner it was made for.",
+          "speed": "Nothing to set up first."
+        }
+      },
+      {
+        "option": "[[Published Source Format]]",
+        "scores": {
+          "translations": 3,
+          "agreement": 5,
+          "change": 4,
+          "outside": 2,
+          "speed": 4
+        },
+        "because": {
+          "translations": "One for each receiver of each source.",
+          "agreement": "The source decides, after listening to the receivers.",
+          "change": "The source can change inside, as long as the published format stays.",
+          "outside": "Partners have to learn the words of the source.",
+          "speed": "The source has to design one format first."
+        }
+      },
+      {
+        "option": "[[Shared Exchange Model]]",
+        "scores": {
+          "translations": 5,
+          "agreement": 1,
+          "change": 3,
+          "outside": 2,
+          "speed": 2
+        },
+        "because": {
+          "translations": "Two for each system at most.",
+          "agreement": "All parties have to agree on the meaning.",
+          "change": "Free inside, but a change to the model needs everybody.",
+          "outside": "Partners have to learn your model.",
+          "speed": "The model has to be agreed first."
+        }
+      },
+      {
+        "option": "[[Adopted Industry Exchange Model]]",
+        "scores": {
+          "translations": 5,
+          "agreement": 3,
+          "change": 3,
+          "outside": 5,
+          "speed": 2
+        },
+        "because": {
+          "translations": "Two for each system at most.",
+          "agreement": "The standard is given, but the choices in it are not.",
+          "change": "Free inside, but the standard changes slowly.",
+          "outside": "Many partners know it already.",
+          "speed": "Takes time to learn and to test."
+        }
+      }
+    ]
+  }
+}

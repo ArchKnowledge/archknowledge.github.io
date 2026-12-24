@@ -1,0 +1,86 @@
+{
+  "id": "DA-PAT-0112",
+  "type": "pattern",
+  "title": "One Application with Modules",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Build and release one application, with firm borders between the parts inside it.",
+  "aliases": [
+    "Modular Monolith",
+    "Monolith"
+  ],
+  "path": "19-architecture-patterns/One Application with Modules.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0044",
+      "title": "Bounded Context"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0025",
+      "title": "Services That Must Be Released Together"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0029",
+      "title": "Application Division Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0029",
+      "title": "Application Division Scoring Model"
+    }
+  ],
+  "sources": [
+    "Martin Fowler, Microservice Premium, https://martinfowler.com/bliki/MicroservicePremium.html",
+    "Martin Fowler, Monolith First, https://martinfowler.com/bliki/MonolithFirst.html",
+    "Shopify Engineering, Deconstructing the Monolith, https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Martin Fowler, Microservice Premium",
+      "date": "2026-12-24",
+      "note": "Grade C, the same expert. Supports: services bring costs of their own, which only pay off when the system is too complex for one application; most systems should be one application. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Martin Fowler, Monolith First",
+      "date": "2026-12-24",
+      "note": "Grade C, an expert's opinion, who calls the evidence thin. Supports: start with one application, because the right borders are hard to find at the start and easier to move inside one application. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Shopify Engineering, Deconstructing the Monolith",
+      "date": "2026-12-24",
+      "note": "Grade B, experience described by the company itself. Supports: a large company kept one code base, and made the borders between the parts firm. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# One Application with Modules\n\n## Problem\n\nAn application has to grow without becoming a tangle, and a set of services is more than the team can handle.\n\n## Context\n\nOne or a few teams, a new product, or borders that still move.\n\n## Forces\n\n- Simple to run and change vs. everybody releases together.\n\n## Solution\n\nDivide the application into modules that follow the parts of the business; see [[Bounded Context]]. Each module has its own tables, and a small set of functions that others may use. Nobody reads the tables of another module directly. Let a check in the build stop code that crosses a border. Release everything as one.\n\n## Architecture\n\n```text\none release: [ orders | customers | invoices ]  each with its own tables\n                 \u2514\u2500\u2500 only through agreed functions \u2500\u2500\u2518\n```\n\n## Advantages\n\n- One thing to test, release and watch.\n- One change can cover several modules at once, in one transaction.\n- A border in the wrong place can still be moved cheaply.\n\n## Disadvantages\n\n- One mistake can stop everything.\n- All parts grow together, also when only one part is busy.\n\n## Risks\n\n- Without a check, the borders disappear within a year.\n\n## When to Use\n\n- As the start, and for as long as teams do not get in each other's way.\n\n## When Not to Use\n\n- Several teams keep waiting for each other's release \u2192 [[Separate Services per Domain]].\n\n## Alternatives\n\n[[One Part as a Separate Service]].\n\n## Examples\n\n- A start-up builds its web shop as one application with four modules, and releases it every day.\n\n## Related Decisions\n\n- [[Select One Application or Separate Services]]\n"
+}

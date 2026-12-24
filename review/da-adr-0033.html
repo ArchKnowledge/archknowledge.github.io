@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Pipeline Orchestration · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing how the steps of a data pipeline are started, ordered and repeated.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0033.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Pipeline Orchestration">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing how the steps of a data pipeline are started, ordered and repeated.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0033.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Pipeline Orchestration</h1>
+  <p class="lead">Is this good advice for choosing how the steps of a data pipeline are started, ordered and repeated?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0033 version 0.1.0, DA-DTR-0025 version 0.1.0, DA-SCM-0025 version 0.1.0" data-object="DA-ADR-0033 Select Pipeline Orchestration" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="First make each step safe to run again; or: Let a separate orchestrator start the steps in all tools"><legend>Every load adds new records. After a failure, somebody removes the double ones by hand. Files are fetched, loaded and reported in three tools.</legend><p><strong>Advice: First make each step safe to run again; or: Let a separate orchestrator start the steps in all tools.</strong> First steps that can run again, and then one place that knows the order.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="A fixed time for each job is enough"><legend>Each night, old temporary files are removed, and a list of birthdays is sent. The two have nothing to do with each other.</legend><p><strong>Advice: A fixed time for each job is enough.</strong> No order, so a fixed time is enough.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Use the workflow function of the platform that you already have"><legend>A warehouse loads the sales, checks them and makes the reports. All of that happens in the warehouse itself.</legend><p><strong>Advice: Use the workflow function of the platform that you already have.</strong> One platform can keep the order itself.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Let a separate orchestrator start the steps in all tools"><legend>Files from partners go to storage, a cloud service trains a model, and a report tool refreshes.</legend><p><strong>Advice: Let a separate orchestrator start the steps in all tools.</strong> No single tool sees all the steps.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Start when the data arrives, with a latest moment; or: A fixed time for each job is enough"><legend>Hospitals send their figures between the first and the fifth of the month. One job then makes the overview.</legend><p><strong>Advice: Start when the data arrives, with a latest moment; or: A fixed time for each job is enough.</strong> The arrival starts the overview. Jobs that do not wait for a hospital keep their own time.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Can each step run again after a failure, without leaving double or half data?</li><li>Does the data arrive at changing moments, or when another team is ready?</li><li>Do steps need the result of other steps?</li><li>Do the steps run in several tools or systems?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Separate Timers</summary><ul><li>Steps run in the right order: <strong>1</strong>. Only the clock connects jobs.</li><li>One overview: <strong>1</strong>. Each job stands alone.</li><li>Easy to repair after a failure: <strong>2</strong>. By hand, job by job.</li><li>Results are early: <strong>2</strong>. Waits for the set time, also when all is ready.</li><li>Little to maintain: <strong>5</strong>. Every system can do it.</li></ul></details><details><summary>Workflow Inside the Platform</summary><ul><li>Steps run in the right order: <strong>4</strong>. The order is stated, inside one platform.</li><li>One overview: <strong>3</strong>. Everything in the platform, nothing outside it.</li><li>Easy to repair after a failure: <strong>4</strong>. Run again from the failed step.</li><li>Results are early: <strong>3</strong>. Each step follows at once; the first waits for its time.</li><li>Little to maintain: <strong>4</strong>. Part of what you already run.</li></ul></details><details><summary>Separate Orchestrator</summary><ul><li>Steps run in the right order: <strong>5</strong>. The order is stated across all tools.</li><li>One overview: <strong>5</strong>. All steps in all tools.</li><li>Easy to repair after a failure: <strong>5</strong>. Run one step or an old period again.</li><li>Results are early: <strong>3</strong>. Each step follows at once; the first waits for its time.</li><li>Little to maintain: <strong>1</strong>. An extra system that everything depends on.</li></ul></details><details><summary>Start When Data Arrives</summary><ul><li>Steps run in the right order: <strong>3</strong>. Each step follows its input, but nobody states the whole.</li><li>One overview: <strong>2</strong>. Hard to see what will run today.</li><li>Easy to repair after a failure: <strong>3</strong>. Send the start signal again.</li><li>Results are early: <strong>5</strong>. Starts as soon as the data is complete.</li><li>Little to maintain: <strong>3</strong>. Signals, checks and a latest moment for each data set.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Repeatable Load Step</summary><ul><li><strong>Apache Airflow, Best Practices.</strong> Grade A for this product. Supports: a step gives the same result each time it runs, never leaves half results, replaces instead of adds, and reads a fixed period instead of the latest data. Checked by an AI assistant.</li><li><strong>Google SRE workbook, chapter 13.</strong> Grade B. Supports: processing that can be repeated with the same result prevents double or wrong data after a failure. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Apache Airflow 3.4.1 documentation, Best Practices, <a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html">https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html</a></li><li>Google, The Site Reliability Workbook, chapter 13: Data Processing Pipelines, <a href="https://sre.google/workbook/data-processing/">https://sre.google/workbook/data-processing/</a></li></ul></details><details><summary>Start When Data Arrives</summary><ul><li><strong>Apache Airflow, Asset-Aware Scheduling.</strong> Grade A for this product. Supports: a workflow can start when another workflow has updated a data set, instead of at a fixed time. Checked by an AI assistant.</li><li><strong>Azure Architecture Center, Choreography pattern.</strong> Grade C, a supplier. Supports: parts that react to a message instead of a central director are easier to replace, but this suits simple flows better than complex ones. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Apache Airflow 3.4.1 documentation, Asset-Aware Scheduling, <a href="https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html">https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html</a></li><li>Microsoft, Choreography pattern, Azure Architecture Center, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography">https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography</a></li></ul></details><details><summary>Separate Timers</summary><ul><li><strong>Google SRE book, chapter 24.</strong> Grade B. Supports: a timer can skip a run or start it twice; which of the two is worse depends on the job, and the owner should watch the result. Checked by an AI assistant.</li><li><strong>Kubernetes documentation, CronJob.</strong> Grade A for this product. Supports: what happens when a run is not finished before the next one starts is a choice, and jobs should be safe to repeat. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Google, Site Reliability Engineering, chapter 24: Distributed Periodic Scheduling with Cron, <a href="https://sre.google/sre-book/distributed-periodic-scheduling/">https://sre.google/sre-book/distributed-periodic-scheduling/</a></li><li>Kubernetes documentation, CronJob, <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/</a></li></ul></details><details><summary>Separate Orchestrator</summary><ul><li><strong>Apache Airflow, What is Airflow?.</strong> Grade A for this product. Supports: workflows as code with versions and tests, one place to see and repair them, running only the failed steps again, and processing old periods again. It is meant for work with a clear start and end. Checked by an AI assistant.</li><li><strong>Apache Airflow, Dags.</strong> Grade A for this product. Supports: the orchestrator does not care what happens inside a step, only about order, repeating and time limits. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Apache Airflow 3.4.1 documentation, What is Airflow?, <a href="https://airflow.apache.org/docs/apache-airflow/stable/index.html">https://airflow.apache.org/docs/apache-airflow/stable/index.html</a></li><li>Apache Airflow 3.4.1 documentation, Dags, <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html">https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html</a></li></ul></details><details><summary>Workflow Inside the Platform</summary><ul><li><strong>Apache Airflow, Dags.</strong> Grade A for this product. Supports: a workflow states the order of the steps, how often it runs, and how often a step is tried again. Checked by an AI assistant.</li><li><strong>AWS, What is Step Functions?.</strong> Grade C, a supplier. Supports: a cloud platform offers workflows as a series of steps, which you can look at and repair in one place. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Apache Airflow 3.4.1 documentation, Dags, <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html">https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html</a></li><li>AWS, What is Step Functions?, <a href="https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html">https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0033%20-%20Select%20Pipeline%20Orchestration" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

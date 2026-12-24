@@ -1,0 +1,55 @@
+{
+  "id": "DA-TEC-0012",
+  "type": "technology",
+  "title": "Apache Flink",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source engine that processes events one by one as they arrive, and remembers intermediate results.",
+  "aliases": [
+    "Flink"
+  ],
+  "path": "17-technology/integration/Apache Flink.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0027",
+      "title": "Stream Processing"
+    }
+  ],
+  "sources": [
+    "Apache Flink, Architecture, https://flink.apache.org/what-is-flink/flink-architecture/",
+    "Apache Flink, Downloads, https://flink.apache.org/downloads/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Flink, Architecture",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: calculations that keep state over streams with and without an end, on many servers. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Flink, Downloads",
+      "date": "2026-12-24",
+      "note": "Grade A. Supports: 2.4.0 is the latest version; the present and the previous minor version get fixes. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Apache Flink\n\n## Purpose\n\nReact to events within seconds, with calculations that remember what came before.\n\n## Capabilities\n\n- Handles streams without an end, and sets with an end.\n- Keeps large intermediate results, and spreads the work over servers.\n\n## Limitations\n\n- Only the present and the previous minor version get fixes, so you have to keep up.\n- It needs its own servers and specific knowledge.*\n\n## Architecture Role\n\nProcessing step between an event log and its results.\n\n## Applicable Patterns\n\n[[Stream Processing]]\n\n## Alternatives\n\n[[Apache Spark Structured Streaming]]; stream services of cloud suppliers.\n\n## Integration\n\nOften reads from [[Apache Kafka]].*\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+}

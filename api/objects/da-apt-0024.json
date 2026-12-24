@@ -1,0 +1,66 @@
+{
+  "id": "DA-APT-0024",
+  "type": "anti-pattern",
+  "title": "Search by Meaning Alone",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Search by meaning replaces search by words, without a test, because it is newer.",
+  "aliases": [
+    "Vector-Only Search"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Search by Meaning Alone.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0110",
+      "title": "Vectors in the Search Index"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Hybrid search, https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview",
+    "Thakur et al., BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models, NeurIPS 2021, https://arxiv.org/abs/2104.08663"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Why use hybrid search",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: words do better for product codes, special terms, dates and names. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "BEIR, abstract",
+      "date": "2026-12-24",
+      "note": "Grade B, scientific research; only the abstract was read. Supports: on 18 collections, plain search on words was a strong starting point, and models for meaning often did worse on subjects that they were not trained for. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Search by Meaning Alone\n\n## Problem\n\nPeople type an exact number or name, and get ten things that are \"about the same\".\n\n## Symptoms\n\n- The right document exists, but its code does not find it.\n- Something always appears, also for a question that has no answer here.\n- Nobody can say why a result is in the list.\n\n## Root Causes\n\n- The examples on the internet start with vectors.\n- There is no list of real questions with the right answers.\n\n## Consequences\n\n- People lose trust in the search, or an AI assistant answers from the wrong text.\n\n## Detection\n\n- Search for ten codes, names and dates that you know.\n- Compare with plain search on words, on fifty real questions.\n\n## Remediation\n\n- Put search by words back beside it; see [[Vectors in the Search Index]].\n- Leave out results that are not similar enough, so that the search can say that there is nothing.\n\n## Alternative Patterns\n\n[[Vectors in the Search Index]]; [[Search Index]].\n\n## When It May Be Acceptable\n\nFor pictures or sound, which have no words to search on.\n"
+}

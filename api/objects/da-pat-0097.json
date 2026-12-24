@@ -1,0 +1,85 @@
+{
+  "id": "DA-PAT-0097",
+  "type": "pattern",
+  "title": "Separate Orchestrator",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let one separate tool start the steps in all other tools, in the right order.",
+  "aliases": [
+    "Workflow Orchestrator",
+    "Data Orchestrator"
+  ],
+  "path": "19-architecture-patterns/Separate Orchestrator.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0021",
+      "title": "Guessing When the Previous Step Is Done"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0017",
+      "title": "Apache Airflow"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model"
+    }
+  ],
+  "sources": [
+    "Apache Airflow 3.4.1 documentation, What is Airflow?, https://airflow.apache.org/docs/apache-airflow/stable/index.html",
+    "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, What is Airflow?",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: workflows as code with versions and tests, one place to see and repair them, running only the failed steps again, and processing old periods again. It is meant for work with a clear start and end. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Dags",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: the orchestrator does not care what happens inside a step, only about order, repeating and time limits. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Separate Orchestrator\n\n## Problem\n\nA result needs steps in several tools, and no tool sees them all.\n\n## Context\n\nFor example: fetch files, load a database, start a calculation elsewhere, refresh a report.\n\n## Forces\n\n- One overview of everything vs. one more important system to maintain.\n\n## Solution\n\nDescribe the whole workflow as code in a separate tool. It starts each step in the tool where that step belongs, waits for the result, and starts the next one. Keep the heavy work out of the orchestrator itself. Test and review the workflows like other code. Make it possible to run one step again, or a period in the past.\n\n## Architecture\n\n```text\n              orchestrator: order, repeat, messages, overview\n               \u2502            \u2502             \u2502             \u2502\n          fetch files \u2192 load database \u2192 calculate \u2192 refresh report\n```\n\n## Advantages\n\n- One place that shows what ran, what failed and what waits for it.\n- Only the failed part has to run again.\n\n## Disadvantages\n\n- An extra system, with updates, access rights and support.\n- People have to learn it, and usually to write code.\n\n## Risks\n\n- When it stops, everything stops.\n- It holds the keys to all other systems, which makes it a target.\n\n## When to Use\n\n- Steps depend on each other and run in several tools.\n\n## When Not to Use\n\n- Everything runs in one platform \u2192 [[Workflow Inside the Platform]].\n- Each record has to be processed within seconds \u2192 [[Stream Processing]].\n\n## Alternatives\n\n[[Workflow Inside the Platform]]; [[Start When Data Arrives]].\n\n## Examples\n\n- Every night: fetch files from three partners, load them, train a model elsewhere, and refresh a report.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+}

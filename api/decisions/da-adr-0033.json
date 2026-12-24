@@ -1,0 +1,311 @@
+{
+  "decision": {
+    "id": "DA-ADR-0033",
+    "title": "Select Pipeline Orchestration"
+  },
+  "tree": {
+    "id": "DA-DTR-0025",
+    "title": "Pipeline Orchestration Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Solution Architect",
+  "start": "q1",
+  "facts": {
+    "pipeline.steps_repeatable": {
+      "fact": "pipeline.steps_repeatable",
+      "question": "Can each step run again after a failure, without leaving double or half data?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "pipeline.arrival_unpredictable": {
+      "fact": "pipeline.arrival_unpredictable",
+      "question": "Does the data arrive at changing moments, or when another team is ready?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "pipeline.steps_depend": {
+      "fact": "pipeline.steps_depend",
+      "question": "Do steps need the result of other steps?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "pipeline.several_tools": {
+      "fact": "pipeline.several_tools",
+      "question": "Do the steps run in several tools or systems?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "pipeline.steps_repeatable",
+      "question": "Can each step run again after a failure, without leaving double or half data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "repeat"
+        }
+      }
+    },
+    "q2": {
+      "fact": "pipeline.arrival_unpredictable",
+      "question": "Does the data arrive at changing moments, or when another team is ready?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "arrival"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "pipeline.steps_depend",
+      "question": "Do steps need the result of other steps?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q4"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "timers"
+        }
+      }
+    },
+    "q4": {
+      "fact": "pipeline.several_tools",
+      "question": "Do the steps run in several tools or systems?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "separate"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "inside"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "repeat": {
+      "label": "First make each step safe to run again",
+      "next": "q2",
+      "options": [
+        {
+          "id": "DA-PAT-0099",
+          "title": "Repeatable Load Step",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0099.html",
+          "summary": "Build each step so that running it again gives the same result, without double or half data.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Replacing a period costs more than only adding the new records.",
+            "Needs a source that still has the old period."
+          ],
+          "risks": [
+            "A step that also sends e-mails or payments cannot be repeated safely. Keep those apart; see Idempotent Receiver."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "arrival": {
+      "label": "Start when the data arrives, with a latest moment",
+      "next": "q3",
+      "options": [
+        {
+          "id": "DA-PAT-0098",
+          "title": "Start When Data Arrives",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0098.html",
+          "summary": "Start processing as soon as the data is there, instead of at a fixed time.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Nothing happens when nothing arrives, and that is easy to miss.",
+            "It is harder to see what will run today."
+          ],
+          "risks": [
+            "Processing starts on half a file.",
+            "A chain of reactions grows that nobody can follow."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Airflow",
+              "href": "knowledge/da-tec-0017.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0021",
+          "title": "Guessing When the Previous Step Is Done",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0021.html",
+          "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Wrong results that nobody notices, because no job failed.",
+            "The night becomes too short, although the computers mostly wait."
+          ],
+          "remediation": [
+            "State the order: Workflow Inside the Platform or Separate Orchestrator.",
+            "Between teams: Start When Data Arrives.",
+            "As a first step, let a job check whether its input is complete, and stop if it is not."
+          ]
+        }
+      ]
+    },
+    "timers": {
+      "label": "A fixed time for each job is enough",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0095",
+          "title": "Separate Timers",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0095.html",
+          "summary": "Start each job at its own fixed time, independent of all others.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "No overview of all jobs in one place.",
+            "Running again after a failure is done by hand."
+          ],
+          "risks": [
+            "Jobs start to depend on each other without anyone noticing; see Guessing When the Previous Step Is Done.",
+            "A run is skipped, or starts twice."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "separate": {
+      "label": "Let a separate orchestrator start the steps in all tools",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0097",
+          "title": "Separate Orchestrator",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0097.html",
+          "summary": "Let one separate tool start the steps in all other tools, in the right order.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "An extra system, with updates, access rights and support.",
+            "People have to learn it, and usually to write code."
+          ],
+          "risks": [
+            "When it stops, everything stops.",
+            "It holds the keys to all other systems, which makes it a target."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Airflow",
+              "href": "knowledge/da-tec-0017.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0021",
+          "title": "Guessing When the Previous Step Is Done",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0021.html",
+          "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Wrong results that nobody notices, because no job failed.",
+            "The night becomes too short, although the computers mostly wait."
+          ],
+          "remediation": [
+            "State the order: Workflow Inside the Platform or Separate Orchestrator.",
+            "Between teams: Start When Data Arrives.",
+            "As a first step, let a job check whether its input is complete, and stop if it is not."
+          ]
+        }
+      ]
+    },
+    "inside": {
+      "label": "Use the workflow function of the platform that you already have",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0096",
+          "title": "Workflow Inside the Platform",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0096.html",
+          "summary": "Use the workflow function of the data platform or tool that you already have, for steps that all run there.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Sees nothing outside the platform.",
+            "Moving to another platform means building the workflows again."
+          ],
+          "risks": [
+            "Bit by bit, scripts are added that call other systems, until nobody understands the whole."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0021",
+          "title": "Guessing When the Previous Step Is Done",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0021.html",
+          "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Wrong results that nobody notices, because no job failed.",
+            "The night becomes too short, although the computers mostly wait."
+          ],
+          "remediation": [
+            "State the order: Workflow Inside the Platform or Separate Orchestrator.",
+            "Between teams: Start When Data Arrives.",
+            "As a first step, let a job check whether its input is complete, and stop if it is not."
+          ]
+        }
+      ]
+    }
+  }
+}

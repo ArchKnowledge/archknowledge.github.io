@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Backup and Recovery Approach — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0042.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Backup and Recovery Approach — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0042.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Backup and Recovery Approach</h1>
+  <p class="lead">Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Can you build this data again from another source, completely and fast enough, and has somebody tried that?</strong> <code>recovery.can_be_rebuilt</code><ul>
+<li><strong>YES</strong> → Keep the source and the steps, and build the data again: <a class="ref t-pattern" href="../knowledge/da-pat-0123.html">Rebuild From the Source</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. May the changes of a whole day be lost after an accident?</strong> <code>recovery.day_may_be_lost</code><ul>
+<li><strong>YES</strong> → Make a backup at fixed times, in another place that nobody can delete: <a class="ref t-pattern" href="../knowledge/da-pat-0120.html">Backup Kept Apart</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0027.html">A Second Copy Instead of a Backup</a><ul>
+<li>then:<ul>
+<li><strong>q3. Must people be able to continue within minutes when the system or its location fails?</strong> <code>recovery.must_continue</code><ul>
+<li><strong>YES</strong> → Add a running copy that takes over, beside the backup: <a class="ref t-pattern" href="../knowledge/da-pat-0122.html">Standby Copy That Takes Over</a></li>
+<li><strong>NO</strong> → No running copy is needed. Restore after a failure: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Keep a full copy and all changes since, in another place: <a class="ref t-pattern" href="../knowledge/da-pat-0121.html">Recovery to Any Moment</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0027.html">A Second Copy Instead of a Backup</a><ul>
+<li>then:<ul>
+<li><strong>q3. Must people be able to continue within minutes when the system or its location fails?</strong> <code>recovery.must_continue</code><ul>
+<li><strong>YES</strong> → Add a running copy that takes over, beside the backup: <a class="ref t-pattern" href="../knowledge/da-pat-0122.html">Standby Copy That Takes Over</a></li>
+<li><strong>NO</strong> → No running copy is needed. Restore after a failure: —</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0042.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0031.html">Backup and Recovery Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0042.html">Select Backup and Recovery Approach</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0042", "title": "Select Backup and Recovery Approach"}, "tree": {"id": "DA-DTR-0031", "title": "Backup and Recovery Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Solution Architect", "start": "q1", "facts": {"recovery.can_be_rebuilt": {"fact": "recovery.can_be_rebuilt", "question": "Can you build this data again from another source, completely and fast enough, and has somebody tried that?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "recovery.day_may_be_lost": {"fact": "recovery.day_may_be_lost", "question": "May the changes of a whole day be lost after an accident?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "recovery.must_continue": {"fact": "recovery.must_continue", "question": "Must people be able to continue within minutes when the system or its location fails?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "recovery.can_be_rebuilt", "question": "Can you build this data again from another source, completely and fast enough, and has somebody tried that?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "rebuild"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "recovery.day_may_be_lost", "question": "May the changes of a whole day be lost after an accident?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "daily"}, "no": {"label": "no", "outcome": "moment"}}}, "q3": {"fact": "recovery.must_continue", "question": "Must people be able to continue within minutes when the system or its location fails?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "standby"}, "no": {"label": "no", "outcome": "restore"}}}}, "outcomes": {"rebuild": {"label": "Keep the source and the steps, and build the data again", "next": null, "options": [{"id": "DA-PAT-0123", "title": "Rebuild From the Source", "status": "proposed", "href": "knowledge/da-pat-0123.html", "summary": "Do not make backups of derived data, but keep the source and the steps, and build it again.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Building again can take long, and costs computing time."], "risks": ["The source has deleted or changed old data, so the result is different.", "Somebody corrected the derived data by hand, and that correction is gone."]}], "avoid": []}, "daily": {"label": "Make a backup at fixed times, in another place that nobody can delete", "next": "q3", "options": [{"id": "DA-PAT-0120", "title": "Backup Kept Apart", "status": "proposed", "href": "knowledge/da-pat-0120.html", "summary": "Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Changes since the last copy are lost.", "Restoring a large set can take hours or days."], "risks": ["The copy turns out to be incomplete on the day that you need it. Only a test shows that.", "Deleted personal data comes back with a restore. Delete it again."], "example_products": [{"title": "restic", "href": "knowledge/da-tec-0028.html"}]}], "avoid": [{"id": "DA-APT-0027", "title": "A Second Copy Instead of a Backup", "status": "proposed", "href": "knowledge/da-apt-0027.html", "summary": "A running second copy counts as the backup, until a mistake is copied along.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["A mistake, a faulty update or an attacker destroys everything at once."], "remediation": ["Add a copy in another place that nobody can change or delete.", "Restore it as a test before you trust it."]}]}, "moment": {"label": "Keep a full copy and all changes since, in another place", "next": "q3", "options": [{"id": "DA-PAT-0121", "title": "Recovery to Any Moment", "status": "proposed", "href": "knowledge/da-pat-0121.html", "summary": "Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["More storage, and more steps when it matters.", "Replaying a long log takes time."], "risks": ["One missing piece of the log stops the replay. Watch that every piece arrives.", "The log is stored beside the database, and is lost with it."], "example_products": [{"title": "PostgreSQL", "href": "knowledge/da-tec-0004.html"}]}], "avoid": [{"id": "DA-APT-0027", "title": "A Second Copy Instead of a Backup", "status": "proposed", "href": "knowledge/da-apt-0027.html", "summary": "A running second copy counts as the backup, until a mistake is copied along.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["A mistake, a faulty update or an attacker destroys everything at once."], "remediation": ["Add a copy in another place that nobody can change or delete.", "Restore it as a test before you trust it."]}]}, "standby": {"label": "Add a running copy that takes over, beside the backup", "next": null, "options": [{"id": "DA-PAT-0122", "title": "Standby Copy That Takes Over", "status": "proposed", "href": "knowledge/da-pat-0122.html", "summary": "Keep a second, running copy up to date in another place, so that it can take over within minutes.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Nearly twice the costs.", "Switching over is a complicated moment."], "risks": ["The last changes are missing in the standby copy, unless the first one waits for it.", "It has never been tested, and does not start."], "example_products": [{"title": "PostgreSQL", "href": "knowledge/da-tec-0004.html"}]}], "avoid": []}, "restore": {"label": "No running copy is needed. Restore after a failure", "next": null, "options": [], "avoid": []}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

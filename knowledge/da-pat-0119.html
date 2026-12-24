@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Checks in the Delivery Pipeline · Architecture Knowledge Graph</title>
+<meta name="description" content="Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0119.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Architecture Checks in the Delivery Pipeline">
+<meta property="og:description" content="Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0119.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
+  <h1>Architecture Checks in the Delivery Pipeline</h1>
+  <p class="lead">Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>An architecture is agreed on, and a year later the systems look different. Nobody decided that. It is found during a review, when changing it is expensive.</p>
+<h2>Context</h2>
+<p>Teams change systems and data flows every week. There are a few rules that everybody agrees on.</p>
+<h2>Forces</h2>
+<ul>
+<li>Find a deviation early vs. do not stop work for something small.</li>
+<li>Check much vs. checks that people keep reading.</li>
+</ul>
+<h2>Solution</h2>
+<p>Choose a few rules that a computer can judge without discussion. Run them where somebody can still fix the problem. Show for each finding what is wrong, why it matters and who can help. Allow an exception, with a reason, the person who decided it, and an end date. Start with warnings, and only block when the rule has been right for a while.</p>
+<p>A sensible order to start with, from what gives most for the least work. This is an estimate, not a measurement:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Check</th>
+<th>Needs</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Each set of data has one owner and one source</td>
+<td>a list or catalogue</td>
+<td>each change of the list</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A change of shared data does not break its users</td>
+<td>the old and the new structure</td>
+<td>each pull request</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Personal data is only in approved systems</td>
+<td>data flows, and which data is personal</td>
+<td>each new flow, and a scan each month</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Every copy comes from the source</td>
+<td>data flows</td>
+<td>each new flow</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Software still gets updates</td>
+<td>a list of versions with end dates</td>
+<td>each month</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Code follows the agreed layers</td>
+<td>the code</td>
+<td>each pull request</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A decision is written down for each large change</td>
+<td>a template in the pull request</td>
+<td>by a person, in the design review</td>
+</tr>
+</tbody>
+</table>
+<p>Checks 1, 3 and 4 can be tried with <code>dakb.py conformance</code>; see <a class="ref t-concept" href="../knowledge/da-exa-0005.html">Architecture Check Example</a>.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">change ──► automatic checks ──► fine ──► live
+                 │
+                 ├─ finding ──► repair, or an exception with an end date
+                 └─ cannot be judged ──► conversation with an architect
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>People hear about a problem while they are still working on it.</li>
+<li>Reviews are about the difficult questions, and not about missing names.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Somebody has to maintain the rules, and the description that they check.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Too many findings, so nobody reads them any more.</li>
+<li>The description is right and the real system is not. Compare them with each other now and then.</li>
+<li>A rule that a computer can check gets more attention than one that matters more.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>Several teams change systems, and agree on at least a few rules.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>There is one small team that talks every day.</li>
+<li>The rules are still being discussed. Agree on them first.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>A design review before the start, and a yearly inspection. They find things that no check sees, such as a wrong goal. Use them beside each other.</p>
+<h2>Examples</h2>
+<ul>
+<li>A pull request adds a flow of customer data to a newsletter tool. The check says that this tool may not hold personal data, and names who can decide otherwise.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0040.html">Keep a Small Format for Architecture Rules</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>What do organisations miss today, and what does that cost? No figures were found. The order in the table is therefore an estimate.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0119</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Architecture%20Checks%20in%20the%20Delivery%20Pipeline.md">19-architecture-patterns/Architecture Checks in the Delivery Pipeline.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0009.html">Governance Is Embedded in Delivery</a></td><td class="muted">Principle</td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0015.html">Open Policy Agent</a></td><td class="muted">Technology</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Kiran Prakash, Governing data products using fitness functions, martinfowler.com, 2024, <a href="https://martinfowler.com/articles/fitness-functions-data-products.html">https://martinfowler.com/articles/fitness-functions-data-products.html</a></li><li>Paul and Wang, Fitness function-driven development, Thoughtworks, 2019, <a href="https://www.thoughtworks.com/insights/articles/fitness-function-driven-development">https://www.thoughtworks.com/insights/articles/fitness-function-driven-development</a></li><li>Li et al., Understanding Software Architecture Erosion: A Systematic Mapping Study, Journal of Software: Evolution and Process, 2022, <a href="https://arxiv.org/abs/2112.10934">https://arxiv.org/abs/2112.10934</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0119%20-%20Architecture%20Checks%20in%20the%20Delivery%20Pipeline">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

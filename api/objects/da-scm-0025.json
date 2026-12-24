@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0025",
+  "type": "scoring-model",
+  "title": "Pipeline Orchestration Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four ways to start pipeline steps on order, overview, repair, early results and maintenance.",
+  "path": "25-decision-intelligence/scoring-models/Pipeline Orchestration Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0095",
+      "title": "Separate Timers"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0096",
+      "title": "Workflow Inside the Platform"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0097",
+      "title": "Separate Orchestrator"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0098",
+      "title": "Start When Data Arrives"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0033",
+      "title": "Select Pipeline Orchestration"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Pipeline Orchestration Scoring Model\n\n## Purpose\n\nMake the trade-offs between four ways to start the steps of a pipeline explicit. The [[Pipeline Orchestration Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Steps run in the right order (w1) | One overview (w1) | Easy to repair after a failure (w1) | Results are early (w1) | Little to maintain (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Separate Timers]] | 1 | 1 | 2 | 2 | 5 | 44.0% |\n| [[Workflow Inside the Platform]] | 4 | 3 | 4 | 3 | 4 | 72.0% |\n| [[Separate Orchestrator]] | 5 | 5 | 5 | 3 | 1 | 76.0% |\n| [[Start When Data Arrives]] | 3 | 2 | 3 | 5 | 3 | 64.0% |\n\nWhy these scores:\n\n- **[[Separate Timers]]**\n    - Steps run in the right order, 1: Only the clock connects jobs.\n    - One overview, 1: Each job stands alone.\n    - Easy to repair after a failure, 2: By hand, job by job.\n    - Results are early, 2: Waits for the set time, also when all is ready.\n    - Little to maintain, 5: Every system can do it.\n- **[[Workflow Inside the Platform]]**\n    - Steps run in the right order, 4: The order is stated, inside one platform.\n    - One overview, 3: Everything in the platform, nothing outside it.\n    - Easy to repair after a failure, 4: Run again from the failed step.\n    - Results are early, 3: Each step follows at once; the first waits for its time.\n    - Little to maintain, 4: Part of what you already run.\n- **[[Separate Orchestrator]]**\n    - Steps run in the right order, 5: The order is stated across all tools.\n    - One overview, 5: All steps in all tools.\n    - Easy to repair after a failure, 5: Run one step or an old period again.\n    - Results are early, 3: Each step follows at once; the first waits for its time.\n    - Little to maintain, 1: An extra system that everything depends on.\n- **[[Start When Data Arrives]]**\n    - Steps run in the right order, 3: Each step follows its input, but nobody states the whole.\n    - One overview, 2: Hard to see what will run today.\n    - Easy to repair after a failure, 3: Send the start signal again.\n    - Results are early, 5: Starts as soon as the data is complete.\n    - Little to maintain, 3: Signals, checks and a latest moment for each data set.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Pipeline Orchestration Scoring Model\" --weight order=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "order",
+        "name": "Steps run in the right order",
+        "weight": 1
+      },
+      {
+        "id": "overview",
+        "name": "One overview",
+        "weight": 1
+      },
+      {
+        "id": "repair",
+        "name": "Easy to repair after a failure",
+        "weight": 1
+      },
+      {
+        "id": "early",
+        "name": "Results are early",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to maintain",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Separate Timers]]",
+        "scores": {
+          "order": 1,
+          "overview": 1,
+          "repair": 2,
+          "early": 2,
+          "effort": 5
+        },
+        "because": {
+          "order": "Only the clock connects jobs.",
+          "overview": "Each job stands alone.",
+          "repair": "By hand, job by job.",
+          "early": "Waits for the set time, also when all is ready.",
+          "effort": "Every system can do it."
+        }
+      },
+      {
+        "option": "[[Workflow Inside the Platform]]",
+        "scores": {
+          "order": 4,
+          "overview": 3,
+          "repair": 4,
+          "early": 3,
+          "effort": 4
+        },
+        "because": {
+          "order": "The order is stated, inside one platform.",
+          "overview": "Everything in the platform, nothing outside it.",
+          "repair": "Run again from the failed step.",
+          "early": "Each step follows at once; the first waits for its time.",
+          "effort": "Part of what you already run."
+        }
+      },
+      {
+        "option": "[[Separate Orchestrator]]",
+        "scores": {
+          "order": 5,
+          "overview": 5,
+          "repair": 5,
+          "early": 3,
+          "effort": 1
+        },
+        "because": {
+          "order": "The order is stated across all tools.",
+          "overview": "All steps in all tools.",
+          "repair": "Run one step or an old period again.",
+          "early": "Each step follows at once; the first waits for its time.",
+          "effort": "An extra system that everything depends on."
+        }
+      },
+      {
+        "option": "[[Start When Data Arrives]]",
+        "scores": {
+          "order": 3,
+          "overview": 2,
+          "repair": 3,
+          "early": 5,
+          "effort": 3
+        },
+        "because": {
+          "order": "Each step follows its input, but nobody states the whole.",
+          "overview": "Hard to see what will run today.",
+          "repair": "Send the start signal again.",
+          "early": "Starts as soon as the data is complete.",
+          "effort": "Signals, checks and a latest moment for each data set."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "DA-ADR-0038",
+  "type": "decision",
+  "title": "Select One Application or Separate Services",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing between one application, one part split off, and separate services per domain.",
+  "aliases": [
+    "Monolith or Microservices",
+    "Microservices Decision"
+  ],
+  "path": "20-architecture-decisions/records/Select One Application or Separate Services.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0029",
+      "title": "Application Division Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0029",
+      "title": "Application Division Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0044",
+      "title": "Bounded Context"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0002",
+      "title": "Growing Web Shop Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select One Application or Separate Services\n\n## Context\n\nAn application is new, or has grown so large that people consider dividing it. Decision archetype.\n\n## Problem\n\nDo we build and release this as one application, or as separate services?\n\n## Options\n\n1. [[One Application with Modules]]\n2. [[One Part as a Separate Service]]\n3. [[Separate Services per Domain]]\n\nYou can go from 1 to 2 to 3, one part at a time. Going back is possible too, but costs more. Not an option: [[Services That Must Be Released Together]].\n\n## Evaluation Criteria\n\nTeams can release on their own; parts can grow apart; simple to run; easy to move a border; data stays consistent.\n\n## Trade-offs\n\nServices solve a problem of organisation, namely teams that wait for each other. They cost technical simplicity. Without that problem, only the costs remain.\n\n## Decision\n\nPending \u2014 per application. Count first how often a team waited for another team in the past three months. The [[Solution Architect]] decides, together with the teams that will run it.\n\n## Consequences\n\n- In every option, the borders follow the business, and each table has one owner.\n- With services, the choices about messages, versions and shared data come up at once.\n\n## Assumptions\n\n- The teams can stay responsible for what they release.\n\n## Constraints\n\n- The number of teams, their skills, and what the platform offers.\n\n## Related Architecture\n\n- [[Bounded Context]]: how to find the borders.\n- [[Select Interaction Style Between Systems]]\n- [[Select Data Migration Approach]]: when a part takes its data along.\n\n## Open Questions\n\n- Most published experience comes from large software companies and from consultants. Research that compares both forms in ordinary organisations has not been looked up yet.\n"
+}

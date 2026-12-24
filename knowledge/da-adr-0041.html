@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Describe an Architecture in a Small YAML File · Architecture Knowledge Graph</title>
+<meta name="description" content="Let people describe the architecture they want to check in a small YAML file with systems, data and flows, which stays on their own computer.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0041.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Describe an Architecture in a Small YAML File">
+<meta property="og:description" content="Let people describe the architecture they want to check in a small YAML file with systems, data and flows, which stays on their own computer.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0041.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
+  <h1>Describe an Architecture in a Small YAML File</h1>
+  <p class="lead">Let people describe the architecture they want to check in a small YAML file with systems, data and flows, which stays on their own computer.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>The rules can check the architecture of an organisation. For that, somebody has to describe it in a form that a computer can read.</p>
+<h2>Problem</h2>
+<p>Which form asks the least of people, and says enough to check the rules?</p>
+<h2>Options</h2>
+<ol>
+<li>A small YAML file made for this purpose.</li>
+<li>An ArchiMate exchange file from a modelling tool.</li>
+<li>Structured diagrams, written as text.</li>
+<li>An export from a data catalogue.</li>
+</ol>
+<h2>Evaluation Criteria</h2>
+<p>Can be made without a special tool; contains what the rules need; changes can be followed; keeps confidential information inside.</p>
+<h2>Trade-offs</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1. YAML</th>
+<th>2. ArchiMate</th>
+<th>3. Diagrams</th>
+<th>4. Catalogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>To make</td>
+<td>by hand</td>
+<td>with a modelling tool</td>
+<td>by hand</td>
+<td>needs a catalogue</td>
+</tr>
+<tr>
+<td>Owner, source, personal data</td>
+<td>yes</td>
+<td>only when the organisation added its own fields</td>
+<td>not by itself</td>
+<td>differs per product</td>
+</tr>
+<tr>
+<td>Already there</td>
+<td>no</td>
+<td>in some organisations</td>
+<td>in some</td>
+<td>in some</td>
+</tr>
+</tbody>
+</table>
+<p>This table is an estimate. No files of real organisations were compared.</p>
+<h2>Decision</h2>
+<p>Proposed: option 1, with three lists: <code>systems</code>, <code>data</code> and <code>flows</code>, and a list of <code>exceptions</code>. Files from other tools can be turned into this form later, when somebody has such a file and wants to use it.</p>
+<ul>
+<li>The file stays outside this repository. <code>dakb.py conformance</code> reads it on the user's own computer, and stores or sends nothing.</li>
+<li>A word that the checker does not know is refused, so that a typing mistake cannot hide a finding.</li>
+<li>What the file does not say is reported as unknown.</li>
+<li>An exception needs a reason, a person who decided it, and an end date.</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li>People have to type what a tool may already know.</li>
+<li>The answer is as good as the file. A flow that nobody wrote down is not checked.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>A first check of ten to thirty sets of data can be written down by hand.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>No real architecture is ever added to this repository.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-concept" href="../knowledge/da-exa-0005.html">Architecture Check Example</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0040.html">Keep a Small Format for Architecture Rules</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Which files do organisations have already? This needs people who want to try it with their own architecture.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0041</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Describe%20an%20Architecture%20in%20a%20Small%20YAML%20File.md">20-architecture-decisions/records/Describe an Architecture in a Small YAML File.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0040.html">Keep a Small Format for Architecture Rules</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>The Open Group, ArchiMate Model Exchange File Format, <a href="https://www.opengroup.org/open-group-archimate-model-exchange-file-format">https://www.opengroup.org/open-group-archimate-model-exchange-file-format</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0041%20-%20Describe%20an%20Architecture%20in%20a%20Small%20YAML%20File">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

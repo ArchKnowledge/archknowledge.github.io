@@ -1,0 +1,85 @@
+{
+  "id": "DA-PAT-0092",
+  "type": "pattern",
+  "title": "Live Data Share",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.",
+  "aliases": [
+    "Data Share",
+    "Zero-Copy Sharing"
+  ],
+  "path": "19-architecture-patterns/Live Data Share.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-CON-0045",
+      "title": "Data Sharing Agreement"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0025",
+      "title": "Delta Sharing"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0024",
+      "title": "Data Sharing Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0024",
+      "title": "Data Sharing Scoring Model"
+    }
+  ],
+  "sources": [
+    "Delta Lake project, Delta Sharing Protocol, https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md",
+    "AWS, Data sharing in Amazon Redshift, https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Delta Sharing Protocol, Overview and Concepts",
+      "date": "2026-12-24",
+      "note": "Grade A for this protocol. Supports: an open way to give a receiver access to a part of a data set in the cloud, with short-lived access to the files and without the receiver needing the same platform. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Data sharing in Amazon Redshift",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: others read the present data without a copy, and see changes at once; the owner decides which tables. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Live Data Share\n\n## Problem\n\nA partner needs large tables for analysis, and copies are always old.\n\n## Context\n\nThe data is on a platform that can share tables, and the partner can read what it offers.\n\n## Forces\n\n- Always up to date vs. dependence on each other's technology.\n\n## Solution\n\nMake a separate set of tables or views for the partner, with only the fields and records it may see. Give this one partner the right to read them. Give the right an end date, and look now and then at what is really used. Treat the shared tables as a product with a fixed form, because the partner builds on them; see [[Data Contract]].\n\n## Architecture\n\n```text\nOwn tables \u2192 view for this partner \u2192 right to read (until a date) \u2192 partner queries it\n```\n\n## Advantages\n\n- The partner sees the present data, without deliveries that can fail.\n- You can end the access at once.\n\n## Disadvantages\n\n- Both sides need technology that supports it.\n- Somebody pays for the queries, and that has to be agreed.\n\n## Risks\n\n- The partner can still save what it has read. Ending the access does not bring that back.\n- A new column in the table becomes visible to the partner without anyone deciding so.\n\n## When to Use\n\n- Large sets for analysis, regularly, between platforms that fit together.\n\n## When Not to Use\n\n- The partner cannot read shared tables \u2192 [[File Exchange]].\n- The partner may not see separate records \u2192 [[Data Clean Room]].\n\n## Alternatives\n\n[[File Exchange]]; [[Data Clean Room]].\n\n## Examples\n\n- A supplier reads yesterday's sales of its own products in the tables of a supermarket.\n\n## Related Decisions\n\n- [[Select Data Sharing Between Organisations]]\n"
+}

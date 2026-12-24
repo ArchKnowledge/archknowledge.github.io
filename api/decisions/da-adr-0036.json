@@ -1,0 +1,393 @@
+{
+  "decision": {
+    "id": "DA-ADR-0036",
+    "title": "Select Encryption Key Management"
+  },
+  "tree": {
+    "id": "DA-DTR-0027",
+    "title": "Encryption Key Management Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Security Architect",
+  "start": "q1",
+  "facts": {
+    "keys.supplier_must_not_read": {
+      "fact": "keys.supplier_must_not_read",
+      "question": "Must the party that stores the data be unable to read it, even its administrators?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "keys.can_manage": {
+      "fact": "keys.can_manage",
+      "question": "Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "keys.must_stay_outside": {
+      "fact": "keys.must_stay_outside",
+      "question": "Does a law or contract say that the keys must stay outside the platform that stores the data?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "keys.own_control": {
+      "fact": "keys.own_control",
+      "question": "Must you be able to block the key yourself, or show who used it?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "keys.supplier_must_not_read",
+      "question": "Must the party that stores the data be unable to read it, even its administrators?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q4"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q4": {
+      "fact": "keys.can_manage",
+      "question": "Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "before"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "arrange"
+        }
+      }
+    },
+    "q2": {
+      "fact": "keys.must_stay_outside",
+      "question": "Does a law or contract say that the keys must stay outside the platform that stores the data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q5"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q5": {
+      "fact": "keys.can_manage",
+      "question": "Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "external"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "arrange"
+        }
+      }
+    },
+    "q3": {
+      "fact": "keys.own_control",
+      "question": "Must you be able to block the key yourself, or show who used it?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q6"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "platform"
+        }
+      }
+    },
+    "q6": {
+      "fact": "keys.can_manage",
+      "question": "Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "own"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "platform_first"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "before": {
+      "label": "Let the application encrypt the sensitive fields before storing them",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0107",
+          "title": "Encryption Before Storing",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0107.html",
+          "summary": "Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The store cannot search, sort or add up the field.",
+            "Every application that reads the field needs the key."
+          ],
+          "risks": [
+            "A lost key means lost data.",
+            "Replacing a key later is hard when nobody thought of it at the start."
+          ],
+          "example_products": [
+            {
+              "title": "OpenBao",
+              "href": "knowledge/da-tec-0023.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0023",
+          "title": "Key Stored Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0023.html",
+          "summary": "The data is encrypted, but the key is in the same database, the same backup or the code.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Who steals the data has the key as well.",
+            "The organisation thinks that a leak is harmless, and reacts too late."
+          ],
+          "remediation": [
+            "Make a new key in a key service, and encrypt the data again.",
+            "Treat the old key as leaked, also when you removed it from the code. The history still has it.",
+            "Let a check stop code that contains a key."
+          ]
+        }
+      ]
+    },
+    "external": {
+      "label": "Keep the keys outside the platform that stores the data",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0106",
+          "title": "Keys Kept Outside the Platform",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0106.html",
+          "summary": "Keep the keys in a system that the platform does not manage, and let the platform ask for each use.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Slower, more expensive, and not possible with every service.",
+            "During the use, the platform still handles readable data."
+          ],
+          "risks": [
+            "When the key system stops, all applications that depend on it stop.",
+            "Nobody else can recover a lost key."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0023",
+          "title": "Key Stored Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0023.html",
+          "summary": "The data is encrypted, but the key is in the same database, the same backup or the code.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Who steals the data has the key as well.",
+            "The organisation thinks that a leak is harmless, and reacts too late."
+          ],
+          "remediation": [
+            "Make a new key in a key service, and encrypt the data again.",
+            "Treat the old key as leaked, also when you removed it from the code. The history still has it.",
+            "Let a check stop code that contains a key."
+          ]
+        }
+      ]
+    },
+    "own": {
+      "label": "Make your own keys in the key service of the platform",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0105",
+          "title": "Own Keys in the Key Service",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0105.html",
+          "summary": "Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Costs money and work for every key.",
+            "The platform still does the encryption, so it handles the data in readable form."
+          ],
+          "risks": [
+            "A deleted key means that the data is lost, also in the backups.",
+            "A mistake in the rights stops the application."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0023",
+          "title": "Key Stored Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0023.html",
+          "summary": "The data is encrypted, but the key is in the same database, the same backup or the code.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Who steals the data has the key as well.",
+            "The organisation thinks that a leak is harmless, and reacts too late."
+          ],
+          "remediation": [
+            "Make a new key in a key service, and encrypt the data again.",
+            "Treat the old key as leaked, also when you removed it from the code. The history still has it.",
+            "Let a check stop code that contains a key."
+          ]
+        }
+      ]
+    },
+    "platform": {
+      "label": "Use the encryption and the keys of the platform",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0104",
+          "title": "Keys Managed by the Platform",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0104.html",
+          "summary": "Let the platform encrypt all stored data, and look after the keys by itself.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "You cannot block a key yourself, or see each use of it."
+          ],
+          "risks": [
+            "False safety. It protects against a stolen disk. It does not protect against somebody who logs in with too many rights."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0023",
+          "title": "Key Stored Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0023.html",
+          "summary": "The data is encrypted, but the key is in the same database, the same backup or the code.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Who steals the data has the key as well.",
+            "The organisation thinks that a leak is harmless, and reacts too late."
+          ],
+          "remediation": [
+            "Make a new key in a key service, and encrypt the data again.",
+            "Treat the old key as leaked, also when you removed it from the code. The history still has it.",
+            "Let a check stop code that contains a key."
+          ]
+        }
+      ]
+    },
+    "platform_first": {
+      "label": "Use the keys of the platform until somebody can look after your own keys",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0104",
+          "title": "Keys Managed by the Platform",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0104.html",
+          "summary": "Let the platform encrypt all stored data, and look after the keys by itself.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "You cannot block a key yourself, or see each use of it."
+          ],
+          "risks": [
+            "False safety. It protects against a stolen disk. It does not protect against somebody who logs in with too many rights."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0023",
+          "title": "Key Stored Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0023.html",
+          "summary": "The data is encrypted, but the key is in the same database, the same backup or the code.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Who steals the data has the key as well.",
+            "The organisation thinks that a leak is harmless, and reacts too late."
+          ],
+          "remediation": [
+            "Make a new key in a key service, and encrypt the data again.",
+            "Treat the old key as leaked, also when you removed it from the code. The history still has it.",
+            "Let a check stop code that contains a key."
+          ]
+        }
+      ]
+    },
+    "arrange": {
+      "label": "Do not store this data there yet. First arrange who looks after the keys",
+      "next": null,
+      "options": [],
+      "avoid": [
+        {
+          "id": "DA-APT-0023",
+          "title": "Key Stored Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0023.html",
+          "summary": "The data is encrypted, but the key is in the same database, the same backup or the code.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Who steals the data has the key as well.",
+            "The organisation thinks that a leak is harmless, and reacts too late."
+          ],
+          "remediation": [
+            "Make a new key in a key service, and encrypt the data again.",
+            "Treat the old key as leaked, also when you removed it from the code. The history still has it.",
+            "Let a check stop code that contains a key."
+          ]
+        }
+      ]
+    }
+  }
+}

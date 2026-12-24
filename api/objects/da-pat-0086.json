@@ -1,0 +1,85 @@
+{
+  "id": "DA-PAT-0086",
+  "type": "pattern",
+  "title": "Published Source Format",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "The owner of the data publishes it in one described format, and each receiver translates that to its own.",
+  "aliases": [
+    "Published Language",
+    "Source-Owned Format"
+  ],
+  "path": "19-architecture-patterns/Published Source Format.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0003",
+      "title": "Point-to-Point Integration Sprawl"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0019",
+      "title": "One Model for the Whole Enterprise"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0023",
+      "title": "Exchange Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0023",
+      "title": "Exchange Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Harrer & Wider, Data Contracts, martinfowler.com, 2026-11-18, https://martinfowler.com/articles/data-contracts.html",
+    "Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Harrer & Wider, Data Contracts",
+      "date": "2026-12-24",
+      "note": "Grade C; one author helps to steer a standard for this. Supports: the provider publishes and owns one description of the data for all its users. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Tilkov, Why You Should Avoid a Canonical Data Model",
+      "date": "2026-12-24",
+      "note": "Grade C, a consultant with a strong opinion. Supports: let the team that is responsible for a part of the data say what it looks like, and make the models easy to find. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Published Source Format\n\n## Problem\n\nSeveral systems need the same data from one source, and each asks for its own version.\n\n## Context\n\nThe data has one clear owner, and the receivers differ in what they do with it.\n\n## Forces\n\n- One format for all vs. exactly what each receiver would like.\n\n## Solution\n\nThe owner designs one format for the outside world, in the words of its own part of the business. It is not a copy of the tables inside. Describe it in a [[Data Contract]], and say how it may change. Each receiver translates it to its own format, and takes only the fields it needs.\n\n## Architecture\n\n```text\nSource (own tables) \u2192 published format + contract \u2500\u2192 receiver 1 translates\n                                                  \u2514\u2192 receiver 2 translates\n```\n\n## Advantages\n\n- The people who know the data describe it.\n- A new receiver costs the source no work.\n- The source can change its tables without anyone noticing.\n\n## Disadvantages\n\n- Each receiver has to understand and translate the words of the source.\n- Somebody who combines ten sources meets ten formats.\n\n## Risks\n\n- The tables are published as they are, and can never change again.\n- The published words stay vague, and each receiver reads them differently.\n\n## When to Use\n\n- One source with several receivers.\n- The parties do not agree on one meaning; see [[Bounded Context]].\n\n## When Not to Use\n\n- Many systems that all create and change the same kind of data \u2192 [[Shared Exchange Model]].\n\n## Alternatives\n\n[[Direct Mapping]] for a single receiver; [[Shared Exchange Model]].\n\n## Examples\n\n- The orders team publishes \"order placed\" once. Finance, storage and reporting each take from it what they need.\n\n## Related Decisions\n\n- [[Select Canonical Model or Direct Mappings]]\n"
+}

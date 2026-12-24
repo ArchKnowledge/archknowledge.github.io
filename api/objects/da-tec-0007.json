@@ -1,0 +1,65 @@
+{
+  "id": "DA-TEC-0007",
+  "type": "technology",
+  "title": "OpenSearch",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.2.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source engine for searching and analysing text and other documents.",
+  "path": "17-technology/databases/OpenSearch.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0110",
+      "title": "Vectors in the Search Index"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0054",
+      "title": "Search Index"
+    }
+  ],
+  "sources": [
+    "OpenSearch, Introduction to OpenSearch, https://docs.opensearch.org/latest/getting-started/intro/",
+    "OpenSearch, Release Schedule and Maintenance Policy, https://opensearch.org/releases/",
+    "OpenSearch documentation, Vector search, https://docs.opensearch.org/latest/vector-search/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "OpenSearch, Introduction",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: documents in an index that maps words to documents, ranking of results, and spreading over servers with copies. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenSearch, Maintenance Policy",
+      "date": "2026-12-24",
+      "note": "Grade A. Supports: version 3 is current, and version 2 is maintained until version 4.0 comes out. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenSearch, Vector search",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: stores and searches vectors beside the existing data. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# OpenSearch\n\n## Purpose\n\nFind the best matching texts, also when the words differ a little.\n\n## Capabilities\n\n- Searches by meaning as well, with vectors beside the text.\n- Looks up which documents contain a word, and ranks them by how well they fit.\n- Spreads an index over servers, and keeps copies.\n\n## Limitations\n\n- Uses more parts of an index than needed when you split too much; the project advises 10 to 50 GB per part.\n- Not meant as the only place where your data is.*\n\n## Architecture Role\n\nSearchable copy beside the main database.\n\n## Applicable Patterns\n\n[[Vectors in the Search Index]], [[Search Index]]\n\n## Alternatives\n\nText search in a [[Relational Database]]; other search engines.\n\n## Integration\n\nSend changes from the main database, for example with [[Change Data Capture]].\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked. The project gives no fixed end date for version 3.\n"
+}

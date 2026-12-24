@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0090",
+  "type": "pattern",
+  "title": "File Exchange",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Hand over a file at agreed moments, in an agreed format, through a protected place.",
+  "aliases": [
+    "File Transfer",
+    "Scheduled File Delivery"
+  ],
+  "path": "19-architecture-patterns/File Exchange.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-CON-0045",
+      "title": "Data Sharing Agreement"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0024",
+      "title": "Data Sharing Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0024",
+      "title": "Data Sharing Scoring Model"
+    }
+  ],
+  "sources": [
+    "Hohpe & Woolf, File Transfer, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html",
+    "UK Government, Tabular data standard, https://www.gov.uk/government/publications/recommended-open-standards-for-government/tabular-data-standard"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Enterprise Integration Patterns, File Transfer",
+      "date": "2026-12-24",
+      "note": "Grade C, a much used book by recognised authors. Supports: programs hand over data in files, made at regular moments, in a format that both can read. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Tabular data standard",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: a simple standard for tables in text files, with rules for characters, line ends and column names. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# File Exchange\n\n## Problem\n\nA partner needs a set of data now and then, and the two organisations have little technology in common.\n\n## Context\n\nOnce a day or less often, and the whole set at a time.\n\n## Forces\n\n- Works with everybody vs. a copy you no longer control.\n\n## Solution\n\nAgree on the format, the moment and the place. Send only the fields that the purpose needs. Use a protected place that both sides sign in to, and never an attachment to a message. Put the date and the number of records with the file, so that the receiver can see whether it is complete. Delete the file from the place after collection.\n\n## Architecture\n\n```text\nSender \u2192 file + date + number of records \u2192 protected place \u2192 receiver checks and loads it\n```\n\n## Advantages\n\n- Every organisation can do it.\n- The two systems never have to be available at the same time.\n\n## Disadvantages\n\n- The data is as old as the last file.\n- After delivery, a complete copy is outside your control.\n\n## Risks\n\n- A person carries on with the wrong or an old file.\n- A file remains in the place for years.\n\n## When to Use\n\n- A regular delivery of a whole set.\n- The partner cannot use anything more modern.\n\n## When Not to Use\n\n- The partner needs one item at a time \u2192 [[Partner Interface]].\n- Neither side may see the records of the other \u2192 [[Data Clean Room]].\n\n## Alternatives\n\n[[Live Data Share]]; [[Partner Interface]].\n\n## Examples\n\n- An employer sends the list of new members to a pension fund every month.\n\n## Related Decisions\n\n- [[Select Data Sharing Between Organisations]]\n"
+}

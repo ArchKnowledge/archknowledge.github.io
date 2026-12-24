@@ -1,0 +1,75 @@
+{
+  "id": "DA-ADR-0037",
+  "type": "decision",
+  "title": "Select Vector Search Placement",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing where vectors for search by meaning are stored and compared.",
+  "aliases": [
+    "Vector Store Selection",
+    "Vector Database or Existing Database"
+  ],
+  "path": "20-architecture-decisions/records/Select Vector Search Placement.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-ADR-0019",
+      "title": "Select How AI Answers Are Grounded"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0028",
+      "title": "Vector Search Placement Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0002",
+      "title": "Growing Web Shop Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Vector Search Placement\n\n## Context\n\nA computer model can turn text or pictures into a row of numbers, a vector. Things with a similar meaning get similar vectors, so you can search by meaning. Decision archetype. The field changes fast: check the reasoning again every year.\n\n## Problem\n\nWhere do we store and compare the vectors?\n\n## Options\n\n1. [[Compare All Vectors]]\n2. [[Vectors in the Existing Database]]\n3. [[Vectors in the Search Index]]\n4. [[Separate Vector Database]]\n\nSometimes the answer is: not yet, because search by words is good enough. Not an option without a test: [[Search by Meaning Alone]].\n\n## Evaluation Criteria\n\nFinds exact words and codes too; always up to date; room to grow; few extra systems; quick to start.\n\n## Trade-offs\n\nThe fewer systems, the less can run behind or leak. A separate database is only worth its work when a test shows that the rest is too slow.\n\n## Decision\n\nPending \u2014 per use. Collect fifty real questions with the right answers first. They show whether search by meaning helps at all, and which option finds enough.\n\n## Consequences\n\n- Another model means that all vectors have to be calculated again. Keep the text, and write down which model you used.\n- Vectors of personal data are treated as personal data here: the same rights, and deleted together with the source.\n\n## Assumptions\n\n- The border of about ten thousand passages in the tree is this knowledge base's own rough choice. It depends on the length of the vectors and on your computer.\n\n## Constraints\n\n- Where the model may run, and whether text may leave the organisation to be turned into vectors.\n\n## Related Architecture\n\n- [[Select How AI Answers Are Grounded]]: decides first whether you need to look things up in text.\n- [[Select Data Store]]\n- [[Search by Keyword Before Adding Embeddings]]: how this knowledge base made the choice for itself.\n\n## Open Questions\n\n- Can somebody get the text back from its vector? That decides how carefully vectors must be protected. It has not been looked up yet.\n"
+}

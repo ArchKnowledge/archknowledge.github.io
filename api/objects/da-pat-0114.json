@@ -1,0 +1,80 @@
+{
+  "id": "DA-PAT-0114",
+  "type": "pattern",
+  "title": "Separate Services per Domain",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Give each part of the business its own service, with its own data, team and release.",
+  "aliases": [
+    "Microservices",
+    "Microservices Architecture"
+  ],
+  "path": "19-architecture-patterns/Separate Services per Domain.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0044",
+      "title": "Bounded Context"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0029",
+      "title": "Application Division Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0029",
+      "title": "Application Division Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Microservices architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+    "Amazon Web Services, Database-per-service pattern, https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html",
+    "Martin Fowler, Microservice Prerequisites, https://martinfowler.com/bliki/MicroservicePrerequisites.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Microservices architecture style, benefits and challenges",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: small teams release on their own and parts can grow apart; in return the whole gets more complex, and data in several services is hard to keep equal. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Database-per-service pattern",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: each service has its own data store, which others reach only through its interface. Questions and changes over several services become harder. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Martin Fowler, Microservice Prerequisites",
+      "date": "2026-12-24",
+      "note": "Grade C, an expert's opinion. Supports: do not begin without quick set-up of servers, basic monitoring and quick releases. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Separate Services per Domain\n\n## Problem\n\nMany teams work on the same application. Each release waits for the slowest one.\n\n## Context\n\nClear and stable borders between parts of the business, and teams that can run their own software.\n\n## Forces\n\n- Teams that move on their own vs. a whole that is harder to follow, test and run.\n\n## Solution\n\nGive each service one part of the business, one team and its own data. Other services only use its interface; see [[Data Contract]]. Keep old and new versions of the interface beside each other for a while; see [[Select Schema Change Policy]]. Follow one request through all services with one number. Start with a few large services, and divide them further only when needed.\n\n## Architecture\n\n```text\nteam A: [ orders + data ] \u2500\u2500interface / events\u2500\u2500\u25ba team B: [ invoices + data ]\n```\n\n## Advantages\n\n- Each team releases when it is ready.\n- A busy part can grow alone, and a failure can stay within one service.\n\n## Disadvantages\n\n- A process over several services has no single transaction.\n- Much more to set up, watch and secure.\n\n## Risks\n\n- Wrong borders are expensive to move.\n- The services depend on each other so much that you get only the disadvantages; see [[Services That Must Be Released Together]].\n\n## When to Use\n\n- Several teams really wait for each other, the borders are stable, and releases are automatic.\n\n## When Not to Use\n\n- One team, or a new product \u2192 [[One Application with Modules]].\n\n## Alternatives\n\n[[One Application with Modules]]; [[One Part as a Separate Service]].\n\n## Examples\n\n- A bank has separate teams for payments, savings and mortgages, each with its own service and data.\n\n## Related Decisions\n\n- [[Select One Application or Separate Services]]\n"
+}

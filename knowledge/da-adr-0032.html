@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Sharing Between Organisations · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0032.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Sharing Between Organisations">
+<meta property="og:description" content="Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0032.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Select Data Sharing Between Organisations</h1>
+  <p class="lead">Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0032.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>A partner, customer, supplier or authority needs data that you have. Once it has left, you control it only as far as the agreement and the technology allow. Decision archetype.</p>
+<h2>Problem</h2>
+<p>How does another organisation get the data it needs, and no more than that?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0090.html">File Exchange</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0091.html">Partner Interface</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0092.html">Live Data Share</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0093.html">Data Clean Room</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0094.html">Data Space</a></li>
+</ol>
+<p>First ask whether separate records are needed at all. Often a few totals are enough.</p>
+<h2>Evaluation Criteria</h2>
+<p>Control after delivery; how recent the data is; how easily a partner can join; how little is shown; how much work it is.</p>
+<h2>Trade-offs</h2>
+<p>A file works with everyone, but leaves a complete copy outside. An interface shows little, but has to be available all the time. Reading along is always up to date, but asks for technology that fits. A clean room shows the least, and answers only a few questions.</p>
+<h2>Decision</h2>
+<p>Pending — per partner and purpose. The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> decides, with the <a class="ref t-gov" href="../knowledge/da-rol-0013.html">Security Architect</a>, and with a <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> when it is about people.</p>
+<h2>Consequences</h2>
+<ul>
+<li>Every sharing has a <a class="ref t-concept" href="../knowledge/da-con-0045.html">Data Sharing Agreement</a> and an end date.</li>
+<li>There is a list of who gets which data.</li>
+<li>What is shared has a fixed form; see <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a>.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>The data may be shared. For personal data, the <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a> or other law sets conditions. This record is no legal advice.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>A law or an authority that prescribes the way of delivery.</li>
+<li>Data that may not leave the country.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a>: when it is about an order or a message instead of data.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a>: the format of the data.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Not covered: selling data, and making it public for everyone.</li>
+<li>Should data that is processed by a supplier on your behalf be a separate decision? The agreement is then different, but the technology is often the same.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0032</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Sharing%20Between%20Organisations.md">20-architecture-decisions/records/Select Data Sharing Between Organisations.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a></td><td class="muted">Role</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0024.html">Data Sharing Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0024.html">Data Sharing Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a></td><td class="muted">Concept</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0032%20-%20Select%20Data%20Sharing%20Between%20Organisations">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

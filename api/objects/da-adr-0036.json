@@ -1,0 +1,69 @@
+{
+  "id": "DA-ADR-0036",
+  "type": "decision",
+  "title": "Select Encryption Key Management",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing who looks after the keys with which stored data is encrypted.",
+  "aliases": [
+    "Encryption Key Strategy",
+    "Customer-Managed or Platform Keys"
+  ],
+  "path": "20-architecture-decisions/records/Select Encryption Key Management.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0013",
+      "title": "Security Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0027",
+      "title": "Encryption Key Management Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0027",
+      "title": "Encryption Key Management Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0003",
+      "title": "Merged Clinics Patient Data Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Encryption Key Management\n\n## Context\n\nStored data is encrypted. Who has the key decides who can read the data, and who can lose it. Decision archetype, per kind of data.\n\n## Problem\n\nWho makes, keeps and blocks the keys?\n\n## Options\n\n1. [[Keys Managed by the Platform]]\n2. [[Own Keys in the Key Service]]\n3. [[Keys Kept Outside the Platform]]\n4. [[Encryption Before Storing]]\n\nOption 1 is the minimum for all data. Choose one of the others only for the data that needs it. Not an option: [[Key Stored Beside the Data]].\n\n## Evaluation Criteria\n\nThe supplier cannot read the data; you can block access; small chance of losing the key; functions of the store keep working; little work.\n\n## Trade-offs\n\nMore control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then the store can no longer search the field.\n\n## Decision\n\nPending \u2014 per kind of data. The [[Security Architect]] decides, with the [[Data Owner]] and, for personal data, the [[Privacy Specialist]].\n\n## Consequences\n\n- For options 2 to 4, somebody looks after the keys: rights, a log, replacing them, and practising a loss.\n- Access rights stay necessary in every option; see [[Select Data Access Model]].\n\n## Assumptions\n\n- Data on its way is also encrypted. That does not depend on this choice.\n\n## Constraints\n\n- Laws and contracts can prescribe where keys are, how strong they are, or which equipment is used.\n\n## Related Architecture\n\n- [[Select Personal Data Protection Technique]]: first see whether you need the data in readable form at all.\n- [[Crypto-Shredding]]: deleting data by destroying its key.\n\n## Open Questions\n\n- Does a certain option meet the rules for sending personal data outside the EU? That is a legal question, which this record does not answer.\n- Not covered: methods that calculate with encrypted data, and equipment that also shields data during the work.\n"
+}

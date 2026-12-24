@@ -1,0 +1,66 @@
+{
+  "id": "DA-EXA-0003",
+  "type": "example",
+  "title": "Merged Clinics Patient Data Example",
+  "domain": "Examples & Case Studies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "hypothesis",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.",
+  "path": "23-examples/Merged Clinics Patient Data Example.md",
+  "relationships": [
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0029",
+      "title": "Select Record Matching Approach"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0008",
+      "title": "Select Master Data Hub Style"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0013",
+      "title": "Select Data Access Model"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0014",
+      "title": "Select Personal Data Protection Technique"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0036",
+      "title": "Select Encryption Key Management"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0028",
+      "title": "Select Retention and Archiving Approach"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Merged Clinics Patient Data Example\n\n## Context\n\n**Fictitious.** Three clinics merge. Each has its own patient system with its own numbers. Doctors want one view of a patient. Researchers want to use the data as well. No real organisation, data or outcome is described.\n\n## Illustration\n\nEach step takes one decision. The answers come from the situation, and the advice from the decision tree. A test runs every step again after each change of this knowledge base.\n\n<!-- BEGIN GENERATED -->\n1. **[[Select Record Matching Approach]]**. The clinics have no common number that is always filled in. Simple rules miss too many patients. Showing a doctor the data of the wrong patient is dangerous.\n    - Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right? **No**\n    - Does a test with real records show that a few written rules find enough of the matches? **No**\n    - Does a false match do real harm, such as showing the data of one person to another? **Yes**\n    - Advice: [[Matching by Score]]\n2. **[[Select Master Data Hub Style]]**. All systems need the same patient details during care. The clinics keep their own systems for now, and these can take over changes.\n    - Is the entity shared by more than one system or process with material cost of inconsistency? **Yes**\n    - Is it a code list or classification rather than a business entity? **No**\n    - Is consistency needed operationally, not only for analytics? **Yes**\n    - Can authoring be moved to one place? **No**\n    - Can source systems accept updates back from the hub? **Yes**\n    - Advice: [[Master Data Hub]]\n3. **[[Select Data Access Model]]**. A doctor may only see patients whom they treat. Who treats whom is recorded well. A role for each combination would be endless.\n    - Does access depend on the record itself, such as its region or classification, and not only on someone's job? **Yes**\n    - Are the properties that decide this recorded reliably, for both users and data? **Yes**\n    - Would a role for every combination lead to more roles than you can oversee? **Yes**\n    - Advice: [[Attribute-Based Access Control]]\n4. **[[Select Personal Data Protection Technique]]**. Researchers follow the course of an illness per patient, but do not need to know who it is.\n    - Does the purpose need separate records per person, rather than totals? **Yes**\n    - Must the user know who the person is, for example to contact them? **No**\n    - Will the data be stored where single records cannot be deleted, such as an event store? **No**\n    - Advice: [[Pseudonymisation]]\n5. **[[Select Encryption Key Management]]**. The clinics want to show who used the keys, and to block them after an incident. There is a security team.\n    - Must the party that stores the data be unable to read it, even its administrators? **No**\n    - Does a law or contract say that the keys must stay outside the platform that stores the data? **No**\n    - Must you be able to block the key yourself, or show who used it? **Yes**\n    - Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss? **Yes**\n    - Advice: [[Own Keys in the Key Service]]\n6. **[[Select Retention and Archiving Approach]]**. Files of patients who left must be kept for years, but are seldom opened.\n    - Is the data needed for a running or expected dispute, investigation or audit? **No**\n    - Is there still a legal duty to keep the data, or a purpose that is written down? **Yes**\n    - Do people need the data regularly, or must they have it within seconds? **No**\n    - Advice: [[Separate Archive]]\n<!-- END GENERATED -->\n\n## Lessons\n\n- The order matters. Without good matching, the hub, the access rules and the archive all work with the wrong patient.\n- One set of data gets two kinds of protection: doctors see the name, researchers do not.\n- The advice does not say how long files must be kept, or whether the research is allowed. Those are questions for the [[Privacy Specialist]] and the law of the country.\n"
+}

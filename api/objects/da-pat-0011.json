@@ -12,9 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.",
   "path": "19-architecture-patterns/Metadata Harvesting.md",
   "relationships": [
@@ -55,6 +55,24 @@
       "title": "Data Swamp"
     },
     {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0018",
+      "title": "DataHub"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0016",
+      "title": "OpenLineage"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0102",
+      "title": "Data Catalogue"
+    },
+    {
       "type": "dependency-of",
       "direction": "in",
       "target": "DA-PAT-0018",
@@ -93,5 +111,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Metadata Harvesting\n\n## Problem\n\nManually maintained catalogs are incomplete and outdated.\n\n## Context\n\nHeterogeneous landscapes with databases, pipelines and BI tools.\n\n## Forces\n\n- Automation breadth vs. metadata depth (business meaning cannot be harvested).\n\n## Solution\n\nConnectors read schemas, job definitions, query logs and run events; normalise into the repository's metamodel; link harvested technical assets to curated business metadata (concepts, owners).\n\n## Architecture\n\n```text\nDBs / pipelines / BI \u2192 connectors \u2192 normalise (metamodel) \u2192 metadata repository \u2192 catalog UI / API\n                                                          \u2196 curated business metadata\n```\n\n## Advantages\n\n- Current technical metadata and lineage at low marginal cost.\n\n## Disadvantages\n\n- Connector coverage gaps; lineage through custom code is hard.\n\n## Risks\n\n- A catalog full of harvested but unexplained assets (\"metadata swamp\").\n\n## When to Use\n\n- More than a handful of systems; lineage required.\n\n## When Not to Use\n\n- Very small landscapes where curated documentation suffices.\n\n## Alternatives\n\nManual curation; metadata-driven development (generate pipelines from metadata).\n\n## Examples\n\n- Nightly harvest of warehouse schemas plus runtime lineage events from orchestration.\n\n## Related Decisions\n\n- None yet; candidate decision \"Metadata Architecture\" (see recommended next batch).\n"
+  "body_markdown": "# Metadata Harvesting\n\n## Problem\n\nManually maintained catalogs are incomplete and outdated.\n\n## Context\n\nHeterogeneous landscapes with databases, pipelines and BI tools.\n\n## Forces\n\n- Automation breadth vs. metadata depth (business meaning cannot be harvested).\n\n## Solution\n\nConnectors read schemas, job definitions, query logs and run events; normalise into the repository's metamodel; link harvested technical assets to curated business metadata (concepts, owners).\n\n## Architecture\n\n```text\nDBs / pipelines / BI \u2192 connectors \u2192 normalise (metamodel) \u2192 metadata repository \u2192 catalog UI / API\n                                                          \u2196 curated business metadata\n```\n\n## Advantages\n\n- Current technical metadata and lineage at low marginal cost.\n\n## Disadvantages\n\n- Connector coverage gaps; lineage through custom code is hard.\n\n## Risks\n\n- A catalog full of harvested but unexplained assets (\"metadata swamp\").\n\n## When to Use\n\n- More than a handful of systems; lineage required.\n\n## When Not to Use\n\n- Very small landscapes where curated documentation suffices.\n\n## Alternatives\n\nManual curation; metadata-driven development (generate pipelines from metadata).\n\n## Examples\n\n- Nightly harvest of warehouse schemas plus runtime lineage events from orchestration.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
 }

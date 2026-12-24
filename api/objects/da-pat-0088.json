@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0088",
+  "type": "pattern",
+  "title": "Adopted Industry Exchange Model",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Exchange data in the format that the industry has already agreed on, and add only what is missing.",
+  "aliases": [
+    "Industry Data Standard",
+    "Standard Message Format"
+  ],
+  "path": "19-architecture-patterns/Adopted Industry Exchange Model.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0023",
+      "title": "Exchange Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0023",
+      "title": "Exchange Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "HL7, FHIR R4, Overview, https://hl7.org/fhir/R4/overview.html",
+    "Hohpe & Woolf, Message Translator, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "FHIR R4, Overview",
+      "date": "2026-12-24",
+      "note": "Grade A for FHIR, grade C in general. Supports: a standard covers what most parties share, and has a fixed way to add the rest. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Enterprise Integration Patterns, Message Translator",
+      "date": "2026-12-24",
+      "note": "Grade C, a much used book by recognised authors. Supports: groups of companies define standard formats per industry, and a system often has to speak them with outside parties while it uses its own format inside. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Adopted Industry Exchange Model\n\n## Problem\n\nYou have to agree on a format with parties that you cannot tell what to do.\n\n## Context\n\nAn industry with a standard for this data, such as care, payments or trade.\n\n## Forces\n\n- Everybody understands it vs. it is larger and slower to change than you would like.\n\n## Solution\n\nUse the standard at the border, not as the design of your own tables. Choose the part that you need, and write down which version, which fields and which codes you use. Add something of your own only in the way that the standard allows, and only when nothing in it fits. Test with a real partner early, because two parties can both follow a standard and still not understand each other.\n\n## Architecture\n\n```text\nOwn system (own format) \u2192 translation \u2192 standard format + agreed choices \u2192 partner\n```\n\n## Advantages\n\n- New partners often know the format already.\n- The meaning of the fields has been thought through.\n\n## Disadvantages\n\n- It covers more than you need, and takes time to learn.\n- You follow the pace of the body that manages it.\n\n## Risks\n\n- Partners use another version or other optional fields.\n- Own additions pile up until only you can read the messages.\n\n## When to Use\n\n- Most of the parties already use the standard, or a law asks for it.\n\n## When Not to Use\n\n- Data that only your own organisation uses, in its own way.\n\n## Alternatives\n\n[[Shared Exchange Model]]; [[Published Source Format]].\n\n## Examples\n\n- A hospital sends test results to general practitioners as FHIR messages.\n\n## Related Decisions\n\n- [[Select Canonical Model or Direct Mappings]]\n"
+}

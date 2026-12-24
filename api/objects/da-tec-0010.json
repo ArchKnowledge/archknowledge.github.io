@@ -1,0 +1,48 @@
+{
+  "id": "DA-TEC-0010",
+  "type": "technology",
+  "title": "Apache Kafka",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source platform on which systems publish events, and others read them at their own pace.",
+  "aliases": [
+    "Kafka"
+  ],
+  "path": "17-technology/integration/Apache Kafka.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0028",
+      "title": "Event-Driven Integration"
+    }
+  ],
+  "sources": [
+    "Apache Kafka, Introduction, https://kafka.apache.org/intro"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Kafka, Introduction",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: publishing, saving and processing of events; events stay after reading for a set time; order is kept per partition; copies on several servers. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Apache Kafka\n\n## Purpose\n\nLet many systems react to the same events, also later.\n\n## Capabilities\n\n- Events stay after they are read, for as long as you choose.\n- Any number of systems can read the same events.\n- Events with the same key keep their order.\n\n## Limitations\n\n- Order is only certain within one part of a topic, so the choice of the key matters.\n- It needs people who can run it, or a supplier who does.*\n\n## Architecture Role\n\nShared log of events between systems.\n\n## Applicable Patterns\n\n[[Event-Driven Integration]], [[Change Data Capture]], [[Stream Processing]]\n\n## Alternatives\n\n[[Message Queue]] when one receiver handles each message; services of cloud suppliers.\n\n## Integration\n\n[[Debezium]] can publish the changes of a database to it.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked. Versions and support dates were not looked up.\n"
+}

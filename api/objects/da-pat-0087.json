@@ -1,0 +1,93 @@
+{
+  "id": "DA-PAT-0087",
+  "type": "pattern",
+  "title": "Shared Exchange Model",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.",
+  "aliases": [
+    "Canonical Data Model",
+    "Canonical Model",
+    "Common Data Format"
+  ],
+  "path": "19-architecture-patterns/Shared Exchange Model.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0003",
+      "title": "Point-to-Point Integration Sprawl"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0019",
+      "title": "One Model for the Whole Enterprise"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0023",
+      "title": "Exchange Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0023",
+      "title": "Exchange Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Hohpe & Woolf, Canonical Data Model, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html",
+    "Fowler, Multiple Canonical Models, 2003, https://martinfowler.com/bliki/MultipleCanonicalModels.html",
+    "Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Enterprise Integration Patterns, Canonical Data Model",
+      "date": "2026-12-24",
+      "note": "Grade C, a much used book by recognised authors. Supports: a model that belongs to no single application; each application translates to and from it; it pays off when the number of applications grows. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Fowler, Multiple Canonical Models",
+      "date": "2026-12-24",
+      "note": "Grade C, a recognised author. Supports: have several shared models instead of one, cover only what is exchanged, and let them grow from real connections. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Tilkov, Why You Should Avoid a Canonical Data Model",
+      "date": "2026-12-24",
+      "note": "Grade C, a consultant with a strong opinion. Supports: let teams choose a shared model because it helps them, and keep the shared parts small. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Shared Exchange Model\n\n## Problem\n\nMany systems send each other the same kind of data. With a translation for each pair, the work grows much faster than the number of systems.\n\n## Context\n\nA group of systems within one subject, such as orders, and people who can agree on its meaning.\n\n## Forces\n\n- Fewer translations vs. the time it takes to agree.\n\n## Solution\n\nAgree on a format that belongs to no single system. Cover one subject, and only what is really exchanged. Start from two or three connections that exist, not from an empty sheet. Give the model an owner, a version and a rule for changes; see [[Select Schema Change Policy]]. Make a second model for another subject, and describe how the two connect.\n\n## Architecture\n\n```text\nSystem A \u21c4 translation \u21c4 \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 \u21c4 translation \u21c4 system C\nSystem B \u21c4 translation \u21c4 \u2502 shared model: order \u2502 \u21c4 translation \u21c4 system D\n                         \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- A new system needs only its own translation: six systems need twelve instead of thirty.\n- One place says what the exchanged data means.\n\n## Disadvantages\n\n- Each message is translated twice.\n- A change needs agreement from everybody who uses the model.\n\n## Risks\n\n- It keeps growing until it is [[One Model for the Whole Enterprise]].\n- Everybody adds their own optional fields, and nobody knows which ones are filled.\n- The owner leaves, and the model stands still.\n\n## When to Use\n\n- More than a few systems both send and receive the same data, and the parties agree on what it means.\n\n## When Not to Use\n\n- Two or three systems. The model then costs more translations than it saves.\n- A standard of the industry fits \u2192 [[Adopted Industry Exchange Model]].\n\n## Alternatives\n\n[[Published Source Format]]; [[Adopted Industry Exchange Model]].\n\n## Examples\n\n- Seven systems of a retailer exchange orders in one format of twenty fields.\n\n## Related Decisions\n\n- [[Select Canonical Model or Direct Mappings]]\n"
+}

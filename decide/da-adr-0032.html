@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Sharing Between Organisations — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0032.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Sharing Between Organisations — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0032.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Sharing Between Organisations</h1>
+  <p class="lead">Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Is it clear that this data may be shared, for which purpose, and is that written down in an agreement?</strong> <code>sharing.allowed</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Does the receiver need separate records, rather than totals or other results?</strong> <code>sharing.records_needed</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Do many organisations want to share data with each other for a longer time, under common rules?</strong> <code>sharing.many_organisations</code><ul>
+<li><strong>YES</strong> → Share under common rules in a data space: <a class="ref t-pattern" href="../knowledge/da-pat-0094.html">Data Space</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q5. Does the receiver ask for one item at a time, such as the status of one order?</strong> <code>sharing.one_item_at_a_time</code><ul>
+<li><strong>YES</strong> → Let the partner ask for one item at a time: <a class="ref t-pattern" href="../knowledge/da-pat-0091.html">Partner Interface</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0020.html">Data Sent Without an Agreement</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q6. Can the receiver read chosen tables on your data platform directly, without a copy?</strong> <code>sharing.can_read_in_place</code><ul>
+<li><strong>YES</strong> → Let the partner read along in a chosen part of your tables: <a class="ref t-pattern" href="../knowledge/da-pat-0092.html">Live Data Share</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0020.html">Data Sent Without an Agreement</a></li>
+<li><strong>NO</strong> → Hand over a file through a protected place: <a class="ref t-pattern" href="../knowledge/da-pat-0090.html">File Exchange</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0020.html">Data Sent Without an Agreement</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Do the results need records of both organisations together?</strong> <code>sharing.needs_both_sides</code><ul>
+<li><strong>YES</strong> → Calculate the results together in a clean room: <a class="ref t-pattern" href="../knowledge/da-pat-0093.html">Data Clean Room</a></li>
+<li><strong>NO</strong> → Send only the totals, in a file: <a class="ref t-pattern" href="../knowledge/da-pat-0090.html">File Exchange</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Do not share yet; first agree on the purpose and the conditions: <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0020.html">Data Sent Without an Agreement</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0032.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0024.html">Data Sharing Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0032.html">Select Data Sharing Between Organisations</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0032", "title": "Select Data Sharing Between Organisations"}, "tree": {"id": "DA-DTR-0024", "title": "Data Sharing Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Owner", "start": "q1", "facts": {"sharing.allowed": {"fact": "sharing.allowed", "question": "Is it clear that this data may be shared, for which purpose, and is that written down in an agreement?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "sharing.records_needed": {"fact": "sharing.records_needed", "question": "Does the receiver need separate records, rather than totals or other results?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "sharing.needs_both_sides": {"fact": "sharing.needs_both_sides", "question": "Do the results need records of both organisations together?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "sharing.many_organisations": {"fact": "sharing.many_organisations", "question": "Do many organisations want to share data with each other for a longer time, under common rules?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "sharing.one_item_at_a_time": {"fact": "sharing.one_item_at_a_time", "question": "Does the receiver ask for one item at a time, such as the status of one order?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "sharing.can_read_in_place": {"fact": "sharing.can_read_in_place", "question": "Can the receiver read chosen tables on your data platform directly, without a copy?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "sharing.allowed", "question": "Is it clear that this data may be shared, for which purpose, and is that written down in an agreement?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "stop"}}}, "q2": {"fact": "sharing.records_needed", "question": "Does the receiver need separate records, rather than totals or other results?", "test": null, "answers": {"yes": {"label": "yes", "next": "q4"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "sharing.needs_both_sides", "question": "Do the results need records of both organisations together?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "room"}, "no": {"label": "no", "outcome": "totals"}}}, "q4": {"fact": "sharing.many_organisations", "question": "Do many organisations want to share data with each other for a longer time, under common rules?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "space"}, "no": {"label": "no", "next": "q5"}}}, "q5": {"fact": "sharing.one_item_at_a_time", "question": "Does the receiver ask for one item at a time, such as the status of one order?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "interface"}, "no": {"label": "no", "next": "q6"}}}, "q6": {"fact": "sharing.can_read_in_place", "question": "Can the receiver read chosen tables on your data platform directly, without a copy?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "live"}, "no": {"label": "no", "outcome": "file"}}}}, "outcomes": {"stop": {"label": "Do not share yet; first agree on the purpose and the conditions", "next": null, "options": [], "avoid": [{"id": "DA-APT-0020", "title": "Data Sent Without an Agreement", "status": "proposed", "href": "knowledge/da-apt-0020.html", "summary": "Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["You cannot answer a customer who asks who has their data.", "A leak at the partner is also your problem.", "The data is used for something that nobody wanted."], "remediation": ["Make a list of everything that leaves, and stop what nobody needs.", "Make a Data Sharing Agreement for the rest, with an end date.", "Appoint a Data Owner who decides within a few days.", "Offer an easy way that is also safe: File Exchange, Partner Interface or Live Data Share."]}]}, "room": {"label": "Calculate the results together in a clean room", "next": null, "options": [{"id": "DA-PAT-0093", "title": "Data Clean Room", "status": "proposed", "href": "knowledge/da-pat-0093.html", "summary": "Bring data of two organisations together in a closed environment, from which only agreed results come out.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["It takes a lot of preparation for a few answers.", "Both sides often need the same supplier."], "risks": ["People call it anonymous, while clever combinations of questions still show one person. The suppliers say this themselves.", "Joining personal data is a use of personal data, also when only totals come out. The GDPR still applies."]}], "avoid": []}, "totals": {"label": "Send only the totals, in a file", "next": null, "options": [{"id": "DA-PAT-0090", "title": "File Exchange", "status": "proposed", "href": "knowledge/da-pat-0090.html", "summary": "Hand over a file at agreed moments, in an agreed format, through a protected place.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["The data is as old as the last file.", "After delivery, a complete copy is outside your control."], "risks": ["A person carries on with the wrong or an old file.", "A file remains in the place for years."]}], "avoid": []}, "space": {"label": "Share under common rules in a data space", "next": null, "options": [{"id": "DA-PAT-0094", "title": "Data Space", "status": "proposed", "href": "knowledge/da-pat-0094.html", "summary": "Let a group of organisations share data under common rules, while each keeps its own data and decides who gets it.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Takes a long time to set up, and needs an organisation that keeps it going.", "The technology is young, and few people know it."], "risks": ["Much is discussed and built, but nobody uses it.", "The conditions are written down, but nobody can check what a receiver really does."], "example_products": [{"title": "Eclipse Dataspace Components", "href": "knowledge/da-tec-0030.html"}]}], "avoid": []}, "interface": {"label": "Let the partner ask for one item at a time", "next": null, "options": [{"id": "DA-PAT-0091", "title": "Partner Interface", "status": "proposed", "href": "knowledge/da-pat-0091.html", "summary": "Let the partner ask a question and get just the answer it is allowed to see.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["It has to work day and night, and be maintained for every partner.", "Slow for large sets."], "risks": ["A partner changes a number in the question and sees the order of someone else.", "A partner asks for everything, one by one, and ends up with a copy after all."]}], "avoid": [{"id": "DA-APT-0020", "title": "Data Sent Without an Agreement", "status": "proposed", "href": "knowledge/da-apt-0020.html", "summary": "Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["You cannot answer a customer who asks who has their data.", "A leak at the partner is also your problem.", "The data is used for something that nobody wanted."], "remediation": ["Make a list of everything that leaves, and stop what nobody needs.", "Make a Data Sharing Agreement for the rest, with an end date.", "Appoint a Data Owner who decides within a few days.", "Offer an easy way that is also safe: File Exchange, Partner Interface or Live Data Share."]}]}, "live": {"label": "Let the partner read along in a chosen part of your tables", "next": null, "options": [{"id": "DA-PAT-0092", "title": "Live Data Share", "status": "proposed", "href": "knowledge/da-pat-0092.html", "summary": "Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Both sides need technology that supports it.", "Somebody pays for the queries, and that has to be agreed."], "risks": ["The partner can still save what it has read. Ending the access does not bring that back.", "A new column in the table becomes visible to the partner without anyone deciding so."], "example_products": [{"title": "Delta Sharing", "href": "knowledge/da-tec-0025.html"}]}], "avoid": [{"id": "DA-APT-0020", "title": "Data Sent Without an Agreement", "status": "proposed", "href": "knowledge/da-apt-0020.html", "summary": "Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["You cannot answer a customer who asks who has their data.", "A leak at the partner is also your problem.", "The data is used for something that nobody wanted."], "remediation": ["Make a list of everything that leaves, and stop what nobody needs.", "Make a Data Sharing Agreement for the rest, with an end date.", "Appoint a Data Owner who decides within a few days.", "Offer an easy way that is also safe: File Exchange, Partner Interface or Live Data Share."]}]}, "file": {"label": "Hand over a file through a protected place", "next": null, "options": [{"id": "DA-PAT-0090", "title": "File Exchange", "status": "proposed", "href": "knowledge/da-pat-0090.html", "summary": "Hand over a file at agreed moments, in an agreed format, through a protected place.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["The data is as old as the last file.", "After delivery, a complete copy is outside your control."], "risks": ["A person carries on with the wrong or an old file.", "A file remains in the place for years."]}], "avoid": [{"id": "DA-APT-0020", "title": "Data Sent Without an Agreement", "status": "proposed", "href": "knowledge/da-apt-0020.html", "summary": "Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["You cannot answer a customer who asks who has their data.", "A leak at the partner is also your problem.", "The data is used for something that nobody wanted."], "remediation": ["Make a list of everything that leaves, and stop what nobody needs.", "Make a Data Sharing Agreement for the rest, with an end date.", "Appoint a Data Owner who decides within a few days.", "Offer an easy way that is also safe: File Exchange, Partner Interface or Live Data Share."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

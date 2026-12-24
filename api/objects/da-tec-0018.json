@@ -1,0 +1,51 @@
+{
+  "id": "DA-TEC-0018",
+  "type": "technology",
+  "title": "DataHub",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source data catalogue that collects metadata from many systems and makes it searchable.",
+  "path": "17-technology/integration/DataHub.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0102",
+      "title": "Data Catalogue"
+    },
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0011",
+      "title": "Metadata Harvesting"
+    }
+  ],
+  "sources": [
+    "DataHub documentation, What is DataHub?, https://docs.datahub.com/docs/features"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "DataHub, What is DataHub?",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: search over data sets and reports, origin of data, owners, collecting metadata from systems, and interfaces for other software. It is also offered as a cloud service. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# DataHub\n\n## Purpose\n\nLet people find data, see where it comes from, and know who is responsible.\n\n## Capabilities\n\n- Searches data sets, reports and other data in one place.\n- Shows the origin of data and its owner.\n- Collects metadata from systems, and has interfaces for other software.\n\n## Limitations\n\n- Does not write the explanations; people still have to do that.\n- You run and update it yourself, unless you use the cloud service.\n\n## Architecture Role\n\nCatalogue in the [[Metadata Management Reference Architecture]].\n\n## Applicable Patterns\n\n[[Data Catalogue]], [[Metadata Harvesting]]\n\n## Alternatives\n\nOpenMetadata, which is also open source; catalogues of cloud suppliers.\n\n## Integration\n\nCollects from databases, pipelines and report tools with connectors.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "DA-PAT-0123",
+  "type": "pattern",
+  "title": "Rebuild From the Source",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Do not make backups of derived data, but keep the source and the steps, and build it again.",
+  "aliases": [
+    "Recompute Derived Data"
+  ],
+  "path": "19-architecture-patterns/Rebuild From the Source.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0046",
+      "title": "Recovery Objectives"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0031",
+      "title": "Backup and Recovery Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0031",
+      "title": "Backup and Recovery Scoring Model"
+    }
+  ],
+  "sources": [
+    "Google, Site Reliability Engineering, chapter 26, Data integrity, https://sre.google/sre-book/data-integrity/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, Site Reliability Engineering, chapter 26",
+      "date": "2026-12-24",
+      "note": "Grade C, one company about its own practice. Supports in part: recovery is the goal, whichever way it is reached. Rebuilding derived data is our own addition. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Rebuild From the Source\n\n## Problem\n\nReports, search indexes and copies take much storage in the backups, while everything in them comes from somewhere else.\n\n## Context\n\nData that is calculated or copied from a source that has a backup itself.\n\n## Forces\n\n- Save storage and work vs. wait until everything has been built again.\n\n## Solution\n\nWrite down for each set which source and which steps it comes from. Keep the steps in version control. Check that the source goes back far enough. Build the whole set again as a test, and measure how long it takes. If that takes longer than people can wait, make a backup after all.\n\n## Architecture\n\n```text\nsource (with backup) + steps in version control \u2500\u2500\u25ba build again \u2500\u2500\u25ba report, search index, copy\n```\n\n## Advantages\n\n- Smaller backups, and fewer places with personal data.\n- The test also shows that the steps still work.\n\n## Disadvantages\n\n- Building again can take long, and costs computing time.\n\n## Risks\n\n- The source has deleted or changed old data, so the result is different.\n- Somebody corrected the derived data by hand, and that correction is gone.\n\n## When to Use\n\n- The source and the steps are complete, and building again is fast enough.\n\n## When Not to Use\n\n- The set contains anything that is nowhere else.\n\n## Alternatives\n\n[[Backup Kept Apart]].\n\n## Examples\n\n- A search index with product texts is filled again from the shop database in twenty minutes.\n\n## Related Decisions\n\n- [[Select Backup and Recovery Approach]]\n"
+}

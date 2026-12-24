@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0023",
+  "type": "technology",
+  "title": "OpenBao",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source service that keeps keys and encrypts values for applications.",
+  "path": "17-technology/integration/OpenBao.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0107",
+      "title": "Encryption Before Storing"
+    }
+  ],
+  "sources": [
+    "OpenBao documentation, Transit secrets engine, https://openbao.org/docs/secrets/transit/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "OpenBao, Transit secrets engine",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: encryption as a service: the application sends a value, gets it back encrypted, and stores it in its own database. OpenBao does not keep the data. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# OpenBao\n\n## Purpose\n\nLet applications encrypt sensitive values without handling keys themselves.\n\n## Capabilities\n\n- Encrypts and decrypts values on request.\n- Keeps the keys, and not the data.\n\n## Limitations\n\n- When the service is down, the application cannot read the values.\n- You have to run and protect it yourself.\n\n## Architecture Role\n\nService between an application and its database.\n\n## Applicable Patterns\n\n[[Encryption Before Storing]]\n\n## Alternatives\n\nThe key service of a cloud supplier.\n\n## Integration\n\nApplications call it over a web interface.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

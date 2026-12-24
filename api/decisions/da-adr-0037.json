@@ -1,0 +1,354 @@
+{
+  "decision": {
+    "id": "DA-ADR-0037",
+    "title": "Select Vector Search Placement"
+  },
+  "tree": {
+    "id": "DA-DTR-0028",
+    "title": "Vector Search Placement Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Solution Architect",
+  "start": "q1",
+  "facts": {
+    "vector.words_miss_too_much": {
+      "fact": "vector.words_miss_too_much",
+      "question": "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "vector.small_collection": {
+      "fact": "vector.small_collection",
+      "question": "Are there fewer than about ten thousand passages, and few searches at the same time?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "vector.search_engine": {
+      "fact": "vector.search_engine",
+      "question": "Do you already have a search engine that supports vectors, or do you need one search over several sources?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "vector.database_fast_enough": {
+      "fact": "vector.database_fast_enough",
+      "question": "Does your existing database support vectors, and is it fast enough in a test with your own numbers?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "vector.words_miss_too_much",
+      "question": "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "words"
+        }
+      }
+    },
+    "q2": {
+      "fact": "vector.small_collection",
+      "question": "Are there fewer than about ten thousand passages, and few searches at the same time?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "all"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "vector.search_engine",
+      "question": "Do you already have a search engine that supports vectors, or do you need one search over several sources?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "engine"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "vector.database_fast_enough",
+      "question": "Does your existing database support vectors, and is it fast enough in a test with your own numbers?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "database"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "separate"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "words": {
+      "label": "Stay with search on words, and collect the questions that it misses",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0054",
+          "title": "Search Index",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0054.html",
+          "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The index runs behind.",
+            "One more system to run and secure."
+          ],
+          "risks": [
+            "The index becomes the only place where data is.",
+            "People find things in it that they may not see. Filter on their rights."
+          ],
+          "example_products": [
+            {
+              "title": "OpenSearch",
+              "href": "knowledge/da-tec-0007.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0024",
+          "title": "Search by Meaning Alone",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0024.html",
+          "summary": "Search by meaning replaces search by words, without a test, because it is newer.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "People lose trust in the search, or an AI assistant answers from the wrong text."
+          ],
+          "remediation": [
+            "Put search by words back beside it; see Vectors in the Search Index.",
+            "Leave out results that are not similar enough, so that the search can say that there is nothing."
+          ]
+        }
+      ]
+    },
+    "all": {
+      "label": "Compare the question with all vectors, without an extra database",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0108",
+          "title": "Compare All Vectors",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0108.html",
+          "summary": "Keep the vectors in a file or in memory, and compare the question with every one of them.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The time grows with the number of passages.",
+            "Each program has its own copy in memory."
+          ],
+          "risks": [
+            "The collection grows unnoticed until the answers become slow. Measure the time."
+          ],
+          "example_products": [
+            {
+              "title": "pgvector",
+              "href": "knowledge/da-tec-0019.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0024",
+          "title": "Search by Meaning Alone",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0024.html",
+          "summary": "Search by meaning replaces search by words, without a test, because it is newer.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "People lose trust in the search, or an AI assistant answers from the wrong text."
+          ],
+          "remediation": [
+            "Put search by words back beside it; see Vectors in the Search Index.",
+            "Leave out results that are not similar enough, so that the search can say that there is nothing."
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "label": "Put the vectors in the search engine, and combine both ways of searching",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0110",
+          "title": "Vectors in the Search Index",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0110.html",
+          "summary": "Store the vectors in the search engine, and combine search by words with search by meaning in one result.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "A copy of the data that has to be kept up to date.",
+            "Two methods to tune."
+          ],
+          "risks": [
+            "A document that somebody may no longer see is still in the index."
+          ],
+          "example_products": [
+            {
+              "title": "OpenSearch",
+              "href": "knowledge/da-tec-0007.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0024",
+          "title": "Search by Meaning Alone",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0024.html",
+          "summary": "Search by meaning replaces search by words, without a test, because it is newer.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "People lose trust in the search, or an AI assistant answers from the wrong text."
+          ],
+          "remediation": [
+            "Put search by words back beside it; see Vectors in the Search Index.",
+            "Leave out results that are not similar enough, so that the search can say that there is nothing."
+          ]
+        }
+      ]
+    },
+    "database": {
+      "label": "Put the vectors in the database that already holds the text",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0109",
+          "title": "Vectors in the Existing Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0109.html",
+          "summary": "Store the vector in the same database as the record, and search it there.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Fewer functions for ranking than a search engine.",
+            "Vectors take much room, and searching them takes much computing power."
+          ],
+          "risks": [
+            "Heavy searches slow down the normal work. Use a copy for reading when that happens.",
+            "With a strict filter, an index can return too few results. Test with real filters."
+          ],
+          "example_products": [
+            {
+              "title": "pgvector",
+              "href": "knowledge/da-tec-0019.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0024",
+          "title": "Search by Meaning Alone",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0024.html",
+          "summary": "Search by meaning replaces search by words, without a test, because it is newer.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "People lose trust in the search, or an AI assistant answers from the wrong text."
+          ],
+          "remediation": [
+            "Put search by words back beside it; see Vectors in the Search Index.",
+            "Leave out results that are not similar enough, so that the search can say that there is nothing."
+          ]
+        }
+      ]
+    },
+    "separate": {
+      "label": "Use a separate database that is made for vectors",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0111",
+          "title": "Separate Vector Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0111.html",
+          "summary": "Run a database that is made for vectors, beside the database that holds the records.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "One more system, supplier and security check.",
+            "A copy that runs behind."
+          ],
+          "risks": [
+            "Deleted personal data stays in the vectors. Delete there as well."
+          ],
+          "example_products": [
+            {
+              "title": "Qdrant",
+              "href": "knowledge/da-tec-0020.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0024",
+          "title": "Search by Meaning Alone",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0024.html",
+          "summary": "Search by meaning replaces search by words, without a test, because it is newer.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "People lose trust in the search, or an AI assistant answers from the wrong text."
+          ],
+          "remediation": [
+            "Put search by words back beside it; see Vectors in the Search Index.",
+            "Leave out results that are not similar enough, so that the search can say that there is nothing."
+          ]
+        }
+      ]
+    }
+  }
+}

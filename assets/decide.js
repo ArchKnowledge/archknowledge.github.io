@@ -157,7 +157,7 @@
     }
     function link(o) { return o.href ? el('a', { href: root + o.href }, o.title) : document.createTextNode(o.title); }
     function points(title, items) {
-      return items && items.length ? [el('p', { 'class': 'points-title' }, title), el('ul', {}, items.map(function (t) { return el('li', {}, t); }))] : [];
+      return items && items.length ? [el('p', { 'class': 'points-title' }, title), el('ul', {}, items.map(function (t) { return el('li', {}, t.title ? link(t) : t); }))] : [];
     }
 
     function askFor(fact, given) {
@@ -183,7 +183,7 @@
 
     function option(o) {
       return el('li', {}, [el('h4', {}, link(o)), el('p', { 'class': 'muted' }, o.trust), o.summary ? el('p', {}, o.summary) : null]
-        .concat(points('Downsides', o.disadvantages), points('Risks', o.risks)));
+        .concat(points('Downsides', o.disadvantages), points('Risks', o.risks), points('Example products, not a recommendation', o.example_products)));
     }
     function advice(outcome) {
       var o = logic.outcomes[outcome.id], parts = [el('h3', {}, o.label)];

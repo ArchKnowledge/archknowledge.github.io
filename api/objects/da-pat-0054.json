@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-24",
   "updated": "2026-12-24",
   "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
@@ -30,10 +30,28 @@
       "title": "Data Store"
     },
     {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0007",
+      "title": "OpenSearch"
+    },
+    {
+      "type": "generalizes",
+      "direction": "in",
+      "target": "DA-PAT-0110",
+      "title": "Vectors in the Search Index"
+    },
+    {
       "type": "recommended-by",
       "direction": "in",
       "target": "DA-DTR-0015",
       "title": "Data Store Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
     },
     {
       "type": "assessed-by",
@@ -68,5 +86,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Search Index\n\n## Problem\n\nPeople type a few words, with mistakes, and expect the best result first.\n\n## Context\n\nSearch in products, documents or messages. The data itself is in another store.\n\n## Forces\n\n- Good results vs. a second copy that must be kept up to date.\n\n## Solution\n\nKeep the data in the main database. Send each change to an index that is made for search. Show the results from the index, and get the details from the main database. Make sure that the index can be rebuilt completely at any time.\n\nFirst try the text search of the database you already have. That may be enough.\n\n## Architecture\n\n```text\nMain database \u2192 changes \u2192 search index \u2192 best results first\n      \u2191                                        \u2502\n      \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 details by key \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- The best results come first, also with typing errors.\n- Searching does not slow down the main database.\n\n## Disadvantages\n\n- The index runs behind.\n- One more system to run and secure.\n\n## Risks\n\n- The index becomes the only place where data is.\n- People find things in it that they may not see. Filter on their rights.\n\n## When to Use\n\n- Text search is important, and the search in the existing database is not good enough.\n\n## When Not to Use\n\n- People search by number, date or an exact name \u2192 [[Relational Database]].\n\n## Alternatives\n\nText search in the [[Relational Database]]. Searching by meaning is another technique; see [[Retrieval from Documents]].\n\n## Examples\n\n- A web shop finds \"running shoes\" when a customer types \"runing shoe\".\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+  "body_markdown": "# Search Index\n\n## Problem\n\nPeople type a few words, with mistakes, and expect the best result first.\n\n## Context\n\nSearch in products, documents or messages. The data itself is in another store.\n\n## Forces\n\n- Good results vs. a second copy that must be kept up to date.\n\n## Solution\n\nKeep the data in the main database. Send each change to an index that is made for search. Show the results from the index, and get the details from the main database. Make sure that the index can be rebuilt completely at any time.\n\nFirst try the text search of the database you already have. That may be enough.\n\n## Architecture\n\n```text\nMain database \u2192 changes \u2192 search index \u2192 best results first\n      \u2191                                        \u2502\n      \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 details by key \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- The best results come first, also with typing errors.\n- Searching does not slow down the main database.\n\n## Disadvantages\n\n- The index runs behind.\n- One more system to run and secure.\n\n## Risks\n\n- The index becomes the only place where data is.\n- People find things in it that they may not see. Filter on their rights.\n\n## When to Use\n\n- Text search is important, and the search in the existing database is not good enough.\n\n## When Not to Use\n\n- People search by number, date or an exact name \u2192 [[Relational Database]].\n\n## Alternatives\n\nText search in the [[Relational Database]]. Searching by meaning is another technique; see [[Vectors in the Search Index]] and [[Retrieval from Documents]].\n\n## Examples\n\n- A web shop finds \"running shoes\" when a customer types \"runing shoe\".\n\n## Related Decisions\n\n- [[Select Data Store]]\n- [[Select Vector Search Placement]]\n"
 }

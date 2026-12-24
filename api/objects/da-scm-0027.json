@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0027",
+  "type": "scoring-model",
+  "title": "Encryption Key Management Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four ways to look after encryption keys on secrecy, control, loss, functions and work.",
+  "path": "25-decision-intelligence/scoring-models/Encryption Key Management Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0104",
+      "title": "Keys Managed by the Platform"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0105",
+      "title": "Own Keys in the Key Service"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0106",
+      "title": "Keys Kept Outside the Platform"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0107",
+      "title": "Encryption Before Storing"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0036",
+      "title": "Select Encryption Key Management"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Encryption Key Management Scoring Model\n\n## Purpose\n\nMake the trade-offs between four ways to look after keys explicit. The [[Encryption Key Management Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | The supplier cannot read the data (w1) | You can block access and see the use (w1) | Small chance of losing the key (w1) | Functions of the store keep working (w1) | Little work (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Keys Managed by the Platform]] | 1 | 1 | 5 | 5 | 5 | 68.0% |\n| [[Own Keys in the Key Service]] | 2 | 4 | 3 | 5 | 3 | 68.0% |\n| [[Keys Kept Outside the Platform]] | 3 | 5 | 2 | 3 | 1 | 56.0% |\n| [[Encryption Before Storing]] | 5 | 4 | 2 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[Keys Managed by the Platform]]**\n    - The supplier cannot read the data, 1: The supplier has data and key.\n    - You can block access and see the use, 1: Only through rights on the data.\n    - Small chance of losing the key, 5: The platform makes backups of the keys.\n    - Functions of the store keep working, 5: Everything works.\n    - Little work, 5: On by default.\n- **[[Own Keys in the Key Service]]**\n    - The supplier cannot read the data, 2: The platform still handles readable data.\n    - You can block access and see the use, 4: Block a key and see each use.\n    - Small chance of losing the key, 3: Deleting is possible, with a waiting time.\n    - Functions of the store keep working, 5: Nearly everything works.\n    - Little work, 3: Rights, log and practice for each key.\n- **[[Keys Kept Outside the Platform]]**\n    - The supplier cannot read the data, 3: You can refuse, but data in use is readable.\n    - You can block access and see the use, 5: Fully outside the platform.\n    - Small chance of losing the key, 2: Nobody else can recover it.\n    - Functions of the store keep working, 3: Not with every service, and slower.\n    - Little work, 1: A second system, day and night.\n- **[[Encryption Before Storing]]**\n    - The supplier cannot read the data, 5: The store only gets unreadable data.\n    - You can block access and see the use, 4: Without your key nobody reads it.\n    - Small chance of losing the key, 2: Nobody else can recover it.\n    - Functions of the store keep working, 1: No searching or adding up on the field.\n    - Little work, 2: Changes in every application that uses the field.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Encryption Key Management Scoring Model\" --weight secrecy=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "secrecy",
+        "name": "The supplier cannot read the data",
+        "weight": 1
+      },
+      {
+        "id": "control",
+        "name": "You can block access and see the use",
+        "weight": 1
+      },
+      {
+        "id": "loss",
+        "name": "Small chance of losing the key",
+        "weight": 1
+      },
+      {
+        "id": "functions",
+        "name": "Functions of the store keep working",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Keys Managed by the Platform]]",
+        "scores": {
+          "secrecy": 1,
+          "control": 1,
+          "loss": 5,
+          "functions": 5,
+          "effort": 5
+        },
+        "because": {
+          "secrecy": "The supplier has data and key.",
+          "control": "Only through rights on the data.",
+          "loss": "The platform makes backups of the keys.",
+          "functions": "Everything works.",
+          "effort": "On by default."
+        }
+      },
+      {
+        "option": "[[Own Keys in the Key Service]]",
+        "scores": {
+          "secrecy": 2,
+          "control": 4,
+          "loss": 3,
+          "functions": 5,
+          "effort": 3
+        },
+        "because": {
+          "secrecy": "The platform still handles readable data.",
+          "control": "Block a key and see each use.",
+          "loss": "Deleting is possible, with a waiting time.",
+          "functions": "Nearly everything works.",
+          "effort": "Rights, log and practice for each key."
+        }
+      },
+      {
+        "option": "[[Keys Kept Outside the Platform]]",
+        "scores": {
+          "secrecy": 3,
+          "control": 5,
+          "loss": 2,
+          "functions": 3,
+          "effort": 1
+        },
+        "because": {
+          "secrecy": "You can refuse, but data in use is readable.",
+          "control": "Fully outside the platform.",
+          "loss": "Nobody else can recover it.",
+          "functions": "Not with every service, and slower.",
+          "effort": "A second system, day and night."
+        }
+      },
+      {
+        "option": "[[Encryption Before Storing]]",
+        "scores": {
+          "secrecy": 5,
+          "control": 4,
+          "loss": 2,
+          "functions": 1,
+          "effort": 2
+        },
+        "because": {
+          "secrecy": "The store only gets unreadable data.",
+          "control": "Without your key nobody reads it.",
+          "loss": "Nobody else can recover it.",
+          "functions": "No searching or adding up on the field.",
+          "effort": "Changes in every application that uses the field."
+        }
+      }
+    ]
+  }
+}

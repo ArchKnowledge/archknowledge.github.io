@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0016",
+  "type": "technology",
+  "title": "OpenLineage",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open standard with which data processing tools report which data they read and wrote.",
+  "path": "17-technology/integration/OpenLineage.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0011",
+      "title": "Metadata Harvesting"
+    }
+  ],
+  "sources": [
+    "OpenLineage, About OpenLineage, version 1.56.0, https://openlineage.io/docs/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "OpenLineage, About",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: a common way to describe runs, jobs and data sets, with integrations for several tools, and Marquez as the reference implementation. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# OpenLineage\n\n## Purpose\n\nCollect the origin of data while it is processed, instead of writing it down afterwards.\n\n## Capabilities\n\n- Describes each run of a job, with the data it used and made.\n- Works with several tools, among them Apache Airflow, Apache Spark, Apache Flink, dbt and Trino.\n\n## Limitations\n\n- It describes how tools report. You still need a place that saves and shows it.\n- Work that is done outside these tools stays invisible.*\n\n## Architecture Role\n\nSource of [[Data Lineage]] for a metadata collection.\n\n## Applicable Patterns\n\n[[Metadata Harvesting]]\n\n## Alternatives\n\nReading query logs; connectors of a catalogue product.\n\n## Integration\n\nTools send their reports to an address that you choose.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+}

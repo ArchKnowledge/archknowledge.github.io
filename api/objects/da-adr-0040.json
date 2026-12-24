@@ -1,0 +1,68 @@
+{
+  "id": "DA-ADR-0040",
+  "type": "decision",
+  "title": "Keep a Small Format for Architecture Rules",
+  "domain": "Decision Intelligence",
+  "layer": [
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep architecture rules in a small format of our own with three kinds of checks, and use Rego beside it when an organisation needs a rule that does not fit.",
+  "path": "20-architecture-decisions/records/Keep a Small Format for Architecture Rules.md",
+  "relationships": [
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-ADR-0001",
+      "title": "Use Markdown and Git as the Initial Knowledge Store"
+    },
+    {
+      "type": "dependency-of",
+      "direction": "in",
+      "target": "DA-ADR-0041",
+      "title": "Describe an Architecture in a Small YAML File"
+    }
+  ],
+  "sources": [
+    "Open Policy Agent, Policy language, https://www.openpolicyagent.org/docs/policy-language",
+    "W3C, Shapes Constraint Language (SHACL), 2017, https://www.w3.org/TR/shacl/",
+    "ArchUnit, User guide, https://www.archunit.org/userguide/html/000_Index.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Open Policy Agent, Policy language",
+      "date": "2026-12-24",
+      "note": "Grade A for the product. Supports: Rego is made for rules about structured data such as JSON and configuration files. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "W3C, SHACL",
+      "date": "2026-12-24",
+      "note": "Grade A. Supports: SHACL is a W3C Recommendation for checking RDF graphs against conditions. Version 1.2 was a draft on 17 December 2026. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "ArchUnit, User guide, introduction",
+      "date": "2026-12-24",
+      "note": "Grade A for the product. Supports: ArchUnit checks the architecture of Java code by reading compiled Java. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Keep a Small Format for Architecture Rules\n\n## Context\n\nRules about somebody's architecture must be readable for architects, and a computer must be able to check them. The graph had a small format of its own, only for relationships in this graph.\n\n## Problem\n\nDo we extend our own format, or adopt an existing rule language?\n\n## Options\n\n1. Extend our own format.\n2. SHACL, a standard for checking RDF graphs.\n3. Rego, the language of Open Policy Agent.\n4. ArchUnit, a library for checking Java code.\n\n## Evaluation Criteria\n\nReadable for an architect; can express our rules; little to install and maintain; usable by others.\n\n## Trade-offs\n\nWe wrote the same four rules in each language and ran them on one fictitious architecture. The four rules: one owner, one source, every copy comes from the source, and personal data only in approved systems.\n\n| | Own format | SHACL | Rego | ArchUnit |\n|---|---|---|---|---|\n| Finds the planted mistakes | all | all | all | three of the four rules, on example code |\n| Size of the four rules | 4 lines of `assert` | 15 lines, and 20 to turn the file into RDF | 42 lines | 13 long lines of Java |\n| To install | nothing extra | a Python library | a program of 65 MB | Java and two libraries |\n| Limits | only checks that we built | awkward when a path depends on the data | an architect must learn a language | checks code, not data flows between systems |\n\n## Decision\n\nProposed: option 1, with exactly three kinds of checks: how many values a field has, whether copies come from the source, and whether each system with a copy meets a condition. When somebody needs a rule that does not fit, use Rego on the same file first. When that happens for the third time, look at this decision again.\n\nArchUnit stays useful for another question: does the Java code follow the design?\n\n## Consequences\n\n- An architect can read a rule on its page, without learning a language.\n- Each new kind of check is code that we have to write and test.\n- Other tools cannot read our rules.\n\n## Assumptions\n\n- Most rules about data in an architecture fit the three kinds. This has only been tried on four rules.\n\n## Constraints\n\n- Some principles cannot be checked by a computer at all, such as [[Meaning Before Representation]] and [[Decisions Belong to Their Layer]]. A person has to judge them.\n\n## Related Architecture\n\n- [[Describe an Architecture in a Small YAML File]]\n- [[Map the Metamodel to Published Vocabularies]]\n\n## Open Questions\n\n- The languages were compared by an AI assistant, not by architects who read the rules. Would they judge the same?\n"
+}

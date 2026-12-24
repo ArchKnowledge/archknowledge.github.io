@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0027",
+  "type": "technology",
+  "title": "PostgreSQL Anonymizer",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source extension that hides sensitive values from chosen users of PostgreSQL.",
+  "path": "17-technology/databases/PostgreSQL Anonymizer.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0024",
+      "title": "Data Masking"
+    }
+  ],
+  "sources": [
+    "PostgreSQL Anonymizer documentation, Dynamic masking, https://postgresql-anonymizer.readthedocs.io/en/stable/dynamic_masking/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL Anonymizer, Dynamic masking",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: hiding data from chosen database roles, while other roles still see the original. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# PostgreSQL Anonymizer\n\n## Purpose\n\nShow sensitive columns only to the people who need them.\n\n## Capabilities\n\n- Hides columns from chosen roles, while the stored data stays complete.\n- Keeps the masking rules in the definition of the table.\n\n## Limitations\n\n- Works only inside PostgreSQL. A copy or export needs its own rules.\n- The name says anonymous, but masked data is often still personal data; see [[Anonymisation]].\n\n## Architecture Role\n\nRule inside a [[PostgreSQL]] database.\n\n## Applicable Patterns\n\n[[Data Masking]]\n\n## Alternatives\n\nViews that leave columns out; masking in the application or in the data platform.\n\n## Integration\n\nWorks for every program that connects with a masked role.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

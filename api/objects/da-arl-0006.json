@@ -1,0 +1,55 @@
+{
+  "id": "DA-ARL-0006",
+  "type": "architecture-rule",
+  "title": "Personal Data Stays in Approved Systems",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Personal data is only in systems that may hold personal data.",
+  "path": "25-decision-intelligence/architecture-rules/Personal Data Stays in Approved Systems.md",
+  "relationships": [
+    {
+      "type": "related-to",
+      "direction": "out",
+      "target": "DA-STD-0007",
+      "title": "GDPR"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0005",
+      "title": "Architecture Check Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Personal Data Stays in Approved Systems\n\n## Rule\n\nEvery system that has personal data, as source or through a flow, has `may_hold_personal_data: true`. If the file does not say so, the answer is unknown.\n\n## Rationale\n\nPersonal data often spreads through a report or an export, further than anyone decided. The rule finds those places. It cannot say whether the use is allowed by law. That stays a question for the [[Privacy Specialist]].\n\n## Enforcement\n\n`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.\n\n## Exceptions\n\nWrite an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.\n",
+  "rule": {
+    "scope": "architecture",
+    "for_type": "data",
+    "when": {
+      "personal": true
+    },
+    "assert": {
+      "held_in": {
+        "may_hold_personal_data": true
+      }
+    },
+    "severity": "error"
+  }
+}

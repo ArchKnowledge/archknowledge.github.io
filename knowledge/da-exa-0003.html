@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merged Clinics Patient Data Example · Architecture Knowledge Graph</title>
+<meta name="description" content="Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-exa-0003.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Merged Clinics Patient Data Example">
+<meta property="og:description" content="Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-exa-0003.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
+  <h1>Merged Clinics Patient Data Example</h1>
+  <p class="lead">Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p><strong>Fictitious.</strong> Three clinics merge. Each has its own patient system with its own numbers. Doctors want one view of a patient. Researchers want to use the data as well. No real organisation, data or outcome is described.</p>
+<h2>Illustration</h2>
+<p>Each step takes one decision. The answers come from the situation, and the advice from the decision tree. A test runs every step again after each change of this knowledge base.</p>
+<!-- BEGIN GENERATED -->
+<ol>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a></strong>. The clinics have no common number that is always filled in. Simple rules miss too many patients. Showing a doctor the data of the wrong patient is dangerous.<ul>
+<li>Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right? <strong>No</strong></li>
+<li>Does a test with real records show that a few written rules find enough of the matches? <strong>No</strong></li>
+<li>Does a false match do real harm, such as showing the data of one person to another? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0079.html">Matching by Score</a></li>
+</ul>
+</li>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a></strong>. All systems need the same patient details during care. The clinics keep their own systems for now, and these can take over changes.<ul>
+<li>Is the entity shared by more than one system or process with material cost of inconsistency? <strong>Yes</strong></li>
+<li>Is it a code list or classification rather than a business entity? <strong>No</strong></li>
+<li>Is consistency needed operationally, not only for analytics? <strong>Yes</strong></li>
+<li>Can authoring be moved to one place? <strong>No</strong></li>
+<li>Can source systems accept updates back from the hub? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></li>
+</ul>
+</li>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a></strong>. A doctor may only see patients whom they treat. Who treats whom is recorded well. A role for each combination would be endless.<ul>
+<li>Does access depend on the record itself, such as its region or classification, and not only on someone's job? <strong>Yes</strong></li>
+<li>Are the properties that decide this recorded reliably, for both users and data? <strong>Yes</strong></li>
+<li>Would a role for every combination lead to more roles than you can oversee? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0021.html">Attribute-Based Access Control</a></li>
+</ul>
+</li>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></strong>. Researchers follow the course of an illness per patient, but do not need to know who it is.<ul>
+<li>Does the purpose need separate records per person, rather than totals? <strong>Yes</strong></li>
+<li>Must the user know who the person is, for example to contact them? <strong>No</strong></li>
+<li>Will the data be stored where single records cannot be deleted, such as an event store? <strong>No</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a></li>
+</ul>
+</li>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a></strong>. The clinics want to show who used the keys, and to block them after an incident. There is a security team.<ul>
+<li>Must the party that stores the data be unable to read it, even its administrators? <strong>No</strong></li>
+<li>Does a law or contract say that the keys must stay outside the platform that stores the data? <strong>No</strong></li>
+<li>Must you be able to block the key yourself, or show who used it? <strong>Yes</strong></li>
+<li>Can somebody look after keys for years: rights, replacing them, and practising what to do after a loss? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0105.html">Own Keys in the Key Service</a></li>
+</ul>
+</li>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a></strong>. Files of patients who left must be kept for years, but are seldom opened.<ul>
+<li>Is the data needed for a running or expected dispute, investigation or audit? <strong>No</strong></li>
+<li>Is there still a legal duty to keep the data, or a purpose that is written down? <strong>Yes</strong></li>
+<li>Do people need the data regularly, or must they have it within seconds? <strong>No</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a></li>
+</ul>
+</li>
+</ol>
+<!-- END GENERATED -->
+
+<h2>Lessons</h2>
+<ul>
+<li>The order matters. Without good matching, the hub, the access rules and the archive all work with the wrong patient.</li>
+<li>One set of data gets two kinds of protection: doctors see the name, researchers do not.</li>
+<li>The advice does not say how long files must be kept, or whether the research is allowed. Those are questions for the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> and the law of the country.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0003</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Merged%20Clinics%20Patient%20Data%20Example.md">23-examples/Merged Clinics Patient Data Example.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a></td><td class="muted">Decision</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a></td><td class="muted">Decision</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a></td><td class="muted">Decision</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></td><td class="muted">Decision</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a></td><td class="muted">Decision</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-EXA-0003%20-%20Merged%20Clinics%20Patient%20Data%20Example">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

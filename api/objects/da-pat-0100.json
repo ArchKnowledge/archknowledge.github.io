@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0100",
+  "type": "pattern",
+  "title": "Descriptions Beside the Data",
+  "domain": "Metadata Management",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.1",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep the description of a data set in the same place as the data or its code.",
+  "aliases": [
+    "Inline Documentation",
+    "Schema Comments"
+  ],
+  "path": "19-architecture-patterns/Descriptions Beside the Data.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0016",
+      "title": "Metadata"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0026",
+      "title": "Metadata Catalogue Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0026",
+      "title": "Metadata Catalogue Scoring Model"
+    }
+  ],
+  "sources": [
+    "PostgreSQL 19 documentation, COMMENT, https://www.postgresql.org/docs/current/sql-comment.html",
+    "UK Government Data Quality Hub, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL documentation, COMMENT",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: a database can keep a description with each table and column, which disappears together with that table. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GOV.UK, Data Quality Framework guidance, metadata section",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: metadata has several forms, among them written text and information that systems make themselves, and has to be kept up to date. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Descriptions Beside the Data\n\n## Problem\n\nNobody remembers what a column means, and the document about it is three years old.\n\n## Context\n\nOne team makes the data, and mostly uses it as well.\n\n## Forces\n\n- Always at hand for the makers vs. hard to find for others.\n\n## Solution\n\nWrite the meaning of each table and column in the database, or beside the code that makes them. Change the description in the same step as the data. Let a check fail when a new column has no description. Make a readable page from it automatically.\n\n## Architecture\n\n```text\nchange = new column + its description \u2192 check \u2192 database \u2192 page made from it\n```\n\n## Advantages\n\n- The description changes together with the data.\n- No extra system.\n\n## Disadvantages\n\n- Others have to know where to look.\n- Shows one system, and not how data travels between systems.\n\n## Risks\n\n- Descriptions that only repeat the name: \"customer_id: the id of the customer\".\n\n## When to Use\n\n- One team, or as the source for every larger catalogue.\n\n## When Not to Use\n\n- People outside the team search for data \u2192 [[Shared List of Data Sets]] or [[Data Catalogue]].\n\n## Alternatives\n\n[[Shared List of Data Sets]].\n\n## Examples\n\n- A team keeps the meaning of each column with the script that creates the table.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+}

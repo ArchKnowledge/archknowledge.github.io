@@ -1,0 +1,52 @@
+{
+  "id": "DA-ARL-0004",
+  "type": "architecture-rule",
+  "title": "Data Set Names One Source",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Every set of data in a described architecture names exactly one authoritative source system.",
+  "path": "25-decision-intelligence/architecture-rules/Data Set Names One Source.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0008",
+      "title": "Each Data Element Has an Authoritative Source"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0005",
+      "title": "Architecture Check Example"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Set Names One Source\n\n## Rule\n\nEvery set of data has exactly one system in `source`: the system whose version counts when copies differ.\n\n## Rationale\n\n[[Each Data Element Has an Authoritative Source]]: with two sources, two different answers can both be right.\n\n## Enforcement\n\n`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.\n\n## Exceptions\n\nDuring a move from an old to a new system, there can be two for a short time. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.\n",
+  "rule": {
+    "scope": "architecture",
+    "for_type": "data",
+    "assert": {
+      "field": "source",
+      "min": 1,
+      "max": 1
+    },
+    "severity": "error"
+  }
+}

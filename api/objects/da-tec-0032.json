@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0032",
+  "type": "technology",
+  "title": "KurrentDB",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Database made for storing every change as an event.",
+  "path": "17-technology/databases/KurrentDB.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0004",
+      "title": "Event Sourcing"
+    }
+  ],
+  "sources": [
+    "Kurrent documentation, Introduction, https://docs.kurrent.io/getting-started/introduction.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Kurrent, Introduction",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: a database made to store changes as events, in a log to which can only be added. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# KurrentDB\n\n## Purpose\n\nStore what happened, instead of only the latest state.\n\n## Capabilities\n\n- Keeps events in a log to which can only be added.\n- Passes new events on to other programs.\n\n## Limitations\n\n- It has a licence of its own (Kurrent License v1): you may use and change it, but you may not offer it to others as a hosted service. Read it before you choose.\n- Questions about the latest state need a separate table that is kept up to date.\n\n## Architecture Role\n\nStore of one application that works with events.\n\n## Applicable Patterns\n\n[[Event Sourcing]]\n\n## Alternatives\n\nA table with events in a [[Relational Database]].\n\n## Integration\n\nPrograms subscribe to new events.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

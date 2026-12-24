@@ -1,0 +1,306 @@
+{
+  "decision": {
+    "id": "DA-ADR-0034",
+    "title": "Select Metadata Catalogue Approach"
+  },
+  "tree": {
+    "id": "DA-DTR-0026",
+    "title": "Metadata Catalogue Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Architect",
+  "start": "q1",
+  "facts": {
+    "metadata.question_known": {
+      "fact": "metadata.question_known",
+      "question": "Do you know which questions people have about data that they cannot answer now?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "metadata.others_search": {
+      "fact": "metadata.others_search",
+      "question": "Do people outside the team that makes the data search for it?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "metadata.own_catalogues": {
+      "fact": "metadata.own_catalogues",
+      "question": "Do several parts already have their own catalogue, which will remain?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "metadata.many_or_changing": {
+      "fact": "metadata.many_or_changing",
+      "question": "Are there more than about fifty data sets, or do they change nearly every week?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "metadata.question_known",
+      "question": "Do you know which questions people have about data that they cannot answer now?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "ask"
+        }
+      }
+    },
+    "q2": {
+      "fact": "metadata.others_search",
+      "question": "Do people outside the team that makes the data search for it?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "beside"
+        }
+      }
+    },
+    "q3": {
+      "fact": "metadata.own_catalogues",
+      "question": "Do several parts already have their own catalogue, which will remain?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "connect"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "metadata.many_or_changing",
+      "question": "Are there more than about fifty data sets, or do they change nearly every week?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "product"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "list"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "ask": {
+      "label": "First find out what people cannot find or do not understand",
+      "next": null,
+      "options": [],
+      "avoid": [
+        {
+          "id": "DA-APT-0022",
+          "title": "Catalogue That Nobody Uses",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0022.html",
+          "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "The costs continue without a result.",
+            "The next attempt gets less support."
+          ],
+          "remediation": [
+            "Start again with one question that people really have, such as \"which turnover table is right?\".",
+            "Describe the most used data sets first, and hide the rest.",
+            "Make the description part of the work; see Metadata Is Captured by Design."
+          ]
+        }
+      ]
+    },
+    "beside": {
+      "label": "Keep the descriptions with the data or its code",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0100",
+          "title": "Descriptions Beside the Data",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0100.html",
+          "summary": "Keep the description of a data set in the same place as the data or its code.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Others have to know where to look.",
+            "Shows one system, and not how data travels between systems."
+          ],
+          "risks": [
+            "Descriptions that only repeat the name: \"customer_id: the id of the customer\"."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "connect": {
+      "label": "Keep the separate catalogues, and make them searchable together",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0103",
+          "title": "Connected Catalogues",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0103.html",
+          "summary": "Let each organisation or part keep its own catalogue, and make them searchable together with one common description.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Only the common facts can be searched together.",
+            "Somebody has to maintain the agreements."
+          ],
+          "risks": [
+            "One catalogue is well filled and another is empty, so the search gives a wrong picture."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0022",
+          "title": "Catalogue That Nobody Uses",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0022.html",
+          "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "The costs continue without a result.",
+            "The next attempt gets less support."
+          ],
+          "remediation": [
+            "Start again with one question that people really have, such as \"which turnover table is right?\".",
+            "Describe the most used data sets first, and hide the rest.",
+            "Make the description part of the work; see Metadata Is Captured by Design."
+          ]
+        }
+      ]
+    },
+    "product": {
+      "label": "Use a catalogue that collects the technical facts by itself",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0102",
+          "title": "Data Catalogue",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0102.html",
+          "summary": "Use a product that collects technical facts from all systems by itself, and lets people add the meaning.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "A product to pay for or maintain, with a connection to each system.",
+            "Adding the meaning remains work for people."
+          ],
+          "risks": [
+            "Thousands of tables without an explanation; see Catalogue That Nobody Uses.",
+            "The supplier stops the product.",
+            "The catalogue shows where sensitive data is. Limit who sees that."
+          ],
+          "example_products": [
+            {
+              "title": "DataHub",
+              "href": "knowledge/da-tec-0018.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0022",
+          "title": "Catalogue That Nobody Uses",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0022.html",
+          "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "The costs continue without a result.",
+            "The next attempt gets less support."
+          ],
+          "remediation": [
+            "Start again with one question that people really have, such as \"which turnover table is right?\".",
+            "Describe the most used data sets first, and hide the rest.",
+            "Make the description part of the work; see Metadata Is Captured by Design."
+          ]
+        }
+      ]
+    },
+    "list": {
+      "label": "Start with a simple shared list",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0101",
+          "title": "Shared List of Data Sets",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0101.html",
+          "summary": "Keep one simple list with a few facts about each important data set, and a person who answers questions.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Maintained by hand, so it stays small.",
+            "Shows no columns, and no origin of data."
+          ],
+          "risks": [
+            "After a year, nobody knows whether it is still right."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0022",
+          "title": "Catalogue That Nobody Uses",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0022.html",
+          "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "The costs continue without a result.",
+            "The next attempt gets less support."
+          ],
+          "remediation": [
+            "Start again with one question that people really have, such as \"which turnover table is right?\".",
+            "Describe the most used data sets first, and hide the rest.",
+            "Make the description part of the work; see Metadata Is Captured by Design."
+          ]
+        }
+      ]
+    }
+  }
+}

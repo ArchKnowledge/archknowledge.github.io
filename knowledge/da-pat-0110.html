@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectors in the Search Index · Architecture Knowledge Graph</title>
+<meta name="description" content="Store the vectors in the search engine, and combine search by words with search by meaning in one result.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0110.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Vectors in the Search Index">
+<meta property="og:description" content="Store the vectors in the search engine, and combine search by words with search by meaning in one result.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0110.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
+  <h1>Vectors in the Search Index</h1>
+  <p class="lead">Store the vectors in the search engine, and combine search by words with search by meaning in one result.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Search by words misses other words for the same thing. Search by meaning misses article numbers and names.</p>
+<h2>Context</h2>
+<p>An organisation that has a search engine, or needs one for content from several sources.</p>
+<h2>Forces</h2>
+<ul>
+<li>The best results of both methods vs. a copy of the data that runs behind.</li>
+</ul>
+<h2>Solution</h2>
+<p>Send each document to the search engine with its words and its vector. Search in both ways for each question. Combine the two lists by the place of each result, and not by their scores, because these cannot be compared. Send the rights along, and filter on them.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">sources → words + vector → search index
+question ─┬→ by words   ─┐
+          └→ by meaning ─┴→ combine the places → one list
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Finds exact codes as well as other words for the same thing.</li>
+<li>Filters, counts per group and highlighted words are there already.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>A copy of the data that has to be kept up to date.</li>
+<li>Two methods to tune.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>A document that somebody may no longer see is still in the index.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>People search with codes and names as well as with whole questions.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>One small collection in one database → <a class="ref t-pattern" href="../knowledge/da-pat-0109.html">Vectors in the Existing Database</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0109.html">Vectors in the Existing Database</a> with its own text search.</p>
+<h2>Examples</h2>
+<ul>
+<li>A technician searches for "E-417 pump leaks", and finds the page about this code as well as pages about leaking pumps.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0037.html">Select Vector Search Placement</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0110</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Vectors%20in%20the%20Search%20Index.md">19-architecture-patterns/Vectors in the Search Index.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0024.html">Search by Meaning Alone</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0037.html">Data Store</a></td><td class="muted">Concept</td></tr><tr><td><code>specializes</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0054.html">Search Index</a></td><td class="muted">Pattern</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0028.html">Vector Search Placement Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0007.html">OpenSearch</a></td><td class="muted">Technology</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0028.html">Vector Search Placement Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Microsoft, Hybrid search, <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview</a></li><li>Microsoft, Choose an Azure service for vector search, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0110%20-%20Vectors%20in%20the%20Search%20Index">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

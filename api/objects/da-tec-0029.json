@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0029",
+  "type": "technology",
+  "title": "XTDB",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source database that keeps two timelines for all data.",
+  "path": "17-technology/databases/XTDB.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0001",
+      "title": "Bitemporal Data Model"
+    }
+  ],
+  "sources": [
+    "XTDB documentation, What is XTDB, https://docs.xtdb.com/intro/what-is-xtdb.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "XTDB, What is XTDB",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: an open-source database that keeps for each row when it was stored and when it was valid. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# XTDB\n\n## Purpose\n\nShow data as it was, and as it was known, on any day.\n\n## Capabilities\n\n- Records when a row was stored, and when it was valid.\n- Is made for applications, and also answers questions for reports.\n\n## Limitations\n\n- Less common than general databases, so fewer people know it.\n- You can also build this model in a database that you already have.\n\n## Architecture Role\n\nDatabase of an application that must explain its past.\n\n## Applicable Patterns\n\n[[Bitemporal Data Model]]\n\n## Alternatives\n\nTwo pairs of dates in a [[Relational Database]]; [[SQL Server Temporal Tables]] for one of the two timelines.\n\n## Integration\n\nRuns on the Java platform.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

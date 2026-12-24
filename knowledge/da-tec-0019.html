@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pgvector · Architecture Knowledge Graph</title>
+<meta name="description" content="Open-source extension that stores and searches vectors in PostgreSQL.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-tec-0019.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="pgvector">
+<meta property="og:description" content="Open-source extension that stores and searches vectors in PostgreSQL.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-tec-0019.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-tech"></span>Technology · <a href="../explore/technologies.html">Technologies</a></p>
+  <h1>pgvector</h1>
+  <p class="lead">Open-source extension that stores and searches vectors in PostgreSQL.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Search by meaning without a second database.</p>
+<h2>Capabilities</h2>
+<ul>
+<li>Keeps vectors beside the other data, so one query can use both.</li>
+<li>Compares all vectors by default, which misses nothing.</li>
+<li>Can use an index that is faster, and that can miss some results.</li>
+</ul>
+<h2>Limitations</h2>
+<ul>
+<li>After you add an approximate index, the same question can give other results.</li>
+<li>It uses the same machine as your other queries.</li>
+</ul>
+<h2>Architecture Role</h2>
+<p>Extension of a <a class="ref t-tech" href="../knowledge/da-tec-0004.html">PostgreSQL</a> database that already exists.</p>
+<h2>Applicable Patterns</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0109.html">Vectors in the Existing Database</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0108.html">Compare All Vectors</a></p>
+<h2>Alternatives</h2>
+<p><a class="ref t-tech" href="../knowledge/da-tec-0020.html">Qdrant</a> as a database of its own; <a class="ref t-tech" href="../knowledge/da-tec-0007.html">OpenSearch</a> when you search on words as well.</p>
+<h2>Integration</h2>
+<p>Works through every program that can talk to PostgreSQL.</p>
+<h2>Verification Notes</h2>
+<p>An example of the pattern, not a recommendation. Versions and support dates were not looked up.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-TEC-0019</code></dd><dt>Type</dt><dd>Technology</dd><dt>Domain</dt><dd><a href="../explore/technologies.html">Technologies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/17-technology/databases/pgvector.md">17-technology/databases/pgvector.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>implements</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0108.html">Compare All Vectors</a></td><td class="muted">Pattern</td></tr><tr><td><code>implements</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0109.html">Vectors in the Existing Database</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>pgvector, README, <a href="https://github.com/pgvector/pgvector">https://github.com/pgvector/pgvector</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-TEC-0019%20-%20pgvector">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,316 @@
+{
+  "decision": {
+    "id": "DA-ADR-0031",
+    "title": "Select Canonical Model or Direct Mappings"
+  },
+  "tree": {
+    "id": "DA-DTR-0023",
+    "title": "Exchange Model Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Architect",
+  "start": "q1",
+  "facts": {
+    "exchange.industry_standard": {
+      "fact": "exchange.industry_standard",
+      "question": "Is there an industry standard for this data that most of the parties already use, or that a law asks for?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "exchange.many_send_and_receive": {
+      "fact": "exchange.many_send_and_receive",
+      "question": "Do more than three systems both send and receive this data?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "exchange.agree_on_meaning": {
+      "fact": "exchange.agree_on_meaning",
+      "question": "Do those parties agree on what the data means, and is somebody available to look after a shared model?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "exchange.several_receivers": {
+      "fact": "exchange.several_receivers",
+      "question": "Do several systems receive this data from the same source?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "exchange.strange_structure": {
+      "fact": "exchange.strange_structure",
+      "question": "Would the format of the other side bring an old or strange structure into your own system?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "exchange.industry_standard",
+      "question": "Is there an industry standard for this data that most of the parties already use, or that a law asks for?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "standard"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q2": {
+      "fact": "exchange.many_send_and_receive",
+      "question": "Do more than three systems both send and receive this data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q3": {
+      "fact": "exchange.agree_on_meaning",
+      "question": "Do those parties agree on what the data means, and is somebody available to look after a shared model?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "shared"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "source"
+        }
+      }
+    },
+    "q4": {
+      "fact": "exchange.several_receivers",
+      "question": "Do several systems receive this data from the same source?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "source"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "direct"
+        }
+      }
+    },
+    "q5": {
+      "fact": "exchange.strange_structure",
+      "question": "Would the format of the other side bring an old or strange structure into your own system?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "layer"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "simple"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "standard": {
+      "label": "Exchange the data in the format of the industry standard",
+      "next": "q5",
+      "options": [
+        {
+          "id": "DA-PAT-0088",
+          "title": "Adopted Industry Exchange Model",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0088.html",
+          "summary": "Exchange data in the format that the industry has already agreed on, and add only what is missing.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It covers more than you need, and takes time to learn.",
+            "You follow the pace of the body that manages it."
+          ],
+          "risks": [
+            "Partners use another version or other optional fields.",
+            "Own additions pile up until only you can read the messages."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "shared": {
+      "label": "Agree on one small model for this subject",
+      "next": "q5",
+      "options": [
+        {
+          "id": "DA-PAT-0087",
+          "title": "Shared Exchange Model",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0087.html",
+          "summary": "Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Each message is translated twice.",
+            "A change needs agreement from everybody who uses the model."
+          ],
+          "risks": [
+            "It keeps growing until it is One Model for the Whole Enterprise.",
+            "Everybody adds their own optional fields, and nobody knows which ones are filled.",
+            "The owner leaves, and the model stands still."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0019",
+          "title": "One Model for the Whole Enterprise",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0019.html",
+          "summary": "One model has to describe every customer, order and product for all departments, before systems may exchange data.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "A small change needs agreement from people who do not use the data.",
+            "The model is either too large or too vague to help anyone."
+          ],
+          "remediation": [
+            "Cut the model up by subject, along the borders of meaning: Bounded Context.",
+            "Keep only what is really exchanged: Shared Exchange Model.",
+            "Let the owner of the data describe it: Published Source Format."
+          ]
+        }
+      ]
+    },
+    "source": {
+      "label": "Let the source publish one format, and let each receiver translate it",
+      "next": "q5",
+      "options": [
+        {
+          "id": "DA-PAT-0086",
+          "title": "Published Source Format",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0086.html",
+          "summary": "The owner of the data publishes it in one described format, and each receiver translates that to its own.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Each receiver has to understand and translate the words of the source.",
+            "Somebody who combines ten sources meets ten formats."
+          ],
+          "risks": [
+            "The tables are published as they are, and can never change again.",
+            "The published words stay vague, and each receiver reads them differently."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0019",
+          "title": "One Model for the Whole Enterprise",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0019.html",
+          "summary": "One model has to describe every customer, order and product for all departments, before systems may exchange data.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
+          "consequences": [
+            "A small change needs agreement from people who do not use the data.",
+            "The model is either too large or too vague to help anyone."
+          ],
+          "remediation": [
+            "Cut the model up by subject, along the borders of meaning: Bounded Context.",
+            "Keep only what is really exchanged: Shared Exchange Model.",
+            "Let the owner of the data describe it: Published Source Format."
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "label": "Make one translation for this connection",
+      "next": "q5",
+      "options": [
+        {
+          "id": "DA-PAT-0085",
+          "title": "Direct Mapping",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0085.html",
+          "summary": "Translate straight from the format of one system to that of the other, with one translation per connection.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Two systems that send to each other need two translations; six need thirty.",
+            "A change in one system touches every translation it is part of."
+          ],
+          "risks": [
+            "The connections grow into Point-to-Point Integration Sprawl without anyone deciding so."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "layer": {
+      "label": "Put the translation in a separate layer around your own system",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0089",
+          "title": "Translation Layer at the Border",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0089.html",
+          "summary": "Put one separate part between your system and a system with a strange structure, and translate only there.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Some delay, and one more part to watch."
+          ],
+          "risks": [
+            "Business rules creep into the layer, and nobody knows where they are.",
+            "Several teams each build their own layer around the same system."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "simple": {
+      "label": "A simple translation is enough",
+      "next": null,
+      "options": [],
+      "avoid": []
+    }
+  }
+}

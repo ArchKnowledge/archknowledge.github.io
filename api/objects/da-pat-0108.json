@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0108",
+  "type": "pattern",
+  "title": "Compare All Vectors",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Keep the vectors in a file or in memory, and compare the question with every one of them.",
+  "aliases": [
+    "Exact Vector Search",
+    "Brute-Force Vector Search"
+  ],
+  "path": "19-architecture-patterns/Compare All Vectors.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0019",
+      "title": "pgvector"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0028",
+      "title": "Vector Search Placement Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Relevance in vector search, https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
+    "Qdrant, Indexing, https://qdrant.tech/documentation/manage-data/indexing/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, About exhaustive KNN",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: comparing with all vectors gives the exact nearest ones, and suits small to medium collections, or cases where being right matters more than speed. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Qdrant, Indexing, full_scan_threshold",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: with a small collection, going through everything is faster than an index. The standard border is 10,000 kilobytes, which is about 10,000 vectors of 256 numbers. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Compare All Vectors\n\n## Problem\n\nYou want to search by meaning in a small collection, and every example starts with a new database.\n\n## Context\n\nSome thousands of passages that do not change every minute.\n\n## Forces\n\n- Almost nothing to build vs. slower with every passage that you add.\n\n## Solution\n\nCalculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes.\n\n## Architecture\n\n```text\npassages \u2192 vectors \u2192 file\nquestion \u2192 vector \u2192 compare with all \u2192 the best ten\n```\n\n## Advantages\n\n- Always finds the real nearest ones.\n- No server, no index to tune.\n\n## Disadvantages\n\n- The time grows with the number of passages.\n- Each program has its own copy in memory.\n\n## Risks\n\n- The collection grows unnoticed until the answers become slow. Measure the time.\n\n## When to Use\n\n- Up to roughly ten thousand passages, and as the reference to test a faster method against.\n\n## When Not to Use\n\n- Many passages, or many people at the same time \u2192 [[Vectors in the Existing Database]].\n\n## Alternatives\n\n[[Vectors in the Existing Database]].\n\n## Examples\n\n- A knowledge base with a few hundred topics compares each question with all of them on the computer of the user.\n\n## Related Decisions\n\n- [[Select Vector Search Placement]]\n"
+}

@@ -138,6 +138,12 @@
           ],
           "risks": [
             "Growing batch windows; silent partial loads without reconciliation."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Airflow",
+              "href": "knowledge/da-tec-0017.html"
+            }
           ]
         }
       ],
@@ -160,6 +166,12 @@
           ],
           "risks": [
             "Growing batch windows; silent partial loads without reconciliation."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Airflow",
+              "href": "knowledge/da-tec-0017.html"
+            }
           ]
         }
       ],
@@ -183,6 +195,12 @@
           "risks": [
             "A run that takes longer than the interval overlaps with the next one.",
             "Records that arrive late are missed when a run looks only at the time of the event."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Spark Structured Streaming",
+              "href": "knowledge/da-tec-0013.html"
+            }
           ]
         }
       ],
@@ -206,6 +224,12 @@
           "risks": [
             "Late or repeated events give wrong totals when nobody planned for them.",
             "\"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Flink",
+              "href": "knowledge/da-tec-0012.html"
+            }
           ]
         }
       ],
@@ -229,6 +253,12 @@
           "risks": [
             "An event can arrive twice, or in another order. Consumers have to cope with both; see Idempotent Receiver.",
             "Without agreements on content, every change breaks an unknown consumer."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Kafka",
+              "href": "knowledge/da-tec-0010.html"
+            }
           ]
         },
         {

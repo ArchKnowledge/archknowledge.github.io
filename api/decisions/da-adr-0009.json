@@ -196,6 +196,12 @@
           "risks": [
             "Source schema changes break consumers → mitigate with a Data Contract.",
             "Log retention and connector outages cause gaps; needs reconciliation."
+          ],
+          "example_products": [
+            {
+              "title": "Debezium",
+              "href": "knowledge/da-tec-0003.html"
+            }
           ]
         },
         {
@@ -210,6 +216,12 @@
           ],
           "risks": [
             "Gates that only warn become ignored."
+          ],
+          "example_products": [
+            {
+              "title": "Great Expectations",
+              "href": "knowledge/da-tec-0021.html"
+            }
           ]
         }
       ],
@@ -225,7 +237,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0016.html",
           "summary": "Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
           "disadvantages": [
             "All risk concentrated in one event."
           ],
@@ -245,6 +257,12 @@
           ],
           "risks": [
             "Gates that only warn become ignored."
+          ],
+          "example_products": [
+            {
+              "title": "Great Expectations",
+              "href": "knowledge/da-tec-0021.html"
+            }
           ]
         }
       ],

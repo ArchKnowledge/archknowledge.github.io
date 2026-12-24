@@ -1,0 +1,63 @@
+{
+  "id": "DA-ADR-0042",
+  "type": "decision",
+  "title": "Select Backup and Recovery Approach",
+  "domain": "Data Lifecycle",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.",
+  "aliases": [
+    "Backup Strategy",
+    "Disaster Recovery Decision"
+  ],
+  "path": "20-architecture-decisions/records/Select Backup and Recovery Approach.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0011",
+      "title": "Solution Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0031",
+      "title": "Backup and Recovery Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0031",
+      "title": "Backup and Recovery Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0046",
+      "title": "Recovery Objectives"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Backup and Recovery Approach\n\n## Context\n\nSooner or later, data is lost. Somebody makes a mistake, equipment fails, or an attacker gets in. What do you have on that day? Decision archetype, for one set of data or one system at a time.\n\n## Problem\n\nHow do we get the data back, how much of it, and how fast?\n\n## Options\n\n1. [[Backup Kept Apart]]\n2. [[Recovery to Any Moment]]\n3. [[Standby Copy That Takes Over]], beside 1 or 2\n4. [[Rebuild From the Source]]\n\nNot an option: [[A Second Copy Instead of a Backup]].\n\n## Evaluation Criteria\n\nHelps against mistakes and attackers; loses little; works again quickly; low costs; easy to practise.\n\n## Trade-offs\n\nA backup and a standby copy solve different problems. The backup brings back what was lost by mistake. The standby copy keeps people working when equipment fails. Many systems need the first, and few need both.\n\n## Decision\n\nPending \u2014 per system. First let the [[Data Owner]] set the [[Recovery Objectives]]. Then the [[Solution Architect]] chooses, together with the people who will do the recovery.\n\n## Consequences\n\n- Practise the recovery at fixed times, and write down how long it took.\n- Write down who decides to switch over or restore, also at night.\n\n## Assumptions\n\n- The data is worth recovering. Data that nobody needs can be deleted; see [[Select Retention and Archiving Approach]].\n\n## Constraints\n\n- Contracts and laws can require a certain recovery time, for example for banks and hospitals. This record does not list them.\n- Backups contain personal data too, and need the same protection as the system.\n\n## Related Architecture\n\n- [[Select Encryption Key Management]]: without the key, a backup is worthless.\n- [[Select Cloud or Own Data Centre]]\n\n## Open Questions\n\n- How often is often enough to practise? The sources say \"regularly\", and give no number.\n"
+}

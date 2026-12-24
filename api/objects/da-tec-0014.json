@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0014",
+  "type": "technology",
+  "title": "Trino",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Open-source engine that queries several sources with SQL, without first copying the data.",
+  "path": "17-technology/integration/Trino.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0007",
+      "title": "Data Virtualization"
+    }
+  ],
+  "sources": [
+    "Trino, Use cases, version 484, https://trino.io/docs/current/overview/use-cases.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Trino, Use cases",
+      "date": "2026-12-24",
+      "note": "Grade A for the product itself. Supports: queries over many kinds of sources, made for analysis and not for daily transactions. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Trino\n\n## Purpose\n\nAsk one question over data in different places.\n\n## Capabilities\n\n- Queries relational databases, files and other sources with SQL.\n- Spreads a query over several servers.\n\n## Limitations\n\n- Not a database for daily work, as the project says itself.\n- A slow or busy source makes the whole question slow.*\n\n## Architecture Role\n\nQuery layer above existing sources.\n\n## Applicable Patterns\n\n[[Data Virtualization]], [[Data Lakehouse]]\n\n## Alternatives\n\nCopy the data first; see [[Select Data Integration Style]].\n\n## Integration\n\nConnects to each source with its own connector.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked. Support dates were not looked up.\n"
+}

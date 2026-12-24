@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0109",
+  "type": "pattern",
+  "title": "Vectors in the Existing Database",
+  "domain": "Data Platforms",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Store the vector in the same database as the record, and search it there.",
+  "aliases": [
+    "Vector Column",
+    "Vector Extension of a Database"
+  ],
+  "path": "19-architecture-patterns/Vectors in the Existing Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0019",
+      "title": "pgvector"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0028",
+      "title": "Vector Search Placement Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0028",
+      "title": "Vector Search Placement Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Choose an Azure service for vector search, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search",
+    "Supabase, Vector indexes, https://supabase.com/docs/guides/ai/vector-indexes"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Choose an Azure service for vector search",
+      "date": "2026-12-24",
+      "note": "Grade A for this platform. Supports: when you already run a database with vector search, using it can cost less than a separate service. A record and its vector are written together, so there is no second index to keep equal. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Supabase, Vector indexes in PostgreSQL",
+      "date": "2026-12-24",
+      "note": "Grade A for this product. Supports: PostgreSQL with an extension searches vectors. Without an index it reads everything; with an index the result is approximate. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Vectors in the Existing Database\n\n## Problem\n\nA second database for vectors has to stay equal to the first one, and does not know who may see what.\n\n## Context\n\nThe text is already in a database that can store and compare vectors.\n\n## Forces\n\n- One system for everything vs. a database that also has other work.\n\n## Solution\n\nAdd a column for the vector. Write the text and its vector in the same step, or fill the vector shortly after with a job. Filter on rights and other fields in the same query. Add an index when comparing everything becomes too slow, and check then how many right results you lose.\n\n## Architecture\n\n```text\nrecord + vector in one table \u2192 one query: filter on rights and fields, then the nearest vectors\n```\n\n## Advantages\n\n- No copy that runs behind.\n- The rights and backups of the database also cover the vectors.\n\n## Disadvantages\n\n- Fewer functions for ranking than a search engine.\n- Vectors take much room, and searching them takes much computing power.\n\n## Risks\n\n- Heavy searches slow down the normal work. Use a copy for reading when that happens.\n- With a strict filter, an index can return too few results. Test with real filters.\n\n## When to Use\n\n- Your database supports it, and a test with your own numbers is fast enough.\n\n## When Not to Use\n\n- You need good ranking on words as well, over several sources \u2192 [[Vectors in the Search Index]].\n\n## Alternatives\n\n[[Vectors in the Search Index]]; [[Separate Vector Database]].\n\n## Examples\n\n- A help desk stores each solved question with its vector, and finds similar ones within the customer's own account.\n\n## Related Decisions\n\n- [[Select Vector Search Placement]]\n"
+}

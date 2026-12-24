@@ -1,0 +1,85 @@
+{
+  "id": "DA-PAT-0094",
+  "type": "pattern",
+  "title": "Data Space",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let a group of organisations share data under common rules, while each keeps its own data and decides who gets it.",
+  "aliases": [
+    "Dataspace",
+    "Data Sharing Network"
+  ],
+  "path": "19-architecture-patterns/Data Space.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-CON-0045",
+      "title": "Data Sharing Agreement"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0030",
+      "title": "Eclipse Dataspace Components"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0024",
+      "title": "Data Sharing Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0024",
+      "title": "Data Sharing Scoring Model"
+    }
+  ],
+  "sources": [
+    "Eclipse Foundation, Dataspace Protocol 2025-1, https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1/",
+    "Regulation (EU) 2023/2854 (Data Act), https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202302854"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Dataspace Protocol 2025-1, abstract",
+      "date": "2026-12-24",
+      "note": "Grade A for this protocol; only the abstract was read. Supports: organisations publish what data they offer, agree on the conditions, and get access, all in the same technical way. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Data Act, Article 33",
+      "date": "2026-12-24",
+      "note": "Grade A for the EU. Supports: who offers data in a data space describes its content, conditions of use, quality, structure and access, so that others can find and use it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Space\n\n## Problem\n\nMany organisations need data of each other. With separate agreements and connections for each pair, nobody gets around to sharing.\n\n## Context\n\nAn industry or region in which parties trust each other only partly, and nobody should own the data of all.\n\n## Forces\n\n- One way of working for all vs. the time it takes to set up together.\n\n## Solution\n\nSet up common rules first: who may join, which conditions exist, who checks, and who pays. Then choose the technology. Each member keeps its data, describes what it offers and under which conditions, and decides on each request. Members use the same steps to find data, to agree and to get access. Begin with one useful case and a few members.\n\n## Architecture\n\n```text\n           common rules + list of members and offers\n              \u2502              \u2502              \u2502\nmember A (own data) \u21c4 member B (own data) \u21c4 member C (own data)\n```\n\n## Advantages\n\n- A new member joins once, instead of making an agreement with everyone.\n- No central party has all data.\n\n## Disadvantages\n\n- Takes a long time to set up, and needs an organisation that keeps it going.\n- The technology is young, and few people know it.\n\n## Risks\n\n- Much is discussed and built, but nobody uses it.\n- The conditions are written down, but nobody can check what a receiver really does.\n\n## When to Use\n\n- Many organisations share with many others, for a longer time.\n\n## When Not to Use\n\n- Two or three partners. An agreement and one of the other patterns is enough.\n\n## Alternatives\n\nA trusted party that collects and hands out the data for all.\n\n## Examples\n\n- Car makers and their suppliers share data on the origin of parts.\n\n## Related Decisions\n\n- [[Select Data Sharing Between Organisations]]\n"
+}

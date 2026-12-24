@@ -50,14 +50,17 @@
     $('text').value = compose(form.dataset.covers, cases.map(function (f) { return f.dataset.advice; }), answers());
     link();
     $('copied').textContent = '';
+    $('missing').hidden = true;
     $('result').hidden = false;
     $('result').focus();
   });
   $('text').addEventListener('input', link);
-  $('send').addEventListener('click', function () { sent = true; });
-  $('copy').addEventListener('click', function () {
-    var done = function () { sent = true; $('copied').textContent = 'Copied.'; }, failed = function () { $('text').select(); $('copied').textContent = 'Copy the selected text yourself.'; };
+  function copy(copied) {
+    var done = function () { sent = true; $('copied').textContent = copied; }, failed = function () { $('text').select(); $('copied').textContent = 'Copy the selected text yourself.'; };
     if (navigator.clipboard) navigator.clipboard.writeText($('text').value).then(done, failed); else failed();
-  });
+  }
+  // some apps open GitHub without the filled-in text, and the review would be lost: always hand it over on the clipboard too
+  $('send').addEventListener('click', function () { $('missing').hidden = false; copy('Copied. Is the text missing on GitHub? Paste it there.'); });
+  $('copy').addEventListener('click', function () { copy('Copied.'); });
   window.addEventListener('beforeunload', function (e) { if (!sent && Object.keys(answers()).some(function (k) { return answers()[k]; })) e.preventDefault(); });
 })();

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Cloud or Own Data Centre · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0039.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Cloud or Own Data Centre">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0039.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Cloud or Own Data Centre</h1>
+  <p class="lead">Is this good advice for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0039 version 0.1.0, DA-DTR-0030 version 0.1.0, DA-SCM-0030 version 0.1.0" data-object="DA-ADR-0039 Select Cloud or Own Data Centre" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Run it in a public cloud, and use the services that the supplier manages"><legend>A ticket shop is quiet all year and extremely busy on one day. No rule stands in the way.</legend><p><strong>Advice: Run it in a public cloud, and use the services that the supplier manages.</strong> The load goes up and down, which is what a cloud is good at.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Run it on your own equipment, with your own people"><legend>A factory controls machines that need an answer within milliseconds. It has its own technicians, day and night.</legend><p><strong>Advice: Run it on your own equipment, with your own people.</strong> Distance is a physical reason.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Let a hosting partner run servers that are only for you"><legend>A housing association may not use a public cloud according to its contract, and has nobody to run servers.</legend><p><strong>Advice: Let a hosting partner run servers that are only for you.</strong> Somebody else runs the servers.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Run it on your own equipment, with your own people"><legend>A software company has a steady, heavy load. A calculation over five years shows that servers of its own cost half. It has an operations team.</legend><p><strong>Advice: Run it on your own equipment, with your own people.</strong> The calculation is complete and the people are there.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Run it in the cloud, with a planned connection to the systems that stay"><legend>An insurer builds a customer portal. It needs the old policy system all the time, which stays in the building.</legend><p><strong>Advice: Run it in the cloud, with a planned connection to the systems that stay.</strong> The connection has to be planned.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?</li><li>Do you have the people to run servers day and night, for years?</li><li>Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?</li><li>Does the application need a system all the time that will stay in your own data centre?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Public Cloud with Managed Services</summary><ul><li>Grows and shrinks with the load: <strong>5</strong>. Within minutes.</li><li>Little work for your own people: <strong>4</strong>. The supplier does much, and you do rights and settings.</li><li>Low costs at a steady, heavy load: <strong>2</strong>. You also pay for flexibility that you do not use.</li><li>Short distance and full control: <strong>2</strong>. The supplier decides about the base.</li><li>Easy to leave: <strong>2</strong>. Special services tie you to one supplier.</li></ul></details><details><summary>Servers Run by a Hosting Partner</summary><ul><li>Grows and shrinks with the load: <strong>2</strong>. New servers take days or weeks.</li><li>Little work for your own people: <strong>4</strong>. The partner does the servers.</li><li>Low costs at a steady, heavy load: <strong>4</strong>. Fixed costs, without people of your own.</li><li>Short distance and full control: <strong>3</strong>. Your own servers, in the building of another.</li><li>Easy to leave: <strong>3</strong>. Ordinary servers, but a contract.</li></ul></details><details><summary>Own Data Centre</summary><ul><li>Grows and shrinks with the load: <strong>1</strong>. You have to buy first.</li><li>Little work for your own people: <strong>1</strong>. Everything, day and night.</li><li>Low costs at a steady, heavy load: <strong>4</strong>. Low, when the people are there anyway.</li><li>Short distance and full control: <strong>5</strong>. Your equipment, your building.</li><li>Easy to leave: <strong>3</strong>. No supplier, but equipment that is paid for.</li></ul></details><details><summary>Cloud and Own Data Centre Together</summary><ul><li>Grows and shrinks with the load: <strong>3</strong>. Only the part in the cloud.</li><li>Little work for your own people: <strong>2</strong>. Two worlds and a connection.</li><li>Low costs at a steady, heavy load: <strong>3</strong>. Depends on the division.</li><li>Short distance and full control: <strong>4</strong>. What must stay close, stays close.</li><li>Easy to leave: <strong>3</strong>. The part in the cloud can move again.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Own Data Centre</summary><ul><li><strong>Hansson, Why we&#x27;re leaving the cloud.</strong> Grade C, the experience and opinion of one company. Supports: with a steady load, renting cost this company much more than owning, and the cloud did not make its operations team smaller. It also says that the cloud suits a small start and a very irregular load. Checked by an AI assistant.</li><li><strong>NCSC, Shared responsibility model.</strong> Grade B, a government agency. Supports: in your own data centre, you are fully responsible for security. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>David Heinemeier Hansson, Why we&#x27;re leaving the cloud, <a href="https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0">https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0</a></li><li>UK National Cyber Security Centre, Cloud security shared responsibility model, <a href="https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model">https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model</a></li></ul></details><details><summary>Servers Run by a Hosting Partner</summary><ul><li><strong>GOV.UK, Government Cloud First policy.</strong> Grade B, a government about its own organisations. Supports: private or shared environments are acceptable in specific cases where the public cloud is not possible. Checked by an AI assistant.</li><li><strong>NCSC, Shared responsibility model.</strong> Grade B, a government agency. Supports: with each form of outsourcing, supplier and customer share the responsibility for security; write down who does what. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>UK Government, Government Cloud First policy, <a href="https://www.gov.uk/guidance/government-cloud-first-policy">https://www.gov.uk/guidance/government-cloud-first-policy</a></li><li>UK National Cyber Security Centre, Cloud security shared responsibility model, <a href="https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model">https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model</a></li></ul></details><details><summary>Cloud and Own Data Centre Together</summary><ul><li><strong>GOV.UK, Creating a cloud hosting strategy.</strong> Grade B, a government about its own organisations. Supports: cloud and own systems that are loose from each other are not a strategy; a plan has to describe on purpose what runs where. Checked by an AI assistant.</li><li><strong>GOV.UK, Government Cloud First policy.</strong> Grade B, a government about its own organisations. Supports: avoid single points of failure, also between the cloud and your own location. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>UK Government, Creating and implementing a cloud hosting strategy, <a href="https://www.gov.uk/guidance/creating-and-implementing-a-cloud-hosting-strategy">https://www.gov.uk/guidance/creating-and-implementing-a-cloud-hosting-strategy</a></li><li>UK Government, Government Cloud First policy, <a href="https://www.gov.uk/guidance/government-cloud-first-policy">https://www.gov.uk/guidance/government-cloud-first-policy</a></li></ul></details><details><summary>Public Cloud with Managed Services</summary><ul><li><strong>GOV.UK, Use cloud first.</strong> Grade B, a government about its own organisations. Supports: nothing to buy beforehand, pay for what you use, and managed services bring updates and protection that are hard to reach in a data centre of your own. Checked by an AI assistant.</li><li><strong>NCSC, Shared responsibility model.</strong> Grade B, a government agency. Supports: security is a shared task; the more the supplier manages, the smaller your own part, but it never becomes zero. Checked by an AI assistant.</li><li><strong>European Commission, Data Act explained, chapter VI.</strong> Grade B. Supports: in the EU, the Data Act sets minimum requirements for cloud suppliers so that customers can switch. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>UK Government, Use cloud first, last updated 17 December 2026, <a href="https://www.gov.uk/guidance/use-cloud-first">https://www.gov.uk/guidance/use-cloud-first</a></li><li>UK National Cyber Security Centre, Cloud security shared responsibility model, <a href="https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model">https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model</a></li><li>European Commission, Data Act explained, <a href="https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained">https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0039%20-%20Select%20Cloud%20or%20Own%20Data%20Centre" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 426 objects, 1081 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
