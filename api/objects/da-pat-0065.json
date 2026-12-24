@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0065",
+  "type": "pattern",
+  "title": "Tolerant Reader",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
+  "aliases": [
+    "Ignore Unknown Fields",
+    "Robust Reader"
+  ],
+  "path": "19-architecture-patterns/Tolerant Reader.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0061",
+      "title": "Compatible Changes Only"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0017",
+      "title": "Schema Change Decision Tree"
+    }
+  ],
+  "sources": [
+    "Martin Fowler, Tolerant Reader, https://martinfowler.com/bliki/TolerantReader.html",
+    "Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Fowler, Tolerant Reader",
+      "date": "2026-12-24",
+      "note": "Grade C, an independent expert. Supports: read only what you need, ignore the rest, and expect as little as possible of the structure. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Web API design, section on versioning",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: a new field does no harm if programs ignore fields that they do not know. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Tolerant Reader\n\n## Problem\n\nSomebody adds a field, and a program that does not even use it stops working.\n\n## Context\n\nEvery program that reads data from others.\n\n## Forces\n\n- Strict checks find mistakes vs. strict checks break with every change.\n\n## Solution\n\nRead only the fields that you need, by name and not by position. Ignore fields that you do not know. Decide what to do with an unknown value in a list, for example treat it as \"other\" and report it. Stay strict about the fields that you do use.\n\n## Architecture\n\n```text\nmessage { number, date, amount, new field } \u2192 reader takes number and amount \u2192 ignores the rest\n```\n\n## Advantages\n\n- The other side can add things without asking.\n\n## Disadvantages\n\n- You do not notice that something new and useful is available.\n\n## Risks\n\n- Being tolerant about fields that you do need. Then errors go in unnoticed.\n\n## When to Use\n\n- Whenever you read data that somebody else manages.\n\n## When Not to Use\n\n- When unknown content is itself a danger, such as in security checks.\n\n## Alternatives\n\nNone. This goes together with every way of changing.\n\n## Examples\n\n- A program reads a file by column name. A new column in the middle does no harm.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+}

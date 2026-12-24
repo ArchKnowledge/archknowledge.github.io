@@ -1293,6 +1293,32 @@
       "path": "08-data-platforms/Grounding.md"
     },
     {
+      "id": "DA-CON-0039",
+      "type": "concept",
+      "title": "Compatible Change",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "definition": "A change to shared data after which everyone who already uses the data can go on without changing anything.",
+      "aliases": [
+        "Backward Compatibility",
+        "Non-Breaking Change",
+        "Schema Evolution"
+      ],
+      "path": "09-data-integration/Compatible Change.md"
+    },
+    {
       "id": "DA-CON-0029",
       "type": "concept",
       "title": "Data Integration",
@@ -2190,6 +2216,56 @@
       "path": "19-architecture-patterns/Change Data Capture.md"
     },
     {
+      "id": "DA-PAT-0067",
+      "type": "pattern",
+      "title": "Check Before Publishing",
+      "domain": "Data Quality",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.",
+      "aliases": [
+        "Write-Audit-Publish",
+        "Staged Publishing"
+      ],
+      "path": "19-architecture-patterns/Check Before Publishing.md"
+    },
+    {
+      "id": "DA-PAT-0066",
+      "type": "pattern",
+      "title": "Check at Entry",
+      "domain": "Data Quality",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Check data at the moment that somebody enters it, when the person who knows the answer is still there.",
+      "aliases": [
+        "Input Validation",
+        "Validation at Entry"
+      ],
+      "path": "19-architecture-patterns/Check at Entry.md"
+    },
+    {
       "id": "DA-PAT-0053",
       "type": "pattern",
       "title": "Column-Oriented Database",
@@ -2216,6 +2292,32 @@
       "path": "19-architecture-patterns/Column-Oriented Database.md"
     },
     {
+      "id": "DA-PAT-0061",
+      "type": "pattern",
+      "title": "Compatible Changes Only",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
+      "aliases": [
+        "Additive Change",
+        "Backward-Compatible Change",
+        "Schema Compatibility Check"
+      ],
+      "path": "19-architecture-patterns/Compatible Changes Only.md"
+    },
+    {
       "id": "DA-PAT-0014",
       "type": "pattern",
       "title": "Concept-to-Model Traceability",
@@ -2237,6 +2339,31 @@
       "updated": "2026-12-23",
       "summary": "Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact can be traced across layers.",
       "path": "19-architecture-patterns/Concept-to-Model Traceability.md"
+    },
+    {
+      "id": "DA-PAT-0064",
+      "type": "pattern",
+      "title": "Coordinated Change",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Change the data and everything that uses it together, in one release.",
+      "aliases": [
+        "Lockstep Change",
+        "Big Bang Schema Change"
+      ],
+      "path": "19-architecture-patterns/Coordinated Change.md"
     },
     {
       "id": "DA-PAT-0025",
@@ -2277,9 +2404,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
       "path": "19-architecture-patterns/Data Contract.md"
     },
@@ -2367,14 +2494,40 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
       "aliases": [
         "Quality Firewall"
       ],
       "path": "19-architecture-patterns/Data Quality Gate.md"
+    },
+    {
+      "id": "DA-PAT-0068",
+      "type": "pattern",
+      "title": "Data Quality Monitoring",
+      "domain": "Data Quality",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
+      "aliases": [
+        "Data Observability",
+        "Data Quality Dashboard",
+        "Anomaly Detection on Data"
+      ],
+      "path": "19-architecture-patterns/Data Quality Monitoring.md"
     },
     {
       "id": "DA-PAT-0031",
@@ -2535,9 +2688,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
       "path": "19-architecture-patterns/Event Sourcing.md"
     },
@@ -2962,6 +3115,31 @@
       "path": "19-architecture-patterns/Object Storage.md"
     },
     {
+      "id": "DA-PAT-0062",
+      "type": "pattern",
+      "title": "Parallel Change",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Offer the old and the new form together for a while, let users move, and then remove the old form.",
+      "aliases": [
+        "Expand and Contract",
+        "Expand Migrate Contract"
+      ],
+      "path": "19-architecture-patterns/Parallel Change.md"
+    },
+    {
       "id": "DA-PAT-0015",
       "type": "pattern",
       "title": "Phased Data Migration",
@@ -3382,6 +3560,57 @@
       "path": "19-architecture-patterns/Time-Ordered UUID.md"
     },
     {
+      "id": "DA-PAT-0065",
+      "type": "pattern",
+      "title": "Tolerant Reader",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
+      "aliases": [
+        "Ignore Unknown Fields",
+        "Robust Reader"
+      ],
+      "path": "19-architecture-patterns/Tolerant Reader.md"
+    },
+    {
+      "id": "DA-PAT-0063",
+      "type": "pattern",
+      "title": "Versions Side by Side",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.",
+      "aliases": [
+        "API Versioning",
+        "Major Version",
+        "Dataset Versioning"
+      ],
+      "path": "19-architecture-patterns/Versions Side by Side.md"
+    },
+    {
       "id": "DA-PAT-0059",
       "type": "pattern",
       "title": "Webhook",
@@ -3644,6 +3873,31 @@
       "path": "19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md"
     },
     {
+      "id": "DA-APT-0014",
+      "type": "anti-pattern",
+      "title": "Repair in Every Report",
+      "domain": "Data Quality",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.",
+      "aliases": [
+        "Downstream Data Fixes",
+        "Sticking-Plaster Fix"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Repair in Every Report.md"
+    },
+    {
       "id": "DA-APT-0010",
       "type": "anti-pattern",
       "title": "Training a Model to Teach It Facts",
@@ -3666,6 +3920,31 @@
         "Fine-Tuning for Facts"
       ],
       "path": "19-architecture-patterns/anti-patterns/Training a Model to Teach It Facts.md"
+    },
+    {
+      "id": "DA-APT-0013",
+      "type": "anti-pattern",
+      "title": "Unannounced Breaking Change",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.",
+      "aliases": [
+        "Breaking Change without Notice",
+        "Schema Drift"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Unannounced Breaking Change.md"
     },
     {
       "id": "DA-ADR-0005",
@@ -4071,6 +4350,32 @@
       "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md"
     },
     {
+      "id": "DA-ADR-0025",
+      "type": "decision",
+      "title": "Select Schema Change Policy",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.",
+      "aliases": [
+        "Schema Evolution Policy",
+        "API Versioning Policy",
+        "How to Change Shared Data"
+      ],
+      "path": "20-architecture-decisions/records/Select Schema Change Policy.md"
+    },
+    {
       "id": "DA-ADR-0010",
       "type": "decision",
       "title": "Select Semantic Modeling Formalism",
@@ -4089,6 +4394,31 @@
       "updated": "2026-09-29",
       "summary": "Reusable decision record for choosing the formality of a semantic model \u2014 controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology \u2014 and its link to information models.",
       "path": "20-architecture-decisions/records/Select Semantic Modeling Formalism.md"
+    },
+    {
+      "id": "DA-ADR-0026",
+      "type": "decision",
+      "title": "Select Where Data Quality Is Checked",
+      "domain": "Data Quality",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Reusable decision record for choosing at which point data is checked, and what happens when a check fails.",
+      "aliases": [
+        "Data Validation Strategy",
+        "Where to Validate Data"
+      ],
+      "path": "20-architecture-decisions/records/Select Where Data Quality Is Checked.md"
     },
     {
       "id": "DA-ADR-0018",
@@ -4942,6 +5272,27 @@
       "path": "25-decision-intelligence/decision-trees/Data Processing Style Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0018",
+      "type": "decision-tree",
+      "title": "Data Quality Check Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between checking at the entry, setting records aside, holding back a load, and watching.",
+      "path": "25-decision-intelligence/decision-trees/Data Quality Check Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0015",
       "type": "decision-tree",
       "title": "Data Store Decision Tree",
@@ -5087,6 +5438,27 @@
       "updated": "2026-12-23",
       "summary": "Guides the choice between anonymisation, pseudonymisation, masking and identifiable data, and how data can be deleted.",
       "path": "25-decision-intelligence/decision-trees/Personal Data Protection Decision Tree.md"
+    },
+    {
+      "id": "DA-DTR-0017",
+      "type": "decision-tree",
+      "title": "Schema Change Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Guides the choice between compatible changes, one joint release, a period with both forms, and versions side by side.",
+      "path": "25-decision-intelligence/decision-trees/Schema Change Decision Tree.md"
     },
     {
       "id": "DA-DTR-0005",
@@ -5245,6 +5617,23 @@
       "path": "25-decision-intelligence/scoring-models/Data Processing Style Scoring Model.md"
     },
     {
+      "id": "DA-SCM-0018",
+      "type": "scoring-model",
+      "title": "Data Quality Check Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of four places to check data on how early mistakes are found, protection of users, going on with the work, kinds of mistakes and effort.",
+      "path": "25-decision-intelligence/scoring-models/Data Quality Check Scoring Model.md"
+    },
+    {
       "id": "DA-SCM-0015",
       "type": "scoring-model",
       "title": "Data Store Scoring Model",
@@ -5396,6 +5785,23 @@
       "updated": "2026-12-23",
       "summary": "Comparison of anonymisation, pseudonymisation and masking on harm after a leak, usefulness, identity, duties and effort.",
       "path": "25-decision-intelligence/scoring-models/Personal Data Protection Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0017",
+      "type": "scoring-model",
+      "title": "Schema Change Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Comparison of four ways to change shared data on disturbance, unknown users, work for the owner, a clean structure and what they can repair.",
+      "path": "25-decision-intelligence/scoring-models/Schema Change Scoring Model.md"
     },
     {
       "id": "DA-SCM-0005",
@@ -6177,6 +6583,11 @@
       "target": "DA-CON-0016"
     },
     {
+      "source": "DA-CON-0039",
+      "type": "related-to",
+      "target": "DA-PAT-0008"
+    },
+    {
       "source": "DA-CON-0029",
       "type": "part-of",
       "target": "DA-CON-0001"
@@ -6637,6 +7048,26 @@
       "target": "DA-PAT-0006"
     },
     {
+      "source": "DA-PAT-0067",
+      "type": "realizes",
+      "target": "DA-CON-0021"
+    },
+    {
+      "source": "DA-PAT-0067",
+      "type": "mitigates",
+      "target": "DA-APT-0014"
+    },
+    {
+      "source": "DA-PAT-0066",
+      "type": "realizes",
+      "target": "DA-PRI-0005"
+    },
+    {
+      "source": "DA-PAT-0066",
+      "type": "mitigates",
+      "target": "DA-APT-0014"
+    },
+    {
       "source": "DA-PAT-0053",
       "type": "realizes",
       "target": "DA-CON-0037"
@@ -6645,6 +7076,21 @@
       "source": "DA-PAT-0017",
       "type": "supported-by",
       "target": "DA-PAT-0053"
+    },
+    {
+      "source": "DA-PAT-0061",
+      "type": "realizes",
+      "target": "DA-CON-0039"
+    },
+    {
+      "source": "DA-PAT-0008",
+      "type": "supported-by",
+      "target": "DA-PAT-0061"
+    },
+    {
+      "source": "DA-PAT-0061",
+      "type": "mitigates",
+      "target": "DA-APT-0013"
     },
     {
       "source": "DA-PAT-0014",
@@ -6665,6 +7111,11 @@
       "source": "DA-PAT-0014",
       "type": "supported-by",
       "target": "DA-CTL-0006"
+    },
+    {
+      "source": "DA-PAT-0064",
+      "type": "realizes",
+      "target": "DA-CON-0039"
     },
     {
       "source": "DA-PAT-0025",
@@ -6730,6 +7181,11 @@
       "source": "DA-PAT-0010",
       "type": "measured-by",
       "target": "DA-CON-0022"
+    },
+    {
+      "source": "DA-PAT-0068",
+      "type": "realizes",
+      "target": "DA-CON-0021"
     },
     {
       "source": "DA-PAT-0031",
@@ -6967,6 +7423,16 @@
       "target": "DA-PAT-0055"
     },
     {
+      "source": "DA-PAT-0062",
+      "type": "realizes",
+      "target": "DA-CON-0039"
+    },
+    {
+      "source": "DA-PAT-0062",
+      "type": "mitigates",
+      "target": "DA-APT-0013"
+    },
+    {
       "source": "DA-PAT-0015",
       "type": "realizes",
       "target": "DA-CON-0024"
@@ -7107,6 +7573,26 @@
       "target": "DA-CON-0036"
     },
     {
+      "source": "DA-PAT-0065",
+      "type": "realizes",
+      "target": "DA-CON-0039"
+    },
+    {
+      "source": "DA-PAT-0061",
+      "type": "supported-by",
+      "target": "DA-PAT-0065"
+    },
+    {
+      "source": "DA-PAT-0063",
+      "type": "realizes",
+      "target": "DA-CON-0039"
+    },
+    {
+      "source": "DA-PAT-0063",
+      "type": "mitigates",
+      "target": "DA-APT-0013"
+    },
+    {
       "source": "DA-PAT-0059",
       "type": "realizes",
       "target": "DA-CON-0038"
@@ -7215,6 +7701,11 @@
       "source": "DA-PAT-0012",
       "type": "mitigates",
       "target": "DA-APT-0003"
+    },
+    {
+      "source": "DA-APT-0014",
+      "type": "violates",
+      "target": "DA-PRI-0005"
     },
     {
       "source": "DA-PAT-0040",
@@ -7487,6 +7978,21 @@
       "target": "DA-ADR-0014"
     },
     {
+      "source": "DA-ADR-0025",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0025",
+      "type": "supported-by",
+      "target": "DA-DTR-0017"
+    },
+    {
+      "source": "DA-CON-0039",
+      "type": "decided-by",
+      "target": "DA-ADR-0025"
+    },
+    {
       "source": "DA-ADR-0010",
       "type": "addresses",
       "target": "DA-CON-0012"
@@ -7505,6 +8011,21 @@
       "source": "DA-RAR-0003",
       "type": "decided-by",
       "target": "DA-ADR-0010"
+    },
+    {
+      "source": "DA-ADR-0026",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0026",
+      "type": "supported-by",
+      "target": "DA-DTR-0018"
+    },
+    {
+      "source": "DA-CON-0021",
+      "type": "decided-by",
+      "target": "DA-ADR-0026"
     },
     {
       "source": "DA-ADR-0018",
@@ -8062,6 +8583,31 @@
       "target": "DA-PAT-0008"
     },
     {
+      "source": "DA-DTR-0018",
+      "type": "recommends",
+      "target": "DA-PAT-0066"
+    },
+    {
+      "source": "DA-DTR-0018",
+      "type": "recommends",
+      "target": "DA-PAT-0068"
+    },
+    {
+      "source": "DA-DTR-0018",
+      "type": "recommends",
+      "target": "DA-PAT-0010"
+    },
+    {
+      "source": "DA-DTR-0018",
+      "type": "recommends",
+      "target": "DA-PAT-0067"
+    },
+    {
+      "source": "DA-DTR-0018",
+      "type": "warns-against",
+      "target": "DA-APT-0014"
+    },
+    {
       "source": "DA-DTR-0015",
       "type": "recommends",
       "target": "DA-PAT-0055"
@@ -8245,6 +8791,36 @@
       "source": "DA-DTR-0008",
       "type": "recommends",
       "target": "DA-PAT-0025"
+    },
+    {
+      "source": "DA-DTR-0017",
+      "type": "recommends",
+      "target": "DA-PAT-0061"
+    },
+    {
+      "source": "DA-DTR-0017",
+      "type": "recommends",
+      "target": "DA-PAT-0065"
+    },
+    {
+      "source": "DA-DTR-0017",
+      "type": "recommends",
+      "target": "DA-PAT-0064"
+    },
+    {
+      "source": "DA-DTR-0017",
+      "type": "recommends",
+      "target": "DA-PAT-0062"
+    },
+    {
+      "source": "DA-DTR-0017",
+      "type": "recommends",
+      "target": "DA-PAT-0063"
+    },
+    {
+      "source": "DA-DTR-0017",
+      "type": "warns-against",
+      "target": "DA-APT-0013"
     },
     {
       "source": "DA-DTR-0005",
@@ -8473,6 +9049,36 @@
     },
     {
       "source": "DA-SCM-0009",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0018",
+      "type": "assesses",
+      "target": "DA-PAT-0066"
+    },
+    {
+      "source": "DA-SCM-0018",
+      "type": "assesses",
+      "target": "DA-PAT-0010"
+    },
+    {
+      "source": "DA-SCM-0018",
+      "type": "assesses",
+      "target": "DA-PAT-0067"
+    },
+    {
+      "source": "DA-SCM-0018",
+      "type": "assesses",
+      "target": "DA-PAT-0068"
+    },
+    {
+      "source": "DA-ADR-0026",
+      "type": "supported-by",
+      "target": "DA-SCM-0018"
+    },
+    {
+      "source": "DA-SCM-0018",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },
@@ -8728,6 +9334,36 @@
     },
     {
       "source": "DA-SCM-0008",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0017",
+      "type": "assesses",
+      "target": "DA-PAT-0061"
+    },
+    {
+      "source": "DA-SCM-0017",
+      "type": "assesses",
+      "target": "DA-PAT-0064"
+    },
+    {
+      "source": "DA-SCM-0017",
+      "type": "assesses",
+      "target": "DA-PAT-0062"
+    },
+    {
+      "source": "DA-SCM-0017",
+      "type": "assesses",
+      "target": "DA-PAT-0063"
+    },
+    {
+      "source": "DA-ADR-0025",
+      "type": "supported-by",
+      "target": "DA-SCM-0017"
+    },
+    {
+      "source": "DA-SCM-0017",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

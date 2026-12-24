@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0062",
+  "type": "pattern",
+  "title": "Parallel Change",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Offer the old and the new form together for a while, let users move, and then remove the old form.",
+  "aliases": [
+    "Expand and Contract",
+    "Expand Migrate Contract"
+  ],
+  "path": "19-architecture-patterns/Parallel Change.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0013",
+      "title": "Unannounced Breaking Change"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0017",
+      "title": "Schema Change Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0017",
+      "title": "Schema Change Scoring Model"
+    }
+  ],
+  "sources": [
+    "Danilo Sato, Parallel Change, martinfowler.com, https://martinfowler.com/bliki/ParallelChange.html",
+    "Google, AIP-185 API versioning, https://google.aip.dev/185"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Sato, Parallel Change",
+      "date": "2026-12-24",
+      "note": "Grade C, an independent expert. Supports: three phases, namely add the new form, let users move, and remove the old form; without the last phase you end up worse off. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google, AIP-185",
+      "date": "2026-12-24",
+      "note": "Grade C, a company about its own rules. Supports: old and new must work at the same time during a reasonable period, and the end is announced well. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Parallel Change\n\n## Problem\n\nA change breaks existing users, and they cannot all change at the same moment.\n\n## Context\n\nShared tables, messages and interfaces with users that you know and can reach.\n\n## Forces\n\n- Getting rid of the old form vs. giving users time.\n\n## Solution\n\nWork in three steps.\n\n1. **Add** the new form next to the old one, and fill both.\n2. **Move** the users one by one. Measure who still uses the old form.\n3. **Remove** the old form on the agreed date, when nobody uses it any more.\n\nAgree on the date before you start, and name who is responsible for the last step.\n\n## Architecture\n\n```text\n          add                move users             remove\nold  \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588|\nnew            |\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\n```\n\n## Advantages\n\n- Users choose their own moment within the period.\n- Each step is small and can be undone.\n\n## Disadvantages\n\n- For a while, two forms must be filled and kept the same.\n\n## Risks\n\n- The last step never happens, and both forms stay for years.\n- Old and new values differ, and nobody knows which one is right.\n\n## When to Use\n\n- A breaking change, with users that you know and that will move.\n\n## When Not to Use\n\n- You do not know the users, or cannot ask them to move \u2192 [[Versions Side by Side]].\n- One team owns everything \u2192 [[Coordinated Change]].\n\n## Alternatives\n\n[[Versions Side by Side]].\n\n## Examples\n\n- \"Name\" is split into first name and last name. For three months the table has all three fields.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+}

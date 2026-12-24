@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatible Change · Architecture Knowledge Graph</title>
+<meta name="description" content="A change to shared data after which everyone who already uses the data can go on without changing anything.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-con-0039.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Compatible Change">
+<meta property="og:description" content="A change to shared data after which everyone who already uses the data can go on without changing anything.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0039.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Compatible Change</h1>
+  <p class="lead">A change to shared data after which everyone who already uses the data can go on without changing anything.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Definition</h2>
+<p>A Compatible Change is a change to shared data after which everyone who already uses the data can go on without changing anything. Any other change is a breaking change.</p>
+<h2>Explanation</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Usually</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add an optional field</td>
+<td>compatible</td>
+</tr>
+<tr>
+<td>Add a required field to what others send you</td>
+<td>breaking</td>
+</tr>
+<tr>
+<td>Remove or rename a field</td>
+<td>breaking</td>
+</tr>
+<tr>
+<td>Change a type or a format</td>
+<td>breaking</td>
+</tr>
+<tr>
+<td>Add a value to a fixed list</td>
+<td>depends on how users handle an unknown value</td>
+</tr>
+<tr>
+<td>Keep the field, but change what it means</td>
+<td>breaking, and no tool notices</td>
+</tr>
+</tbody>
+</table>
+<p>There are two directions. New programs must be able to read old data, for example messages that were kept. And old programs must be able to read new data, as long as they are not updated.</p>
+<h2>Distinctions</h2>
+<ul>
+<li>Compatible ≠ harmless. A new optional field with personal data breaks no program, but may break a privacy rule.</li>
+<li>Same structure ≠ compatible. If "amount" changes from without tax to with tax, every total is wrong and nothing fails.</li>
+</ul>
+<h2>Examples</h2>
+<ul>
+<li>Adding "preferred language" to a customer record is compatible. Splitting "name" into two fields is not.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0039</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/09-data-integration/Compatible%20Change.md">09-data-integration/Compatible Change.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a></td><td class="muted">Decision</td></tr><tr><td><code>related-to</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0061.html">Compatible Changes Only</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0064.html">Coordinated Change</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0062.html">Parallel Change</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0065.html">Tolerant Reader</a></td><td class="muted">Pattern</td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0063.html">Versions Side by Side</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Google, AIP-180 Backwards compatibility, https://google.aip.dev/180</li><li>Confluent, Schema evolution and compatibility, https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0039%20-%20Compatible%20Change">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 271 objects, 714 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

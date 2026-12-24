@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Schema Change Policy — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0025.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Schema Change Policy — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0025.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Schema Change Policy</h1>
+  <p class="lead">Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Can everyone who uses the data go on without changing anything, for example because you only add an optional field?</strong> <code>schema.users_unaffected</code><ul>
+<li><strong>YES</strong> → Make the change, and let a tool check that it stays compatible: <a class="ref t-pattern" href="../knowledge/da-pat-0061.html">Compatible Changes Only</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0065.html">Tolerant Reader</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Can you change everything that uses the data in one release, for example because one team owns it all?</strong> <code>schema.all_users_at_once</code><ul>
+<li><strong>YES</strong> → Change the data and all its users in one release: <a class="ref t-pattern" href="../knowledge/da-pat-0064.html">Coordinated Change</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0013.html">Unannounced Breaking Change</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Do you know all users, and will they move to the new form within an agreed period?</strong> <code>schema.users_will_move</code><ul>
+<li><strong>YES</strong> → Offer both forms for an agreed period, then remove the old one: <a class="ref t-pattern" href="../knowledge/da-pat-0062.html">Parallel Change</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0065.html">Tolerant Reader</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0013.html">Unannounced Breaking Change</a></li>
+<li><strong>NO</strong> → Publish a new version, and keep the old one until an announced date: <a class="ref t-pattern" href="../knowledge/da-pat-0063.html">Versions Side by Side</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0065.html">Tolerant Reader</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0013.html">Unannounced Breaking Change</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0017.html">Schema Change Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0025", "title": "Select Schema Change Policy"}, "tree": {"id": "DA-DTR-0017", "title": "Schema Change Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"schema.users_unaffected": {"fact": "schema.users_unaffected", "question": "Can everyone who uses the data go on without changing anything, for example because you only add an optional field?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "schema.all_users_at_once": {"fact": "schema.all_users_at_once", "question": "Can you change everything that uses the data in one release, for example because one team owns it all?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "schema.users_will_move": {"fact": "schema.users_will_move", "question": "Do you know all users, and will they move to the new form within an agreed period?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "schema.users_unaffected", "question": "Can everyone who uses the data go on without changing anything, for example because you only add an optional field?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "compatible"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "schema.all_users_at_once", "question": "Can you change everything that uses the data in one release, for example because one team owns it all?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "together"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "schema.users_will_move", "question": "Do you know all users, and will they move to the new form within an agreed period?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "parallel"}, "no": {"label": "no", "outcome": "versions"}}}}, "outcomes": {"compatible": {"label": "Make the change, and let a tool check that it stays compatible", "next": null, "options": [{"id": "DA-PAT-0061", "title": "Compatible Changes Only", "status": "proposed", "href": "knowledge/da-pat-0061.html", "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Old fields stay, so the structure gets less clear over the years."], "risks": ["The tool checks only the structure, and a changed meaning slips through.", "Optional fields are never filled in, because nothing asks for them."]}, {"id": "DA-PAT-0065", "title": "Tolerant Reader", "status": "proposed", "href": "knowledge/da-pat-0065.html", "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["You do not notice that something new and useful is available."], "risks": ["Being tolerant about fields that you do need. Then errors go in unnoticed."]}], "avoid": []}, "together": {"label": "Change the data and all its users in one release", "next": null, "options": [{"id": "DA-PAT-0064", "title": "Coordinated Change", "status": "proposed", "href": "knowledge/da-pat-0064.html", "summary": "Change the data and everything that uses it together, in one release.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Everything has to be ready at the same time.", "It often needs a moment when the system is down."], "risks": ["There is one more user than you thought, such as a report or a spreadsheet.", "Going back is hard once new data has been saved."]}], "avoid": [{"id": "DA-APT-0013", "title": "Unannounced Breaking Change", "status": "proposed", "href": "knowledge/da-apt-0013.html", "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Repairs under pressure, and wrong figures that were already used.", "Users copy the data to protect themselves, and copies start to differ."], "remediation": ["Record who uses the data, in a Data Contract.", "Let a tool stop breaking changes; see Compatible Changes Only.", "For changes that must break something, use Parallel Change or Versions Side by Side."]}]}, "parallel": {"label": "Offer both forms for an agreed period, then remove the old one", "next": null, "options": [{"id": "DA-PAT-0062", "title": "Parallel Change", "status": "proposed", "href": "knowledge/da-pat-0062.html", "summary": "Offer the old and the new form together for a while, let users move, and then remove the old form.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["For a while, two forms must be filled and kept the same."], "risks": ["The last step never happens, and both forms stay for years.", "Old and new values differ, and nobody knows which one is right."]}, {"id": "DA-PAT-0065", "title": "Tolerant Reader", "status": "proposed", "href": "knowledge/da-pat-0065.html", "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["You do not notice that something new and useful is available."], "risks": ["Being tolerant about fields that you do need. Then errors go in unnoticed."]}], "avoid": [{"id": "DA-APT-0013", "title": "Unannounced Breaking Change", "status": "proposed", "href": "knowledge/da-apt-0013.html", "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Repairs under pressure, and wrong figures that were already used.", "Users copy the data to protect themselves, and copies start to differ."], "remediation": ["Record who uses the data, in a Data Contract.", "Let a tool stop breaking changes; see Compatible Changes Only.", "For changes that must break something, use Parallel Change or Versions Side by Side."]}]}, "versions": {"label": "Publish a new version, and keep the old one until an announced date", "next": null, "options": [{"id": "DA-PAT-0063", "title": "Versions Side by Side", "status": "proposed", "href": "knowledge/da-pat-0063.html", "summary": "Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.", "trust": "Pattern, medium confidence, not reviewed yet, 4 sources", "disadvantages": ["Every version needs repairs, tests and security updates."], "risks": ["Nobody dares to switch off an old version.", "A new version for each small change tires the users."]}, {"id": "DA-PAT-0065", "title": "Tolerant Reader", "status": "proposed", "href": "knowledge/da-pat-0065.html", "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["You do not notice that something new and useful is available."], "risks": ["Being tolerant about fields that you do need. Then errors go in unnoticed."]}], "avoid": [{"id": "DA-APT-0013", "title": "Unannounced Breaking Change", "status": "proposed", "href": "knowledge/da-apt-0013.html", "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Repairs under pressure, and wrong figures that were already used.", "Users copy the data to protect themselves, and copies start to differ."], "remediation": ["Record who uses the data, in a Data Contract.", "Let a tool stop breaking changes; see Compatible Changes Only.", "For changes that must break something, use Parallel Change or Versions Side by Side."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 271 objects, 714 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

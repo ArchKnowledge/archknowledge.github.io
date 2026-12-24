@@ -26,7 +26,9 @@ Each file holds the questions, answers and options of one decision tree.
 - [Select Interaction Style Between Systems](api/decisions/da-adr-0024.json): Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
 - [Select Master Data Hub Style](api/decisions/da-adr-0008.json): Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
 - [Select Personal Data Protection Technique](api/decisions/da-adr-0014.json): Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
+- [Select Schema Change Policy](api/decisions/da-adr-0025.json): Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.
 - [Select Semantic Modeling Formalism](api/decisions/da-adr-0010.json): Reusable decision record for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology — and its link to information models.
+- [Select Where Data Quality Is Checked](api/decisions/da-adr-0026.json): Reusable decision record for choosing at which point data is checked, and what happens when a check fails.
 - [Select Where Metrics Are Defined](api/decisions/da-adr-0018.json): Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.
 
 ## Objects
@@ -92,6 +94,7 @@ Each file holds the questions, answers and options of one decision tree.
 - [Data Platform](api/objects/da-con-0028.json): concept, proposed
 - [Data Store](api/objects/da-con-0037.json): concept, proposed
 - [Grounding](api/objects/da-con-0035.json): concept, proposed
+- [Compatible Change](api/objects/da-con-0039.json): concept, proposed
 - [Data Integration](api/objects/da-con-0029.json): concept, proposed
 - [Interaction Style](api/objects/da-con-0038.json): concept, proposed
 - [Data Lifecycle](api/objects/da-con-0023.json): concept, proposed
@@ -133,14 +136,19 @@ Each file holds the questions, answers and options of one decision tree.
 - [Bitemporal Data Model](api/objects/da-pat-0001.json): pattern, proposed
 - [Central Data Team](api/objects/da-pat-0034.json): pattern, proposed
 - [Change Data Capture](api/objects/da-pat-0005.json): pattern, proposed
+- [Check Before Publishing](api/objects/da-pat-0067.json): pattern, proposed
+- [Check at Entry](api/objects/da-pat-0066.json): pattern, proposed
 - [Column-Oriented Database](api/objects/da-pat-0053.json): pattern, proposed
+- [Compatible Changes Only](api/objects/da-pat-0061.json): pattern, proposed
 - [Concept-to-Model Traceability](api/objects/da-pat-0014.json): pattern, proposed
+- [Coordinated Change](api/objects/da-pat-0064.json): pattern, proposed
 - [Crypto-Shredding](api/objects/da-pat-0025.json): pattern, proposed
 - [Data Contract](api/objects/da-pat-0008.json): pattern, proposed
 - [Data Lake](api/objects/da-pat-0018.json): pattern, proposed
 - [Data Lakehouse](api/objects/da-pat-0019.json): pattern, proposed
 - [Data Masking](api/objects/da-pat-0024.json): pattern, proposed
 - [Data Quality Gate](api/objects/da-pat-0010.json): pattern, proposed
+- [Data Quality Monitoring](api/objects/da-pat-0068.json): pattern, proposed
 - [Data Vault](api/objects/da-pat-0031.json): pattern, proposed
 - [Data Virtualization](api/objects/da-pat-0007.json): pattern, proposed
 - [Data Warehouse](api/objects/da-pat-0017.json): pattern, proposed
@@ -165,6 +173,7 @@ Each file holds the questions, answers and options of one decision tree.
 - [Natural Identifier](api/objects/da-pat-0045.json): pattern, proposed
 - [Normalised Model](api/objects/da-pat-0029.json): pattern, proposed
 - [Object Storage](api/objects/da-pat-0055.json): pattern, proposed
+- [Parallel Change](api/objects/da-pat-0062.json): pattern, proposed
 - [Phased Data Migration](api/objects/da-pat-0015.json): pattern, proposed
 - [Property Graph Model](api/objects/da-pat-0033.json): pattern, proposed
 - [Pseudonymisation](api/objects/da-pat-0022.json): pattern, proposed
@@ -182,6 +191,8 @@ Each file holds the questions, answers and options of one decision tree.
 - [Stream Processing](api/objects/da-pat-0027.json): pattern, proposed
 - [System-Versioned History Table](api/objects/da-pat-0002.json): pattern, proposed
 - [Time-Ordered UUID](api/objects/da-pat-0047.json): pattern, proposed
+- [Tolerant Reader](api/objects/da-pat-0065.json): pattern, proposed
+- [Versions Side by Side](api/objects/da-pat-0063.json): pattern, proposed
 - [Webhook](api/objects/da-pat-0059.json): pattern, proposed
 - [A New Database for Every Need](api/objects/da-apt-0011.json): anti-pattern, proposed
 - [Chain of Waiting Calls](api/objects/da-apt-0012.json): anti-pattern, proposed
@@ -194,7 +205,9 @@ Each file holds the questions, answers and options of one decision tree.
 - [Ownership in Name Only](api/objects/da-apt-0008.json): anti-pattern, proposed
 - [Physical-Model-First Design](api/objects/da-apt-0006.json): anti-pattern, proposed
 - [Point-to-Point Integration Sprawl](api/objects/da-apt-0003.json): anti-pattern, proposed
+- [Repair in Every Report](api/objects/da-apt-0014.json): anti-pattern, proposed
 - [Training a Model to Teach It Facts](api/objects/da-apt-0010.json): anti-pattern, proposed
+- [Unannounced Breaking Change](api/objects/da-apt-0013.json): anti-pattern, proposed
 - [Declare Epistemic Status on Every Object](api/objects/da-adr-0005.json): decision, proposed
 - [Map the Metamodel to Published Vocabularies](api/objects/da-adr-0021.json): decision, proposed
 - [Rank Options With a Weighted Sum and Show What It Hides](api/objects/da-adr-0020.json): decision, proposed
@@ -213,7 +226,9 @@ Each file holds the questions, answers and options of one decision tree.
 - [Select Interaction Style Between Systems](api/objects/da-adr-0024.json): decision, proposed
 - [Select Master Data Hub Style](api/objects/da-adr-0008.json): decision, proposed
 - [Select Personal Data Protection Technique](api/objects/da-adr-0014.json): decision, proposed
+- [Select Schema Change Policy](api/objects/da-adr-0025.json): decision, proposed
 - [Select Semantic Modeling Formalism](api/objects/da-adr-0010.json): decision, proposed
+- [Select Where Data Quality Is Checked](api/objects/da-adr-0026.json): decision, proposed
 - [Select Where Metrics Are Defined](api/objects/da-adr-0018.json): decision, proposed
 - [Separate Lifecycle Status from Knowledge Quality](api/objects/da-adr-0004.json): decision, proposed
 - [Store Typed Relationships as Front-Matter Keys](api/objects/da-adr-0003.json): decision, proposed
@@ -259,6 +274,7 @@ Each file holds the questions, answers and options of one decision tree.
 - [Data Ownership Model Decision Tree](api/objects/da-dtr-0011.json): decision-tree, proposed
 - [Data Platform Architecture Decision Tree](api/objects/da-dtr-0006.json): decision-tree, proposed
 - [Data Processing Style Decision Tree](api/objects/da-dtr-0009.json): decision-tree, proposed
+- [Data Quality Check Decision Tree](api/objects/da-dtr-0018.json): decision-tree, proposed
 - [Data Store Decision Tree](api/objects/da-dtr-0015.json): decision-tree, proposed
 - [Database History Pattern Decision Tree](api/objects/da-dtr-0001.json): decision-tree, proposed
 - [Identifier Decision Tree](api/objects/da-dtr-0014.json): decision-tree, proposed
@@ -266,6 +282,7 @@ Each file holds the questions, answers and options of one decision tree.
 - [Master Data Architecture Decision Tree](api/objects/da-dtr-0003.json): decision-tree, proposed
 - [Metric Placement Decision Tree](api/objects/da-dtr-0012.json): decision-tree, proposed
 - [Personal Data Protection Decision Tree](api/objects/da-dtr-0008.json): decision-tree, proposed
+- [Schema Change Decision Tree](api/objects/da-dtr-0017.json): decision-tree, proposed
 - [Semantic Modeling Approach Decision Tree](api/objects/da-dtr-0005.json): decision-tree, proposed
 - [Cross-Team Interfaces Need a Data Contract](api/objects/da-rrl-0002.json): recommendation-rule, proposed
 - [Retroactive Corrections Call for Bitemporal History](api/objects/da-rrl-0001.json): recommendation-rule, proposed
@@ -275,6 +292,7 @@ Each file holds the questions, answers and options of one decision tree.
 - [Data Ownership Model Scoring Model](api/objects/da-scm-0011.json): scoring-model, proposed
 - [Data Platform Scoring Model](api/objects/da-scm-0006.json): scoring-model, proposed
 - [Data Processing Style Scoring Model](api/objects/da-scm-0009.json): scoring-model, proposed
+- [Data Quality Check Scoring Model](api/objects/da-scm-0018.json): scoring-model, proposed
 - [Data Store Scoring Model](api/objects/da-scm-0015.json): scoring-model, proposed
 - [History Strategy Scoring Model](api/objects/da-scm-0001.json): scoring-model, proposed
 - [Identifier Scoring Model](api/objects/da-scm-0014.json): scoring-model, proposed
@@ -284,4 +302,5 @@ Each file holds the questions, answers and options of one decision tree.
 - [Metric Placement Scoring Model](api/objects/da-scm-0012.json): scoring-model, proposed
 - [Migration Approach Scoring Model](api/objects/da-scm-0004.json): scoring-model, proposed
 - [Personal Data Protection Scoring Model](api/objects/da-scm-0008.json): scoring-model, proposed
+- [Schema Change Scoring Model](api/objects/da-scm-0017.json): scoring-model, proposed
 - [Semantic Formalism Scoring Model](api/objects/da-scm-0005.json): scoring-model, proposed

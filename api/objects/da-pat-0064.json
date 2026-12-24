@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0064",
+  "type": "pattern",
+  "title": "Coordinated Change",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Change the data and everything that uses it together, in one release.",
+  "aliases": [
+    "Lockstep Change",
+    "Big Bang Schema Change"
+  ],
+  "path": "19-architecture-patterns/Coordinated Change.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0017",
+      "title": "Schema Change Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0017",
+      "title": "Schema Change Scoring Model"
+    }
+  ],
+  "sources": [
+    "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180",
+    "Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, AIP-180",
+      "date": "2026-12-24",
+      "note": "Grade C, a company about its own rules. Supports: when one team makes both the interface and all programs that use it, lighter rules can be enough. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Web API design, section on versioning",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: working without versions is the simplest way and can be enough for some internal interfaces. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Coordinated Change\n\n## Problem\n\nA change breaks the users, but all users are in the hands of the same team.\n\n## Context\n\nOne application with its own database, or a few programs that are always released together.\n\n## Forces\n\n- Simple and clean vs. everything has to go right at once.\n\n## Solution\n\nChange the data and all programs in one release. Test them together, with a copy of the real data. Prepare how to go back. Convert old data that is kept, or make sure that it can still be read.\n\n## Architecture\n\n```text\nrelease 41: [ table + program A + program B ]  \u2192  release 42: [ table + program A + program B ]\n```\n\n## Advantages\n\n- No old forms stay behind.\n- Little to agree on.\n\n## Disadvantages\n\n- Everything has to be ready at the same time.\n- It often needs a moment when the system is down.\n\n## Risks\n\n- There is one more user than you thought, such as a report or a spreadsheet.\n- Going back is hard once new data has been saved.\n\n## When to Use\n\n- One team owns the data and everything that reads it.\n\n## When Not to Use\n\n- Other teams use the data too \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], also inside one team, when the system may not go down.\n\n## Examples\n\n- A team renames a column in the database of its own application, and changes the program in the same release.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "DA-ADR-0025",
+  "type": "decision",
+  "title": "Select Schema Change Policy",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.",
+  "aliases": [
+    "Schema Evolution Policy",
+    "API Versioning Policy",
+    "How to Change Shared Data"
+  ],
+  "path": "20-architecture-decisions/records/Select Schema Change Policy.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0008",
+      "title": "Data Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0017",
+      "title": "Schema Change Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0017",
+      "title": "Schema Change Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Schema Change Policy\n\n## Context\n\nShared data changes all the time: tables, files, messages and interfaces. Each change can break the work of others. A policy says beforehand which changes are free, and what happens with the rest. Decision archetype.\n\n## Problem\n\nHow do we change shared data, so that users can go on and old forms do not stay for ever?\n\n## Options\n\n1. [[Compatible Changes Only]]\n2. [[Coordinated Change]]\n3. [[Parallel Change]]\n4. [[Versions Side by Side]]\n\nGoes with all of them: [[Tolerant Reader]].\n\n## Evaluation Criteria\n\nWhether users have to act; how long old forms stay; work for the owner; how clean the structure stays; whether it works with unknown users.\n\n## Trade-offs\n\nWhat saves the users work costs the owner work, and the other way round. Compatible changes cost both sides the least, but they cannot repair a wrong structure.\n\n## Decision\n\nPending \u2014 per context. A workable policy often combines the options: compatible changes are free, and each breaking change follows the tree.\n\n## Consequences\n\n- Somebody records who uses the data.\n- Each form that will disappear has an end date and an owner.\n- A change in meaning counts as a breaking change, also when the structure stays the same.\n\n## Assumptions\n\n- It is clear who owns the data and may decide on changes; see [[Select Data Ownership Model]].\n\n## Constraints\n\n- Agreements with users, such as a period of notice in a contract.\n- Data that is kept in the old form, such as events, has to stay readable.\n\n## Related Architecture\n\n- [[Data Contract]]: the place to write down the policy for one set of data.\n- [[Select Interaction Style Between Systems]]\n"
+}

@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
   "aliases": [
     "Quality Firewall"
@@ -75,6 +75,18 @@
       "direction": "in",
       "target": "DA-DTR-0004",
       "title": "Data Migration Approach Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0018",
+      "title": "Data Quality Check Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0018",
+      "title": "Data Quality Check Scoring Model"
     }
   ],
   "sources": [
@@ -97,5 +109,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Quality Gate\n\n## Problem\n\nBad data propagates silently to consumers and is discovered late.\n\n## Context\n\nPipelines between layers, producer interfaces, migrations.\n\n## Forces\n\n- Blocking protects consumers but can halt the business.\n- Rule maintenance effort.\n\n## Solution\n\nAt each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward.\n\n## Architecture\n\n```text\nInput \u2192 rule engine (rules from contract/catalog) \u2192 pass \u2192 next layer\n                                               \u2198 fail(blocking) \u2192 quarantine + issue\n                                               \u2198 fail(warning) \u2192 pass + flag\n```\n\nThis repository applies the same pattern to knowledge: VALID / WARNING / BLOCKING ERROR.\n\n## Advantages\n\n- Early detection; measurable quality; evidence for audits.\n\n## Disadvantages\n\n- Rule sprawl; false positives.\n\n## Risks\n\n- Gates that only warn become ignored.\n\n## When to Use\n\n- Any promotion to a trusted layer; migration loads.\n\n## When Not to Use\n\n- Exploratory sandboxes.\n\n## Alternatives\n\nDownstream reconciliation only (weaker).\n\n## Examples\n\n- Blocking rule \"policy has exactly one holder\"; warning rule \"email present\".\n\n## Related Decisions\n\n- [[Select Data Migration Approach]]\n"
+  "body_markdown": "# Data Quality Gate\n\n## Problem\n\nBad data propagates silently to consumers and is discovered late.\n\n## Context\n\nPipelines between layers, producer interfaces, migrations.\n\n## Forces\n\n- Blocking protects consumers but can halt the business.\n- Rule maintenance effort.\n\n## Solution\n\nAt each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward.\n\n## Architecture\n\n```text\nInput \u2192 rule engine (rules from contract/catalog) \u2192 pass \u2192 next layer\n                                               \u2198 fail(blocking) \u2192 quarantine + issue\n                                               \u2198 fail(warning) \u2192 pass + flag\n```\n\nThis repository applies the same pattern to knowledge: VALID / WARNING / BLOCKING ERROR.\n\n## Advantages\n\n- Early detection; measurable quality; evidence for audits.\n\n## Disadvantages\n\n- Rule sprawl; false positives.\n\n## Risks\n\n- Gates that only warn become ignored.\n\n## When to Use\n\n- Any promotion to a trusted layer; migration loads.\n\n## When Not to Use\n\n- Exploratory sandboxes.\n- Mistakes that show only in the whole load, such as missing data \u2192 [[Check Before Publishing]].\n\n## Alternatives\n\nDownstream reconciliation only (weaker).\n\n## Examples\n\n- Blocking rule \"policy has exactly one holder\"; warning rule \"email present\".\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n- [[Select Data Migration Approach]]\n"
 }

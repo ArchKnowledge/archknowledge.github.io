@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0066",
+  "type": "pattern",
+  "title": "Check at Entry",
+  "domain": "Data Quality",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Check data at the moment that somebody enters it, when the person who knows the answer is still there.",
+  "aliases": [
+    "Input Validation",
+    "Validation at Entry"
+  ],
+  "path": "19-architecture-patterns/Check at Entry.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0005",
+      "title": "Quality Is Managed at the Source"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0014",
+      "title": "Repair in Every Report"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0018",
+      "title": "Data Quality Check Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0018",
+      "title": "Data Quality Check Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
+    "PostgreSQL documentation, Constraints, https://www.postgresql.org/docs/current/ddl-constraints.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government 2020, guidance",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: solve problems at the source, for example with checks while data is entered, training and guidance. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Constraints",
+      "date": "2026-12-24",
+      "note": "Grade A for PostgreSQL. Supports: a database can refuse values that break a rule, whatever program sends them. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Check at Entry\n\n## Problem\n\nMistakes go in without anyone noticing, and are found weeks later by somebody who does not know the right answer.\n\n## Context\n\nForms, apps and interfaces of systems that you can change.\n\n## Forces\n\n- Correct data vs. getting on with the work.\n\n## Solution\n\nCheck each value while it is entered, and say what is wrong in plain words. Put the hardest rules in the database too, so that no program can go around them. Be careful with obligatory fields: people who do not know the answer make something up. Offer \"unknown\" as an answer.\n\n## Architecture\n\n```text\nPerson or system \u2192 form or interface: \"this date is in the future\" \u2192 database refuses what breaks a hard rule\n```\n\n## Advantages\n\n- The mistake is repaired once, by the person who knows.\n- Everyone who uses the data later profits.\n\n## Disadvantages\n\n- Only works in systems that you can change.\n- Rules that need data from other systems are hard to check here.\n\n## Risks\n\n- Too many obligatory fields lead to invented answers that look right.\n- A value can have the right form and still be wrong.\n\n## When to Use\n\n- Wherever the system can be changed. Start here.\n\n## When Not to Use\n\n- Data from suppliers or old systems that you cannot change \u2192 [[Data Quality Gate]] or [[Check Before Publishing]].\n\n## Alternatives\n\nChoose from a list instead of typing. That prevents mistakes rather than finding them.\n\n## Examples\n\n- A form refuses a date of birth in the future, and asks again when an age above 110 comes out.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
+}

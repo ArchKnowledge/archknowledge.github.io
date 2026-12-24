@@ -1,0 +1,94 @@
+{
+  "id": "DA-PAT-0063",
+  "type": "pattern",
+  "title": "Versions Side by Side",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.",
+  "aliases": [
+    "API Versioning",
+    "Major Version",
+    "Dataset Versioning"
+  ],
+  "path": "19-architecture-patterns/Versions Side by Side.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0013",
+      "title": "Unannounced Breaking Change"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0017",
+      "title": "Schema Change Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0017",
+      "title": "Schema Change Scoring Model"
+    }
+  ],
+  "sources": [
+    "Google, AIP-185 API versioning, https://google.aip.dev/185",
+    "Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+    "IETF, RFC 9745, The Deprecation HTTP Response Header Field, 2025, https://www.rfc-editor.org/rfc/rfc9745.html",
+    "IETF, RFC 8594, The Sunset HTTP Header Field, 2019, https://www.rfc-editor.org/rfc/rfc8594.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, AIP-185",
+      "date": "2026-12-24",
+      "note": "Grade C, a company about its own rules. Supports: a number for each breaking version, versions that work at the same time, and a well announced period before the old one stops. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Web API design, section on versioning",
+      "date": "2026-12-24",
+      "note": "Grade C, a supplier. Supports: old addresses keep working in their original form, and supporting many versions becomes hard to manage. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RFC 9745",
+      "date": "2026-12-24",
+      "note": "Grade A for HTTP. Supports: a standard way to tell programs that something is being phased out. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RFC 8594",
+      "date": "2026-12-24",
+      "note": "Grade A for HTTP. Supports: a standard way to tell programs from when something will probably stop working. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Versions Side by Side\n\n## Problem\n\nA change breaks existing users, and you do not know them all or cannot make them move.\n\n## Context\n\nInterfaces and data sets for other organisations, or for many teams.\n\n## Forces\n\n- Certainty for users vs. the cost of keeping old versions alive.\n\n## Solution\n\nGive the new form its own version and its own place, such as `/v2/` or `orders_v2`. The old version stays exactly as it was. Say from the start how long you support a version. Announce the end on every channel you have, also in the answers to programs. Limit how many versions live at the same time.\n\n## Architecture\n\n```text\nv1 \u2500\u2500\u2500 supported \u2500\u2500\u2500 announced: stops on 1 July \u2500\u2500\u2500|\nv2          \u2500\u2500\u2500 supported \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n```\n\n## Advantages\n\n- Nobody is forced to change today.\n- It is always clear which form somebody uses.\n\n## Disadvantages\n\n- Every version needs repairs, tests and security updates.\n\n## Risks\n\n- Nobody dares to switch off an old version.\n- A new version for each small change tires the users.\n\n## When to Use\n\n- Breaking changes for users that you do not know or cannot direct.\n\n## When Not to Use\n\n- The change is compatible \u2192 [[Compatible Changes Only]].\n\n## Alternatives\n\n[[Parallel Change]] inside one version, when you know the users.\n\n## Examples\n\n- A government service offers version 2 of its address data, and keeps version 1 running for two more years.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+}

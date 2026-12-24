@@ -1,0 +1,98 @@
+{
+  "id": "DA-CON-0039",
+  "type": "concept",
+  "title": "Compatible Change",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "definition": "A change to shared data after which everyone who already uses the data can go on without changing anything.",
+  "aliases": [
+    "Backward Compatibility",
+    "Non-Breaking Change",
+    "Schema Evolution"
+  ],
+  "path": "09-data-integration/Compatible Change.md",
+  "relationships": [
+    {
+      "type": "related-to",
+      "direction": "out",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0025",
+      "title": "Select Schema Change Policy"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0061",
+      "title": "Compatible Changes Only"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0064",
+      "title": "Coordinated Change"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0062",
+      "title": "Parallel Change"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0065",
+      "title": "Tolerant Reader"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0063",
+      "title": "Versions Side by Side"
+    }
+  ],
+  "sources": [
+    "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180",
+    "Confluent, Schema evolution and compatibility, https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, AIP-180",
+      "date": "2026-12-24",
+      "note": "Grade C, a company about its own rules. Supports: existing programs must keep working, and that covers the form, the exchange and the meaning; adding is usually safe, removing and renaming is not. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Confluent, Schema evolution and compatibility",
+      "date": "2026-12-24",
+      "note": "Grade A for Confluent Schema Registry, grade C in general. Supports: the difference between new readers of old data and old readers of new data. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Compatible Change\n\n## Definition\n\nA Compatible Change is a change to shared data after which everyone who already uses the data can go on without changing anything. Any other change is a breaking change.\n\n## Explanation\n\n| Change | Usually |\n|---|---|\n| Add an optional field | compatible |\n| Add a required field to what others send you | breaking |\n| Remove or rename a field | breaking |\n| Change a type or a format | breaking |\n| Add a value to a fixed list | depends on how users handle an unknown value |\n| Keep the field, but change what it means | breaking, and no tool notices |\n\nThere are two directions. New programs must be able to read old data, for example messages that were kept. And old programs must be able to read new data, as long as they are not updated.\n\n## Distinctions\n\n- Compatible \u2260 harmless. A new optional field with personal data breaks no program, but may break a privacy rule.\n- Same structure \u2260 compatible. If \"amount\" changes from without tax to with tax, every total is wrong and nothing fails.\n\n## Examples\n\n- Adding \"preferred language\" to a customer record is compatible. Splitting \"name\" into two fields is not.\n"
+}

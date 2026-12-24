@@ -1,0 +1,99 @@
+{
+  "id": "DA-PAT-0061",
+  "type": "pattern",
+  "title": "Compatible Changes Only",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
+  "aliases": [
+    "Additive Change",
+    "Backward-Compatible Change",
+    "Schema Compatibility Check"
+  ],
+  "path": "19-architecture-patterns/Compatible Changes Only.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0013",
+      "title": "Unannounced Breaking Change"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-PAT-0065",
+      "title": "Tolerant Reader"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0017",
+      "title": "Schema Change Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0017",
+      "title": "Schema Change Scoring Model"
+    }
+  ],
+  "sources": [
+    "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180",
+    "Confluent, Schema evolution and compatibility, https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html",
+    "Google, Protocol Buffers language guide (proto3), https://protobuf.dev/programming-guides/proto3/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, AIP-180",
+      "date": "2026-12-24",
+      "note": "Grade C, a company about its own rules. Supports: within a version, fields may be added but not removed, renamed or given another type. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Confluent, Schema evolution and compatibility",
+      "date": "2026-12-24",
+      "note": "Grade A for Confluent Schema Registry, grade C in general. Supports: a tool can check each new structure against earlier ones, and refuse it before anyone uses it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google, Protocol Buffers language guide",
+      "date": "2026-12-24",
+      "note": "Grade A for Protocol Buffers. Supports: never use the number of a removed field again. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Compatible Changes Only\n\n## Problem\n\nShared data has to change regularly, and nobody wants to ask all users for permission each time.\n\n## Context\n\nTables, files, messages and interfaces that others use.\n\n## Forces\n\n- Changing fast vs. never disturbing the users.\n- A clean structure vs. fields that have to stay.\n\n## Solution\n\nAgree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that.\n\n## Architecture\n\n```text\nNew structure \u2192 compare with earlier ones \u2192 only additions \u2192 publish\n                                          \u2198 something else \u2192 stop, and choose another way\n```\n\n## Advantages\n\n- Users do not have to do anything.\n- No meeting is needed for small changes.\n\n## Disadvantages\n\n- Old fields stay, so the structure gets less clear over the years.\n\n## Risks\n\n- The tool checks only the structure, and a changed meaning slips through.\n- Optional fields are never filled in, because nothing asks for them.\n\n## When to Use\n\n- For every change where this is possible. It is the cheapest way.\n\n## When Not to Use\n\n- The structure is wrong, and adding a field does not repair it \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], [[Versions Side by Side]].\n\n## Examples\n\n- A team adds \"delivery window\" to its order messages. Programs that do not know the field ignore it.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+}

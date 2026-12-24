@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions Side by Side · Architecture Knowledge Graph</title>
+<meta name="description" content="Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0063.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Versions Side by Side">
+<meta property="og:description" content="Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0063.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Versions Side by Side</h1>
+  <p class="lead">Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>A change breaks existing users, and you do not know them all or cannot make them move.</p>
+<h2>Context</h2>
+<p>Interfaces and data sets for other organisations, or for many teams.</p>
+<h2>Forces</h2>
+<ul>
+<li>Certainty for users vs. the cost of keeping old versions alive.</li>
+</ul>
+<h2>Solution</h2>
+<p>Give the new form its own version and its own place, such as <code>/v2/</code> or <code>orders_v2</code>. The old version stays exactly as it was. Say from the start how long you support a version. Announce the end on every channel you have, also in the answers to programs. Limit how many versions live at the same time.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">v1 ─── supported ─── announced: stops on 1 July ───|
+v2          ─── supported ──────────────────────────────
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Nobody is forced to change today.</li>
+<li>It is always clear which form somebody uses.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Every version needs repairs, tests and security updates.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Nobody dares to switch off an old version.</li>
+<li>A new version for each small change tires the users.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>Breaking changes for users that you do not know or cannot direct.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>The change is compatible → <a class="ref t-pattern" href="../knowledge/da-pat-0061.html">Compatible Changes Only</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0062.html">Parallel Change</a> inside one version, when you know the users.</p>
+<h2>Examples</h2>
+<ul>
+<li>A government service offers version 2 of its address data, and keeps version 1 running for two more years.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0063</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Versions%20Side%20by%20Side.md">19-architecture-patterns/Versions Side by Side.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0013.html">Unannounced Breaking Change</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0039.html">Compatible Change</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0017.html">Schema Change Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0017.html">Schema Change Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Google, AIP-185 API versioning, https://google.aip.dev/185</li><li>Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design</li><li>IETF, RFC 9745, The Deprecation HTTP Response Header Field, 2025, https://www.rfc-editor.org/rfc/rfc9745.html</li><li>IETF, RFC 8594, The Sunset HTTP Header Field, 2019, https://www.rfc-editor.org/rfc/rfc8594.html</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0063%20-%20Versions%20Side%20by%20Side">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 271 objects, 714 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

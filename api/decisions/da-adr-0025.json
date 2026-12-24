@@ -1,0 +1,289 @@
+{
+  "decision": {
+    "id": "DA-ADR-0025",
+    "title": "Select Schema Change Policy"
+  },
+  "tree": {
+    "id": "DA-DTR-0017",
+    "title": "Schema Change Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Architect",
+  "start": "q1",
+  "facts": {
+    "schema.users_unaffected": {
+      "fact": "schema.users_unaffected",
+      "question": "Can everyone who uses the data go on without changing anything, for example because you only add an optional field?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "schema.all_users_at_once": {
+      "fact": "schema.all_users_at_once",
+      "question": "Can you change everything that uses the data in one release, for example because one team owns it all?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "schema.users_will_move": {
+      "fact": "schema.users_will_move",
+      "question": "Do you know all users, and will they move to the new form within an agreed period?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "schema.users_unaffected",
+      "question": "Can everyone who uses the data go on without changing anything, for example because you only add an optional field?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "compatible"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q2": {
+      "fact": "schema.all_users_at_once",
+      "question": "Can you change everything that uses the data in one release, for example because one team owns it all?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "together"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "schema.users_will_move",
+      "question": "Do you know all users, and will they move to the new form within an agreed period?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "parallel"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "versions"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "compatible": {
+      "label": "Make the change, and let a tool check that it stays compatible",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0061",
+          "title": "Compatible Changes Only",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0061.html",
+          "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Old fields stay, so the structure gets less clear over the years."
+          ],
+          "risks": [
+            "The tool checks only the structure, and a changed meaning slips through.",
+            "Optional fields are never filled in, because nothing asks for them."
+          ]
+        },
+        {
+          "id": "DA-PAT-0065",
+          "title": "Tolerant Reader",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0065.html",
+          "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "You do not notice that something new and useful is available."
+          ],
+          "risks": [
+            "Being tolerant about fields that you do need. Then errors go in unnoticed."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "together": {
+      "label": "Change the data and all its users in one release",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0064",
+          "title": "Coordinated Change",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0064.html",
+          "summary": "Change the data and everything that uses it together, in one release.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Everything has to be ready at the same time.",
+            "It often needs a moment when the system is down."
+          ],
+          "risks": [
+            "There is one more user than you thought, such as a report or a spreadsheet.",
+            "Going back is hard once new data has been saved."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0013",
+          "title": "Unannounced Breaking Change",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0013.html",
+          "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Repairs under pressure, and wrong figures that were already used.",
+            "Users copy the data to protect themselves, and copies start to differ."
+          ],
+          "remediation": [
+            "Record who uses the data, in a Data Contract.",
+            "Let a tool stop breaking changes; see Compatible Changes Only.",
+            "For changes that must break something, use Parallel Change or Versions Side by Side."
+          ]
+        }
+      ]
+    },
+    "parallel": {
+      "label": "Offer both forms for an agreed period, then remove the old one",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0062",
+          "title": "Parallel Change",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0062.html",
+          "summary": "Offer the old and the new form together for a while, let users move, and then remove the old form.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "For a while, two forms must be filled and kept the same."
+          ],
+          "risks": [
+            "The last step never happens, and both forms stay for years.",
+            "Old and new values differ, and nobody knows which one is right."
+          ]
+        },
+        {
+          "id": "DA-PAT-0065",
+          "title": "Tolerant Reader",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0065.html",
+          "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "You do not notice that something new and useful is available."
+          ],
+          "risks": [
+            "Being tolerant about fields that you do need. Then errors go in unnoticed."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0013",
+          "title": "Unannounced Breaking Change",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0013.html",
+          "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Repairs under pressure, and wrong figures that were already used.",
+            "Users copy the data to protect themselves, and copies start to differ."
+          ],
+          "remediation": [
+            "Record who uses the data, in a Data Contract.",
+            "Let a tool stop breaking changes; see Compatible Changes Only.",
+            "For changes that must break something, use Parallel Change or Versions Side by Side."
+          ]
+        }
+      ]
+    },
+    "versions": {
+      "label": "Publish a new version, and keep the old one until an announced date",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0063",
+          "title": "Versions Side by Side",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0063.html",
+          "summary": "Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
+          "disadvantages": [
+            "Every version needs repairs, tests and security updates."
+          ],
+          "risks": [
+            "Nobody dares to switch off an old version.",
+            "A new version for each small change tires the users."
+          ]
+        },
+        {
+          "id": "DA-PAT-0065",
+          "title": "Tolerant Reader",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0065.html",
+          "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "You do not notice that something new and useful is available."
+          ],
+          "risks": [
+            "Being tolerant about fields that you do need. Then errors go in unnoticed."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0013",
+          "title": "Unannounced Breaking Change",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0013.html",
+          "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "Repairs under pressure, and wrong figures that were already used.",
+            "Users copy the data to protect themselves, and copies start to differ."
+          ],
+          "remediation": [
+            "Record who uses the data, in a Data Contract.",
+            "Let a tool stop breaking changes; see Compatible Changes Only.",
+            "For changes that must break something, use Parallel Change or Versions Side by Side."
+          ]
+        }
+      ]
+    }
+  }
+}

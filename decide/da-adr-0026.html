@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Where Data Quality Is Checked — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing at which point data is checked, and what happens when a check fails.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0026.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Where Data Quality Is Checked — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing at which point data is checked, and what happens when a check fails.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0026.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Where Data Quality Is Checked</h1>
+  <p class="lead">Reusable decision record for choosing at which point data is checked, and what happens when a check fails.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Can the mistake be prevented where the data is created, for example with a check in a form of a system that you can change?</strong> <code>quality.preventable_at_entry</code><ul>
+<li><strong>YES</strong> → Check while the data is entered, and keep measuring afterwards: <a class="ref t-pattern" href="../knowledge/da-pat-0066.html">Check at Entry</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0068.html">Data Quality Monitoring</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0014.html">Repair in Every Report</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q2. Does wrong data do so much harm that older or incomplete data is better?</strong> <code>quality.harmful_if_used</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q3. Can you tell for each record by itself whether it is right?</strong> <code>quality.records_judged_alone</code><ul>
+<li><strong>YES</strong> → Check each record on the way, and set the wrong ones aside: <a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0068.html">Data Quality Monitoring</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0014.html">Repair in Every Report</a></li>
+<li><strong>NO</strong> → Check the whole load, and let users keep the old data until it is right: <a class="ref t-pattern" href="../knowledge/da-pat-0067.html">Check Before Publishing</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0068.html">Data Quality Monitoring</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0014.html">Repair in Every Report</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Let the data through, measure it and warn somebody: <a class="ref t-pattern" href="../knowledge/da-pat-0068.html">Data Quality Monitoring</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0014.html">Repair in Every Report</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0018.html">Data Quality Check Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0026.html">Select Where Data Quality Is Checked</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0026", "title": "Select Where Data Quality Is Checked"}, "tree": {"id": "DA-DTR-0018", "title": "Data Quality Check Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"quality.preventable_at_entry": {"fact": "quality.preventable_at_entry", "question": "Can the mistake be prevented where the data is created, for example with a check in a form of a system that you can change?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "quality.harmful_if_used": {"fact": "quality.harmful_if_used", "question": "Does wrong data do so much harm that older or incomplete data is better?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "quality.records_judged_alone": {"fact": "quality.records_judged_alone", "question": "Can you tell for each record by itself whether it is right?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "quality.preventable_at_entry", "question": "Can the mistake be prevented where the data is created, for example with a check in a form of a system that you can change?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "entry"}, "no": {"label": "no", "next": "q2"}}}, "q2": {"fact": "quality.harmful_if_used", "question": "Does wrong data do so much harm that older or incomplete data is better?", "test": null, "answers": {"yes": {"label": "yes", "next": "q3"}, "no": {"label": "no", "outcome": "watch"}}}, "q3": {"fact": "quality.records_judged_alone", "question": "Can you tell for each record by itself whether it is right?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "gate"}, "no": {"label": "no", "outcome": "publish"}}}}, "outcomes": {"entry": {"label": "Check while the data is entered, and keep measuring afterwards", "next": null, "options": [{"id": "DA-PAT-0066", "title": "Check at Entry", "status": "proposed", "href": "knowledge/da-pat-0066.html", "summary": "Check data at the moment that somebody enters it, when the person who knows the answer is still there.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Only works in systems that you can change.", "Rules that need data from other systems are hard to check here."], "risks": ["Too many obligatory fields lead to invented answers that look right.", "A value can have the right form and still be wrong."]}, {"id": "DA-PAT-0068", "title": "Data Quality Monitoring", "status": "proposed", "href": "knowledge/da-pat-0068.html", "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The wrong data has already been used when the warning comes."], "risks": ["So many warnings that nobody reads them. Start with a few.", "Slowly growing mistakes start to look normal."]}], "avoid": [{"id": "DA-APT-0014", "title": "Repair in Every Report", "status": "proposed", "href": "knowledge/da-apt-0014.html", "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["The same work is done many times.", "The repairs differ, and nobody has an overview of them."], "remediation": ["Collect the repairs, and count how many places make each one.", "Repair the cause at the source; see Check at Entry.", "If the source cannot change, repair it once in a shared place, and write that down."]}]}, "gate": {"label": "Check each record on the way, and set the wrong ones aside", "next": null, "options": [{"id": "DA-PAT-0010", "title": "Data Quality Gate", "status": "proposed", "href": "knowledge/da-pat-0010.html", "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Rule sprawl; false positives."], "risks": ["Gates that only warn become ignored."]}, {"id": "DA-PAT-0068", "title": "Data Quality Monitoring", "status": "proposed", "href": "knowledge/da-pat-0068.html", "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The wrong data has already been used when the warning comes."], "risks": ["So many warnings that nobody reads them. Start with a few.", "Slowly growing mistakes start to look normal."]}], "avoid": [{"id": "DA-APT-0014", "title": "Repair in Every Report", "status": "proposed", "href": "knowledge/da-apt-0014.html", "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["The same work is done many times.", "The repairs differ, and nobody has an overview of them."], "remediation": ["Collect the repairs, and count how many places make each one.", "Repair the cause at the source; see Check at Entry.", "If the source cannot change, repair it once in a shared place, and write that down."]}]}, "publish": {"label": "Check the whole load, and let users keep the old data until it is right", "next": null, "options": [{"id": "DA-PAT-0067", "title": "Check Before Publishing", "status": "proposed", "href": "knowledge/da-pat-0067.html", "summary": "Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Costs extra time and storage.", "Users wait longer when a check fails."], "risks": ["A check that is too strict keeps good data away. Then people learn to switch it off.", "Nobody notices that the data has been old for a week. Show the date."]}, {"id": "DA-PAT-0068", "title": "Data Quality Monitoring", "status": "proposed", "href": "knowledge/da-pat-0068.html", "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The wrong data has already been used when the warning comes."], "risks": ["So many warnings that nobody reads them. Start with a few.", "Slowly growing mistakes start to look normal."]}], "avoid": [{"id": "DA-APT-0014", "title": "Repair in Every Report", "status": "proposed", "href": "knowledge/da-apt-0014.html", "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["The same work is done many times.", "The repairs differ, and nobody has an overview of them."], "remediation": ["Collect the repairs, and count how many places make each one.", "Repair the cause at the source; see Check at Entry.", "If the source cannot change, repair it once in a shared place, and write that down."]}]}, "watch": {"label": "Let the data through, measure it and warn somebody", "next": null, "options": [{"id": "DA-PAT-0068", "title": "Data Quality Monitoring", "status": "proposed", "href": "knowledge/da-pat-0068.html", "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["The wrong data has already been used when the warning comes."], "risks": ["So many warnings that nobody reads them. Start with a few.", "Slowly growing mistakes start to look normal."]}], "avoid": [{"id": "DA-APT-0014", "title": "Repair in Every Report", "status": "proposed", "href": "knowledge/da-apt-0014.html", "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["The same work is done many times.", "The repairs differ, and nobody has an overview of them."], "remediation": ["Collect the repairs, and count how many places make each one.", "Repair the cause at the source; see Check at Entry.", "If the source cannot change, repair it once in a shared place, and write that down."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 271 objects, 714 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

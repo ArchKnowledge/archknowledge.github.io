@@ -1,0 +1,86 @@
+{
+  "id": "DA-PAT-0067",
+  "type": "pattern",
+  "title": "Check Before Publishing",
+  "domain": "Data Quality",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.",
+  "aliases": [
+    "Write-Audit-Publish",
+    "Staged Publishing"
+  ],
+  "path": "19-architecture-patterns/Check Before Publishing.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0021",
+      "title": "Data Quality"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0014",
+      "title": "Repair in Every Report"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0018",
+      "title": "Data Quality Check Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0018",
+      "title": "Data Quality Check Scoring Model"
+    }
+  ],
+  "sources": [
+    "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867",
+    "Apache Iceberg documentation, Branching and tagging, https://iceberg.apache.org/docs/latest/branching/",
+    "Databricks documentation, Manage data quality with pipeline expectations, https://docs.databricks.com/aws/en/ldp/expectations"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Schelter et al. 2018, lessons from use",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: producers of data can stop publishing it when a check fails. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Iceberg, Branching, audit branch",
+      "date": "2026-12-24",
+      "note": "Grade A for Apache Iceberg. Supports: write new data to a separate branch, check it there, and only then make it the main version. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Databricks, Pipeline expectations",
+      "date": "2026-12-24",
+      "note": "Grade A for Databricks, grade C in general. Supports: a rule can stop the whole update, after which a person has to act. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Check Before Publishing\n\n## Problem\n\nA load is wrong as a whole, for example half of it is missing. By the time somebody sees it, the reports have been read.\n\n## Context\n\nData that is refreshed in groups, such as every night, and that others count on.\n\n## Forces\n\n- New data vs. data that is right.\n\n## Solution\n\nWrite the new data to a separate place. Check the whole: the number of rows, totals compared with the source, and values that suddenly change. If everything is right, switch the users to the new data in one step. If not, they keep the previous data and see its date, and somebody gets a message.\n\n## Architecture\n\n```text\nLoad \u2192 hidden copy \u2192 check the whole \u2192 right: switch users to it\n                                     \u2192 wrong: users keep yesterday's data + message to the owner\n```\n\n## Advantages\n\n- Users never see a half load.\n- Going back is easy, because the old data is still there.\n\n## Disadvantages\n\n- Costs extra time and storage.\n- Users wait longer when a check fails.\n\n## Risks\n\n- A check that is too strict keeps good data away. Then people learn to switch it off.\n- Nobody notices that the data has been old for a week. Show the date.\n\n## When to Use\n\n- Mistakes show only when you look at the whole load, and old data is better than wrong data.\n\n## When Not to Use\n\n- Each record can be judged by itself \u2192 [[Data Quality Gate]].\n- Data that comes in all the time and must be used at once.\n\n## Alternatives\n\n[[Data Quality Gate]], when a few wrong records may be set aside.\n\n## Examples\n\n- The sales of one country are missing from a night load. The dashboard keeps showing yesterday, with the date in view.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
+}

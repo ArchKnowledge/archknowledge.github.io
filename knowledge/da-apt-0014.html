@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair in Every Report · Architecture Knowledge Graph</title>
+<meta name="description" content="Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-apt-0014.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Repair in Every Report">
+<meta property="og:description" content="Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-apt-0014.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-quality.html">Data Quality</a></p>
+  <h1>Repair in Every Report</h1>
+  <p class="lead">Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>The source delivers mistakes. Each report maker repairs them in their own report.</p>
+<h2>Symptoms</h2>
+<ul>
+<li>Two reports about the same thing give different totals.</li>
+<li>Formulas are full of exceptions, such as "if region is X, make it Y".</li>
+<li>The team that owns the source has never heard of the problem.</li>
+</ul>
+<h2>Root Causes</h2>
+<ul>
+<li>Repairing it yourself is faster than reporting it.</li>
+<li>Nobody is responsible for the data at the source.</li>
+</ul>
+<h2>Consequences</h2>
+<ul>
+<li>The same work is done many times.</li>
+<li>The repairs differ, and nobody has an overview of them.</li>
+</ul>
+<h2>Detection</h2>
+<ul>
+<li>Search reports and queries for the same exceptions.</li>
+<li>Ask report makers what they always correct first.</li>
+</ul>
+<h2>Remediation</h2>
+<ul>
+<li>Collect the repairs, and count how many places make each one.</li>
+<li>Repair the cause at the source; see <a class="ref t-pattern" href="../knowledge/da-pat-0066.html">Check at Entry</a>.</li>
+<li>If the source cannot change, repair it once in a shared place, and write that down.</li>
+</ul>
+<h2>Alternative Patterns</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0066.html">Check at Entry</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0067.html">Check Before Publishing</a>.</p>
+<h2>When It May Be Acceptable</h2>
+<p>For a one-time analysis, when you tell the owner of the source about the mistake.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0014</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Repair%20in%20Every%20Report.md">19-architecture-patterns/anti-patterns/Repair in Every Report.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0005.html">Quality Is Managed at the Source</a></td><td class="muted">Principle</td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0067.html">Check Before Publishing</a></td><td class="muted">Pattern</td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0066.html">Check at Entry</a></td><td class="muted">Pattern</td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0018.html">Data Quality Check Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</li><li>UK Government, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework</li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-APT-0014%20-%20Repair%20in%20Every%20Report">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 271 objects, 714 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

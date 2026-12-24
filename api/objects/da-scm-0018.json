@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0018",
+  "type": "scoring-model",
+  "title": "Data Quality Check Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Comparison of four places to check data on how early mistakes are found, protection of users, going on with the work, kinds of mistakes and effort.",
+  "path": "25-decision-intelligence/scoring-models/Data Quality Check Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0066",
+      "title": "Check at Entry"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0010",
+      "title": "Data Quality Gate"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0067",
+      "title": "Check Before Publishing"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0068",
+      "title": "Data Quality Monitoring"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0026",
+      "title": "Select Where Data Quality Is Checked"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Quality Check Scoring Model\n\n## Purpose\n\nMake the trade-offs between places to check data quality explicit. The [[Data Quality Check Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Finds mistakes early (w1) | Wrong data does not reach users (w1) | The work goes on (w1) | Finds many kinds of mistakes (w1) | Little effort (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Check at Entry]] | 5 | 4 | 3 | 2 | 3 | 68.0% |\n| [[Data Quality Gate]] | 3 | 4 | 4 | 3 | 3 | 68.0% |\n| [[Check Before Publishing]] | 2 | 5 | 2 | 4 | 3 | 64.0% |\n| [[Data Quality Monitoring]] | 1 | 1 | 5 | 5 | 4 | 64.0% |\n\nWhy these scores:\n\n- **[[Check at Entry]]**\n    - Finds mistakes early, 5: The person who knows the answer is still there.\n    - Wrong data does not reach users, 4: The mistake never gets in, but damage on the way is not seen.\n    - The work goes on, 3: People have to correct before they can go on.\n    - Finds many kinds of mistakes, 2: Sees one record, not the whole.\n    - Little effort, 3: Each system needs its own checks.\n- **[[Data Quality Gate]]**\n    - Finds mistakes early, 3: Finds them on the way, after the entry.\n    - Wrong data does not reach users, 4: Records that fail are set aside.\n    - The work goes on, 4: The other records go on.\n    - Finds many kinds of mistakes, 3: Rules for single records, not for what is missing.\n    - Little effort, 3: Rules, and somebody who handles the records that were set aside.\n- **[[Check Before Publishing]]**\n    - Finds mistakes early, 2: Finds them just before use.\n    - Wrong data does not reach users, 5: Users see nothing until the whole is right.\n    - The work goes on, 2: One serious mistake holds back everything.\n    - Finds many kinds of mistakes, 4: Also sees missing data and strange totals.\n    - Little effort, 3: Needs a hidden copy and a safe way to switch.\n- **[[Data Quality Monitoring]]**\n    - Finds mistakes early, 1: The data has already been used.\n    - Wrong data does not reach users, 1: Warns, but stops nothing.\n    - The work goes on, 5: Nothing has to wait.\n    - Finds many kinds of mistakes, 5: Also finds changes that nobody made a rule for.\n    - Little effort, 4: Easy to add to what exists, but the warnings need attention.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Data Quality Check Scoring Model\" --weight early=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "early",
+        "name": "Finds mistakes early",
+        "weight": 1
+      },
+      {
+        "id": "protection",
+        "name": "Wrong data does not reach users",
+        "weight": 1
+      },
+      {
+        "id": "flow",
+        "name": "The work goes on",
+        "weight": 1
+      },
+      {
+        "id": "range",
+        "name": "Finds many kinds of mistakes",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little effort",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Check at Entry]]",
+        "scores": {
+          "early": 5,
+          "protection": 4,
+          "flow": 3,
+          "range": 2,
+          "effort": 3
+        },
+        "because": {
+          "early": "The person who knows the answer is still there.",
+          "protection": "The mistake never gets in, but damage on the way is not seen.",
+          "flow": "People have to correct before they can go on.",
+          "range": "Sees one record, not the whole.",
+          "effort": "Each system needs its own checks."
+        }
+      },
+      {
+        "option": "[[Data Quality Gate]]",
+        "scores": {
+          "early": 3,
+          "protection": 4,
+          "flow": 4,
+          "range": 3,
+          "effort": 3
+        },
+        "because": {
+          "early": "Finds them on the way, after the entry.",
+          "protection": "Records that fail are set aside.",
+          "flow": "The other records go on.",
+          "range": "Rules for single records, not for what is missing.",
+          "effort": "Rules, and somebody who handles the records that were set aside."
+        }
+      },
+      {
+        "option": "[[Check Before Publishing]]",
+        "scores": {
+          "early": 2,
+          "protection": 5,
+          "flow": 2,
+          "range": 4,
+          "effort": 3
+        },
+        "because": {
+          "early": "Finds them just before use.",
+          "protection": "Users see nothing until the whole is right.",
+          "flow": "One serious mistake holds back everything.",
+          "range": "Also sees missing data and strange totals.",
+          "effort": "Needs a hidden copy and a safe way to switch."
+        }
+      },
+      {
+        "option": "[[Data Quality Monitoring]]",
+        "scores": {
+          "early": 1,
+          "protection": 1,
+          "flow": 5,
+          "range": 5,
+          "effort": 4
+        },
+        "because": {
+          "early": "The data has already been used.",
+          "protection": "Warns, but stops nothing.",
+          "flow": "Nothing has to wait.",
+          "range": "Also finds changes that nobody made a rule for.",
+          "effort": "Easy to add to what exists, but the warnings need attention."
+        }
+      }
+    ]
+  }
+}

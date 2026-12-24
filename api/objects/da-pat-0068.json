@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0068",
+  "type": "pattern",
+  "title": "Data Quality Monitoring",
+  "domain": "Data Quality",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-24",
+  "updated": "2026-12-24",
+  "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
+  "aliases": [
+    "Data Observability",
+    "Data Quality Dashboard",
+    "Anomaly Detection on Data"
+  ],
+  "path": "19-architecture-patterns/Data Quality Monitoring.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0021",
+      "title": "Data Quality"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0018",
+      "title": "Data Quality Check Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0018",
+      "title": "Data Quality Check Scoring Model"
+    }
+  ],
+  "sources": [
+    "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867",
+    "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
+    "AWS, AWS Glue Data Quality, https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Schelter et al. 2018, sections 3.2 to 3.4",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: keep the measurements of each run, follow them over time, and look for values that differ from what is usual. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "UK Government 2020, guidance",
+      "date": "2026-12-24",
+      "note": "Grade B. Supports: write down the results of each check, so that you can compare later, and automate the checks. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Glue Data Quality",
+      "date": "2026-12-24",
+      "note": "Grade A for AWS Glue, grade C in general. Supports: data can be checked while it moves and while it is stored, and unusual values can be found automatically. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Quality Monitoring\n\n## Problem\n\nNobody knows whether the data gets better or worse, and strange values are found by chance.\n\n## Context\n\nMuch data with small mistakes, or mistakes that no fixed rule describes.\n\n## Forces\n\n- Seeing everything vs. too many warnings.\n\n## Solution\n\nMeasure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.\n\n## Architecture\n\n```text\nData \u2192 measure \u2192 history of measurements \u2192 different from normal? \u2192 message to the owner \u2192 cause at the source\n```\n\n## Advantages\n\n- Nothing stops, so the work goes on.\n- Finds problems that nobody made a rule for.\n\n## Disadvantages\n\n- The wrong data has already been used when the warning comes.\n\n## Risks\n\n- So many warnings that nobody reads them. Start with a few.\n- Slowly growing mistakes start to look normal.\n\n## When to Use\n\n- Beside every other check, and by itself when a mistake does little harm.\n\n## When Not to Use\n\n- As the only check on data that is used to pay people or to decide about them.\n\n## Alternatives\n\nA yearly inspection by hand. That finds other things, but late.\n\n## Examples\n\n- The share of customers without an e-mail address goes from 4% to 19% in one night. A new form turned out to be the cause.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
+}
