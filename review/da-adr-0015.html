@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Data Processing Style · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0015.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Data Processing Style">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0015.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Data Processing Style</h1>
+  <p class="lead">Is this good advice for choosing between batch, small batches and streaming, and for deciding whether an event log is needed?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0015 version 0.1.0, DA-DTR-0009 version 0.1.0, DA-SCM-0009 version 0.1.0" data-object="DA-ADR-0015 Select Data Processing Style" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Scheduled batch"><legend>Finance needs yesterday&#x27;s bookings every morning.</legend><p><strong>Advice: Scheduled batch.</strong> A day old is fine.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Small batches every few minutes"><legend>A call centre moves staff between queues, based on figures of at most ten minutes old.</legend><p><strong>Advice: Small batches every few minutes.</strong> Minutes are enough, and someone acts on it.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Streaming; or: Publish events to a shared log"><legend>A bank blocks suspicious card payments within a second. Three other systems use the same payment events.</legend><p><strong>Advice: Streaming; or: Publish events to a shared log.</strong> The payment waits for the answer, and several systems need the events.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Streaming"><legend>One control room gets an alert within seconds when a machine overheats. Nothing else uses the readings.</legend><p><strong>Advice: Streaming.</strong> One consumer needs no shared log.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Start with a scheduled batch - nobody acts on faster results yet"><legend>Managers ask for a real-time dashboard. They look at it in the weekly meeting.</legend><p><strong>Advice: Start with a scheduled batch - nobody acts on faster results yet.</strong> Nobody acts on faster results, so the extra cost brings nothing.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset><fieldset data-advice="Scheduled batch"><legend>Reports may be exactly one hour old.</legend><p><strong>Advice: Scheduled batch.</strong> The limit of 60 minutes itself still counts as batch.</p><div class="pick"><label><input type="radio" name="s5" value="Yes"> Yes</label><label><input type="radio" name="s5" value="It depends"> It depends</label><label><input type="radio" name="s5" value="No"> No</label><label><input type="radio" name="s5" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r5"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>How old may the result be at most?</li><li>Does a person or system really act on the result within that time?</li><li>Must several systems read the same events, or read them again later?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Batch Extract-Transform-Load</summary><ul><li>Short delay: <strong>1</strong>. The result is as old as the last run.</li><li>Correct results without extra work: <strong>5</strong>. Works on a complete set of data.</li><li>Easy to repeat after a mistake: <strong>5</strong>. Run the job again.</li><li>Fits common skills: <strong>5</strong>. The best-known way of processing data.</li><li>Low effort to run: <strong>4</strong>. Runs at fixed times, mostly at night.</li></ul></details><details><summary>Micro-Batch Processing</summary><ul><li>Short delay: <strong>3</strong>. A few minutes.</li><li>Correct results without extra work: <strong>4</strong>. Late records need attention.</li><li>Easy to repeat after a mistake: <strong>4</strong>. Repeat the failed run, if runs do not overlap.</li><li>Fits common skills: <strong>4</strong>. Uses the same skills as batch.</li><li>Low effort to run: <strong>3</strong>. Many runs a day have to be watched.</li></ul></details><details><summary>Stream Processing</summary><ul><li>Short delay: <strong>5</strong>. Seconds or less.</li><li>Correct results without extra work: <strong>2</strong>. Late, repeated and unordered events must be handled.</li><li>Easy to repeat after a mistake: <strong>2</strong>. Needs stored events and a careful restart.</li><li>Fits common skills: <strong>2</strong>. Few teams have experience with it.</li><li>Low effort to run: <strong>1</strong>. Always on, so it needs support at any hour.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Batch Extract-Transform-Load</summary><ul><li><strong>Vassiliadis 2009, abstract and the sections on loading and near-real-time ETL.</strong> Grade B, read in the author&#x27;s copy. Supports: extract, transform and load to refresh a warehouse periodically, traditionally in a nightly window, later every few hours or minutes. Not covered: transforming after loading (ELT). Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Vassiliadis, A Survey of Extract-Transform-Load Technology, International Journal of Data Warehousing and Mining 5(3), 2009, pp. 1-27, <a href="https://doi.org/10.4018/jdwm.2009070101">https://doi.org/10.4018/jdwm.2009070101</a></li></ul></details><details><summary>Micro-Batch Processing</summary><ul><li><strong>Akidau et al. 2015, abstract and section 1.</strong> Grade B. Supports: small batches are one of three common ways to process data that keeps arriving, beside batch and streaming, and the choice is a balance of correct results, delay and cost. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Akidau et al., The Dataflow Model, PVLDB 8(12), 2015, <a href="https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf">https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf</a></li></ul></details><details><summary>Stream Processing</summary><ul><li><strong>Akidau et al. 2015, abstract and section 1.</strong> Grade B. Supports: data keeps arriving without end and out of order, you never know if all data has been seen, and correct results, delay and cost have to be balanced. Checked by an AI assistant.</li><li><strong>Carbone et al. 2015.</strong> Grade B. Supports: a batch is a stream with an end, late data is handled with progress marks (watermarks), and an engine can guarantee that each record changes its state exactly once. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Akidau et al., The Dataflow Model, PVLDB 8(12), 2015, <a href="https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf">https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf</a></li><li>Carbone et al., Apache Flink: Stream and Batch Processing in a Single Engine, IEEE Data Engineering Bulletin 38(4), 2015, <a href="https://asterios.katsifodimos.com/assets/publications/flink-deb.pdf">https://asterios.katsifodimos.com/assets/publications/flink-deb.pdf</a></li></ul></details><details><summary>Event-Driven Integration</summary><ul><li><strong>Microsoft, Event-driven architecture style.</strong> Grade A for Azure services, grade C for the style in general. Supports: producers do not know the consumers, new consumers can be added without changes, a log lets consumers read again, and the costs in consistency, debugging and skills. Checked by an AI assistant.</li><li><strong>Kreps et al. 2011.</strong> Grade B. Supports: consumers read at their own pace and can read again, order is guaranteed only within a partition, and a message can arrive more than once. Describes the product in 2011; later versions can do more. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Event-driven architecture style, Azure Architecture Center, page dated 2026-03-06, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven">https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven</a></li><li>Kreps, Narkhede &amp; Rao, Kafka: a Distributed Messaging System for Log Processing, NetDB 2011, <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf">https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf</a></li></ul></details><details><summary>Data Contract</summary><ul><li><strong>Harrer &amp; Wider 2026, What&#x27;s in a Data Contract and Automate All The Things.</strong> Grade C; one author helps to steer the standard below. Supports: schema, semantics, quality guarantees and terms of use in a versioned document that tools check automatically and that the provider owns. No archived copy saved yet. Checked by an AI assistant.</li><li><strong>Open Data Contract Standard v3.2.0, sections Fundamentals, Schema, Data Quality, Team, Service-Level Agreement.</strong> Grade A for the standard, C for the pattern. Supports: a contract has a version, schema, quality rules, team and service levels. No archived copy saved yet. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Harrer &amp; Wider, Data Contracts, martinfowler.com, 2026-11-18, <a href="https://martinfowler.com/articles/data-contracts.html">https://martinfowler.com/articles/data-contracts.html</a></li><li>Bitol, Open Data Contract Standard v3.2.0, <a href="https://bitol-io.github.io/open-data-contract-standard/latest/">https://bitol-io.github.io/open-data-contract-standard/latest/</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0015%20-%20Select%20Data%20Processing%20Style" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

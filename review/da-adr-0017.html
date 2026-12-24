@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Data Ownership Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing between one central data team and business teams that own their data products.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0017.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Data Ownership Model">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing between one central data team and business teams that own their data products.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0017.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Data Ownership Model</h1>
+  <p class="lead">Is this good advice for choosing between one central data team and business teams that own their data products?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0017 version 0.1.0, DA-DTR-0011 version 0.1.0, DA-SCM-0011 version 0.1.0" data-object="DA-ADR-0017 Select Data Ownership Model" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Keep or start one central team"><legend>A company of 80 people has one data analyst. Reports are ready within a day.</legend><p><strong>Advice: Keep or start one central team.</strong> There is no bottleneck to solve.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Strengthen the central team - the business teams cannot take over the work yet"><legend>Requests take months. The departments have nobody who can build reports or data flows.</legend><p><strong>Advice: Strengthen the central team - the business teams cannot take over the work yet.</strong> Responsibility without people changes nothing.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Agree on shared rules first, and try it with one or two data products"><legend>Requests take months. Five departments have engineers, and each uses its own customer numbers and tools.</legend><p><strong>Advice: Agree on shared rules first, and try it with one or two data products.</strong> Without shared rules the data will not fit together.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Let teams own their data products, within shared rules"><legend>A bank has engineers in every business area, a shared platform and agreed customer numbers. The central team has a waiting list.</legend><p><strong>Advice: Let teams own their data products, within shared rules.</strong> All conditions are met.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Do people wait too long because one central team does all data work?</li><li>Are there several independent teams with people and time to build and maintain their own data?</li><li>Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Central Data Team</summary><ul><li>Quick when demand grows: <strong>2</strong>. All requests wait in one queue.</li><li>Knowledge of the data: <strong>2</strong>. The team has to ask the business.</li><li>Data fits together: <strong>4</strong>. One team, one way of working.</li><li>Needs few specialists: <strong>4</strong>. Specialists are in one place.</li><li>Easy to start: <strong>4</strong>. Needs one team and one budget.</li></ul></details><details><summary>Federated Data Ownership</summary><ul><li>Quick when demand grows: <strong>4</strong>. Teams work side by side.</li><li>Knowledge of the data: <strong>5</strong>. The people who know the data deliver it.</li><li>Data fits together: <strong>3</strong>. Only if shared rules are kept.</li><li>Needs few specialists: <strong>1</strong>. Every team needs its own.</li><li>Easy to start: <strong>1</strong>. Changes tasks and budgets across the organisation.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Central Data Team</summary><ul><li><strong>Goedegebuure et al. 2024, applicability.</strong> Grade B. Supports: a central approach suits organisations with few data sources and uses, few independent teams, or little experience with governance. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, <a href="https://arxiv.org/abs/2304.01062">https://arxiv.org/abs/2304.01062</a></li></ul></details><details><summary>Data Product</summary><ul><li><strong>Dehghani 2020.</strong> Grade C, by the author of the data mesh idea. Supports: data, code and infrastructure treated as one unit, with a product owner who knows the users. Checked by an AI assistant.</li><li><strong>Goedegebuure et al. 2024, applicability.</strong> Grade B, a review of articles from practice. Supports: the same three parts, repeated across the articles. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Dehghani, Data Mesh Principles and Logical Architecture, 2020, <a href="https://martinfowler.com/articles/data-mesh-principles.html">https://martinfowler.com/articles/data-mesh-principles.html</a></li><li>Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, <a href="https://arxiv.org/abs/2304.01062">https://arxiv.org/abs/2304.01062</a></li></ul></details><details><summary>Federated Data Ownership</summary><ul><li><strong>Dehghani 2020.</strong> Grade C, by the author of the idea. Supports: the four principles, and the split between local decisions and rules for all. Checked by an AI assistant.</li><li><strong>Bode et al. 2024, section 4.</strong> Grade B, 15 interviews. Supports: shared governance and the shift of responsibility are the hardest parts, and advice to use a steering unit, early results and small teams with time for it. Checked by an AI assistant.</li><li><strong>Goedegebuure et al. 2024, applicability.</strong> Grade B, a review of articles from practice. Supports: conditions in which it fits, and in which it does not. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Dehghani, Data Mesh Principles and Logical Architecture, 2020, <a href="https://martinfowler.com/articles/data-mesh-principles.html">https://martinfowler.com/articles/data-mesh-principles.html</a></li><li>Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, <a href="https://arxiv.org/abs/2302.01713">https://arxiv.org/abs/2302.01713</a></li><li>Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, <a href="https://arxiv.org/abs/2304.01062">https://arxiv.org/abs/2304.01062</a></li></ul></details><details><summary>Data Contract</summary><ul><li><strong>Harrer &amp; Wider 2026, What&#x27;s in a Data Contract and Automate All The Things.</strong> Grade C; one author helps to steer the standard below. Supports: schema, semantics, quality guarantees and terms of use in a versioned document that tools check automatically and that the provider owns. No archived copy saved yet. Checked by an AI assistant.</li><li><strong>Open Data Contract Standard v3.2.0, sections Fundamentals, Schema, Data Quality, Team, Service-Level Agreement.</strong> Grade A for the standard, C for the pattern. Supports: a contract has a version, schema, quality rules, team and service levels. No archived copy saved yet. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Harrer &amp; Wider, Data Contracts, martinfowler.com, 2026-11-18, <a href="https://martinfowler.com/articles/data-contracts.html">https://martinfowler.com/articles/data-contracts.html</a></li><li>Bitol, Open Data Contract Standard v3.2.0, <a href="https://bitol-io.github.io/open-data-contract-standard/latest/">https://bitol-io.github.io/open-data-contract-standard/latest/</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0017%20-%20Select%20Data%20Ownership%20Model" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

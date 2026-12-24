@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Where Metrics Are Defined · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0018.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Where Metrics Are Defined">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0018.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Where Metrics Are Defined</h1>
+  <p class="lead">Is this good advice for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0018 version 0.1.0, DA-DTR-0012 version 0.1.0, DA-SCM-0012 version 0.1.0" data-object="DA-ADR-0018 Select Where Metrics Are Defined" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Define them in the reporting tool"><legend>A municipality has one reporting tool, and no plans for another.</legend><p><strong>Advice: Define them in the reporting tool.</strong> A separate layer would only add work.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Prepare tables with fixed groupings"><legend>Fixed monthly figures go to a website, a spreadsheet and a printed report.</legend><p><strong>Advice: Prepare tables with fixed groupings.</strong> The groupings are known, and every tool reads tables.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Define them in a shared semantic layer"><legend>Two reporting tools and an AI assistant must give the same revenue, for any question. All can connect to a shared layer.</legend><p><strong>Advice: Define them in a shared semantic layer.</strong> One calculation for every tool and every grouping.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="A shared layer for the tools that can connect, and prepared tables from the same definition for the others"><legend>Analysts group freely in a new tool. An older tool can only read tables.</legend><p><strong>Advice: A shared layer for the tools that can connect, and prepared tables from the same definition for the others.</strong> The layer for whoever can connect, and tables from the same definition for the rest.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant?</li><li>Must people be able to group the metrics in ways that are not known beforehand?</li><li>Can all those tools connect to a shared semantic layer?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Metrics in the Reporting Tool</summary><ul><li>Same number everywhere: <strong>2</strong>. Only within that tool.</li><li>Free grouping: <strong>4</strong>. Any grouping the model knows.</li><li>Works with every tool: <strong>1</strong>. Other tools cannot use it, or only with difficulty.</li><li>Little to run: <strong>5</strong>. No extra system.</li><li>Independent of one product: <strong>1</strong>. Has to be built again in another tool.</li></ul></details><details><summary>Metrics in a Shared Semantic Layer</summary><ul><li>Same number everywhere: <strong>5</strong>. All tools ask the same layer.</li><li>Free grouping: <strong>5</strong>. Calculated on request for any grouping.</li><li>Works with every tool: <strong>3</strong>. Only tools that can connect.</li><li>Little to run: <strong>2</strong>. One more system, or tied to the platform.</li><li>Independent of one product: <strong>3</strong>. Free of the reporting tool, but not of the layer.</li></ul></details><details><summary>Metrics as Prepared Tables</summary><ul><li>Same number everywhere: <strong>4</strong>. One calculation, but tables can multiply.</li><li>Free grouping: <strong>1</strong>. Only the prepared groupings.</li><li>Works with every tool: <strong>5</strong>. Every tool reads tables.</li><li>Little to run: <strong>3</strong>. Part of loading, with more tables to look after.</li><li>Independent of one product: <strong>5</strong>. Tables can be moved anywhere.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Metrics in the Reporting Tool</summary><ul><li><strong>Microsoft, Power BI semantic models.</strong> Grade A for Power BI. Supports: a reporting product can hold a data model that is ready for reports. Does not compare this with other places. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Semantic models in the Power BI service, <a href="https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand">https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand</a></li></ul></details><details><summary>Governed Metric Definition</summary><ul><li><strong>Snowflake, Overview of semantic views.</strong> Grade C for this pattern. Supports: without one definition, reports calculate the same metric in different ways and give wrong results. Does not describe ownership or versions. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Snowflake, Overview of semantic views, <a href="https://docs.snowflake.com/en/user-guide/views-semantic/overview">https://docs.snowflake.com/en/user-guide/views-semantic/overview</a></li></ul></details><details><summary>Metrics as Prepared Tables</summary><ul><li><strong>Kimball Group, non-additive facts.</strong> Grade B. Supports: ratios cannot be added up, so store their parts and calculate the ratio at the end. Does not mention counts of unique customers. Checked by an AI assistant.</li><li><strong>Kimball Group, aggregate fact tables.</strong> Grade B. Supports: tables with totals make queries faster. It offers them next to the detailed tables, not instead of them. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Kimball Group, Additive, Semi-Additive, and Non-Additive Facts, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/</a></li><li>Kimball Group, Kimball Dimensional Modeling Techniques, 2013, <a href="https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf">https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf</a></li></ul></details><details><summary>Metrics in a Shared Semantic Layer</summary><ul><li><strong>dbt Labs, dbt Semantic Layer.</strong> Grade C, a supplier. Supports: one definition for all tools, and a change that is visible everywhere. Checked by an AI assistant.</li><li><strong>Microsoft, Unity Catalog metric views.</strong> Grade A for Databricks. Supports: a metric is defined once, grouped by any property on request, and used from several reporting tools. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>dbt Labs, dbt Semantic Layer, <a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl">https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl</a></li><li>Microsoft, Unity Catalog metric views, <a href="https://learn.microsoft.com/en-us/azure/databricks/metric-views/">https://learn.microsoft.com/en-us/azure/databricks/metric-views/</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0018%20-%20Select%20Where%20Metrics%20Are%20Defined" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

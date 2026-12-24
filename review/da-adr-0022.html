@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Identifier Strategy · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0022.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Identifier Strategy">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0022.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Identifier Strategy</h1>
+  <p class="lead">Is this good advice for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0022 version 0.1.0, DA-DTR-0014 version 0.1.0, DA-SCM-0014 version 0.1.0" data-object="DA-ADR-0022 Select Identifier Strategy" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Use the existing code"><legend>A new application needs a table of countries. Everyone uses the ISO codes.</legend><p><strong>Advice: Use the existing code.</strong> The code is recognised, complete and stable.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Let each place create a time-ordered UUID"><legend>Inspectors make reports on tablets without a connection. The reports are sent in later.</legend><p><strong>Advice: Let each place create a time-ordered UUID.</strong> No tablet can wait for a number from the database.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="A sequence number inside, and a separate identifier for outsiders"><legend>Customers open their invoice with a link in an e-mail. One database stores the invoices.</legend><p><strong>Advice: A sequence number inside, and a separate identifier for outsiders.</strong> A number inside, and a random identifier in the link.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Use a sequence number"><legend>One internal application stores order lines. Nobody outside sees them.</legend><p><strong>Advice: Use a sequence number.</strong> The simplest option is enough.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Does a recognised body already give every item a code that never changes and is never reused, such as a country code?</li><li>Are records created in several places that cannot ask one database for a number, such as offline apps or several systems?</li><li>Will people outside the organisation see the identifier, for example in a web address?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Natural Identifier</summary><ul><li>Never has to change: <strong>2</strong>. Somebody else decides, and most codes change at some point.</li><li>Created without asking one place: <strong>3</strong>. Exists already, but new items wait for the body that gives the code.</li><li>Small and fast: <strong>3</strong>. Depends on the length of the code.</li><li>Shows outsiders nothing: <strong>2</strong>. Means something to everyone who knows the list.</li><li>People can read it: <strong>5</strong>. People already know it.</li></ul></details><details><summary>Sequence Number</summary><ul><li>Never has to change: <strong>5</strong>. Has no meaning that can change.</li><li>Created without asking one place: <strong>1</strong>. Only the database can give the next number.</li><li>Small and fast: <strong>5</strong>. 4 or 8 bytes, and new values follow each other.</li><li>Shows outsiders nothing: <strong>1</strong>. The next number is easy to guess and shows volumes.</li><li>People can read it: <strong>4</strong>. Short, but without meaning.</li></ul></details><details><summary>Time-Ordered UUID</summary><ul><li>Never has to change: <strong>5</strong>. Has no meaning that can change.</li><li>Created without asking one place: <strong>5</strong>. Any device can create one.</li><li>Small and fast: <strong>4</strong>. 16 bytes, and new values are close together.</li><li>Shows outsiders nothing: <strong>3</strong>. Volumes stay hidden, but the time of creation is visible.</li><li>People can read it: <strong>1</strong>. Too long to read out.</li></ul></details><details><summary>Separate Public Identifier</summary><ul><li>Never has to change: <strong>5</strong>. Has no meaning, and the number inside can change freely.</li><li>Created without asking one place: <strong>2</strong>. The number inside still comes from one database.</li><li>Small and fast: <strong>3</strong>. One more field, index and translation.</li><li>Shows outsiders nothing: <strong>5</strong>. Random, so it shows nothing.</li><li>People can read it: <strong>2</strong>. Random, but it can be made shorter than a UUID.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Natural Identifier</summary><ul><li><strong>Kimball Group, natural and durable keys.</strong> Grade B. Supports the warning: a number from a source system follows business rules that you do not control and can change. Checked by an AI assistant.</li><li><strong>Kimball Group, surrogate keys.</strong> Grade B. Supports the warning: such numbers from several systems can clash or be badly managed. Written about data warehouses. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Kimball Group, Natural, Durable, and Supernatural Keys, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/natural-durable-supernatural-key/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/natural-durable-supernatural-key/</a></li><li>Kimball Group, Dimension Surrogate Keys, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/</a></li></ul></details><details><summary>Time-Ordered UUID</summary><ul><li><strong>IETF, RFC 9562.</strong> Grade A. Supports: no central body is needed; version 7 starts with the time, so new values are close together in an index; random versions can be much slower there; do not assume that a UUID is hard to guess. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>IETF, RFC 9562, Universally Unique IDentifiers (UUIDs), 2024, <a href="https://www.rfc-editor.org/rfc/rfc9562">https://www.rfc-editor.org/rfc/rfc9562</a></li></ul></details><details><summary>Sequence Number</summary><ul><li><strong>Kimball Group, surrogate keys.</strong> Grade B. Supports: simple numbers without meaning, given out in order, as the key of a table. Written about data warehouses. Checked by an AI assistant.</li><li><strong>PostgreSQL, Identity Columns.</strong> Grade A for PostgreSQL. Supports: a database can give out the numbers itself. Checked by an AI assistant.</li><li><strong>Google Cloud, Spanner, choosing a primary key.</strong> Grade A for Spanner. Supports the limit: in a database that spreads data over servers, rising numbers all go to one server. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Kimball Group, Dimension Surrogate Keys, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/</a></li><li>PostgreSQL documentation, Identity Columns, <a href="https://www.postgresql.org/docs/current/ddl-identity-columns.html">https://www.postgresql.org/docs/current/ddl-identity-columns.html</a></li><li>Google Cloud, Spanner, Schemas overview, <a href="https://docs.cloud.google.com/spanner/docs/schema-and-data-model">https://docs.cloud.google.com/spanner/docs/schema-and-data-model</a></li></ul></details><details><summary>Separate Public Identifier</summary><ul><li><strong>OWASP, identifier complexity.</strong> Grade B. Supports: a value that is hard to guess makes it harder to find records of others, and checking access stays necessary. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>OWASP, Insecure Direct Object Reference Prevention Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0022%20-%20Select%20Identifier%20Strategy" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

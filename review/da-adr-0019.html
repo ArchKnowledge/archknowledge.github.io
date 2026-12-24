@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select How AI Answers Are Grounded · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0019.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select How AI Answers Are Grounded">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0019.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select How AI Answers Are Grounded</h1>
+  <p class="lead">Is this good advice for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0019 version 0.1.0, DA-DTR-0013 version 0.1.0, DA-SCM-0013 version 0.1.0" data-object="DA-ADR-0019 Select How AI Answers Are Grounded" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Turn questions into queries on governed data"><legend>Sales managers ask an assistant for revenue and open orders.</legend><p><strong>Advice: Turn questions into queries on governed data.</strong> Only a database counts reliably.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Give the model all sources with each question"><legend>An assistant for one product, with a manual of forty pages that everyone may read.</legend><p><strong>Advice: Give the model all sources with each question.</strong> A search step would only add work.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Look up passages in the documents"><legend>Employees ask about thousands of policies, letters and contracts. Not everyone may see all of them.</legend><p><strong>Advice: Look up passages in the documents.</strong> The answer is in one or a few passages.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Look up answers in a knowledge graph"><legend>Architects ask which systems are affected when a supplier stops.</legend><p><strong>Advice: Look up answers in a knowledge graph.</strong> The answer follows from connections.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Do most questions to the AI assistant ask for figures or single records, such as revenue per region or the status of an order?</li><li>Are the sources so few that all of them fit in one question to the AI model, and may every user see all of them?</li><li>Must answers combine many connected facts, or give an overview of the whole collection?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Retrieval from Documents</summary><ul><li>Right figures: <strong>1</strong>. Text search does not count or add up.</li><li>Connected questions: <strong>2</strong>. Finds passages, not connections.</li><li>Traceable to a source: <strong>4</strong>. Refers to passages.</li><li>Little to build and maintain: <strong>3</strong>. Search, splitting and access rules.</li><li>Room to grow: <strong>5</strong>. Large collections are what it is for.</li></ul></details><details><summary>Retrieval over a Knowledge Graph</summary><ul><li>Right figures: <strong>2</strong>. Can count things in the graph, but is no reporting tool.</li><li>Connected questions: <strong>5</strong>. Follows connections and summarises groups.</li><li>Traceable to a source: <strong>4</strong>. Each connection can carry its source.</li><li>Little to build and maintain: <strong>1</strong>. The graph has to be built and maintained.</li><li>Room to grow: <strong>4</strong>. Grows, with more upkeep.</li></ul></details><details><summary>Questions Turned into Queries</summary><ul><li>Right figures: <strong>5</strong>. The database calculates.</li><li>Connected questions: <strong>3</strong>. Only connections that are in the tables.</li><li>Traceable to a source: <strong>5</strong>. The query shows how the result was reached.</li><li>Little to build and maintain: <strong>3</strong>. Needs good descriptions of the data.</li><li>Room to grow: <strong>4</strong>. Grows with the database.</li></ul></details><details><summary>All Sources in the Prompt</summary><ul><li>Right figures: <strong>1</strong>. The model does the sums itself.</li><li>Connected questions: <strong>3</strong>. Sees everything, but may overlook parts.</li><li>Traceable to a source: <strong>3</strong>. Can refer, within one long text.</li><li>Little to build and maintain: <strong>5</strong>. Nothing to build.</li><li>Room to grow: <strong>1</strong>. Stops when the sources no longer fit.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Questions Turned into Queries</summary><ul><li><strong>Sequeda et al. 2023, abstract.</strong> Grade C, technical report by a supplier of knowledge graph software. Supports: on one insurance schema in 2023, a model wrote correct queries for 16% of the questions, and for 54% when it could use a description of the meaning. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Sequeda et al., A Benchmark to Understand the Role of Knowledge Graphs on LLM Accuracy for Question Answering on Enterprise SQL Databases, 2023, <a href="https://arxiv.org/abs/2311.07509">https://arxiv.org/abs/2311.07509</a></li></ul></details><details><summary>Answers Within User Rights</summary><ul><li><strong>Microsoft, secure multitenant RAG.</strong> Grade C, a supplier. Supports: use only data that the user may see, and filter on the user&#x27;s rights in every search. Written for systems with several customers. Checked by an AI assistant.</li><li><strong>OWASP LLM01.</strong> Grade C, an industry group. Supports: outside text can contain instructions to the model, and no foolproof prevention is known. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Design a secure multitenant RAG inferencing solution, <a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag">https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag</a></li><li>OWASP, LLM01 Prompt Injection, <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li></ul></details><details><summary>All Sources in the Prompt</summary><ul><li><strong>Liu et al. 2023, Lost in the Middle, abstract.</strong> Grade C, read as a preprint. Supports: in 2023, models used information in the middle of a long text less well than at the start or the end. Newer models were not tested. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, <a href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a></li></ul></details><details><summary>Retrieval over a Knowledge Graph</summary><ul><li><strong>Edge et al. 2025, abstract.</strong> Grade A for the method, as its origin, with a preprint as text. Supports: for questions about a whole collection, a graph with summaries gave more complete and varied answers than fetching passages. Judged by a language model. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 version, <a href="https://arxiv.org/abs/2404.16130">https://arxiv.org/abs/2404.16130</a></li></ul></details><details><summary>Retrieval from Documents</summary><ul><li><strong>Lewis et al. 2021, abstract and introduction.</strong> Grade A for the method, as its origin. Supports: fetching passages gives more specific and factual text than the model alone, on the tasks tested. Checked by an AI assistant.</li><li><strong>Ovadia et al. 2024, abstract and results.</strong> Grade C, read as a preprint. Supports: fetching passages did better than extra training for adding facts, for three models in 2024. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, 2021 version, <a href="https://arxiv.org/abs/2005.11401">https://arxiv.org/abs/2005.11401</a></li><li>Ovadia et al., Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs, 2024 version, <a href="https://arxiv.org/abs/2312.05934">https://arxiv.org/abs/2312.05934</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0019%20-%20Select%20How%20AI%20Answers%20Are%20Grounded" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

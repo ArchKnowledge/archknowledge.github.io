@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Semantic Modeling Formalism · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology — and its link to information models.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0010.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Semantic Modeling Formalism">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology — and its link to information models.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0010.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Semantic Modeling Formalism</h1>
+  <p class="lead">Is this good advice for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology — and its link to information models?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0010 version 0.1.0, DA-DTR-0005 version 0.2.0, DA-SCM-0005 version 0.1.0" data-object="DA-ADR-0010 Select Semantic Modeling Formalism" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="OWL ontology; or: Link model elements to concepts"><legend>Software must derive which products fall under a rule from the definitions, and data models use the same concepts.</legend><p><strong>Advice: OWL ontology; or: Link model elements to concepts.</strong> Drawing conclusions needs formal semantics.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="SKOS taxonomy or thesaurus"><legend>A library wants to search with broader terms and synonyms, linked to an external subject list. No data model uses the terms.</legend><p><strong>Advice: SKOS taxonomy or thesaurus.</strong> Hierarchy, synonyms and mappings, without reasoning.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Controlled vocabulary"><legend>A project wants everyone to use the same ten terms.</legend><p><strong>Advice: Controlled vocabulary.</strong> The lightest form that does the job.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Controlled vocabulary; or: Link model elements to concepts"><legend>A business glossary without hierarchy. The data models must show which term each attribute stands for.</legend><p><strong>Advice: Controlled vocabulary; or: Link model elements to concepts.</strong> A word list is enough, and the link to the models makes it useful.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Must machines infer new facts or check logical consistency from the model?</li><li>Are hierarchy, synonyms or mappings to external vocabularies needed?</li><li>Will data models represent these concepts?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Controlled Vocabulary</summary><ul><li>Machines can draw conclusions: <strong>1</strong>. A list has no relationships to reason over.</li><li>Shows how terms relate: <strong>2</strong>. Links synonyms to a term, but has no hierarchy.</li><li>Business people can maintain it: <strong>5</strong>. A list with definitions is easy to read and change.</li><li>Can be exchanged in a standard form: <strong>3</strong>. SKOS can hold it, although there is little structure to share.</li><li>Low effort to build and run: <strong>5</strong>. Can start as a simple list.</li></ul></details><details><summary>Taxonomy</summary><ul><li>Machines can draw conclusions: <strong>2</strong>. Broader and narrower terms allow grouping, not more.</li><li>Shows how terms relate: <strong>3</strong>. Shows a hierarchy, but not what kind of relationship it is.</li><li>Business people can maintain it: <strong>4</strong>. Business people can maintain a hierarchy with some guidance.</li><li>Can be exchanged in a standard form: <strong>5</strong>. SKOS is a W3C standard for exactly this.</li><li>Low effort to build and run: <strong>3</strong>. Needs agreement on one hierarchy.</li></ul></details><details><summary>Ontology</summary><ul><li>Machines can draw conclusions: <strong>5</strong>. Logical axioms let software derive facts and find contradictions.</li><li>Shows how terms relate: <strong>5</strong>. Every type of relationship has its own meaning.</li><li>Business people can maintain it: <strong>1</strong>. Needs an ontology engineer and knowledge of logic.</li><li>Can be exchanged in a standard form: <strong>4</strong>. OWL 2 is a W3C standard, but reuse takes expertise.</li><li>Low effort to build and run: <strong>1</strong>. Building, testing and explaining it takes much work.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Ontology</summary><ul><li><strong>Gruber 2009, Definition and Historical Background.</strong> Grade B, read in the author&#x27;s copy. Supports: an explicit specification of the concepts and relationships of a domain, with formal constraints on their use. Not covered: that machines must be able to reason over it. Checked by an AI assistant.</li><li><strong>OWL 2 Overview, sections 1 and 2.</strong> Grade A for OWL 2. Supports: ontologies with formally defined meaning that tools can reason over. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Gruber, Ontology, in: Encyclopedia of Database Systems, Springer, 2009, <a href="https://doi.org/10.1007/978-0-387-39940-9_1318">https://doi.org/10.1007/978-0-387-39940-9_1318</a></li><li>W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), 2012, <a href="https://www.w3.org/TR/owl2-overview/">https://www.w3.org/TR/owl2-overview/</a></li></ul></details><details><summary>OWL 2</summary><ul><li><strong>OWL 2 Overview, status and introduction.</strong> Grade A. Supports: the date, and an ontology language with formally defined meaning. Checked by an AI assistant.</li><li><strong>OWL 2 Primer, section 2.</strong> Grade A. Supports: missing information is not false, the open-world assumption. Checked by an AI assistant.</li><li><strong>OWL 2 Profiles, introduction.</strong> Grade A. Supports: three profiles that give up expressive power for efficient reasoning. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), Recommendation of 11 December 2012, <a href="https://www.w3.org/TR/owl2-overview/">https://www.w3.org/TR/owl2-overview/</a></li><li>W3C, OWL 2 Web Ontology Language Primer (Second Edition), <a href="https://www.w3.org/TR/owl2-primer/">https://www.w3.org/TR/owl2-primer/</a></li><li>W3C, OWL 2 Web Ontology Language Profiles (Second Edition), <a href="https://www.w3.org/TR/owl2-profiles/">https://www.w3.org/TR/owl2-profiles/</a></li></ul></details><details><summary>Taxonomy</summary><ul><li><strong>ANSI/NISO Z39.19-2005 (R2010), section 4, taxonomy, and section 8.3.</strong> Grade A for the standard&#x27;s own term. Supports: controlled vocabulary terms in a hierarchy of broader and narrower terms; a hierarchy can be generic, instance or whole-part. No archived copy saved yet. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>ANSI/NISO Z39.19-2005 (R2010), Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies, <a href="https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf">https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf</a></li></ul></details><details><summary>SKOS</summary><ul><li><strong>SKOS Reference, status, sections 1, 5.4 and 10.</strong> Grade A. Supports: the date, the scope, one prefLabel per language, and the mapping relations. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, <a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a></li></ul></details><details><summary>Controlled Vocabulary</summary><ul><li><strong>ANSI/NISO Z39.19-2005 (R2010), section 4, controlled vocabulary.</strong> Grade A for the standard&#x27;s own term. Supports: an explicit list of terms, controlled by an authority, each with an unambiguous definition, to describe content consistently. The standard adds that the definitions are a design goal that practice may not reach. No archived copy saved yet. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>ANSI/NISO Z39.19-2005 (R2010), Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies, <a href="https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf">https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf</a></li></ul></details><details><summary>Concept-to-Model Traceability</summary><ul><li><strong>SAWSDL, the modelReference attribute.</strong> Grade A for the mechanism. Supports: a schema element can carry links to concepts in a semantic model. Only for XML Schema and WSDL, and only the link to the concept, not the chain through information, logical and physical models. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>W3C, Semantic Annotations for WSDL and XML Schema (SAWSDL), Recommendation of 28 August 2007, <a href="https://www.w3.org/TR/sawsdl/">https://www.w3.org/TR/sawsdl/</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0010%20-%20Select%20Semantic%20Modeling%20Formalism" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

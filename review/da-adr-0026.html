@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Where Data Quality Is Checked · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing at which point data is checked, and what happens when a check fails.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0026.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Where Data Quality Is Checked">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing at which point data is checked, and what happens when a check fails.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0026.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Where Data Quality Is Checked</h1>
+  <p class="lead">Is this good advice for choosing at which point data is checked, and what happens when a check fails?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0026 version 0.1.0, DA-DTR-0018 version 0.1.0, DA-SCM-0018 version 0.1.0" data-object="DA-ADR-0026 Select Where Data Quality Is Checked" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Check while the data is entered, and keep measuring afterwards"><legend>Employees type dates of birth in the company&#x27;s own system, and some are in the future.</legend><p><strong>Advice: Check while the data is entered, and keep measuring afterwards.</strong> The person who knows the answer is still there.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Check each record on the way, and set the wrong ones aside"><legend>A supplier delivers payments, and some account numbers are not valid. The supplier cannot change its system.</legend><p><strong>Advice: Check each record on the way, and set the wrong ones aside.</strong> Each payment can be judged by itself, and paying a wrong account does harm.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Check the whole load, and let users keep the old data until it is right"><legend>A night load sometimes misses a whole country, and the board reads the report in the morning.</legend><p><strong>Advice: Check the whole load, and let users keep the old data until it is right.</strong> Only the whole shows that something is missing.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Let the data through, measure it and warn somebody"><legend>Some bought addresses for a newsletter have no first name.</legend><p><strong>Advice: Let the data through, measure it and warn somebody.</strong> Little harm, so nothing has to stop.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Can the mistake be prevented where the data is created, for example with a check in a form of a system that you can change?</li><li>Does wrong data do so much harm that older or incomplete data is better?</li><li>Can you tell for each record by itself whether it is right?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Check at Entry</summary><ul><li>Finds mistakes early: <strong>5</strong>. The person who knows the answer is still there.</li><li>Wrong data does not reach users: <strong>4</strong>. The mistake never gets in, but damage on the way is not seen.</li><li>The work goes on: <strong>3</strong>. People have to correct before they can go on.</li><li>Finds many kinds of mistakes: <strong>2</strong>. Sees one record, not the whole.</li><li>Little effort: <strong>3</strong>. Each system needs its own checks.</li></ul></details><details><summary>Data Quality Gate</summary><ul><li>Finds mistakes early: <strong>3</strong>. Finds them on the way, after the entry.</li><li>Wrong data does not reach users: <strong>4</strong>. Records that fail are set aside.</li><li>The work goes on: <strong>4</strong>. The other records go on.</li><li>Finds many kinds of mistakes: <strong>3</strong>. Rules for single records, not for what is missing.</li><li>Little effort: <strong>3</strong>. Rules, and somebody who handles the records that were set aside.</li></ul></details><details><summary>Check Before Publishing</summary><ul><li>Finds mistakes early: <strong>2</strong>. Finds them just before use.</li><li>Wrong data does not reach users: <strong>5</strong>. Users see nothing until the whole is right.</li><li>The work goes on: <strong>2</strong>. One serious mistake holds back everything.</li><li>Finds many kinds of mistakes: <strong>4</strong>. Also sees missing data and strange totals.</li><li>Little effort: <strong>3</strong>. Needs a hidden copy and a safe way to switch.</li></ul></details><details><summary>Data Quality Monitoring</summary><ul><li>Finds mistakes early: <strong>1</strong>. The data has already been used.</li><li>Wrong data does not reach users: <strong>1</strong>. Warns, but stops nothing.</li><li>The work goes on: <strong>5</strong>. Nothing has to wait.</li><li>Finds many kinds of mistakes: <strong>5</strong>. Also finds changes that nobody made a rule for.</li><li>Little effort: <strong>4</strong>. Easy to add to what exists, but the warnings need attention.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Check at Entry</summary><ul><li><strong>UK Government 2020, guidance.</strong> Grade B. Supports: solve problems at the source, for example with checks while data is entered, training and guidance. Checked by an AI assistant.</li><li><strong>PostgreSQL, Constraints.</strong> Grade A for PostgreSQL. Supports: a database can refuse values that break a rule, whatever program sends them. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>UK Government, The Government Data Quality Framework: guidance, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>PostgreSQL documentation, Constraints, <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">https://www.postgresql.org/docs/current/ddl-constraints.html</a></li></ul></details><details><summary>Data Quality Monitoring</summary><ul><li><strong>Schelter et al. 2018, sections 3.2 to 3.4.</strong> Grade B. Supports: keep the measurements of each run, follow them over time, and look for values that differ from what is usual. Checked by an AI assistant.</li><li><strong>UK Government 2020, guidance.</strong> Grade B. Supports: write down the results of each check, so that you can compare later, and automate the checks. Checked by an AI assistant.</li><li><strong>AWS, Glue Data Quality.</strong> Grade A for AWS Glue, grade C in general. Supports: data can be checked while it moves and while it is stored, and unusual values can be found automatically. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li><li>UK Government, The Government Data Quality Framework: guidance, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>AWS, AWS Glue Data Quality, <a href="https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html">https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html</a></li></ul></details><details><summary>Data Quality Gate</summary><ul><li><strong>Schelter et al. 2018, sections 3.1 and 6, listing 1.</strong> Grade B. Supports in part: declared checks with a level (error or warning) that run in ingestion pipelines, and producers that stop publishing when data fails. Not covered: quarantine and routing issues to a steward. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li></ul></details><details><summary>Check Before Publishing</summary><ul><li><strong>Schelter et al. 2018, lessons from use.</strong> Grade B. Supports: producers of data can stop publishing it when a check fails. Checked by an AI assistant.</li><li><strong>Apache Iceberg, Branching, audit branch.</strong> Grade A for Apache Iceberg. Supports: write new data to a separate branch, check it there, and only then make it the main version. Checked by an AI assistant.</li><li><strong>Databricks, Pipeline expectations.</strong> Grade A for Databricks, grade C in general. Supports: a rule can stop the whole update, after which a person has to act. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li><li>Apache Iceberg documentation, Branching and tagging, <a href="https://iceberg.apache.org/docs/latest/branching/">https://iceberg.apache.org/docs/latest/branching/</a></li><li>Databricks documentation, Manage data quality with pipeline expectations, <a href="https://docs.databricks.com/aws/en/ldp/expectations">https://docs.databricks.com/aws/en/ldp/expectations</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0026%20-%20Select%20Where%20Data%20Quality%20Is%20Checked" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Data Modeling Paradigm · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0016.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Data Modeling Paradigm">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0016.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Data Modeling Paradigm</h1>
+  <p class="lead">Is this good advice for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0016 version 0.1.1, DA-DTR-0010 version 0.1.0, DA-SCM-0010 version 0.1.0" data-object="DA-ADR-0016 Select Data Modeling Paradigm" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Normalised model"><legend>An order system is used by sales, the warehouse and finance. All three change parts of an order.</legend><p><strong>Advice: Normalised model.</strong> Several processes change the same data.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Dimensional model"><legend>A retailer wants sales per product, shop and month from one source system.</legend><p><strong>Advice: Dimensional model.</strong> Reports on one stable source.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Data Vault, with a dimensional model on top for users"><legend>An insurer combines eight policy systems, which are replaced one by one. The auditor asks what each system said.</legend><p><strong>Advice: Data Vault, with a dimensional model on top for users.</strong> Sources change, and deliveries must be shown later. Users get a dimensional model on top.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Document model"><legend>A web shop shows product pages. Shoes and laptops have different properties.</legend><p><strong>Advice: Document model.</strong> Read as one whole, with a structure per item.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Graph model"><legend>Investigators look for people who are linked through any number of shared accounts.</legend><p><strong>Advice: Graph model.</strong> The number of steps is unknown.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Do the main questions follow connections of unknown length, such as who is linked to whom through others?</li><li>Is the model mainly for reports and analysis?</li><li>Does it combine many changing sources, and must you show later what each source delivered?</li><li>Is the data always read and saved as one whole, with a structure that differs per item?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Normalised Model</summary><ul><li>Easy to report on: <strong>2</strong>. Reports join many tables.</li><li>Safe to change: <strong>5</strong>. Each fact is stored once.</li><li>Easy to add sources: <strong>2</strong>. A new source can change the central tables.</li><li>Follows connections: <strong>3</strong>. Each step is another join.</li><li>Fits common skills: <strong>5</strong>. Taught everywhere, and most databases are made for it.</li></ul></details><details><summary>Dimensional Model</summary><ul><li>Easy to report on: <strong>5</strong>. Made for reports, with few joins.</li><li>Safe to change: <strong>2</strong>. Descriptions are repeated.</li><li>Easy to add sources: <strong>3</strong>. Shared dimensions must be extended with care.</li><li>Follows connections: <strong>1</strong>. Only the planned connections.</li><li>Fits common skills: <strong>4</strong>. Well known among people who build reports.</li></ul></details><details><summary>Data Vault</summary><ul><li>Easy to report on: <strong>1</strong>. Needs a second model for users.</li><li>Safe to change: <strong>3</strong>. New rows only, but spread over many tables.</li><li>Easy to add sources: <strong>5</strong>. A new source adds tables and leaves the others alone.</li><li>Follows connections: <strong>2</strong>. Links exist, but every step takes more joins.</li><li>Fits common skills: <strong>2</strong>. Needs training and tools that generate the loading.</li></ul></details><details><summary>Document Model</summary><ul><li>Easy to report on: <strong>2</strong>. Totals across documents are harder.</li><li>Safe to change: <strong>3</strong>. Safe within one document, not across copies.</li><li>Easy to add sources: <strong>3</strong>. Structure is free, but has to be agreed.</li><li>Follows connections: <strong>1</strong>. Connections across documents need extra reads.</li><li>Fits common skills: <strong>3</strong>. Known among developers, less among analysts.</li></ul></details><details><summary>Property Graph Model</summary><ul><li>Easy to report on: <strong>2</strong>. Slower for totals over all data.</li><li>Safe to change: <strong>4</strong>. Each thing and connection is stored once.</li><li>Easy to add sources: <strong>4</strong>. New kinds of things and connections fit in easily.</li><li>Follows connections: <strong>5</strong>. Made for it.</li><li>Fits common skills: <strong>2</strong>. Few people have experience with it.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Property Graph Model</summary><ul><li><strong>Microsoft, Understand data models.</strong> Grade A for Azure services, grade C in general. Supports: strong at following connections of varying length, less suited to shallow connections and to analysis of all data at once. Checked by an AI assistant.</li><li><strong>Neo4j, relational and graph compared.</strong> Grade C, a supplier of graph databases. Supports: relationships are stored as such, so following them needs no joins. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview</a></li><li>Neo4j, Comparing relational to graph database, <a href="https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/">https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/</a></li></ul></details><details><summary>Data Vault</summary><ul><li><strong>Scalefree, What is Data Vault 2.</strong> Grade C, a consultancy that sells Data Vault services. Supports: hubs, links and satellites, history for every changed attribute, original data kept apart from delivery in marts. Checked by an AI assistant.</li><li><strong>Data Vault 2.0 on Azure, 2023.</strong> Grade C. Supports: no business rules in the raw vault, rules in a second layer, and star schemas for users on top. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Scalefree, What is Data Vault 2, <a href="https://www.scalefree.com/consulting/what-is-data-vault-2/">https://www.scalefree.com/consulting/what-is-data-vault-2/</a></li><li>Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, <a href="https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493">https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493</a></li></ul></details><details><summary>Dimensional Model</summary><ul><li><strong>Kimball Group 2013, pages 1, 2 and 12.</strong> Grade B. Supports: facts and dimensions, choosing the level of detail first, star schemas in relational databases, and type 2 history. Written by the group that introduced the approach. Checked by an AI assistant.</li><li><strong>Microsoft, star schema guidance.</strong> Grade A for Power BI. Supports: dimension tables describe things, fact tables store events or observations. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Kimball Group, Dimensional Modeling Techniques, 2013, <a href="https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf">https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf</a></li><li>Microsoft, Understand star schema and the importance for Power BI, page dated 2024-12-30, <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">https://learn.microsoft.com/en-us/power-bi/guidance/star-schema</a></li></ul></details><details><summary>Document Model</summary><ul><li><strong>MongoDB, Best practices for data modeling.</strong> Grade A for MongoDB. Supports: embed what is read or changed together, refer to data that would be copied too often or that keeps growing. Checked by an AI assistant.</li><li><strong>Microsoft, Understand data models.</strong> Grade A for Azure services, grade C in general. Supports: fits application objects, and needs care with growing documents and with changes across documents. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>MongoDB, Best practices for data modeling, <a href="https://www.mongodb.com/docs/manual/data-modeling/best-practices/">https://www.mongodb.com/docs/manual/data-modeling/best-practices/</a></li><li>Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview</a></li></ul></details><details><summary>Normalised Model</summary><ul><li><strong>Codd 1970, sections 1 and 2.</strong> Grade B. Supports: the relational model, a normal form, and the link between redundancy and inconsistent data. Does not describe third normal form, which came later. Checked by an AI assistant.</li><li><strong>Microsoft, Database normalization description.</strong> Grade A for Access, grade C in general. Supports: normalisation removes redundancy, and third normal form is enough for most applications. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Codd, A Relational Model of Data for Large Shared Data Banks, Communications of the ACM 13(6), 1970, <a href="https://doi.org/10.1145/362384.362685">https://doi.org/10.1145/362384.362685</a></li><li>Microsoft, Database normalization description, page dated 2025-05-26, <a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/access/database-normalization-description">https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/access/database-normalization-description</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0016%20-%20Select%20Data%20Modeling%20Paradigm" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

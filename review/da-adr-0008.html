@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Master Data Hub Style · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for choosing a master data implementation style — registry, consolidation, coexistence or centralized.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0008.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Master Data Hub Style">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for choosing a master data implementation style — registry, consolidation, coexistence or centralized.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0008.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="preview-bar wrap" role="note">Early preview · Phase 1 of the roadmap · All knowledge is in draft and awaiting human review.</p>
+<main id="main">
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Master Data Hub Style</h1>
+  <p class="lead">Is this good advice for choosing a master data implementation style — registry, consolidation, coexistence or centralized?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0008 version 0.1.0, DA-DTR-0003 version 0.2.0, DA-SCM-0003 version 0.1.0" data-object="DA-ADR-0008 Select Master Data Hub Style" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="No MDM - designate an authoritative source"><legend>Only the fleet system uses vehicle data.</legend><p><strong>Advice: No MDM - designate an authoritative source.</strong> A hub is not for entities that one system uses.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Reference data hub"><legend>Twelve applications each keep their own list of country codes, and the lists differ.</legend><p><strong>Advice: Reference data hub.</strong> This is a shared code list, not a business entity.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Master data hub, consolidation style"><legend>Customers exist in four systems. Only the management report needs one consistent view.</legend><p><strong>Advice: Master data hub, consolidation style.</strong> Consolidation gives the view without touching the sources.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Master data hub, centralized style"><legend>All departments agree to create and change suppliers in one application, and every system must use the same data.</legend><p><strong>Advice: Master data hub, centralized style.</strong> Authoring can move to one place, which gives the most control.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Master data hub, coexistence style"><legend>Branches keep entering customers in their own systems. Those systems can accept corrections from a hub.</legend><p><strong>Advice: Master data hub, coexistence style.</strong> Authoring stays spread out and the hub writes back.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset><fieldset data-advice="Master data hub, registry style"><legend>The same, but the systems are packages that cannot take updates from outside.</legend><p><strong>Advice: Master data hub, registry style.</strong> A registry links the records without changing the sources.</p><div class="pick"><label><input type="radio" name="s5" value="Yes"> Yes</label><label><input type="radio" name="s5" value="It depends"> It depends</label><label><input type="radio" name="s5" value="No"> No</label><label><input type="radio" name="s5" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r5"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Is the entity shared by more than one system or process with material cost of inconsistency?</li><li>Is it a code list or classification rather than a business entity?</li><li>Is consistency needed operationally, not only for analytics?</li><li>Can authoring be moved to one place?</li><li>Can source systems accept updates back from the hub?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Registry style</summary><ul><li>Same values in every system: <strong>2</strong>. Links the records, but every system keeps its own values.</li><li>Better data quality: <strong>2</strong>. Finds duplicates, but does not correct them in the sources.</li><li>Few changes to source systems: <strong>5</strong>. The sources stay as they are.</li><li>Central control over changes: <strong>1</strong>. Everyone keeps changing data in their own system.</li><li>Low effort to build and run: <strong>4</strong>. Stores only the index and the cross-references.</li></ul></details><details><summary>Consolidation style</summary><ul><li>Same values in every system: <strong>3</strong>. One agreed record for reports; operational systems still differ.</li><li>Better data quality: <strong>3</strong>. Cleans and merges in the hub, not in the sources.</li><li>Few changes to source systems: <strong>5</strong>. The sources only deliver data.</li><li>Central control over changes: <strong>2</strong>. The hub controls its own merged copy only.</li><li>Low effort to build and run: <strong>3</strong>. Needs matching, merging and rules for which value wins.</li></ul></details><details><summary>Coexistence style</summary><ul><li>Same values in every system: <strong>4</strong>. Improvements go back to the sources, with some delay and possible conflicts.</li><li>Better data quality: <strong>4</strong>. Corrections reach the sources as well.</li><li>Few changes to source systems: <strong>2</strong>. The sources must accept updates from the hub.</li><li>Central control over changes: <strong>3</strong>. Data is changed both in the hub and in the sources.</li><li>Low effort to build and run: <strong>1</strong>. Synchronising in two directions is complex.</li></ul></details><details><summary>Centralized style</summary><ul><li>Same values in every system: <strong>5</strong>. One place holds the values and distributes them.</li><li>Better data quality: <strong>5</strong>. Checks apply when the data is entered.</li><li>Few changes to source systems: <strong>1</strong>. Applications must take their master data from the hub.</li><li>Central control over changes: <strong>5</strong>. Data is changed in the hub only.</li><li>Low effort to build and run: <strong>1</strong>. Applications and ways of working have to change.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Each Data Element Has an Authoritative Source</summary><p>No source has been checked.</p></details><details><summary>Reference Data Hub</summary><ul><li><strong>Guidelines for the Use of Code Lists, sections 3.3, 3.4 and 3.6.</strong> Grade B. Supports in part: numbered versions, passing new versions to consumers, validity periods for terms, keeping retired codes so that old data stays valid, mappings between lists. Not covered: one central hub inside an organisation. No archived copy saved yet. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>European Commission, Guidelines for the Use of Code Lists v1.00, 2018, <a href="https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf">https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf</a></li></ul></details><details><summary>Master Data Hub</summary><ul><li><strong>Vaughan &amp; Stedman 2024, list of architectures.</strong> Grade C. Supports: the four styles registry, consolidation, coexistence and transaction (centralized), and matching and merging duplicate records. No archived copy saved yet. Checked by an AI assistant.</li><li><strong>Wolter 2008.</strong> Grade C. Supports: registry (links only), a hub that holds all master data, and a hybrid; the effort rises in that order. Uses other names and has no consolidation style. No archived copy saved yet. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>Vaughan &amp; Stedman, What is master data management (MDM)?, TechTarget, 2024-07-05, <a href="https://www.techtarget.com/searchdatamanagement/definition/master-data-management">https://www.techtarget.com/searchdatamanagement/definition/master-data-management</a></li><li>Wolter, Choosing MDM Hub styles, Microsoft Learn archive, 2008-05-27, <a href="https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles">https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0008%20-%20Select%20Master%20Data%20Hub%20Style" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-24: 289 objects, 758 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
