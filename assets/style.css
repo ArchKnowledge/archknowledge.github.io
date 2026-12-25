@@ -324,13 +324,14 @@ button.btn { font-family: inherit; line-height: inherit; min-height: 48px; min-w
 .review-list { list-style: none; padding: 0; max-width: 760px; }
 .review-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
 .review-list h3 { margin: 0; font-size: 1.05rem; }
-.review-list p { margin: 0.15rem 0 0; font-size: 0.93rem; color: var(--ink-2); }
+.review-list p { margin: 0.15rem 0 0; font-size: 0.93rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .review section { max-width: 760px; margin-top: 2.5rem; }
 .review fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 1rem 0; min-width: 0; }
 .review legend { padding: 0; float: left; width: 100%; margin-bottom: 0.3rem; }
 .review legend + * { clear: both; }
 .review details { border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.review summary { cursor: pointer; padding: 0.6rem 0; }
+.review summary, #check summary { cursor: pointer; padding: 0.6rem 0; }
+#check details { margin-bottom: 1rem; }
 .pick { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0.5rem 0; }
 .pick label { padding: 0.35rem 0; cursor: pointer; }
 .review .more { display: block; margin: 0.8rem 0; }
