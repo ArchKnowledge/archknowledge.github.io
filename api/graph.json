@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26-7d49e536ce",
+  "version": "2026-12-26-ed734e84a6",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -7325,6 +7325,26 @@
       "path": "20-architecture-decisions/records/Use Title-Based File Names for Knowledge Objects.md"
     },
     {
+      "id": "DA-ADR-0043",
+      "type": "decision",
+      "title": "Use w3id.org for Permanent Addresses",
+      "domain": "Foundations",
+      "layer": [
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-26",
+      "updated": "2026-12-26",
+      "summary": "Register the name akg at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.",
+      "path": "20-architecture-decisions/records/Use w3id.org for Permanent Addresses.md"
+    },
+    {
       "id": "DA-ASM-0002",
       "type": "assessment",
       "title": "Data Architecture Practice Assessment",
@@ -12459,6 +12479,16 @@
     },
     {
       "source": "DA-ADR-0002",
+      "type": "depends-on",
+      "target": "DA-ADR-0001"
+    },
+    {
+      "source": "DA-ADR-0043",
+      "type": "governed-by",
+      "target": "DA-GOV-0007"
+    },
+    {
+      "source": "DA-ADR-0043",
       "type": "depends-on",
       "target": "DA-ADR-0001"
     },

@@ -1,0 +1,61 @@
+{
+  "id": "DA-ADR-0043",
+  "type": "decision",
+  "title": "Use w3id.org for Permanent Addresses",
+  "domain": "Foundations",
+  "layer": [
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Register the name akg at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.",
+  "path": "20-architecture-decisions/records/Use w3id.org for Permanent Addresses.md",
+  "relationships": [
+    {
+      "type": "governed-by",
+      "direction": "out",
+      "target": "DA-GOV-0007",
+      "title": "Knowledge Repository Governance"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-ADR-0001",
+      "title": "Use Markdown and Git as the Initial Knowledge Store"
+    }
+  ],
+  "sources": [
+    "W3C Permanent Identifier Community Group, w3id.org documentation, https://w3id.org/docs/",
+    "W3C, Cool URIs for the Semantic Web, Interest Group Note, 2008, https://www.w3.org/TR/cooluris/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "w3id.org documentation, creating an identifier, content negotiation and FAQ",
+      "date": "2026-12-26",
+      "note": "Grade A for the service. Supports: a name is requested with a pull request that names a GitHub account; the service only redirects and hosts no files; the target must exist first; names are meant to last for decades and are not deleted once in use. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Cool URIs for the Semantic Web, section 4",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: a thing that is not a document can get an address with a hash, or an address that sends the reader on with status 303 to a document about it. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Use w3id.org for Permanent Addresses\n\n## Context\n\nThe ontology, the JSON-LD context, the JSON schemas and the RDF export use addresses that start with `https://w3id.org/akg/`. Nobody has registered that name. On 26 December 2026 the address gave \"not found\", and the list of names had no `akg`.\n\n## Problem\n\nA program that follows such an address finds nothing. Somebody else could still register the name, and then our addresses would lead to their content.\n\n## Options\n\n1. Register `akg` at w3id.org.\n2. Use the address of the website, `https://archknowledge.github.io/`.\n3. Buy a domain name.\n\n## Evaluation Criteria\n\nKeeps working when the website moves; no costs; little upkeep; no change to identifiers that are already in use.\n\n## Trade-offs\n\n| | 1. w3id.org | 2. Website address | 3. Own domain |\n|---|---|---|---|\n| When the website moves | change the redirects | every address breaks | change the domain settings |\n| Costs | none | none | a yearly fee; the addresses stop when nobody pays |\n| Depends on | volunteers of a community group, who approve each change | GitHub, and the name of the organisation there | the registrar |\n| Existing identifiers | stay the same | all change | all change |\n\n## Decision\n\nProposed: option 1. The redirects are ready in `00-system/ontology/w3id.htaccess`:\n\n| Address | A browser gets | A program gets |\n|---|---|---|\n| `/akg/ontology` | the page about object types and relationships | the ontology, when it asks for Turtle |\n| `/akg/object/DA-PAT-0001` | the page of the object | the object as JSON, when it asks for JSON |\n| `/akg/context.jsonld`, `/akg/schema/\u2026` | the file | the file |\n\nThe owner has to request the name, because the request makes a person responsible for it for a long time.\n\n## Consequences\n\n- The website publishes the ontology, the context and the schemas under `api/`. When one of these files moves, the redirects at w3id.org have to change too.\n- Object IDs were already permanent. Now their addresses are as well.\n- Until the name is registered, the addresses still give \"not found\".\n\n## Assumptions\n\n- The community group accepts the short name `akg`. It asks people to avoid generic names, and can refuse one. In that case the addresses have to change before others start to use them.\n\n## Constraints\n\n- w3id.org only redirects. The files stay on the website.\n\n## Related Architecture\n\n- [[Select Identifier Strategy]]\n- `00-system/ontology/w3id.htaccess`\n\n## Open Questions\n\n- Is `akg` clear enough, or is a longer name such as `archknowledge` safer? Changing it is easy now and hard later.\n"
+}

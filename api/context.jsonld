@@ -1,0 +1,372 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "akg": "https://w3id.org/akg/ontology#",
+    "kb": "https://w3id.org/akg/object/",
+    "id": "@id",
+    "type": "@type",
+    "title": "http://www.w3.org/2000/01/rdf-schema#label",
+    "domain": {
+      "@id": "akg:domain"
+    },
+    "layer": {
+      "@id": "akg:layer",
+      "@container": "@set"
+    },
+    "status": {
+      "@id": "akg:status"
+    },
+    "quality": {
+      "@id": "akg:quality"
+    },
+    "version": {
+      "@id": "akg:version"
+    },
+    "owner": {
+      "@id": "akg:owner"
+    },
+    "reviewer": {
+      "@id": "akg:reviewer"
+    },
+    "authority": {
+      "@id": "akg:authority"
+    },
+    "confidence": {
+      "@id": "akg:confidence"
+    },
+    "epistemic_status": {
+      "@id": "akg:epistemicStatus"
+    },
+    "created": {
+      "@id": "akg:created",
+      "@type": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    "updated": {
+      "@id": "akg:updated",
+      "@type": "http://www.w3.org/2001/XMLSchema#date"
+    },
+    "sources": {
+      "@id": "akg:sources",
+      "@container": "@set"
+    },
+    "evidence": {
+      "@id": "akg:evidence",
+      "@container": "@set"
+    },
+    "definition": {
+      "@id": "akg:definition"
+    },
+    "summary": {
+      "@id": "akg:summary"
+    },
+    "maturity": {
+      "@id": "akg:maturity"
+    },
+    "aliases": {
+      "@id": "akg:aliases",
+      "@container": "@set"
+    },
+    "tags": {
+      "@id": "akg:tags",
+      "@container": "@set"
+    },
+    "notes": {
+      "@id": "akg:notes"
+    },
+    "related-to": {
+      "@id": "akg:relatedTo",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "specializes": {
+      "@id": "akg:specializes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "generalizes": {
+      "@id": "akg:generalizes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "part-of": {
+      "@id": "akg:partOf",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "has-part": {
+      "@id": "akg:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "represented-by": {
+      "@id": "akg:representedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "represents": {
+      "@id": "akg:represents",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "equivalent-to": {
+      "@id": "akg:equivalentTo",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "alternative-to": {
+      "@id": "akg:alternativeTo",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "distinct-from": {
+      "@id": "akg:distinctFrom",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "conflicts-with": {
+      "@id": "akg:conflictsWith",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "depends-on": {
+      "@id": "akg:dependsOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "dependency-of": {
+      "@id": "akg:dependencyOf",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "requires": {
+      "@id": "akg:requires",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "required-by": {
+      "@id": "akg:requiredBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realizes": {
+      "@id": "akg:realizes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "realized-by": {
+      "@id": "akg:realizedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "implements": {
+      "@id": "akg:implements",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "implemented-by": {
+      "@id": "akg:implementedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "supported-by": {
+      "@id": "akg:supportedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "supports": {
+      "@id": "akg:supports",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "governed-by": {
+      "@id": "akg:governedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "governs": {
+      "@id": "akg:governs",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "constrained-by": {
+      "@id": "akg:constrainedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "constrains": {
+      "@id": "akg:constrains",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "owned-by": {
+      "@id": "akg:ownedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "owns": {
+      "@id": "akg:owns",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "decided-by": {
+      "@id": "akg:decidedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "decides": {
+      "@id": "akg:decides",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "validated-by": {
+      "@id": "akg:validatedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "validates": {
+      "@id": "akg:validates",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "measured-by": {
+      "@id": "akg:measuredBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "measures": {
+      "@id": "akg:measures",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "produces": {
+      "@id": "akg:produces",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "produced-by": {
+      "@id": "akg:producedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "consumes": {
+      "@id": "akg:consumes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "consumed-by": {
+      "@id": "akg:consumedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "precedes": {
+      "@id": "akg:precedes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "follows": {
+      "@id": "akg:follows",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "supersedes": {
+      "@id": "akg:supersedes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "superseded-by": {
+      "@id": "akg:supersededBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "derived-from": {
+      "@id": "akg:derivedFrom",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "source-of": {
+      "@id": "akg:sourceOf",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "causes": {
+      "@id": "akg:causes",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "caused-by": {
+      "@id": "akg:causedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "mitigates": {
+      "@id": "akg:mitigates",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "mitigated-by": {
+      "@id": "akg:mitigatedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "addresses": {
+      "@id": "akg:addresses",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "addressed-by": {
+      "@id": "akg:addressedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "violates": {
+      "@id": "akg:violates",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "violated-by": {
+      "@id": "akg:violatedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "recommends": {
+      "@id": "akg:recommends",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "recommended-by": {
+      "@id": "akg:recommendedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "warns-against": {
+      "@id": "akg:warnsAgainst",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "warned-against-by": {
+      "@id": "akg:warnedAgainstBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "applies-to": {
+      "@id": "akg:appliesTo",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "applicable-to": {
+      "@id": "akg:applicableTo",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "assesses": {
+      "@id": "akg:assesses",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "assessed-by": {
+      "@id": "akg:assessedBy",
+      "@type": "@id",
+      "@container": "@set"
+    }
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/akg/schema/index.schema.json",
+  "title": "Knowledge object: index",
+  "description": "Navigation page (map of content). Not a knowledge object; excluded from content counts. GENERATED - do not edit.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "domain"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DA-[A-Z]{3}-[0-9]{4}$",
+      "description": "Stable identifier. Never reused, never changed."
+    },
+    "type": {
+      "const": "index",
+      "description": "Knowledge object type (kebab-case; ontology class names are PascalCase, e.g. decision-tree -> DecisionTree)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable name; also the Obsidian link target."
+    },
+    "domain": {
+      "enum": [
+        "Analytics & BI",
+        "Architecture",
+        "Architecture Decisions",
+        "Architecture Governance",
+        "Architecture Patterns",
+        "Assessments & Maturity",
+        "Data Governance",
+        "Data Integration",
+        "Data Lifecycle",
+        "Data Migration",
+        "Data Modeling",
+        "Data Platforms",
+        "Data Quality",
+        "Data Security & Privacy",
+        "Decision Intelligence",
+        "Examples & Case Studies",
+        "Foundations",
+        "Master Data",
+        "Metadata Management",
+        "Reference Architectures",
+        "Reference Data",
+        "Semantic Architecture",
+        "Standards & Regulations",
+        "Technologies",
+        "Templates & Artifacts"
+      ],
+      "description": "Primary knowledge domain. Cross-domain relevance is expressed with relationships and tags, not multiple domains."
+    },
+    "layer": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "business",
+          "conceptual",
+          "cross-layer",
+          "information",
+          "logical",
+          "physical",
+          "semantic",
+          "technical"
+        ]
+      },
+      "description": "Architecture layer(s) the object belongs to. Determines the governance levels that must approve it (decision-rights.yaml)."
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "deprecated",
+        "draft",
+        "implemented",
+        "proposed",
+        "published",
+        "rejected",
+        "retired",
+        "under-review",
+        "validated"
+      ],
+      "description": "Governance lifecycle state. Changing it is necessary but never sufficient for approval."
+    },
+    "quality": {
+      "enum": [
+        "authoritative",
+        "deprecated",
+        "draft",
+        "reviewed",
+        "superseded",
+        "validated"
+      ],
+      "description": "Knowledge quality status, orthogonal to lifecycle status."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Content version (MAJOR.MINOR.PATCH). Governance records approve a specific version."
+    },
+    "owner": {
+      "type": "string",
+      "description": "Accountable knowledge owner (person handle or role id from roles.yaml)."
+    },
+    "reviewer": {
+      "type": "string",
+      "description": "Assigned reviewer (person handle or role id)."
+    },
+    "authority": {
+      "enum": [
+        "unreviewed",
+        "author",
+        "peer-reviewed",
+        "domain-owner",
+        "governance-body",
+        "external-authority"
+      ],
+      "description": "Who stands behind the content. 'unreviewed' for anything not yet reviewed (including AI-assisted drafts)."
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "Confidence in the content."
+    },
+    "epistemic_status": {
+      "enum": [
+        "common-practice",
+        "experimental",
+        "expert-interpretation",
+        "external-standard",
+        "hypothesis",
+        "recommendation",
+        "verified-fact"
+      ],
+      "description": "Kind of knowledge: verified fact, external standard, common practice, interpretation, recommendation, hypothesis, experimental."
+    },
+    "created": {
+      "type": "string",
+      "format": "date",
+      "description": "Creation date (ISO)."
+    },
+    "updated": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the last content change (ISO)."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Citations or links to standard objects. Never invented; [] when no verified source exists."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "ref"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "source-check",
+              "review",
+              "validation-run",
+              "governance-record",
+              "usage",
+              "expert-judgement",
+              "test"
+            ]
+          },
+          "ref": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "What supports the content and its governance state (sources checked, reviews, validation runs, decision records, usage)."
+    },
+    "definition": {
+      "type": "string",
+      "description": "One-sentence definition (concepts)."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-sentence summary (all other types)."
+    },
+    "maturity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Content maturity: 1 stub, 2 documented, 3 structured and linked, 4 reviewed, 5 used by tooling."
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Synonyms and alternative labels (Obsidian aliases)."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Free keywords for search. Not a substitute for relationships or taxonomy."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Editorial notes."
+    },
+    "scope": {
+      "description": "type-specific field of index"
+    },
+    "description": {
+      "description": "type-specific field of index"
+    },
+    "related-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Unspecified association. Use only when no precise relationship applies."
+    },
+    "specializes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is a more specific kind of target."
+    },
+    "generalizes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is a more general kind of target."
+    },
+    "part-of": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is a component of target."
+    },
+    "has-part": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target is a component of source."
+    },
+    "represented-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source meaning is represented by target model/artifact (cross-layer)."
+    },
+    "represents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source model/artifact represents target meaning."
+    },
+    "equivalent-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Same meaning in a different vocabulary or context."
+    },
+    "alternative-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source can be used instead of target for a similar purpose."
+    },
+    "distinct-from": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Commonly confused with target but different in meaning; the body must state the distinction."
+    },
+    "conflicts-with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source and target are contradictory; flag rather than silently resolve."
+    },
+    "depends-on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source cannot function or be understood without target."
+    },
+    "dependency-of": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target depends on source."
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source mandates the presence of target."
+    },
+    "required-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target mandates the presence of source."
+    },
+    "realizes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (pattern, architecture) realizes target (concept, principle, requirement) at a lower layer."
+    },
+    "realized-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target realizes source."
+    },
+    "implements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (technology, process) implements target (pattern, concept) technically."
+    },
+    "implemented-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target implements source."
+    },
+    "supported-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is supported/enabled by target."
+    },
+    "supports": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source supports/enables target."
+    },
+    "governed-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is subject to target (policy, control, role, governance model)."
+    },
+    "governs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source governs target."
+    },
+    "constrained-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is limited by target (standard, principle, regulation)."
+    },
+    "constrains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source limits target."
+    },
+    "owned-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is under accountability of target role."
+    },
+    "owns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source role is accountable for target."
+    },
+    "decided-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is determined by target decision or decision-making role."
+    },
+    "decides": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source decision/role determines target."
+    },
+    "validated-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is checked by target (control, criterion, process)."
+    },
+    "validates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source checks target."
+    },
+    "measured-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is measured by target (metric, dimension, criterion)."
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source measures target."
+    },
+    "produces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source creates target artifact or data."
+    },
+    "produced-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target creates source."
+    },
+    "consumes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source uses target as input."
+    },
+    "consumed-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target uses source as input."
+    },
+    "precedes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source comes before target in a sequence."
+    },
+    "follows": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source comes after target in a sequence."
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source replaces target."
+    },
+    "superseded-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source is replaced by target."
+    },
+    "derived-from": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source knowledge is derived from target (standard, object)."
+    },
+    "source-of": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target is derived from source."
+    },
+    "causes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source leads to target (e.g. anti-pattern causes problem)."
+    },
+    "caused-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target leads to source."
+    },
+    "mitigates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source reduces target risk/problem/anti-pattern."
+    },
+    "mitigated-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target reduces source."
+    },
+    "addresses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (pattern, decision) addresses target (concept, problem, requirement)."
+    },
+    "addressed-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target addresses source."
+    },
+    "violates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (anti-pattern) violates target (principle)."
+    },
+    "violated-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target violates source."
+    },
+    "recommends": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (decision tree, decision, assessment) recommends evaluating target."
+    },
+    "recommended-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target recommends source."
+    },
+    "warns-against": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (decision tree, decision, assessment) warns against target (anti-pattern). Never use `recommends` for an anti-pattern (E105)."
+    },
+    "warned-against-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target warns against source."
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (principle, control, standard) applies to target."
+    },
+    "applicable-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target applies to source."
+    },
+    "assesses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (assessment, criterion) assesses target."
+    },
+    "assessed-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target assesses source."
+    }
+  },
+  "additionalProperties": true
+}

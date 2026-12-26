@@ -51,7 +51,7 @@
 <div class="wrap page-head">
   <p class="eyebrow">The model</p>
   <h1>Knowledge objects, connected by typed relationships</h1>
-  <p class="lead">The graph has 426 objects and 1081 relationships. Each relationship has a type from a controlled vocabulary, so it says <em>how</em> two pieces of knowledge relate, not just <em>that</em> they do.</p>
+  <p class="lead">The graph has 427 objects and 1083 relationships. Each relationship has a type from a controlled vocabulary, so it says <em>how</em> two pieces of knowledge relate, not just <em>that</em> they do.</p>
 </div>
 
 <section class="section">
@@ -133,8 +133,8 @@
         <tbody><tr><th scope="row">Semantic</th><td><code>specializes</code>, <code>represented-by</code>, <code>equivalent-to</code>, <code>alternative-to</code>, <code>distinct-from</code>, <code>conflicts-with</code></td><td class="num">24</td></tr>
 <tr><th scope="row">Structural</th><td><code>part-of</code></td><td class="num">108</td></tr>
 <tr><th scope="row">Realization</th><td><code>realizes</code>, <code>implements</code>, <code>supported-by</code></td><td class="num">312</td></tr>
-<tr><th scope="row">Dependency</th><td><code>depends-on</code>, <code>requires</code></td><td class="num">46</td></tr>
-<tr><th scope="row">Governance</th><td><code>governed-by</code>, <code>constrained-by</code>, <code>owned-by</code>, <code>decided-by</code>, <code>validated-by</code>, <code>measured-by</code></td><td class="num">161</td></tr>
+<tr><th scope="row">Dependency</th><td><code>depends-on</code>, <code>requires</code></td><td class="num">47</td></tr>
+<tr><th scope="row">Governance</th><td><code>governed-by</code>, <code>constrained-by</code>, <code>owned-by</code>, <code>decided-by</code>, <code>validated-by</code>, <code>measured-by</code></td><td class="num">162</td></tr>
 <tr><th scope="row">Flow</th><td><code>produces</code>, <code>consumes</code>, <code>precedes</code></td><td class="num">33</td></tr>
 <tr><th scope="row">Causal</th><td><code>causes</code>, <code>mitigates</code>, <code>addresses</code>, <code>violates</code></td><td class="num">57</td></tr>
 <tr><th scope="row">Decision</th><td><code>recommends</code>, <code>warns-against</code></td><td class="num">166</td></tr>
@@ -162,7 +162,7 @@
 <tr><th scope="row"><span class="dot t-principle"></span>Principle</th><td>An architectural principle: statement, rationale, implications.</td><td class="num">10</td></tr>
 <tr><th scope="row"><span class="dot t-pattern"></span>Pattern</th><td>A reusable architectural solution to a recurring problem in context.</td><td class="num">123</td></tr>
 <tr><th scope="row"><span class="dot t-anti"></span>Anti-pattern</th><td>An approach that repeatedly causes problems. Not an absolute rule.</td><td class="num">27</td></tr>
-<tr><th scope="row"><span class="dot t-decision"></span>Decision</th><td>An architecture decision record (ADR-like), independent of architecture documentation.</td><td class="num">42</td></tr>
+<tr><th scope="row"><span class="dot t-decision"></span>Decision</th><td>An architecture decision record (ADR-like), independent of architecture documentation.</td><td class="num">43</td></tr>
 <tr><th scope="row"><span class="dot t-decision"></span>Decision tree</th><td>Explicit decision logic whose nodes link to knowledge objects.</td><td class="num">31</td></tr>
 <tr><th scope="row"><span class="dot t-decision"></span>Framework</th><td>A structured set of concepts, stages and rules for approaching a class of problems (e.g. a decision framework).</td><td class="num">1</td></tr>
 <tr><th scope="row"><span class="dot t-decision"></span>Scoring model</th><td>Machine-readable weighted criteria and option scores for comparing alternatives.</td><td class="num">31</td></tr>
@@ -196,15 +196,15 @@
       <p>This website contains no copied knowledge: every page about an object is generated from its file at build time.</p>
     </div>
     <div>
-<pre aria-label="Architecture: one knowledge graph, several consumers">                Knowledge Graph (Git)
-                         │
-              ┌──────────┼──────────┐
-            GitHub    Website    API (planned)
-              │          │          │
-           Obsidian   Search    SaaS (later)
-              │     (planned)       │
-              └──────────┼──────────┘
-               AI / decision engines (later)</pre>
+<pre aria-label="Architecture: one knowledge graph, several consumers">        Knowledge graph (Git)
+                  │
+     ┌────────────┼────────────┐
+  GitHub       Website     MCP server
+  Obsidian        │            │
+              Search       AI assistants
+              Advice
+              Files for programs</pre>
+      <p>For programs: <a href="api/graph.json">the graph</a>, <a href="api/ontology.ttl">the ontology</a>, <a href="api/context.jsonld">the JSON-LD context</a> and <a href="llms.txt">an overview of all files</a>.</p>
     </div>
   </div>
 </section>
@@ -217,7 +217,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-26: 426 objects, 1081 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-26: 427 objects, 1083 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="review.html">Review</a> · <a href="privacy.html">Privacy</a></p>
