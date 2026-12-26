@@ -6,12 +6,12 @@
   "status": "proposed",
   "authority": "unreviewed",
   "quality": "draft",
-  "confidence": "medium",
+  "confidence": "high",
   "epistemic_status": "external-standard",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-26",
   "summary": "ISO/IEC 11179 \u2014 a multi-part international standard for metadata registries, describing how to register, define, name and identify data elements and related concepts.",
   "aliases": [
     "ISO/IEC 11179",
@@ -38,8 +38,26 @@
       "title": "Metadata Management Reference Architecture"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "IEC Webstore, ISO/IEC 11179-1:2023, Framework, https://webstore.iec.ch/en/publication/81976",
+    "IEC Webstore, ISO/IEC 11179-3:2023, Metamodel for registry common facilities, https://webstore.iec.ch/en/publication/81977",
+    "IEC Webstore, ISO/IEC 11179-6:2023, Registration, https://webstore.iec.ch/en/publication/81978",
+    "IEC Webstore, ISO/IEC 11179-31:2023, Metamodel for data specification registration, https://webstore.iec.ch/en/publication/81980"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "IEC Webstore, parts 1, 3, 6 and 31",
+      "date": "2026-12-26",
+      "note": "Grade A for title, edition and scope. Supports: the 2023 editions, what each part is about, and that data elements and value domains are now in part 31. Only the catalogue pages were read, not the standard. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "IEC Webstore, parts 30, 33 and 35",
+      "date": "2026-12-26",
+      "note": "Grade A for title, edition and scope. Supports: further parts from January 2023 on basic attributes, data sets and models. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -48,5 +66,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# ISO IEC 11179 Metadata Registries\n\n## Scope\n\nMetadata registries: the metamodel for registering data element concepts, value domains and data elements, and guidance on definitions, naming and identification.\n\n## Requirements\n\nIncludes guidance for formulating data definitions (e.g. state what the concept is, not only what it is not) and for naming conventions. Details to be taken from the standard text.\n\n## Applicability\n\nMetadata repository design ([[Metadata Management Reference Architecture]]), definition quality, naming standards.\n\n## Related Architecture Concepts\n\n[[Metadata]], [[Business Concept]], [[Reference Data]].\n\n## Related Controls\n\n[[Naming Standard Control]], [[Mandatory Metadata Control]].\n\n## Verification Notes\n\nPart numbers, current editions and dates must be verified against ISO's catalogue before approval. Content is paraphrased from general knowledge.\n"
+  "body_markdown": "# ISO IEC 11179 Metadata Registries\n\n## Scope\n\nMetadata registries. In this series, metadata means descriptions of data; it is not about metadata in general. The parts whose catalogue page was read:\n\n| Part | Edition | About |\n|---|---|---|\n| 1 | 4, January 2023 | how the parts fit together |\n| 3 | 4, January 2023 | what every registry records: identification, names and definitions, registration, classification, mapping |\n| 6 | 4, January 2023 | what to record, and which steps to follow, to register an item |\n| 30 | 1, January 2023 | basic attributes for places without a full registry |\n| 31 | 1, January 2023 | data elements, data element concepts, conceptual domains and value domains |\n| 33 | 1, January 2023 | data sets |\n| 35 | 1, January 2023 | models |\n\n## Requirements\n\nTo be taken from the standard text, which has not been read. The series also has parts on writing definitions and on naming; those were not checked.\n\n## Applicability\n\nMetadata repository design ([[Metadata Management Reference Architecture]]), definition quality, naming standards.\n\n## Related Architecture Concepts\n\n[[Metadata]], [[Business Concept]], [[Reference Data]].\n\n## Related Controls\n\n[[Naming Standard Control]], [[Mandatory Metadata Control]].\n\n## Verification Notes\n\nChecked on 26 December 2026 in the webstore of the IEC, which publishes this series together with ISO. ISO's own catalogue does not allow automatic access. A person still has to check there whether these editions are current.\n"
 }

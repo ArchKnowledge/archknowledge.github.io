@@ -12,9 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "definition": "A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and independent of any implementation.",
   "path": "03-data-modeling/conceptual/Conceptual Data Model.md",
   "relationships": [
@@ -43,8 +43,17 @@
       "title": "Business Concept"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "FIPS 184, definition 2.59, section 3.10.1 and annex A2.2",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: a conceptual description of data does not depend on how data is stored or shown, and its first level has entities and relationships but no keys. Not covered: that it stays at a high level; there, the conceptual description can go down to all attributes and keys. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -53,5 +62,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Conceptual Data Model\n\n## Definition\n\nA Conceptual Data Model identifies the business things of interest and their high-level relationships, without technical detail and independent of any implementation.\n\n## Explanation\n\nIt fixes **scope** and **vocabulary**: which [[Business Concept|business concepts]] are in view and how they relate. It is the first data model to be agreed with business stakeholders and a key input to the [[Information Model]]. Every entity should trace to a governed concept ([[Concept-to-Model Traceability]]).\n\n## Distinctions\n\n- Versus [[Semantic Model]]: a conceptual model shows *which* concepts and relationships matter; the semantic model states *precisely what they mean* (definitions, identity criteria, specialization, equivalence). In many practices these are merged; this knowledge base keeps them separate (see [[Architecture Layer]]).\n- Versus [[Logical Data Model]]: no keys, no normalization, no paradigm.\n\n## Examples\n\n- \"A Customer holds one or more Agreements; an Agreement covers one or more Products.\"\n"
+  "body_markdown": "# Conceptual Data Model\n\n## Definition\n\nA Conceptual Data Model identifies the business things of interest and their high-level relationships, without technical detail and independent of any implementation.\n\n## Explanation\n\nIt fixes **scope** and **vocabulary**: which [[Business Concept|business concepts]] are in view and how they relate. It is the first data model to be agreed with business stakeholders and a key input to the [[Information Model]]. Every entity should trace to a governed concept ([[Concept-to-Model Traceability]]).\n\n## Distinctions\n\n- Versus [[Semantic Model]]: a conceptual model shows *which* concepts and relationships matter; the semantic model states *precisely what they mean* (definitions, identity criteria, specialization, equivalence). In many practices these are merged; this knowledge base keeps them separate (see [[Architecture Layer]]).\n- Versus [[Logical Data Model]]: no keys, no normalization, no paradigm.\n\n## Examples\n\n- \"A Customer holds one or more Agreements; an Agreement covers one or more Products.\"\n\n## Open Questions\n\n- FIPS 184 also calls a model with all attributes and keys conceptual, as long as it does not depend on storage. This object stops earlier and leaves keys to the [[Logical Data Model]].\n"
 }

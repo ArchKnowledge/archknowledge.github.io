@@ -12,9 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-26",
   "summary": "Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.",
   "path": "19-architecture-patterns/anti-patterns/Physical-Model-First Design.md",
   "relationships": [
@@ -43,8 +43,17 @@
       "title": "Concept-to-Model Traceability"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "FIPS 184, annex A2.2 and A2.3",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: data defined from the storage side for one application is hard to reuse for the next, which leads to redundant and inconsistent definitions, and a database structure is too limited to serve as the conceptual definition. Not covered: the symptoms, and when this approach is acceptable. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

@@ -12,9 +12,9 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-26",
   "summary": "The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.",
   "path": "19-architecture-patterns/anti-patterns/Implicit Semantics.md",
   "relationships": [
@@ -49,8 +49,24 @@
       "title": "Physical-Model-First Design"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://doi.org/10.1145/2882903.2903730",
+    "UK Government Data Quality Hub, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Halevy et al. 2016, section 2.6",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: working out from the data itself what it means is hard, because the data rarely holds enough information. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Government Data Quality Framework, principle 4.2 and the data lifecycle",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: sharing metadata reduces ambiguity, and a lack of informative metadata is a possible quality problem. Neither source covers the other symptoms and consequences listed here. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

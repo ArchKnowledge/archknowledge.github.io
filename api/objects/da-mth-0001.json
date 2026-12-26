@@ -15,9 +15,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-26",
   "summary": "Derive models layer by layer - governed concepts, then information model, then logical, then physical - keeping a traceability link at every step.",
   "path": "02-architecture/methods/Layered Model Derivation.md",
   "relationships": [
@@ -52,8 +52,17 @@
       "title": "Concept-to-Model Traceability"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "FIPS 184, annex A2.2 and A2.3",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports in part: first make a data model that does not depend on an application, let users validate it, then transform it into a physical design for the chosen database. Not covered: the step from governed concepts, an information model, and links between the steps. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

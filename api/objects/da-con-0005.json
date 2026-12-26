@@ -15,9 +15,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "definition": "A structured representation of data \u2014 its entities, attributes, relationships and constraints \u2014 at a stated level of abstraction and for a stated purpose.",
   "path": "03-data-modeling/Data Model.md",
   "relationships": [
@@ -58,8 +58,17 @@
       "title": "Physical Data Model"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "FIPS 184, definitions 2.17 and 2.59",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: a representation of the data an organisation needs, with entities, attributes and relationships; and separate conceptual, external and internal descriptions of data. Its definition does not name constraints, and covers the conceptual view only. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -71,5 +80,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Model\n\n## Definition\n\nA Data Model is a structured representation of data \u2014 its entities, attributes, relationships and constraints \u2014 at a stated level of abstraction and for a stated purpose.\n\n## Explanation\n\n\"Data model\" is an umbrella term. A model is only meaningful when its **level** is explicit. This knowledge base distinguishes four model levels, each belonging to an [[Architecture Layer]]:\n\n| Model | Layer | Answers |\n|---|---|---|\n| [[Conceptual Data Model]] | Conceptual | Which things matter and how they relate? |\n| [[Information Model]] | Information | How is meaning represented, paradigm-independent? |\n| [[Logical Data Model]] | Logical | How is it structured in a paradigm (relational, dimensional, graph)? |\n| [[Physical Data Model]] | Physical | How is it realized in a specific store? |\n\nMeaning itself is defined in the [[Semantic Model]], not in the data model ([[Meaning Before Representation]]).\n\n## Distinctions\n\n- A data model is not a database schema; a schema is one realization of a physical model.\n- A data model is not a [[Semantic Model]]: data models represent meaning, semantic models define it.\n\n## Examples\n\n- An ER diagram of Party, Agreement and Product (conceptual).\n- A star schema with a Sales fact and Customer dimension (logical, dimensional paradigm).\n"
+  "body_markdown": "# Data Model\n\n## Definition\n\nA Data Model is a structured representation of data \u2014 its entities, attributes, relationships and constraints \u2014 at a stated level of abstraction and for a stated purpose.\n\n## Explanation\n\n\"Data model\" is an umbrella term. A model is only meaningful when its **level** is explicit. This knowledge base distinguishes four model levels, each belonging to an [[Architecture Layer]]:\n\n| Model | Layer | Answers |\n|---|---|---|\n| [[Conceptual Data Model]] | Conceptual | Which things matter and how they relate? |\n| [[Information Model]] | Information | How is meaning represented, paradigm-independent? |\n| [[Logical Data Model]] | Logical | How is it structured in a paradigm (relational, dimensional, graph)? |\n| [[Physical Data Model]] | Physical | How is it realized in a specific store? |\n\nMeaning itself is defined in the [[Semantic Model]], not in the data model ([[Meaning Before Representation]]).\n\n## Distinctions\n\n- A data model is not a database schema; a schema is one realization of a physical model.\n- A data model is not a [[Semantic Model]]: data models represent meaning, semantic models define it.\n\n## Examples\n\n- An ER diagram of Party, Agreement and Product (conceptual).\n- A star schema with a Sales fact and Customer dimension (logical, dimensional paradigm).\n\n## Open Questions\n\n- FIPS 184 uses \"data model\" for the conceptual view only. Here it is the name for all four levels.\n"
 }

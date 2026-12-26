@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-26",
   "summary": "Reference architecture for managing business, technical, operational, semantic, governance, quality, security and lineage metadata in a governed repository with APIs and automation.",
   "path": "18-reference-architectures/Metadata Management Reference Architecture.md",
   "relationships": [
@@ -62,8 +62,24 @@
       "title": "Metadata Harvesting"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Hellerstein et al., Ground: A Data Context Service, CIDR 2017, https://www.cidrdb.org/cidr2017/papers/p111-hellerstein-cidr17.pdf",
+    "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://doi.org/10.1145/2882903.2903730"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Hellerstein et al. 2017, figure 1 and sections 3 and 4",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: one shared metamodel in the centre, with an API for applications, and services for crawling, versioned storage, search and access rights around it; applications can subscribe to changes. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Halevy et al. 2016, sections 1 to 3",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports: a central catalogue filled by crawling storage systems and logs, with owners, schemas and provenance, which users can add to. Neither covers approval of metadata, mandatory metadata or a vocabulary store. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",

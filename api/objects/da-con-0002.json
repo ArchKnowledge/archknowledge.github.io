@@ -14,9 +14,9 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-26",
   "definition": "The structuring of information \u2014 its meaning, organisation, classification and relationships \u2014 so that people and processes can find, understand and use it consistently.",
   "path": "02-architecture/concepts/Information Architecture.md",
   "relationships": [
@@ -45,8 +45,17 @@
       "title": "Taxonomy"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Fong & Goldfine (eds.), Information Management Directions: The Integration Challenge, NIST Special Publication 500-167, 1989, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-167.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "NIST SP 500-167, section 7.2, Information architecture",
+      "date": "2026-12-26",
+      "note": "Grade B. Supports in part: a level that serves the information needs of the business, says what information is needed and in which form, and links it to who makes and uses it. Not covered: classification, and helping people to find information. Checked by an AI assistant."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -56,5 +65,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Information Architecture\n\n## Definition\n\nInformation Architecture is the structuring of information \u2014 its meaning, organisation, classification and relationships \u2014 so that people and processes can find, understand and use it consistently.\n\n## Explanation\n\nInformation architecture concentrates on the upper and middle [[Architecture Layer|layers]]: which information the organisation needs, how it is classified ([[Taxonomy]]), how it is represented as an [[Information Model]], and how it relates to business processes. It consumes meaning from the [[Semantic Model]] and hands representation choices to the [[Logical Data Model]].\n\n## Distinctions\n\n- Compared with [[Data Architecture]]: information architecture is more concerned with meaning, structure and use; data architecture additionally addresses realization, integration, storage and operations.\n- In user-experience design, \"information architecture\" also denotes navigation and content structure of websites. That usage is out of scope here.\n\n## Examples\n\n- A classification scheme for product documents used by several departments.\n- An information model of \"Case\", \"Party\" and \"Decision\" for a public-sector organisation.\n\n## Open Questions\n\n- Different frameworks draw the boundary with data architecture differently; flagged, not resolved.\n"
+  "body_markdown": "# Information Architecture\n\n## Definition\n\nInformation Architecture is the structuring of information \u2014 its meaning, organisation, classification and relationships \u2014 so that people and processes can find, understand and use it consistently.\n\n## Explanation\n\nInformation architecture concentrates on the upper and middle [[Architecture Layer|layers]]: which information the organisation needs, how it is classified ([[Taxonomy]]), how it is represented as an [[Information Model]], and how it relates to business processes. It consumes meaning from the [[Semantic Model]] and hands representation choices to the [[Logical Data Model]].\n\n## Distinctions\n\n- Compared with [[Data Architecture]]: information architecture is more concerned with meaning, structure and use; data architecture additionally addresses realization, integration, storage and operations.\n- In user-experience design, \"information architecture\" also denotes navigation and content structure of websites. That usage is out of scope here.\n\n## Examples\n\n- A classification scheme for product documents used by several departments.\n- An information model of \"Case\", \"Party\" and \"Decision\" for a public-sector organisation.\n\n## Open Questions\n\n- Different frameworks draw the boundary with data architecture differently; flagged, not resolved.\n- The source also counts the presentation form and format of information as information architecture. This object leaves representation choices to the [[Logical Data Model]].\n"
 }
