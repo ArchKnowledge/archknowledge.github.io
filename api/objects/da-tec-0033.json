@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0033",
+  "type": "technology",
+  "title": "ARX",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Open-source tool that makes a table with personal data anonymous and measures the risk that is left.",
+  "path": "17-technology/integration/ARX.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0023",
+      "title": "Anonymisation"
+    }
+  ],
+  "sources": [
+    "ARX, Overview, https://arx.deidentifier.org/overview/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "ARX, Overview",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: removing direct identifiers, making other fields less precise until the data meets a chosen privacy model such as k-anonymity, and estimating the risk that people can still be recognised. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# ARX\n\n## Purpose\n\nPrepare a table with data about people, so that it can be shared or studied.\n\n## Capabilities\n\n- Removes names and other direct identifiers.\n- Makes values less precise, such as an age group instead of an age.\n- Estimates how likely it is that somebody can still be recognised, and how useful the result still is.\n\n## Limitations\n\n- Works on tables, and not on free text or images.\n- You choose the privacy model and the limit. The tool cannot decide what is safe enough.\n- A good score does not prove that data is anonymous for the law. Let a privacy specialist look at it.\n\n## Architecture Role\n\nStep between the data with persons and the place where it is shared.\n\n## Applicable Patterns\n\n[[Anonymisation]]\n\n## Alternatives\n\nSharing only totals; [[Pseudonymisation]], when somebody must be able to go back to the person.\n\n## Integration\n\nA desktop program for a person, or a Java library inside a process.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

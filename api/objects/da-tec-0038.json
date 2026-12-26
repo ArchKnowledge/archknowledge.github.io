@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0038",
+  "type": "technology",
+  "title": "WrenAI",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Open-source software that lets a language model turn a question into SQL, with defined metrics as a guide.",
+  "path": "17-technology/integration/WrenAI.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0042",
+      "title": "Questions Turned into Queries"
+    }
+  ],
+  "sources": [
+    "WrenAI, README, https://github.com/Canner/WrenAI"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "WrenAI, README",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: an AI assistant turns a business question into SQL with the help of defined metrics and descriptions, the SQL is checked before it runs, and the number of rows is limited. The definitions are files that people can review. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# WrenAI\n\n## Purpose\n\nLet people ask a question in their own words, and answer it from the database.\n\n## Capabilities\n\n- Gives the model the meaning of tables, metrics and joins.\n- Checks a query before it runs, and limits the number of rows.\n- Keeps the definitions as files that people can review.\n\n## Limitations\n\n- The answers depend on the descriptions that you write.\n- A query can run without an error and still answer another question. Show the query with the answer.\n- Give it an account that can only read.\n\n## Architecture Role\n\nLayer between an AI assistant and the databases.\n\n## Applicable Patterns\n\n[[Questions Turned into Queries]]\n\n## Alternatives\n\n[[Cube]], when people choose from defined metrics instead of asking freely.\n\n## Integration\n\nConnects to databases, and to AI assistants through a command line or MCP.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

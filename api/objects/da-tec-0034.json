@@ -1,0 +1,53 @@
+{
+  "id": "DA-TEC-0034",
+  "type": "technology",
+  "title": "CKAN",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Open-source software for data portals, which can take over descriptions from other catalogues.",
+  "path": "17-technology/integration/CKAN.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0103",
+      "title": "Connected Catalogues"
+    }
+  ],
+  "sources": [
+    "CKAN, home page, https://ckan.org/",
+    "CKAN documentation, ckanext-dcat, https://docs.ckan.org/projects/ckanext-dcat/en/latest/",
+    "CKAN documentation, ckanext-dcat, RDF DCAT harvester, https://docs.ckan.org/projects/ckanext-dcat/en/latest/harvester/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "CKAN, home page",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: open-source software for data hubs and data portals, in use at governments. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "ckanext-dcat, overview and harvester",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: an extension publishes and reads descriptions of data sets in DCAT, imports them from other places, updates them, and removes what is gone there. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# CKAN\n\n## Purpose\n\nLet people find data sets of several organisations in one place.\n\n## Capabilities\n\n- Publishes and searches descriptions of data sets.\n- Imports descriptions from other catalogues in the common form DCAT.\n- Follows changes: what disappears at the source disappears here too.\n\n## Limitations\n\n- The import from other catalogues needs extra extensions.\n- It copies the descriptions, so they are as old as the last import.\n- Made for publishing data sets. It does not look inside your databases by itself.\n\n## Architecture Role\n\nShared catalogue above the catalogues of each organisation.\n\n## Applicable Patterns\n\n[[Connected Catalogues]]\n\n## Alternatives\n\nOne [[Data Catalogue]] for everybody.\n\n## Integration\n\nEach organisation publishes a file or address with its descriptions in DCAT.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

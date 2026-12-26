@@ -1,0 +1,53 @@
+{
+  "id": "DA-TEC-0039",
+  "type": "technology",
+  "title": "VocBench",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Open-source web application in which a group maintains code lists and vocabularies together.",
+  "path": "17-technology/integration/VocBench.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0013",
+      "title": "Reference Data Hub"
+    }
+  ],
+  "sources": [
+    "VocBench, home page, https://vocbench.uniroma2.it/",
+    "VocBench documentation, Versioning, https://vocbench.uniroma2.it/doc/user/versioning.jsf",
+    "VocBench documentation, History and validation, https://vocbench.uniroma2.it/doc/user/history_and_validation.jsf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "VocBench, home page",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: a free web application in which people maintain vocabularies and code lists together, managed by the Publications Office of the EU. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "VocBench, Versioning, and History and validation",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: a version can be sealed so that it no longer changes, and every change is recorded. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# VocBench\n\n## Purpose\n\nMaintain code lists in one place, with several people.\n\n## Capabilities\n\n- Keeps lists with labels in several languages.\n- Seals a version, so that everybody can refer to the same one.\n- Records every change.\n\n## Limitations\n\n- Stores lists as RDF, such as [[SKOS]]. Systems that expect a simple table need a conversion.\n- Made for maintaining lists. Passing them on to all systems is work of your own.\n\n## Architecture Role\n\nPlace where the owners of code lists do their work.\n\n## Applicable Patterns\n\n[[Reference Data Hub]]\n\n## Alternatives\n\nA product for master data that also manages code lists, such as [[Semarchy xDM]]; a table with an owner, for a few lists.\n\n## Integration\n\nPublish a sealed version as a file, and let systems load it.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

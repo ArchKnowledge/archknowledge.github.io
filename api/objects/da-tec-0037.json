@@ -1,0 +1,45 @@
+{
+  "id": "DA-TEC-0037",
+  "type": "technology",
+  "title": "Semarchy xDM",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Commercial product for managing master data in a hub.",
+  "path": "17-technology/integration/Semarchy xDM.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0012",
+      "title": "Master Data Hub"
+    }
+  ],
+  "sources": [
+    "Semarchy xDM documentation, version 2025.1, Design a data hub, https://www.semarchy.com/doc/semarchy-xdm/xdm/latest/Design/app-builder/design-a-data-hub.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Semarchy xDM 2025.1, Design a data hub",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: a hub for master and reference data, with rules for quality, for finding records that belong together and for choosing the surviving value, and screens in which people correct the result. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Semarchy xDM\n\n## Purpose\n\nBring records about the same customer, product or supplier together, and keep one agreed version.\n\n## Capabilities\n\n- Finds records that belong together.\n- Builds the agreed record with rules that you set.\n- Gives data stewards screens to check and correct.\n\n## Limitations\n\n- Commercial product with a licence.\n- The product does not decide which source is right. The business has to agree on those rules first.\n\n## Architecture Role\n\nHub between the systems that create master data and those that use it.\n\n## Applicable Patterns\n\n[[Master Data Hub]]\n\n## Alternatives\n\nAnother product for master data; [[Splink]], when you only need to find matching records.\n\n## Integration\n\nSystems deliver records to the hub, and get the agreed records back.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "DA-TEC-0036",
+  "type": "technology",
+  "title": "Apache Ozone",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Open-source storage for very many files, made for data lakes and analysis.",
+  "path": "17-technology/databases/Apache Ozone.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0018",
+      "title": "Data Lake"
+    }
+  ],
+  "sources": [
+    "Apache Ozone, home page, https://ozone.apache.org/",
+    "Apache Ozone documentation, Overview, https://ozone.apache.org/docs/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache Ozone, home page",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: storage for data lakes for analysis, used by programs such as Spark, Flink, Trino and Iceberg. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Ozone, Overview",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: storage of objects over many machines, up to billions of objects, with several copies or error correction, and access with the S3 protocol. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Apache Ozone\n\n## Purpose\n\nKeep raw data of any kind on your own machines, for later analysis.\n\n## Capabilities\n\n- Stores small and large files, up to billions.\n- Is read by the usual tools for analysis.\n- Keeps data safe with copies or with error correction.\n\n## Limitations\n\n- It is only the storage. Owner, meaning and origin of the files have to be recorded elsewhere.\n- Runs on many machines that you have to manage yourself.\n\n## Architecture Role\n\nStorage layer of a data platform.\n\n## Applicable Patterns\n\n[[Data Lake]]\n\n## Alternatives\n\n[[Object Storage]] of a cloud supplier; [[Ceph]].\n\n## Integration\n\nPrograms use the S3 protocol or the file system of Hadoop.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

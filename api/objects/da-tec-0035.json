@@ -1,0 +1,52 @@
+{
+  "id": "DA-TEC-0035",
+  "type": "technology",
+  "title": "AWS Clean Rooms",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Cloud service in which organisations analyse their data together without showing it to each other.",
+  "path": "17-technology/integration/AWS Clean Rooms.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0093",
+      "title": "Data Clean Room"
+    }
+  ],
+  "sources": [
+    "AWS documentation, What is AWS Clean Rooms?, https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html",
+    "AWS documentation, Analysis rules, https://docs.aws.amazon.com/clean-rooms/latest/userguide/analysis-rules.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "AWS Clean Rooms, What is",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: partners analyse their data together without showing each other the underlying records. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS Clean Rooms, Analysis rules",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: each owner sets rules on its own table for how it can be analysed. Without a rule the table cannot be queried, and when rules differ the stricter one counts. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# AWS Clean Rooms\n\n## Purpose\n\nAnswer a question about the data of two organisations, while neither sees the records of the other.\n\n## Capabilities\n\n- Each owner decides which analyses are allowed on its table.\n- Can demand a minimum size of each group in the result.\n- Reads the data where it is stored.\n\n## Limitations\n\n- Every partner needs an account at the same supplier to take part.\n- The rules prevent some misuse, and not all. Agree on paper too which questions may be asked.\n\n## Architecture Role\n\nClosed environment between two or more organisations.\n\n## Applicable Patterns\n\n[[Data Clean Room]]\n\n## Alternatives\n\nA trusted third party; a comparable service of another supplier.\n\n## Integration\n\nThe owners register their tables, set the rules and invite each other.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}

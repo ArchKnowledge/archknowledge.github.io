@@ -1,0 +1,46 @@
+{
+  "id": "DA-TEC-0040",
+  "type": "technology",
+  "title": "Archivematica",
+  "domain": "Technologies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "summary": "Open-source system that prepares files for an archive, so that they can still be read and trusted after many years.",
+  "path": "17-technology/databases/Archivematica.md",
+  "relationships": [
+    {
+      "type": "implements",
+      "direction": "out",
+      "target": "DA-PAT-0074",
+      "title": "Separate Archive"
+    }
+  ],
+  "sources": [
+    "Archivematica documentation, What is Archivematica?, https://www.archivematica.org/en/docs/archivematica-1.17/getting-started/overview/intro/",
+    "Archivematica, home page, https://www.archivematica.org/en/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Archivematica, home page and What is Archivematica?",
+      "date": "2026-12-26",
+      "note": "Grade A for the product itself. Supports: processes files from intake to access as the archive standard OAIS describes, and makes packages with the files and their description that do not depend on one system, for storage in a place of your choice. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Archivematica\n\n## Purpose\n\nKeep files for a long time, with everything that is needed to understand them.\n\n## Capabilities\n\n- Packs files together with their description.\n- Uses open standards, so that the packages can be read without this product.\n- Leaves the choice of storage to you.\n\n## Limitations\n\n- Made for files and documents. Records from a database must be exported first.\n- It does not know your legal retention periods. Record an end date yourself.\n\n## Architecture Role\n\nStep between the system in use and the storage of the archive.\n\n## Applicable Patterns\n\n[[Separate Archive]]\n\n## Alternatives\n\nCheap storage with a list of what is in it, for simple cases.\n\n## Integration\n\nProcesses deliver files with their description; the packages go to separate storage.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+}
