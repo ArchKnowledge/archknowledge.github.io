@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28-539d124237",
+  "version": "2026-12-28-c236b71add",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -1409,9 +1409,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "definition": "The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.",
       "path": "09-data-integration/Data Integration.md"
     },
@@ -3102,9 +3102,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.",
       "aliases": [
         "Bitemporal Model"
@@ -3126,15 +3126,40 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.",
       "aliases": [
         "Centralised Data Ownership",
         "Centralized Data Team"
       ],
       "path": "19-architecture-patterns/Central Data Team.md"
+    },
+    {
+      "id": "DA-PAT-0124",
+      "type": "pattern",
+      "title": "Central Team with Embedded Specialists",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-28",
+      "updated": "2026-12-28",
+      "summary": "One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.",
+      "aliases": [
+        "Hub-and-Spoke Data Team",
+        "Hybrid Data Team"
+      ],
+      "path": "19-architecture-patterns/Central Team with Embedded Specialists.md"
     },
     {
       "id": "DA-PAT-0005",
@@ -3987,9 +4012,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
       "path": "19-architecture-patterns/Event Sourcing.md"
     },
@@ -4034,9 +4059,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "created": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "summary": "Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.",
       "aliases": [
         "Data Mesh",
@@ -4557,9 +4582,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.",
       "aliases": [
         "Mini-Batch"
@@ -5552,9 +5577,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "summary": "In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.",
       "aliases": [
         "SCD2",
@@ -5651,9 +5676,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
       "aliases": [
         "Transaction-Time Table",
@@ -6777,10 +6802,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
-      "summary": "Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.",
+      "updated": "2026-12-28",
+      "summary": "Reusable decision record for choosing between batch ETL/ELT, small batches, change data capture, event-based integration and data virtualization for a data flow.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-28",
+        "version": "0.2.0",
+        "next": "2028-12-28",
+        "covers_this_version": true
+      },
       "path": "20-architecture-decisions/records/Select Data Integration Style.md"
     },
     {
@@ -6842,14 +6874,21 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "Reusable decision record for choosing between one central data team and business teams that own their data products.",
+      "updated": "2026-12-28",
+      "summary": "Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams that own their data products.",
       "aliases": [
         "Data Operating Model",
         "Introduce Data Mesh"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-28",
+        "version": "0.2.0",
+        "next": "2028-12-28",
+        "covers_this_version": true
+      },
       "path": "20-architecture-decisions/records/Select Data Ownership Model.md"
     },
     {
@@ -6985,10 +7024,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Reusable decision record for choosing how history is kept for a data set \u2014 none, system-versioned, SCD2, bitemporal or event-sourced \u2014 based on explicit reconstruction requirements.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-28",
+        "version": "0.2.0",
+        "next": "2028-12-28",
+        "covers_this_version": true
+      },
       "path": "20-architecture-decisions/records/Select Historical Data Strategy.md"
     },
     {
@@ -7838,9 +7884,9 @@
       "confidence": "medium",
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "summary": "Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.",
       "path": "23-examples/Municipal Reporting Example.md"
     },
@@ -8322,10 +8368,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
-      "summary": "Guides the choice of an integration style based on copy permission, latency and the need for business intent.",
+      "updated": "2026-12-28",
+      "summary": "Guides the choice of an integration style based on copy permission, the need for business events and how old the data may be.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-28",
+        "version": "0.4.0",
+        "next": "2028-12-28",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/decision-trees/Data Integration Pattern Decision Tree.md"
     },
     {
@@ -8385,10 +8438,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "Guides the choice between a central data team and federated ownership, and warns against decentralising too early.",
+      "updated": "2026-12-28",
+      "summary": "Guides the choice between a central data team, a central team with people in the departments, and federated ownership, and warns against decentralising too early.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-28",
+        "version": "0.2.0",
+        "next": "2028-12-28",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/decision-trees/Data Ownership Model Decision Tree.md"
     },
     {
@@ -8511,10 +8571,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Guides the choice of a history mechanism from explicit reconstruction requirements.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-28",
+        "version": "0.6.0",
+        "next": "2028-12-28",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/decision-trees/Database History Pattern Decision Tree.md"
     },
     {
@@ -9006,10 +9073,10 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "Comparison of a central data team and federated ownership on speed, knowledge, consistency, skills and effort to start.",
+      "updated": "2026-12-28",
+      "summary": "Comparison of a central data team, a central team with embedded specialists, and federated ownership on speed, knowledge, consistency, skills and effort to start.",
       "path": "25-decision-intelligence/scoring-models/Data Ownership Model Scoring Model.md"
     },
     {
@@ -9142,9 +9209,9 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.",
       "path": "25-decision-intelligence/scoring-models/History Strategy Scoring Model.md"
     },
@@ -9193,9 +9260,9 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-28",
       "summary": "Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.",
       "path": "25-decision-intelligence/scoring-models/Integration Style Scoring Model.md"
     },
@@ -11001,6 +11068,11 @@
     },
     {
       "source": "DA-PAT-0034",
+      "type": "realizes",
+      "target": "DA-CON-0019"
+    },
+    {
+      "source": "DA-PAT-0124",
       "type": "realizes",
       "target": "DA-CON-0019"
     },
@@ -13257,12 +13329,17 @@
     {
       "source": "DA-DTR-0002",
       "type": "recommends",
+      "target": "DA-PAT-0026"
+    },
+    {
+      "source": "DA-DTR-0002",
+      "type": "recommends",
       "target": "DA-PAT-0005"
     },
     {
       "source": "DA-DTR-0002",
       "type": "recommends",
-      "target": "DA-PAT-0004"
+      "target": "DA-PAT-0028"
     },
     {
       "source": "DA-DTR-0002",
@@ -13328,6 +13405,11 @@
       "source": "DA-DTR-0011",
       "type": "recommends",
       "target": "DA-PAT-0034"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "recommends",
+      "target": "DA-PAT-0124"
     },
     {
       "source": "DA-DTR-0011",
@@ -14182,6 +14264,11 @@
     {
       "source": "DA-SCM-0011",
       "type": "assesses",
+      "target": "DA-PAT-0124"
+    },
+    {
+      "source": "DA-SCM-0011",
+      "type": "assesses",
       "target": "DA-PAT-0035"
     },
     {
@@ -14517,12 +14604,17 @@
     {
       "source": "DA-SCM-0002",
       "type": "assesses",
+      "target": "DA-PAT-0026"
+    },
+    {
+      "source": "DA-SCM-0002",
+      "type": "assesses",
       "target": "DA-PAT-0005"
     },
     {
       "source": "DA-SCM-0002",
       "type": "assesses",
-      "target": "DA-PAT-0004"
+      "target": "DA-PAT-0028"
     },
     {
       "source": "DA-SCM-0002",

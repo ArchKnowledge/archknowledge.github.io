@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0011",
     "title": "Data Ownership Model Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Enterprise Architect",
@@ -50,6 +50,19 @@
         true,
         false
       ]
+    },
+    "ownership.central_knows_data": {
+      "fact": "ownership.central_knows_data",
+      "question": "Does the central team know the data of the departments well enough to deliver it right?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -64,7 +77,7 @@
         },
         "no": {
           "label": "no",
-          "outcome": "central"
+          "next": "q4"
         }
       }
     },
@@ -97,6 +110,36 @@
           "outcome": "rules-first"
         }
       }
+    },
+    "q4": {
+      "fact": "ownership.central_knows_data",
+      "question": "Does the central team know the data of the departments well enough to deliver it right?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "central"
+        },
+        "no": {
+          "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "ownership.capable_teams",
+      "question": "Are there several independent teams with people and time to build and maintain their own data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "embedded"
+        }
+      }
     }
   },
   "outcomes": {
@@ -122,6 +165,42 @@
         }
       ],
       "avoid": []
+    },
+    "embedded": {
+      "label": "Keep one central team, and place some of its people in the departments",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0124",
+          "title": "Central Team with Embedded Specialists",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0124.html",
+          "summary": "One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "The specialists serve two groups: their own team and the department.",
+            "A department with one specialist depends on that person."
+          ],
+          "risks": [
+            "The department and the central team want different things first. Agree beforehand who decides.",
+            "A specialist drifts away from the shared rules → Data Silos by Design."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0008",
+          "title": "Ownership in Name Only",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0008.html",
+          "summary": "Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source",
+          "consequences": [
+            "Quality gets worse, because the central team has stopped and nobody has taken over.",
+            "People lose faith in the idea."
+          ]
+        }
+      ]
     },
     "strengthen": {
       "label": "Strengthen the central team - the business teams cannot take over the work yet",

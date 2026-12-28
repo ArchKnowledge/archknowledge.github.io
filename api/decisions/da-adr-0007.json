@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0002",
     "title": "Data Integration Pattern Decision Tree",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -38,17 +38,19 @@
         false
       ]
     },
-    "integration.low_latency": {
-      "fact": "integration.low_latency",
-      "question": "Is latency below the organisation's near-real-time threshold required?",
-      "type": "boolean",
-      "answers": [
-        "yes",
-        "no"
-      ],
+    "processing.max_delay_minutes": {
+      "fact": "processing.max_delay_minutes",
+      "question": "How old may the data or the result be at most?",
+      "type": "number",
+      "unit": "minutes",
+      "min": 0,
+      "max": 10080,
       "candidates": [
-        true,
-        false
+        1,
+        2,
+        31.0,
+        60,
+        61
       ]
     },
     "integration.cross_team": {
@@ -97,21 +99,40 @@
       }
     },
     "q3": {
-      "fact": "integration.low_latency",
-      "question": "Is latency below the organisation's near-real-time threshold required?",
-      "test": null,
+      "fact": "processing.max_delay_minutes",
+      "question": "How old may the data or the result be at most? (at least 60 minutes)",
+      "test": {
+        "at_least": 60
+      },
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "cdc"
+          "outcome": "batch"
         },
         "no": {
           "label": "no",
-          "outcome": "batch"
+          "next": "q4"
         }
       }
     },
     "q4": {
+      "fact": "processing.max_delay_minutes",
+      "question": "How old may the data or the result be at most? (at least 2 minutes)",
+      "test": {
+        "at_least": 2
+      },
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "micro-batch"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "cdc"
+        }
+      }
+    },
+    "q5": {
       "fact": "integration.cross_team",
       "question": "Is the interface cross-team or used by several consumers?",
       "test": null,
@@ -130,7 +151,7 @@
   "outcomes": {
     "virtualization": {
       "label": "Query in place",
-      "next": "q4",
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0007",
@@ -158,7 +179,7 @@
     },
     "batch": {
       "label": "Scheduled batch",
-      "next": "q4",
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0006",
@@ -184,29 +205,58 @@
       ],
       "avoid": []
     },
-    "events": {
-      "label": "Business events",
-      "next": "q4",
+    "micro-batch": {
+      "label": "Small batches every few minutes",
+      "next": "q5",
       "options": [
         {
-          "id": "DA-PAT-0004",
-          "title": "Event Sourcing",
+          "id": "DA-PAT-0026",
+          "title": "Micro-Batch Processing",
           "status": "proposed",
-          "href": "knowledge/da-pat-0004.html",
-          "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "href": "knowledge/da-pat-0026.html",
+          "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
           "disadvantages": [
-            "Querying current state requires projections.",
-            "Event versioning and replay complexity; see Select Schema Change Policy."
+            "The delay is at least the time between two runs.",
+            "Starting a job many times a day costs computing time."
           ],
           "risks": [
-            "Events designed as CRUD deltas lose business meaning.",
-            "Personal data in immutable logs complicates erasure obligations (GDPR). Crypto-Shredding is a way to prepare for this."
+            "A run that takes longer than the interval overlaps with the next one.",
+            "Records that arrive late are missed when a run looks only at the time of the event."
           ],
           "example_products": [
             {
-              "title": "KurrentDB",
-              "href": "knowledge/da-tec-0032.html"
+              "title": "Apache Spark Structured Streaming",
+              "href": "knowledge/da-tec-0013.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "events": {
+      "label": "Business events",
+      "next": "q5",
+      "options": [
+        {
+          "id": "DA-PAT-0028",
+          "title": "Event-Driven Integration",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0028.html",
+          "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Systems do not have the same data at the same moment.",
+            "It is harder to see what happened when something goes wrong."
+          ],
+          "risks": [
+            "An event can arrive twice, or in another order. Consumers have to cope with both; see Idempotent Receiver.",
+            "Without agreements on content, every change breaks an unknown consumer."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Kafka",
+              "href": "knowledge/da-tec-0010.html"
             }
           ]
         }
@@ -215,7 +265,7 @@
     },
     "cdc": {
       "label": "Row-level change stream",
-      "next": "q4",
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0005",

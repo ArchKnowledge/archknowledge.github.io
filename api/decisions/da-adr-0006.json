@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0001",
     "title": "Database History Pattern Decision Tree",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
@@ -66,7 +66,7 @@
     },
     "history.change_intent_required": {
       "fact": "history.change_intent_required",
-      "question": "Is the reason or intent of each change required (audit with business meaning, replay)?",
+      "question": "Is the reason or intent of each change required (audit with business meaning)?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -80,6 +80,19 @@
     "history.operational_queries": {
       "fact": "history.operational_queries",
       "question": "Is historical data queried operationally (by applications or users of the operational system)?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "history.event_replay_required": {
+      "fact": "history.event_replay_required",
+      "question": "Must the events themselves be kept and replayed, for example to rebuild a state or to feed another system?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -144,7 +157,7 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "bitemporal"
+          "outcome": "kept-report"
         },
         "no": {
           "label": "no",
@@ -154,12 +167,12 @@
     },
     "q5": {
       "fact": "history.change_intent_required",
-      "question": "Is the reason or intent of each change required (audit with business meaning, replay)?",
+      "question": "Is the reason or intent of each change required (audit with business meaning)?",
       "test": null,
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "event-sourcing"
+          "next": "q7"
         },
         "no": {
           "label": "no",
@@ -179,6 +192,21 @@
         "no": {
           "label": "no",
           "outcome": "audit"
+        }
+      }
+    },
+    "q7": {
+      "fact": "history.event_replay_required",
+      "question": "Must the events themselves be kept and replayed, for example to rebuild a state or to feed another system?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "event-sourcing"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "reason-field"
         }
       }
     }
@@ -224,7 +252,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0001.html",
           "summary": "Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
           "disadvantages": [
             "Complex writes (period splitting) and queries.",
             "Higher storage.",
@@ -251,7 +279,70 @@
           "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
-            "History growth needs retention management."
+            "History growth needs retention management.",
+            "Shows what changed and when. Who did it, and why, is visible only when the application stores that in the row. A deletion writes no new row, so its reason has to be stored first."
+          ],
+          "risks": [
+            "Mistaking system time for business validity leads to wrong reconstructions.",
+            "Schema changes on temporal tables can be constrained by the DBMS.",
+            "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
+          ],
+          "example_products": [
+            {
+              "title": "SQL Server Temporal Tables",
+              "href": "knowledge/da-tec-0001.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "kept-report": {
+      "label": "Recorded-state history, and keep each report with the figures it used",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0002",
+          "title": "System-Versioned History Table",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0002.html",
+          "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Captures transaction time only; backdated business corrections are not represented as such.",
+            "History growth needs retention management.",
+            "Shows what changed and when. Who did it, and why, is visible only when the application stores that in the row. A deletion writes no new row, so its reason has to be stored first."
+          ],
+          "risks": [
+            "Mistaking system time for business validity leads to wrong reconstructions.",
+            "Schema changes on temporal tables can be constrained by the DBMS.",
+            "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
+          ],
+          "example_products": [
+            {
+              "title": "SQL Server Temporal Tables",
+              "href": "knowledge/da-tec-0001.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "reason-field": {
+      "label": "Recorded-state history, with a field for the reason of each change",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0002",
+          "title": "System-Versioned History Table",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0002.html",
+          "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Captures transaction time only; backdated business corrections are not represented as such.",
+            "History growth needs retention management.",
+            "Shows what changed and when. Who did it, and why, is visible only when the application stores that in the row. A deletion writes no new row, so its reason has to be stored first."
           ],
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
@@ -281,7 +372,8 @@
           "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
-            "History growth needs retention management."
+            "History growth needs retention management.",
+            "Shows what changed and when. Who did it, and why, is visible only when the application stores that in the row. A deletion writes no new row, so its reason has to be stored first."
           ],
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
@@ -340,7 +432,8 @@
           "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
-            "History growth needs retention management."
+            "History growth needs retention management.",
+            "Shows what changed and when. Who did it, and why, is visible only when the application stores that in the row. A deletion writes no new row, so its reason has to be stored first."
           ],
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",

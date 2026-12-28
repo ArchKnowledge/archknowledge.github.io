@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.",
   "aliases": [
     "Mini-Batch"
@@ -43,6 +43,12 @@
     {
       "type": "recommended-by",
       "direction": "in",
+      "target": "DA-DTR-0002",
+      "title": "Data Integration Pattern Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
       "target": "DA-DTR-0009",
       "title": "Data Processing Style Decision Tree"
     },
@@ -51,6 +57,12 @@
       "direction": "in",
       "target": "DA-SCM-0009",
       "title": "Data Processing Style Scoring Model"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0002",
+      "title": "Integration Style Scoring Model"
     }
   ],
   "sources": [
@@ -73,5 +85,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Micro-Batch Processing\n\n## Problem\n\nA nightly load is too late, but nobody needs results within seconds.\n\n## Context\n\nDashboards during the day, stock levels, daily operations that look at figures every few minutes.\n\n## Forces\n\n- Fresher data vs. more runs to watch.\n- Known tools vs. the shortest possible delay.\n\n## Solution\n\nRun a small load every few minutes. Each run takes only what is new since the last one, and can be repeated without creating duplicates.\n\n## Architecture\n\n```text\nSource \u2192 new records since the last run \u2192 small job every few minutes \u2192 target\n```\n\n## Advantages\n\n- Much fresher than a nightly load, with the same tools and skills.\n- A failed run is simply repeated.\n\n## Disadvantages\n\n- The delay is at least the time between two runs.\n- Starting a job many times a day costs computing time.\n\n## Risks\n\n- A run that takes longer than the interval overlaps with the next one.\n- Records that arrive late are missed when a run looks only at the time of the event.\n\n## When to Use\n\n- Results may be some minutes old.\n- The team knows batch processing and has no streaming platform.\n\n## When Not to Use\n\n- Someone or something must react within seconds \u2192 [[Stream Processing]].\n- Once a day is enough \u2192 [[Batch Extract-Transform-Load]].\n\n## Alternatives\n\n[[Batch Extract-Transform-Load]], [[Stream Processing]].\n\n## Examples\n\n- A call centre dashboard is refreshed every ten minutes.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n"
+  "body_markdown": "# Micro-Batch Processing\n\n## Problem\n\nA nightly load is too late, but nobody needs results within seconds.\n\n## Context\n\nDashboards during the day, stock levels, daily operations that look at figures every few minutes.\n\n## Forces\n\n- Fresher data vs. more runs to watch.\n- Known tools vs. the shortest possible delay.\n\n## Solution\n\nRun a small load every few minutes. Each run takes only what is new since the last one, and can be repeated without creating duplicates.\n\n## Architecture\n\n```text\nSource \u2192 new records since the last run \u2192 small job every few minutes \u2192 target\n```\n\n## Advantages\n\n- Much fresher than a nightly load, with the same tools and skills.\n- A failed run is simply repeated.\n\n## Disadvantages\n\n- The delay is at least the time between two runs.\n- Starting a job many times a day costs computing time.\n\n## Risks\n\n- A run that takes longer than the interval overlaps with the next one.\n- Records that arrive late are missed when a run looks only at the time of the event.\n\n## When to Use\n\n- Results may be some minutes old.\n- The team knows batch processing and has no streaming platform.\n\n## When Not to Use\n\n- Someone or something must react within seconds \u2192 [[Stream Processing]].\n- Once a day is enough \u2192 [[Batch Extract-Transform-Load]].\n\n## Alternatives\n\n[[Batch Extract-Transform-Load]], [[Stream Processing]].\n\n## Examples\n\n- A call centre dashboard is refreshed every ten minutes.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n- [[Select Data Integration Style]]\n"
 }

@@ -46,7 +46,7 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 3 of the 435 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
 
 <article class="object page-narrow">
@@ -85,6 +85,16 @@
 <td>56.7%</td>
 </tr>
 <tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a></td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>56.7%</td>
+</tr>
+<tr>
 <td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td>
 <td>5</td>
 <td>4</td>
@@ -95,13 +105,13 @@
 <td>66.7%</td>
 </tr>
 <tr>
-<td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></td>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></td>
 <td>5</td>
 <td>4</td>
+<td>3</td>
 <td>5</td>
-<td>5</td>
-<td>1</td>
-<td>1</td>
+<td>2</td>
+<td>2</td>
 <td>70.0%</td>
 </tr>
 <tr>
@@ -127,6 +137,15 @@
 <li>Low effort to build and run, 4: Simple, easy to restart and to reconcile.</li>
 </ul>
 </li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a></strong><ul>
+<li>Fresh data, 3: The data is some minutes old.</li>
+<li>Low load on the source, 2: Reads the source every few minutes, also in busy hours.</li>
+<li>Keeps history, 3: Every load can be kept; changes between two loads are lost.</li>
+<li>Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.</li>
+<li>No change to the source application, 4: Needs read access only.</li>
+<li>Low effort to build and run, 3: Works like batch, but each run has to be finished before the next one starts.</li>
+</ul>
+</li>
 <li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></strong><ul>
 <li>Fresh data, 5: Changes arrive shortly after they happen.</li>
 <li>Low load on the source, 4: Reads the log instead of the tables.</li>
@@ -136,13 +155,13 @@
 <li>Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.</li>
 </ul>
 </li>
-<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></strong><ul>
-<li>Fresh data, 5: Events can be passed on as they happen.</li>
-<li>Low load on the source, 4: Consumers read the events, not the operational tables.</li>
-<li>Keeps history, 5: All events are kept and can be replayed.</li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></strong><ul>
+<li>Fresh data, 5: Events are passed on as they happen.</li>
+<li>Low load on the source, 4: Consumers read the channel, not the operational tables.</li>
+<li>Keeps history, 3: A log keeps events for as long as it is set up to; the receiver has to keep them for longer.</li>
 <li>Carries business meaning, 5: An event says what happened in business terms.</li>
-<li>No change to the source application, 1: The application has to be designed around events.</li>
-<li>Low effort to build and run, 1: Needs event design, versions and projections.</li>
+<li>No change to the source application, 2: The application has to publish the events.</li>
+<li>Low effort to build and run, 2: Needs a channel, agreements on events, and receivers that can handle a message twice.</li>
 </ul>
 </li>
 <li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></strong><ul>
@@ -167,9 +186,9 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0002</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Integration%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Integration Style Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0002</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-28</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Integration%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Integration Style Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a></td><td class="muted">Pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a></td><td class="muted">Framework</td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></td><td class="muted">Pattern</td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a></td><td class="muted">Pattern</td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a></td><td class="muted">Framework</td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a></td><td class="muted">Decision</td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0002%20-%20Integration%20Style%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -183,7 +202,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-28: 435 objects, 1092 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-28: 436 objects, 1097 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

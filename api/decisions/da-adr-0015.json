@@ -14,7 +14,7 @@
   "facts": {
     "processing.max_delay_minutes": {
       "fact": "processing.max_delay_minutes",
-      "question": "How old may the result be at most?",
+      "question": "How old may the data or the result be at most?",
       "type": "number",
       "unit": "minutes",
       "min": 0,
@@ -57,7 +57,7 @@
   "nodes": {
     "q1": {
       "fact": "processing.max_delay_minutes",
-      "question": "How old may the result be at most? (at least 60 minutes)",
+      "question": "How old may the data or the result be at most? (at least 60 minutes)",
       "test": {
         "at_least": 60
       },
@@ -89,7 +89,7 @@
     },
     "q3": {
       "fact": "processing.max_delay_minutes",
-      "question": "How old may the result be at most? (at least 2 minutes)",
+      "question": "How old may the data or the result be at most? (at least 2 minutes)",
       "test": {
         "at_least": 2
       },
