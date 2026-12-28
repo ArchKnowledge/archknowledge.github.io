@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0015",
     "title": "Data Store Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -102,6 +102,19 @@
         true,
         false
       ]
+    },
+    "datastore.heavy_reports": {
+      "fact": "datastore.heavy_reports",
+      "question": "Do the reports add up very many rows, or do they slow down daily work?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -127,7 +140,7 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "columns"
+          "next": "q8"
         },
         "no": {
           "label": "no",
@@ -207,6 +220,21 @@
         "no": {
           "label": "no",
           "outcome": "cause"
+        }
+      }
+    },
+    "q8": {
+      "fact": "datastore.heavy_reports",
+      "question": "Do the reports add up very many rows, or do they slow down daily work?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "columns"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "relational"
         }
       }
     }

@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0025",
     "title": "Pipeline Orchestration Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -125,6 +125,21 @@
           "outcome": "inside"
         }
       }
+    },
+    "q5": {
+      "fact": "pipeline.steps_depend",
+      "question": "Do steps need the result of other steps?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q4"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "arrival-only"
+        }
+      }
     }
   },
   "outcomes": {
@@ -152,7 +167,7 @@
     },
     "arrival": {
       "label": "Start when the data arrives, with a latest moment",
-      "next": "q3",
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0098",
@@ -196,6 +211,12 @@
           ]
         }
       ]
+    },
+    "arrival-only": {
+      "label": "That is enough for this data. Jobs that do not wait for it can keep a fixed time",
+      "next": null,
+      "options": [],
+      "avoid": []
     },
     "timers": {
       "label": "A fixed time for each job is enough",
