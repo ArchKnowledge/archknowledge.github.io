@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use w3id.org for Permanent Addresses · Architecture Knowledge Graph</title>
-<meta name="description" content="Register the name akg at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.">
+<meta name="description" content="Register the name archknowledge at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0043.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Use w3id.org for Permanent Addresses">
-<meta property="og:description" content="Register the name akg at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.">
+<meta property="og:description" content="Register the name archknowledge at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0043.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -52,17 +52,18 @@
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/foundations.html">Foundations</a></p>
   <h1>Use w3id.org for Permanent Addresses</h1>
-  <p class="lead">Register the name akg at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.</p>
+  <p class="lead">Register the name archknowledge at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.</p>
   
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
-<p>The ontology, the JSON-LD context, the JSON schemas and the RDF export use addresses that start with <code>https://w3id.org/akg/</code>. Nobody has registered that name. On 26 December 2026 the address gave "not found", and the list of names had no <code>akg</code>.</p>
+<p>The ontology, the JSON-LD context, the JSON schemas and the RDF export use addresses that start with <code>https://w3id.org/archknowledge/</code>. Nobody has registered that name: on 29 December 2026 the list of names had no <code>archknowledge</code>.</p>
+<p>Until that day the addresses used the name <code>akg</code>. That name was never registered. The owner chose the longer name, because w3id.org asks people to avoid a name that can be confused with a well-known organisation, and AKG is also a brand of headphones and microphones.</p>
 <h2>Problem</h2>
 <p>A program that follows such an address finds nothing. Somebody else could still register the name, and then our addresses would lead to their content.</p>
 <h2>Options</h2>
 <ol>
-<li>Register <code>akg</code> at w3id.org.</li>
+<li>Register <code>archknowledge</code> at w3id.org.</li>
 <li>Use the address of the website, <code>https://archknowledge.github.io/</code>.</li>
 <li>Buy a domain name.</li>
 </ol>
@@ -117,17 +118,17 @@
 </thead>
 <tbody>
 <tr>
-<td><code>/akg/ontology</code></td>
+<td><code>/archknowledge/ontology</code></td>
 <td>the page about object types and relationships</td>
 <td>the ontology, when it asks for Turtle</td>
 </tr>
 <tr>
-<td><code>/akg/object/DA-PAT-0001</code></td>
+<td><code>/archknowledge/object/DA-PAT-0001</code></td>
 <td>the page of the object</td>
 <td>the object as JSON, when it asks for JSON</td>
 </tr>
 <tr>
-<td><code>/akg/context.jsonld</code>, <code>/akg/schema/…</code></td>
+<td><code>/archknowledge/context.jsonld</code>, <code>/archknowledge/schema/…</code></td>
 <td>the file</td>
 <td>the file</td>
 </tr>
@@ -142,7 +143,7 @@
 </ul>
 <h2>Assumptions</h2>
 <ul>
-<li>The community group accepts the short name <code>akg</code>. It asks people to avoid generic names, and can refuse one. In that case the addresses have to change before others start to use them.</li>
+<li>The community group accepts the name <code>archknowledge</code>. It can refuse a name. In that case the addresses have to change before others start to use them.</li>
 </ul>
 <h2>Constraints</h2>
 <ul>
@@ -155,10 +156,10 @@
 </ul>
 <h2>Open Questions</h2>
 <ul>
-<li>Is <code>akg</code> clear enough, or is a longer name such as <code>archknowledge</code> safer? Changing it is easy now and hard later.</li>
+<li>Who will be the second contact person at w3id.org, so that the addresses do not depend on one person?</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0043</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-28</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Use%20w3id.org%20for%20Permanent%20Addresses.md">20-architecture-decisions/records/Use w3id.org for Permanent Addresses.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0043</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Use%20w3id.org%20for%20Permanent%20Addresses.md">20-architecture-decisions/records/Use w3id.org for Permanent Addresses.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr></tbody></table>
       <h2>Sources</h2><ul><li>W3C Permanent Identifier Community Group, w3id.org documentation, <a href="https://docs.w3id.org/">https://docs.w3id.org/</a></li><li>W3C, Cool URIs for the Semantic Web, Interest Group Note, 2008, <a href="https://www.w3.org/TR/cooluris/">https://www.w3.org/TR/cooluris/</a></li></ul>
@@ -174,7 +175,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-28: 436 objects, 1097 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-29: 436 objects, 1097 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
