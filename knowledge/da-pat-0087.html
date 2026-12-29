@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
@@ -67,7 +67,7 @@
 <h2>Solution</h2>
 <p>Agree on a format that belongs to no single system. Cover one subject, and only what is really exchanged. Start from two or three connections that exist, not from an empty sheet. Give the model an owner, a version and a rule for changes; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>. Make a second model for another subject, and describe how the two connect.</p>
 <h2>Architecture</h2>
-<pre><code class="language-text">System A ⇄ translation ⇄ ┌─────────────────────┐ ⇄ translation ⇄ system C
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">System A ⇄ translation ⇄ ┌─────────────────────┐ ⇄ translation ⇄ system C
 System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ system D
                          └─────────────────────┘
 </code></pre>
@@ -109,7 +109,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0087</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Shared%20Exchange%20Model.md">19-architecture-patterns/Shared Exchange Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0023.html">Exchange Model Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0023.html">Exchange Model Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0023.html">Exchange Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0023.html">Exchange Model Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Hohpe &amp; Woolf, Canonical Data Model, Enterprise Integration Patterns, <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html</a></li><li>Fowler, Multiple Canonical Models, 2003, <a href="https://martinfowler.com/bliki/MultipleCanonicalModels.html">https://martinfowler.com/bliki/MultipleCanonicalModels.html</a></li><li>Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, <a href="https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/">https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0087%20-%20Shared%20Exchange%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

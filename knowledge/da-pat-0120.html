@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
@@ -68,7 +68,7 @@
 <h2>Solution</h2>
 <p>Make a copy at fixed times. Keep it in another place, under another account with its own rights. Make sure that nobody, administrators included, can change or delete it before its end date. Keep several versions, because damage is often found days later. Encrypt the copy, and keep the key somewhere else. Restore a copy as a test at fixed times, and measure how long that takes.</p>
 <h2>Architecture</h2>
-<pre><code class="language-text">system ──each night──► backup in another account: Mon, Tue, Wed ... (cannot be deleted)
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">system ──each night──► backup in another account: Mon, Tue, Wed ... (cannot be deleted)
                               │
                               └──each quarter──► test: restore, compare, measure the time
 </code></pre>
@@ -108,7 +108,7 @@
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0120</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Backup%20Kept%20Apart.md">19-architecture-patterns/Backup Kept Apart.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0027.html">A Second Copy Instead of a Backup</a></td><td class="muted">Anti-pattern</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0046.html">Recovery Objectives</a></td><td class="muted">Concept</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0031.html">Backup and Recovery Scoring Model</a></td><td class="muted">Scoring model</td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0028.html">restic</a></td><td class="muted">Technology</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0031.html">Backup and Recovery Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0027.html">A Second Copy Instead of a Backup</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0046.html">Recovery Objectives</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0031.html">Backup and Recovery Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0028.html">restic</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0031.html">Backup and Recovery Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>CISA, StopRansomware Guide, <a href="https://www.cisa.gov/stopransomware/ransomware-guide">https://www.cisa.gov/stopransomware/ransomware-guide</a></li><li>UK National Cyber Security Centre, Principles for ransomware-resistant cloud backups, <a href="https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups">https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups</a></li><li>Google, Site Reliability Engineering, chapter 26, Data integrity, <a href="https://sre.google/sre-book/data-integrity/">https://sre.google/sre-book/data-integrity/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0120%20-%20Backup%20Kept%20Apart">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

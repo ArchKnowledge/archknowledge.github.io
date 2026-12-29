@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
@@ -68,7 +68,7 @@
 <p>Give each message or request its own number, made by the sender, and keep that number when sending it again. The receiver saves the number together with the result, in the same transaction as the work. If the number comes again, it does nothing and gives the same answer.</p>
 <p>Often a different message is enough: "the address is now X" may arrive twice, "add 10 euros" may not.</p>
 <h2>Architecture</h2>
-<pre><code class="language-text">payment 551 → seen before? no  → pay, save 551 → &quot;done&quot;
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">payment 551 → seen before? no  → pay, save 551 → &quot;done&quot;
 payment 551 → seen before? yes →                 &quot;done&quot;
 </code></pre>
 <h2>Advantages</h2>
@@ -106,7 +106,7 @@ payment 551 → seen before? yes →                 &quot;done&quot;
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0060</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Idempotent%20Receiver.md">19-architecture-patterns/Idempotent Receiver.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a></td><td class="muted">Concept</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0016.html">Interaction Style Decision Tree</a></td><td class="muted">Decision tree</td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0057.html">Asynchronous Request and Reply</a></td><td class="muted">Pattern</td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></td><td class="muted">Pattern</td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0058.html">Message Queue</a></td><td class="muted">Pattern</td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0059.html">Webhook</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0016.html">Interaction Style Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0057.html">Asynchronous Request and Reply</a><span class="muted">Pattern</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a><span class="muted">Pattern</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0058.html">Message Queue</a><span class="muted">Pattern</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0059.html">Webhook</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Hohpe &amp; Woolf, Enterprise Integration Patterns, Idempotent Receiver, <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/IdempotentReceiver.html</a></li><li>IETF, RFC 9110, HTTP Semantics, 2022, <a href="https://www.rfc-editor.org/rfc/rfc9110.html">https://www.rfc-editor.org/rfc/rfc9110.html</a></li><li>AWS, Making retries safe with idempotent APIs, Amazon Builders&#x27; Library, <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0060%20-%20Idempotent%20Receiver">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

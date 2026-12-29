@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/master-data.html">Master Data</a></p>
@@ -63,7 +63,7 @@
 <h2>Context</h2>
 <p>Entities maintained in several systems with inconsistent identifiers and values.</p>
 <h2>Architecture</h2>
-<pre><code class="language-text">Source systems ⇄ integration ⇄ MDM hub (match · merge · survivorship · cross-reference · golden record)
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Source systems ⇄ integration ⇄ MDM hub (match · merge · survivorship · cross-reference · golden record)
                                    │            ▲
                                    ▼            │ stewardship workflow (Data Steward)
                            distribution (API / events / batch) → consumers &amp; analytical platform
@@ -90,7 +90,7 @@ Reference Data Hub (code lists, mappings, validity) ─▶ hub, sources, consume
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0002</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Master%20Data%20Management%20Reference%20Architecture.md">18-reference-architectures/Master Data Management Reference Architecture.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a></td><td class="muted">Decision</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a></td><td class="muted">Role</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a></td><td class="muted">Concept</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a><span class="muted">Decision</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Microsoft, Data governance with Semarchy, <a href="https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-semarchy">https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-semarchy</a></li><li>Microsoft, Data governance with Profisee, <a href="https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-profisee">https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-profisee</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0002%20-%20Master%20Data%20Management%20Reference%20Architecture">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

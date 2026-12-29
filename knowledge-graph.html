@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <div class="wrap page-head">
   <p class="eyebrow">The model</p>
   <h1>Knowledge objects, connected by typed relationships</h1>
@@ -99,7 +99,7 @@
 </svg>
       <ul class="legend" aria-label="Legend: node colour by object type"><li><span class="dot t-concept"></span>Concept</li><li><span class="dot t-principle"></span>Principle</li><li><span class="dot t-pattern"></span>Pattern</li><li><span class="dot t-anti"></span>Anti-pattern</li><li><span class="dot t-decision"></span>Decision / tree</li><li><span class="dot t-gov"></span>Governance</li><li><span class="dot t-standard"></span>Standard</li><li><span class="dot t-tech"></span>Technology</li><li><span class="dot t-refarch"></span>Reference architecture</li><li><span class="dot t-tool"></span>Assessment / template</li></ul>
     </figure>
-    <div class="tree" role="group" aria-label="Relationships of the example as a tree">Temporal Data Management
+    <div class="tree" tabindex="0" role="group" aria-label="Relationships of the example as a tree">Temporal Data Management
    ├── addressed-by → <a class="ref t-decision" href="knowledge/da-adr-0006.html">Select Historical Data Strategy</a> <span class="muted">(Decision)</span>
    ├── assessed-by → <a class="ref t-tool" href="knowledge/da-acr-0005.html">History Requirements Are Specified</a> <span class="muted">(Assessment criterion)</span>
    ├── constrained-by → <a class="ref t-principle" href="knowledge/da-pri-0010.html">Historical Requirements Are Explicit</a> <span class="muted">(Principle)</span>
@@ -127,7 +127,7 @@
     </div>
     <div>
       <h2>Relationship vocabulary</h2>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Relationship vocabulary">
       <table>
         <thead><tr><th>Category</th><th>Types (canonical direction)</th><th class="num">In use</th></tr></thead>
         <tbody><tr><th scope="row">Semantic</th><td><code>specializes</code>, <code>represented-by</code>, <code>equivalent-to</code>, <code>alternative-to</code>, <code>distinct-from</code>, <code>conflicts-with</code></td><td class="num">24</td></tr>
@@ -155,7 +155,7 @@
       <h2>Object types</h2>
       <p>Each type has a canonical schema: required metadata, allowed values and required sections. Counts are from the repository.</p>
     </div>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Object types">
     <table>
       <thead><tr><th>Type</th><th>Purpose</th><th class="num">Objects</th></tr></thead>
       <tbody><tr><th scope="row"><span class="dot t-concept"></span>Concept</th><td>Defines a domain concept.</td><td class="num">46</td></tr>
@@ -196,7 +196,7 @@
       <p>This website contains no copied knowledge: every page about an object is generated from its file at build time.</p>
     </div>
     <div>
-<pre aria-label="Architecture: one knowledge graph, several consumers">        Knowledge graph (Git)
+<pre tabindex="0" role="img" aria-label="Diagram: people read the knowledge graph in Git through GitHub and Obsidian. The website gives search, advice and files for programs. The MCP server serves AI assistants.">        Knowledge graph (Git)
                   │
      ┌────────────┼────────────┐
   GitHub       Website     MCP server

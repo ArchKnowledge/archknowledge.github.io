@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/foundations.html">Foundations</a></p>
@@ -71,7 +71,7 @@
 <p>Correct results on the question set, dependencies, start-up time, results that people can explain.</p>
 <h2>Trade-offs</h2>
 <p>Measured on 23 December 2026 with the 70 questions of <code>question-set.yaml</code> that the graph covers. "Right" means that all objects a good answer must name are in the first five results, or that the right decision comes first.</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -104,9 +104,9 @@
 <td>a 90 MB model, a runtime library and about 4 seconds of indexing</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Measured again later that day, after 25 more objects and 9 more questions:</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -123,9 +123,9 @@
 <td>67 of 79</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>After 14 more objects and 6 more questions, option 2 without counting repeated words fell to 63 of 85. With counting:</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -142,10 +142,10 @@
 <td>72 of 85</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The lead of option 3 grew from 3 to 8 questions, while the graph grew from 156 to 195 objects.</p>
 <p>With 204 objects, option 3 was built and measured in the tool itself, with a compressed version of the same model that gives the same results:</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -168,10 +168,10 @@
 <td>74 of 88</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The cost is now a 23 MB model instead of 90 MB, about 130 MB of libraries, and about 5 seconds at the first question.</p>
 <p>With 271 objects, option 2 was improved again on 24 December 2026: long summaries count for less, and the example situations and the everyday words were added. Before the change, 52 new questions on randomly drawn topics were written. All 165 questions, before and after:</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -206,11 +206,11 @@
 <td>143 of 165</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The list of everyday words was made after those 52 questions, by the same assistant, so part of the gain may not hold for other people. Without the list, option 2 has 125 of 165 right.</p>
 <p>As a check from outside, 60 questions that people asked on Stack Exchange were labelled before search was run on them. An answer counted when one fitting object was in the first five. Option 2 went from 39 to 40 right and option 3 from 45 to 47. These questions already use technical words, so the list hardly helps there.</p>
 <p>With 307 objects and 22 decisions, keyword search had become worse again: decisions took up more and more of the first five places, because each one is also found by the words of all its options. Making those words count for less, and leaving out decision trees, helps. Before the change, 29 new questions on randomly drawn topics were written. All 221 questions, before and after:</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -245,7 +245,7 @@
 <td>47 of 58</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>On the new questions the gain is only one, so most of it comes from questions that were already known. The 60 questions from Stack Exchange stayed at 41 with option 2. A stronger reason is what happens while the graph grows. With only the first 8 decisions in the graph, 128 of the 163 questions were right before the change; with all 22 it was 118. After the change this is 129 and 125.</p>
 <p>Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.</p>
 <h2>Decision</h2>
@@ -283,7 +283,7 @@
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.5.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a></td><td class="muted">Governance model</td></tr><tr><td><code>related-to</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a><span class="muted">Decision</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a><span class="muted">Governance model</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0011%20-%20Search%20by%20Keyword%20Before%20Adding%20Embeddings">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

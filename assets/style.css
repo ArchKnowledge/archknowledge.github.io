@@ -70,6 +70,7 @@ body {
   color: var(--ink);
   font: 16px/1.6 var(--font);
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
 }
 img, svg { max-width: 100%; }
 a { color: var(--link); text-underline-offset: 2px; }
@@ -254,8 +255,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (min-width: 980px) { .object-grid { grid-template-columns: minmax(0, 1fr) 330px; gap: 3rem; } }
 .object-body { max-width: 72ch; min-width: 0; }
 .object-body h2 { font-size: 1.25rem; margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
-.object-body table { margin: 0 0 1.2rem; display: block; overflow-x: auto; }
+.object-body .table-scroll { margin: 0 0 1.2rem; }
 .object-body ul, .object-body ol { padding-left: 1.3rem; }
+@media (max-width: 480px) { .object-body li ul, .object-body li ol { padding-left: 0.8rem; } }
 .object-meta { font-size: 0.88rem; align-self: start; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--card); min-width: 0; }
 @media (min-width: 980px) { .object-meta { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; } }
 .object-meta h2 { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 0.5rem; }
@@ -264,6 +266,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .object-meta dt { color: var(--muted); }
 .object-meta dd { margin: 0; overflow-wrap: anywhere; }
 .rels td { padding: 0.35rem 0.3rem; font-size: 0.84rem; }
+.rels td + td { overflow-wrap: anywhere; }
+.rels .muted { display: block; font-size: 0.78rem; }
 .rels code { font-size: 0.78rem; }
 .ref { text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent); }
 .ref-locked { color: var(--muted); }

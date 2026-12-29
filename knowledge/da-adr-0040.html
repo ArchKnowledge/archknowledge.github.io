@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
@@ -71,7 +71,7 @@
 <p>Readable for an architect; can express our rules; little to install and maintain; usable by others.</p>
 <h2>Trade-offs</h2>
 <p>We wrote the same four rules in each language and ran them on one fictitious architecture. The four rules: one owner, one source, every copy comes from the source, and personal data only in approved systems.</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
 <thead>
 <tr>
 <th></th>
@@ -111,7 +111,7 @@
 <td>checks code, not data flows between systems</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Decision</h2>
 <p>Proposed: option 1, with exactly three kinds of checks: how many values a field has, whether copies come from the source, and whether each system with a copy meets a condition. When somebody needs a rule that does not fit, use Rego on the same file first. When that happens for the third time, look at this decision again.</p>
 <p>ArchUnit stays useful for another question: does the Java code follow the design?</p>
@@ -141,7 +141,7 @@
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0040</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Keep%20a%20Small%20Format%20for%20Architecture%20Rules.md">20-architecture-decisions/records/Keep a Small Format for Architecture Rules.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0041.html">Describe an Architecture in a Small YAML File</a></td><td class="muted">Decision</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a><span class="muted">Decision</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0041.html">Describe an Architecture in a Small YAML File</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Open Policy Agent, Policy language, <a href="https://www.openpolicyagent.org/docs/policy-language">https://www.openpolicyagent.org/docs/policy-language</a></li><li>W3C, Shapes Constraint Language (SHACL), 2017, <a href="https://www.w3.org/TR/shacl/">https://www.w3.org/TR/shacl/</a></li><li>ArchUnit, User guide, <a href="https://www.archunit.org/userguide/html/000_Index.html">https://www.archunit.org/userguide/html/000_Index.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0040%20-%20Keep%20a%20Small%20Format%20for%20Architecture%20Rules">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

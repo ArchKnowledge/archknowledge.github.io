@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/data-migration.html">Data Migration</a></p>
@@ -63,7 +63,7 @@
 <h2>Context</h2>
 <p>An old system is replaced. Its data has grown over many years, and the documentation is incomplete. The move is done once for real, but practised many times before.</p>
 <h2>Architecture</h2>
-<pre><code class="language-text">old system
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">old system
    │ 1 copy, change nothing
    ▼
 landing area ──2 look──► profile: what is really in it?
@@ -78,7 +78,7 @@ new system
 6 go or stop ──► users switch      or      back to the old system
 </code></pre>
 <h2>Components</h2>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Components"><table>
 <thead>
 <tr>
 <th>Component</th>
@@ -115,7 +115,7 @@ new system
 <td>the steps of the real move, with times, names, and the moment after which there is no way back</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Interfaces</h2>
 <ul>
 <li>With the old system: read only.</li>
@@ -168,7 +168,7 @@ new system
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0004</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Data%20Migration%20Reference%20Architecture.md">18-reference-architectures/Data Migration Reference Architecture.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0010.html">Migration Is Reconciled</a></td><td class="muted">Assessment criterion</td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a></td><td class="muted">Role</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a></td><td class="muted">Concept</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a></td><td class="muted">Pattern</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a></td><td class="muted">Pattern</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0010.html">Migration Is Reconciled</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, <a href="https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf">https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf</a></li><li>Microsoft, Cloud Adoption Framework, Migration execution, <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration</a></li><li>Ian Cartwright, Rob Horn and James Lewis, Patterns of Legacy Displacement, <a href="https://martinfowler.com/articles/patterns-legacy-displacement/">https://martinfowler.com/articles/patterns-legacy-displacement/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0004%20-%20Data%20Migration%20Reference%20Architecture">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

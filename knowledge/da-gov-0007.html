@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-gov"></span>Governance model · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
@@ -62,7 +62,7 @@
 <p>All content in this repository, including <code>00-system/</code>.</p>
 <h2>Repository Roles</h2>
 <p>Machine-readable in <code>00-system/governance/roles.yaml</code> (repository roles and governance roles, with members).</p>
-<table>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Repository Roles"><table>
 <thead>
 <tr>
 <th>Role</th>
@@ -107,10 +107,10 @@
 <td>discover, extract, propose, classify, link, validate — <strong>never</strong> approve, publish or overwrite authoritative knowledge</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Every important object carries <code>owner</code>, <code>reviewer</code>, <code>version</code>, <code>created</code>, <code>updated</code> and <code>status</code> (approval status is derived from <code>status</code>, see <a class="ref t-decision" href="../knowledge/da-adr-0004.html">Separate Lifecycle Status from Knowledge Quality</a>).</p>
 <h2>Git Workflow</h2>
-<pre><code class="language-text">Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
+<pre tabindex="0" role="group" aria-label="Text block: Git Workflow"><code class="language-text">Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
 </code></pre>
 <ul>
 <li>Two workflows run on every pull request: ci (jobs schema, knowledge, links, build) and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.</li>
@@ -119,7 +119,7 @@
 <li>Changes to objects with quality <code>authoritative</code> raise a warning that explicit approval must be recorded in the pull request.</li>
 </ul>
 <h2>Human-in-the-Loop</h2>
-<pre><code class="language-text">LLM: discover · extract · propose · classify · link · validate
+<pre tabindex="0" role="group" aria-label="Text block: Human-in-the-Loop"><code class="language-text">LLM: discover · extract · propose · classify · link · validate
                      ▼
 Human architect: review · decide · approve
                      ▼
@@ -131,7 +131,7 @@ Human architect: review · decide · approve
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0007</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/Knowledge%20Repository%20Governance.md">16-architecture-governance/Knowledge Repository Governance.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a></td><td class="muted">Governance model</td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0001.html">Mandatory Metadata Control</a></td><td class="muted">Control</td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0006.html">Traceability Control</a></td><td class="muted">Control</td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0003.html">Separation of Duties in Approval</a></td><td class="muted">Governance rule</td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-asm-0001.html">Knowledge Base Maturity Model</a></td><td class="muted">Assessment</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0021.html">Map the Metamodel to Published Vocabularies</a></td><td class="muted">Decision</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0020.html">Rank Options With a Weighted Sum and Show What It Hides</a></td><td class="muted">Decision</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a></td><td class="muted">Decision</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0011.html">Search by Keyword Before Adding Embeddings</a></td><td class="muted">Decision</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a></td><td class="muted">Decision</td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0043.html">Use w3id.org for Permanent Addresses</a></td><td class="muted">Decision</td></tr><tr><td><code>has-part</code></td><td><a class="ref t-gov" href="../knowledge/da-prc-0001.html">Knowledge Change Review Process</a></td><td class="muted">Process</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0001.html">Mandatory Metadata Control</a><span class="muted">Control</span></td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0006.html">Traceability Control</a><span class="muted">Control</span></td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0003.html">Separation of Duties in Approval</a><span class="muted">Governance rule</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-asm-0001.html">Knowledge Base Maturity Model</a><span class="muted">Assessment</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0021.html">Map the Metamodel to Published Vocabularies</a><span class="muted">Decision</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0020.html">Rank Options With a Weighted Sum and Show What It Hides</a><span class="muted">Decision</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a><span class="muted">Decision</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0011.html">Search by Keyword Before Adding Embeddings</a><span class="muted">Decision</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a><span class="muted">Decision</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0043.html">Use w3id.org for Permanent Addresses</a><span class="muted">Decision</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-gov" href="../knowledge/da-prc-0001.html">Knowledge Change Review Process</a><span class="muted">Process</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-GOV-0007%20-%20Knowledge%20Repository%20Governance">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

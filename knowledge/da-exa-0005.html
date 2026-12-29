@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
@@ -60,16 +60,16 @@
 <p><strong>Fictitious.</strong> A web shop has six systems and four sets of data. It wrote down on one page which data goes where. No real organisation or data is described.</p>
 <h2>Illustration</h2>
 <p>The description is in <code>23-examples/architecture-check/web-shop.yaml</code>. Three lines from it:</p>
-<pre><code class="language-yaml">data:
+<pre tabindex="0" role="group" aria-label="Text block: Illustration"><code class="language-yaml">data:
   Customer: {personal: true, owner: Head of Sales, source: Shop}
 flows:
 - {from: Reporting, to: Newsletter tool, data: [Customer]}
 </code></pre>
 <p>This command checks it:</p>
-<pre><code class="language-bash">python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
+<pre tabindex="0" role="group" aria-label="Text block: Illustration"><code class="language-bash">python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
 </code></pre>
 <p>The answer:</p>
-<pre><code class="language-text">DA-ARL-0003 Data Set Names One Owner
+<pre tabindex="0" role="group" aria-label="Text block: Illustration"><code class="language-text">DA-ARL-0003 Data Set Names One Owner
   ERROR: Stock: `owner` is empty; needed: exactly 1
 DA-ARL-0004 Data Set Names One Source
   ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1
@@ -92,7 +92,7 @@ DA-ARL-0006 Personal Data Stays in Approved Systems
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0005</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Architecture%20Check%20Example.md">23-examples/Architecture Check Example.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0003.html">Data Set Names One Owner</a></td><td class="muted">Architecture rule</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0004.html">Data Set Names One Source</a></td><td class="muted">Architecture rule</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0005.html">Every Copy Comes From the Source</a></td><td class="muted">Architecture rule</td></tr><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0006.html">Personal Data Stays in Approved Systems</a></td><td class="muted">Architecture rule</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0003.html">Data Set Names One Owner</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0004.html">Data Set Names One Source</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0005.html">Every Copy Comes From the Source</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0006.html">Personal Data Stays in Approved Systems</a><span class="muted">Architecture rule</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-EXA-0005%20-%20Architecture%20Check%20Example">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

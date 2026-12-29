@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
@@ -67,7 +67,7 @@
 <h2>Solution</h2>
 <p>Let a step work on a fixed period, such as "24 December", and not on "everything that is new". Replace the result of that period as a whole, instead of adding to it. Write to a temporary place first, and make the result visible in one go. Do not use the present time in a calculation.</p>
 <h2>Architecture</h2>
-<pre><code class="language-text">input of 24 December → step → temporary result → replaces 24 December in one go
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">input of 24 December → step → temporary result → replaces 24 December in one go
 </code></pre>
 <h2>Advantages</h2>
 <ul>
@@ -104,7 +104,7 @@
     <aside class="object-meta" aria-label="Metadata and relationships">
       <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0099</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Repeatable%20Load%20Step.md">19-architecture-patterns/Repeatable Load Step.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0004.html">Data Migration Reference Architecture</a></td><td class="muted">Reference architecture</td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a></td><td class="muted">Concept</td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a></td><td class="muted">Decision tree</td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0004.html">Data Migration Reference Architecture</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Apache Airflow 3.4.1 documentation, Best Practices, <a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html">https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html</a></li><li>Google, The Site Reliability Workbook, chapter 13: Data Processing Pipelines, <a href="https://sre.google/workbook/data-processing/">https://sre.google/workbook/data-processing/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0099%20-%20Repeatable%20Load%20Step">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>

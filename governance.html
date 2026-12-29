@@ -46,8 +46,8 @@
     </nav>
   </div>
 </header>
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 436 topics, and approved 0.</p>
 <div class="wrap page-head">
   <p class="eyebrow">Governance</p>
   <h1>The knowledge itself is governed</h1>
@@ -63,7 +63,7 @@
     <ol class="lifecycle"><li class=""><span class="state">draft</span><span class="state-desc">Being authored. Not submitted.</span><span class="state-count">0 objects</span></li><li class=""><span class="state">proposed</span><span class="state-desc">Submitted for governance. Maximum state an LLM may assign.</span><span class="state-count">436 objects</span></li><li class=""><span class="state">under-review</span><span class="state-desc">Assigned reviewer is assessing content and relationships.</span><span class="state-count">0 objects</span></li><li class=""><span class="state">validated</span><span class="state-desc">Passed review and automated validation; awaiting approval decision.</span><span class="state-count">0 objects</span></li><li class="state-approved"><span class="state">approved</span><span class="state-desc">Approved by the approver with decision rights for its layer/domain.</span><span class="state-count">0 objects</span></li><li class="state-approved"><span class="state">published</span><span class="state-desc">Approved and released as part of a knowledge release.</span><span class="state-count">0 objects</span></li><li class="state-approved"><span class="state">deprecated</span><span class="state-desc">Still visible but no longer recommended; superseding object should exist.</span><span class="state-count">0 objects</span></li><li class=""><span class="state">retired</span><span class="state-desc">Withdrawn. Kept for traceability only. Terminal.</span><span class="state-count">0 objects</span></li></ol>
     <p class="muted" style="margin-top:1rem">Also: <code>rejected</code> (returned for rework) and <code>implemented</code> (for decisions only).</p>
     <details class="transitions"><summary>All allowed transitions</summary><p><code>draft → proposed</code>, <code>proposed → draft</code>, <code>proposed → under-review</code>, <code>under-review → validated</code>, <code>under-review → proposed</code>, <code>under-review → draft</code>, <code>under-review → rejected</code>, <code>validated → approved</code>, <code>validated → under-review</code>, <code>validated → rejected</code>, <code>approved → published</code>, <code>approved → deprecated</code>, <code>published → implemented</code>, <code>published → under-review</code>, <code>published → deprecated</code>, <code>implemented → deprecated</code>, <code>deprecated → retired</code>, <code>rejected → draft</code></p></details>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Invalid transitions">
     <table style="margin-top:1rem">
       <thead><tr><th>Invalid transition</th><th>Why</th></tr></thead>
       <tbody><tr><td><code>draft → approved</code></td><td>Skips review and validation.</td></tr>
@@ -184,7 +184,7 @@
         <ul><li>review, validate and approve knowledge</li><li>take architecture and governance decisions</li><li>mark knowledge as authoritative</li><li>decide on licence and publication</li></ul>
       </div>
     </div>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Repository roles">
     <table style="margin-top:1.5rem">
       <thead><tr><th>Repository role</th><th>Accountable for</th><th>May</th><th>May not</th></tr></thead>
       <tbody><tr><th scope="row">Repository Owner</th><td>The repository, its governance model and its licence</td><td>assign-roles, change-governance-model, decide-licence, configure-branch-protection</td><td>—</td></tr>
