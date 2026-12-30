@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Give the model only what the person who asks may see, by filtering before the model gets the sources.",
   "aliases": [
     "Permission-Aware Retrieval",
     "Security Trimming"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Answers Within User Rights.md",
   "relationships": [
     {
@@ -58,6 +65,14 @@
       "ref": "OWASP LLM01",
       "date": "2026-12-23",
       "note": "Grade C, an industry group. Supports: outside text can contain instructions to the model, and no foolproof prevention is known. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/215",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -69,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Answers Within User Rights\n\n## Problem\n\nAn assistant can read everything, so it can tell a user something that this user may not know.\n\n## Context\n\nAny assistant whose sources are not open to all of its users.\n\n## Forces\n\n- One assistant for all vs. different rights.\n\n## Solution\n\nSearch with the identity of the user, not with an account that may see all. Filter before the model gets anything. What the model has seen, it can repeat, also when it was told not to. Keep the rights with each passage, and update them when they change. Record who asked what and which sources were used.\n\n## Architecture\n\n```text\nUser \u2192 identity and rights \u2192 filtered search \u2192 only allowed sources \u2192 model \u2192 answer\n```\n\n## Advantages\n\n- The rules that already exist also hold for the assistant.\n\n## Disadvantages\n\n- Rights have to be copied into the index and kept up to date.\n\n## Risks\n\n- Text from outside contains instructions to the model. Let it only read, and do not let it send data elsewhere on its own.\n- Summaries made beforehand mix sources with different rights.\n\n## When to Use\n\n- Always, unless every user may see every source.\n\n## When Not to Use\n\n- All sources are public, or open to every user.\n\n## Alternatives\n\nA separate assistant per group, each with its own sources.\n\n## Examples\n\n- A manager and an employee ask the same question about salaries, and get different answers.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+  "body_markdown": "# Answers Within User Rights\n\n## Problem\n\nAn assistant can read everything, so it can tell a user something that this user may not know.\n\n## Context\n\nAny assistant whose sources are not open to all of its users.\n\n## Forces\n\n- One assistant for all vs. different rights.\n\n## Solution\n\nSearch with the identity of the user, not with an account that may see all. Filter before the model gets anything. What the model has seen, it can repeat, also when it was told not to. Keep the rights with each passage, and update them when they change. Apply them to saved answers and earlier conversations too, or one user gets the answer of another. Record who asked what and which sources were used. Limit who can read that log and how long you keep it, because questions can contain personal data.\n\n## Architecture\n\n```text\nUser \u2192 identity and rights \u2192 filtered search \u2192 only allowed sources \u2192 model \u2192 answer\n```\n\n## Advantages\n\n- The rules that already exist also hold for the assistant.\n\n## Disadvantages\n\n- Rights have to be copied into the index and kept up to date.\n\n## Risks\n\n- Text from outside contains instructions to the model. Let it only read, and do not let it send data elsewhere on its own.\n- Summaries made beforehand mix sources with different rights.\n\n## When to Use\n\n- Always, unless every user may see every source.\n\n## When Not to Use\n\n- All sources are public, or open to every user.\n\n## Alternatives\n\nA separate assistant per group, each with its own sources.\n\n## Examples\n\n- A manager and an employee ask the same question about salaries, and get different answers.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
 }

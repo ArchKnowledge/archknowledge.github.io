@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 165 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Retrieval over a Knowledge Graph</h1>
   <p class="lead">Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>The answer is not in one passage. It follows from connections between many facts, or from the collection as a whole.</p>
@@ -77,7 +77,7 @@ Question → start in the graph → connected facts → model → answer with re
 </ul>
 <h2>Disadvantages</h2>
 <ul>
-<li>More work to build and to keep up to date.</li>
+<li>More work to build and to keep up to date. It often costs more and is slower too.</li>
 <li>Needs agreement on what the things are.</li>
 </ul>
 <h2>Risks</h2>
@@ -90,7 +90,7 @@ Question → start in the graph → connected facts → model → answer with re
 </ul>
 <h2>When Not to Use</h2>
 <ul>
-<li>The answer usually stands in one passage → <a class="ref t-pattern" href="../knowledge/da-pat-0040.html">Retrieval from Documents</a>.</li>
+<li>The answer usually stands in one passage → <a class="ref t-pattern" href="../knowledge/da-pat-0040.html">Retrieval from Documents</a>. That also does better on questions about details. When both kinds of question occur, combining the two can help.</li>
 </ul>
 <h2>Alternatives</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0040.html">Retrieval from Documents</a>.</p>
@@ -103,10 +103,10 @@ Question → start in the graph → connected facts → model → answer with re
 <li><a class="ref t-decision" href="../knowledge/da-adr-0019.html">Select How AI Answers Are Grounded</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0041</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Retrieval%20over%20a%20Knowledge%20Graph.md">19-architecture-patterns/Retrieval over a Knowledge Graph.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0041</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Retrieval%20over%20a%20Knowledge%20Graph.md">19-architecture-patterns/Retrieval over a Knowledge Graph.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0035.html">Grounding</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0013.html">AI Grounding Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0008.html">Neo4j</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0013.html">AI Grounding Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 version, <a href="https://arxiv.org/abs/2404.16130">https://arxiv.org/abs/2404.16130</a></li></ul>
+      <h2>Sources</h2><ul><li>Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 version, <a href="https://arxiv.org/abs/2404.16130">https://arxiv.org/abs/2404.16130</a></li><li>Han et al., RAG vs. GraphRAG: A Systematic Evaluation and Key Insights, <a href="https://arxiv.org/abs/2502.11371">https://arxiv.org/abs/2502.11371</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0041%20-%20Retrieval%20over%20a%20Knowledge%20Graph">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

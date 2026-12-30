@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Give the model the complete set of sources with every question, without a search step.",
   "aliases": [
     "Long-Context Prompting"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/All Sources in the Prompt.md",
   "relationships": [
     {
@@ -42,7 +49,9 @@
     }
   ],
   "sources": [
-    "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, https://arxiv.org/abs/2307.03172"
+    "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, https://arxiv.org/abs/2307.03172",
+    "Hong et al. (Chroma), Context Rot: How Increasing Input Tokens Impacts LLM Performance, 2025, https://research.trychroma.com/context-rot",
+    "OpenAI, Prompt caching, https://platform.openai.com/docs/guides/prompt-caching"
   ],
   "evidence": [
     {
@@ -50,6 +59,26 @@
       "ref": "Liu et al. 2023, Lost in the Middle, abstract",
       "date": "2026-12-23",
       "note": "Grade C, read as a preprint. Supports: in 2023, models used information in the middle of a long text less well than at the start or the end. Newer models were not tested. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Hong et al. 2025, Context Rot",
+      "date": "2026-12-30",
+      "note": "Grade C, a supplier of search software. Supports: 18 models, among them the newest at that time, became less reliable with longer texts, also on simple tasks. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenAI, Prompt caching",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: text at the start of a prompt that was sent before costs less and is processed faster. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/215",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -61,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# All Sources in the Prompt\n\n## Problem\n\nA search step takes work to build, and it can miss the right passage.\n\n## Context\n\nA small set of sources that all belong together, such as one handbook.\n\n## Forces\n\n- Simple vs. the cost and time of sending everything each time.\n\n## Solution\n\nPut all sources in the prompt, each with its name and date, and ask for an answer with a reference. Measure how good the answers are when the answer stands in the middle.\n\n## Architecture\n\n```text\nAll sources + question \u2192 model \u2192 answer with references\n```\n\n## Advantages\n\n- Nothing to build, and nothing is missed by a search.\n\n## Disadvantages\n\n- Every question sends everything, which takes time and money.\n- Stops working when the set grows.\n\n## Risks\n\n- The model overlooks something in a long text.\n\n## When to Use\n\n- The sources fit easily, change little, and every user may see all of them.\n\n## When Not to Use\n\n- The set grows, or users have different rights \u2192 [[Retrieval from Documents]].\n\n## Alternatives\n\n[[Retrieval from Documents]].\n\n## Examples\n\n- An assistant for one product, with a manual of forty pages.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
+  "body_markdown": "# All Sources in the Prompt\n\n## Problem\n\nA search step takes work to build, and it can miss the right passage.\n\n## Context\n\nA small set of sources that all belong together, such as one handbook.\n\n## Forces\n\n- Simple vs. the cost and time of sending everything each time.\n\n## Solution\n\nPut all sources in the prompt, each with its name and date, and ask for an answer with a reference. Measure how good the answers are when the answer stands in the middle.\n\n## Architecture\n\n```text\nAll sources + question \u2192 model \u2192 answer with references\n```\n\n## Advantages\n\n- Nothing to build, and nothing is missed by a search.\n\n## Disadvantages\n\n- Every question sends everything, which takes time and money. Many suppliers charge less for text that is sent again.\n- Stops working when the set grows.\n\n## Risks\n\n- The model overlooks something in a long text. In 2025 this still held for 18 models: the longer the text, the less reliable they were.\n\n## When to Use\n\n- The sources fit easily, change little, and every user may see all of them.\n\n## When Not to Use\n\n- The set grows, or users have different rights \u2192 [[Retrieval from Documents]].\n\n## Alternatives\n\n[[Retrieval from Documents]].\n\n## Examples\n\n- An assistant for one product, with a manual of forty pages.\n\n## Related Decisions\n\n- [[Select How AI Answers Are Grounded]]\n"
 }

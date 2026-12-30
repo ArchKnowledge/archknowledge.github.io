@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 165 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>All Sources in the Prompt</h1>
   <p class="lead">Give the model the complete set of sources with every question, without a search step.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A search step takes work to build, and it can miss the right passage.</p>
@@ -75,12 +75,12 @@
 </ul>
 <h2>Disadvantages</h2>
 <ul>
-<li>Every question sends everything, which takes time and money.</li>
+<li>Every question sends everything, which takes time and money. Many suppliers charge less for text that is sent again.</li>
 <li>Stops working when the set grows.</li>
 </ul>
 <h2>Risks</h2>
 <ul>
-<li>The model overlooks something in a long text.</li>
+<li>The model overlooks something in a long text. In 2025 this still held for 18 models: the longer the text, the less reliable they were.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -101,10 +101,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0019.html">Select How AI Answers Are Grounded</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0043</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It uses a function of software that you already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/All%20Sources%20in%20the%20Prompt.md">19-architecture-patterns/All Sources in the Prompt.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0043</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It uses a function of software that you already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/All%20Sources%20in%20the%20Prompt.md">19-architecture-patterns/All Sources in the Prompt.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0035.html">Grounding</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0013.html">AI Grounding Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0013.html">AI Grounding Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, <a href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a></li></ul>
+      <h2>Sources</h2><ul><li>Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, <a href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a></li><li>Hong et al. (Chroma), Context Rot: How Increasing Input Tokens Impacts LLM Performance, 2025, <a href="https://research.trychroma.com/context-rot">https://research.trychroma.com/context-rot</a></li><li>OpenAI, Prompt caching, <a href="https://platform.openai.com/docs/guides/prompt-caching">https://platform.openai.com/docs/guides/prompt-caching</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0043%20-%20All%20Sources%20in%20the%20Prompt">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

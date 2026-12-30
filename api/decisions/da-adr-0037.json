@@ -184,7 +184,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0108.html",
           "summary": "Keep the vectors in a file or in memory, and compare the question with every one of them.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "The time grows with the number of passages.",
             "Each program has its own copy in memory."
@@ -228,13 +228,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0110.html",
           "summary": "Store the vectors in the search engine, and combine search by words with search by meaning in one result.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "A copy of the data that has to be kept up to date.",
             "Two methods to tune."
           ],
           "risks": [
-            "A document that somebody may no longer see is still in the index."
+            "A document that somebody may no longer see is still in the index. Check the rights again at the source just before showing a result."
           ],
           "example_products": [
             {
@@ -272,14 +272,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0109.html",
           "summary": "Store the vector in the same database as the record, and search it there.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Fewer functions for ranking than a search engine.",
             "Vectors take much room, and searching them takes much computing power."
           ],
           "risks": [
             "Heavy searches slow down the normal work. Use a copy for reading when that happens.",
-            "With a strict filter, an index can return too few results. Test with real filters."
+            "With a strict filter, an index can return too few results. Let the database keep searching until it has enough, if it can. Test with real filters.",
+            "The vectors are seen as harmless numbers. The text can often be recovered from them, so protect them as well as the text, and delete both together."
           ],
           "example_products": [
             {

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 165 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Compare All Vectors</h1>
   <p class="lead">Keep the vectors in a file or in memory, and compare the question with every one of them.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>You want to search by meaning in a small collection, and every example starts with a new database.</p>
@@ -65,7 +65,7 @@
 <li>Almost nothing to build vs. slower with every passage that you add.</li>
 </ul>
 <h2>Solution</h2>
-<p>Calculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes.</p>
+<p>Calculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes. Save which model made the vectors. With another model, calculate all of them again, because vectors of different models cannot be compared.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">passages → vectors → file
 question → vector → compare with all → the best ten
@@ -103,10 +103,10 @@ question → vector → compare with all → the best ten
 <li><a class="ref t-decision" href="../knowledge/da-adr-0037.html">Select Vector Search Placement</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0108</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Compare%20All%20Vectors.md">19-architecture-patterns/Compare All Vectors.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0108</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Compare%20All%20Vectors.md">19-architecture-patterns/Compare All Vectors.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0037.html">Data Store</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0028.html">Vector Search Placement Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0019.html">pgvector</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0028.html">Vector Search Placement Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Microsoft, Relevance in vector search, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-ranking">https://learn.microsoft.com/en-us/azure/search/vector-search-ranking</a></li><li>Qdrant, Indexing, <a href="https://qdrant.tech/documentation/manage-data/indexing/">https://qdrant.tech/documentation/manage-data/indexing/</a></li></ul>
+      <h2>Sources</h2><ul><li>Microsoft, Relevance in vector search, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-ranking">https://learn.microsoft.com/en-us/azure/search/vector-search-ranking</a></li><li>Qdrant, Indexing, <a href="https://qdrant.tech/documentation/manage-data/indexing/">https://qdrant.tech/documentation/manage-data/indexing/</a></li><li>Microsoft, Generate embeddings, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-generate-embeddings">https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-generate-embeddings</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0108%20-%20Compare%20All%20Vectors">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
