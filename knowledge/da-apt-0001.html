@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/semantic-architecture.html">Semantic Architecture</a></p>
   <h1>Implicit Semantics</h1>
   <p class="lead">The meaning of data exists only implicitly in column names, application code or people&#x27;s heads, instead of in governed definitions.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Data meaning is inferred from names (<code>status</code>, <code>date1</code>, <code>klant_type</code>) and code, never stated.</p>
@@ -79,13 +79,14 @@
 <h2>Remediation</h2>
 <ul>
 <li>Introduce governed <a class="ref t-concept" href="../knowledge/da-con-0011.html">concepts</a> for high-value data first; link models (<a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a>); require definitions in <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">data contracts</a>.</li>
+<li>An AI tool may propose a meaning. A person who knows the data confirms it before others use it.</li>
 </ul>
 <h2>Alternative Patterns</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a>.</p>
 <h2>When It May Be Acceptable</h2>
 <p>Local, short-lived data with a single producer and consumer.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0001</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/semantic-architecture.html">Semantic Architecture</a></dd><dt>Layer</dt><dd>semantic</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Implicit%20Semantics.md">19-architecture-patterns/anti-patterns/Implicit Semantics.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0001</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/semantic-architecture.html">Semantic Architecture</a></dd><dt>Layer</dt><dd>semantic</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Implicit%20Semantics.md">19-architecture-patterns/anti-patterns/Implicit Semantics.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>causes</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0002.html">Overloaded Attribute</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a><span class="muted">Principle</span></td></tr><tr><td><code>caused-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0006.html">Physical-Model-First Design</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Halevy et al., Goods: Organizing Google&#x27;s Datasets, SIGMOD 2016, <a href="https://doi.org/10.1145/2882903.2903730">https://doi.org/10.1145/2882903.2903730</a></li><li>UK Government Data Quality Hub, The Government Data Quality Framework, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework</a></li></ul>

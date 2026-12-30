@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Point-to-Point Integration Sprawl</h1>
   <p class="lead">Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Every new need creates another direct interface; the number of connections grows towards n × (n−1) / 2, and the number of translations towards n × (n−1) when data flows both ways. Twelve systems can need 66 connections.</p>
@@ -79,6 +79,7 @@
 <h2>Remediation</h2>
 <ul>
 <li>Designate authoritative sources; introduce hubs or shared platforms; govern interfaces with <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">contracts</a>.</li>
+<li>Do not put business rules in the central hub. Let it only pass data on, otherwise every change has to wait for the team of the hub.</li>
 <li>Choose the format per subject; see <a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a>.</li>
 </ul>
 <h2>Alternative Patterns</h2>
@@ -86,10 +87,10 @@
 <h2>When It May Be Acceptable</h2>
 <p>Very few systems with stable interfaces; see <a class="ref t-pattern" href="../knowledge/da-pat-0085.html">Direct Mapping</a>.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0003</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Point-to-Point%20Integration%20Sprawl.md">19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0003</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Point-to-Point%20Integration%20Sprawl.md">19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0008.html">Each Data Element Has an Authoritative Source</a><span class="muted">Principle</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0086.html">Published Source Format</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0087.html">Shared Exchange Model</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Russom, Data Integration Architecture: What It Does, Where It&#x27;s Going, and Why You Should Care, TDWI, 2008-05-27, <a href="https://tdwi.org/articles/2008/05/27/data-integration-architecture-what-it-does-where-its-going-and-why-you-should-care.aspx">https://tdwi.org/articles/2008/05/27/data-integration-architecture-what-it-does-where-its-going-and-why-you-should-care.aspx</a></li><li>Hohpe &amp; Woolf, Canonical Data Model, Enterprise Integration Patterns, <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Russom, Data Integration Architecture: What It Does, Where It&#x27;s Going, and Why You Should Care, TDWI, 2008-05-27, <a href="https://tdwi.org/articles/2008/05/27/data-integration-architecture-what-it-does-where-its-going-and-why-you-should-care.aspx">https://tdwi.org/articles/2008/05/27/data-integration-architecture-what-it-does-where-its-going-and-why-you-should-care.aspx</a></li><li>Hohpe &amp; Woolf, Canonical Data Model, Enterprise Integration Patterns, <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html</a></li><li>Lewis &amp; Fowler, Microservices, 2014, <a href="https://martinfowler.com/articles/microservices.html">https://martinfowler.com/articles/microservices.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-APT-0003%20-%20Point-to-Point%20Integration%20Sprawl">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

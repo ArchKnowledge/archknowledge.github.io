@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "summary": "Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Governance as Afterthought.md",
   "relationships": [
     {
@@ -46,6 +53,14 @@
       "ref": "DORA, Streamlining change approval",
       "date": "2026-12-26",
       "note": "Grade C. Supports in part, for software changes: approval by people outside the team slows delivery, no evidence was found that it makes fewer changes fail, and review during development works better. Not covered: data governance and architecture boards. A second independent source is still missing. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -56,5 +71,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Governance as Afterthought\n\n## Problem\n\nArchitecture review and data governance happen after design is finished, as a gate to \"get the stamp\".\n\n## Symptoms\n\n- Review boards reject or wave through finished work.\n- Documentation written after go-live.\n- Governance perceived as bureaucracy.\n\n## Root Causes\n\n- Governance modeled as documents rather than decisions; no decision rights per layer.\n\n## Consequences\n\n- Late, expensive rework or accepted non-compliance.\n\n## Detection\n\n- Compare decision dates to implementation dates; count ADRs created after deployment.\n\n## Remediation\n\n- Define decision rights per layer ([[Decision Rights Model]]); embed controls in the workflow ([[Architecture Change Process]]); automate evidence.\n\n## Alternative Patterns\n\n[[Architecture Change Process]], [[Data Contract]].\n\n## When It May Be Acceptable\n\nNever as a default; post-hoc review is acceptable for emergency changes, with retroactive recording.\n"
+  "body_markdown": "# Governance as Afterthought\n\n## Problem\n\nArchitecture review and data governance happen after design is finished, as a gate to \"get the stamp\".\n\n## Symptoms\n\n- Review boards reject or wave through finished work.\n- Documentation written after go-live.\n- Governance perceived as bureaucracy.\n\n## Root Causes\n\n- Governance modeled as documents rather than decisions; no decision rights per layer.\n\n## Consequences\n\n- Late, expensive rework or accepted non-compliance.\n\n## Detection\n\n- Compare decision dates to implementation dates; count ADRs created after deployment.\n\n## Remediation\n\n- Let a colleague and automated tests check normal changes during the work. Changes with a high risk get more attention; see [[Governance Is Embedded in Delivery]].\n- Define decision rights per layer ([[Decision Rights Model]]); embed controls in the workflow ([[Architecture Change Process]]); automate evidence.\n\n## Alternative Patterns\n\n[[Architecture Change Process]], [[Data Contract]].\n\n## When It May Be Acceptable\n\nNever as a default; post-hoc review is acceptable for emergency changes, with retroactive recording.\n"
 }

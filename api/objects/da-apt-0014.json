@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.",
   "aliases": [
     "Downstream Data Fixes",
     "Sticking-Plaster Fix"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Repair in Every Report.md",
   "relationships": [
     {
@@ -64,6 +71,14 @@
       "ref": "UK Government 2020, principles",
       "date": "2026-12-24",
       "note": "Grade B. Supports: symptoms are often treated instead of causes, which wastes money. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -75,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Repair in Every Report\n\n## Problem\n\nThe source delivers mistakes. Each report maker repairs them in their own report.\n\n## Symptoms\n\n- Two reports about the same thing give different totals.\n- Formulas are full of exceptions, such as \"if region is X, make it Y\".\n- The team that owns the source has never heard of the problem.\n\n## Root Causes\n\n- Repairing it yourself is faster than reporting it.\n- Nobody is responsible for the data at the source.\n\n## Consequences\n\n- The same work is done many times.\n- The repairs differ, and nobody has an overview of them.\n\n## Detection\n\n- Search reports and queries for the same exceptions.\n- Ask report makers what they always correct first.\n\n## Remediation\n\n- Collect the repairs, and count how many places make each one.\n- Repair the cause at the source; see [[Check at Entry]].\n- If the source cannot change, repair it once in a shared place, and write that down.\n\n## Alternative Patterns\n\n[[Check at Entry]], [[Data Quality Gate]], [[Check Before Publishing]].\n\n## When It May Be Acceptable\n\nFor a one-time analysis, when you tell the owner of the source about the mistake.\n"
+  "body_markdown": "# Repair in Every Report\n\n## Problem\n\nThe source delivers mistakes. Each report maker repairs them in their own report.\n\n## Symptoms\n\n- Two reports about the same thing give different totals.\n- Formulas are full of exceptions, such as \"if region is X, make it Y\".\n- The team that owns the source has never heard of the problem.\n\n## Root Causes\n\n- Repairing it yourself is faster than reporting it.\n- Nobody is responsible for the data at the source.\n\n## Consequences\n\n- The same work is done many times.\n- The repairs differ, and nobody has an overview of them.\n\n## Detection\n\n- Search reports and queries for the same exceptions.\n- Ask report makers what they always correct first.\n\n## Remediation\n\n- Collect the repairs, and count how many places make each one.\n- Repair the cause at the source; see [[Check at Entry]].\n- If the source cannot change, repair it once in a shared place, keep the original value, and write that down.\n\n## Alternative Patterns\n\n[[Check at Entry]], [[Data Quality Gate]], [[Check Before Publishing]].\n\n## When It May Be Acceptable\n\nFor a one-time analysis, when you tell the owner of the source about the mistake.\n"
 }

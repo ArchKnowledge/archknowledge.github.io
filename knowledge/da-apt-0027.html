@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
   <h1>A Second Copy Instead of a Backup</h1>
   <p class="lead">A running second copy counts as the backup, until a mistake is copied along.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>"We have two copies, so we do not need a backup." Then somebody deletes a table, and a second later it is gone in both.</p>
@@ -86,7 +86,7 @@
 <h2>When It May Be Acceptable</h2>
 <p>For data that you can build again completely; see <a class="ref t-pattern" href="../knowledge/da-pat-0123.html">Rebuild From the Source</a>.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0027</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/A%20Second%20Copy%20Instead%20of%20a%20Backup.md">19-architecture-patterns/anti-patterns/A Second Copy Instead of a Backup.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0027</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/A%20Second%20Copy%20Instead%20of%20a%20Backup.md">19-architecture-patterns/anti-patterns/A Second Copy Instead of a Backup.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0120.html">Backup Kept Apart</a><span class="muted">Pattern</span></td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0031.html">Backup and Recovery Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Google, Site Reliability Engineering, chapter 26, Data integrity, <a href="https://sre.google/sre-book/data-integrity/">https://sre.google/sre-book/data-integrity/</a></li><li>AWS, Disaster recovery options in the cloud, <a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html</a></li></ul>

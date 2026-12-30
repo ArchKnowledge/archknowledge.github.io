@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Data Silos by Design.md",
   "relationships": [
     {
@@ -54,6 +61,20 @@
       "ref": "Goedegebuure et al. 2024, applicability",
       "date": "2026-12-23",
       "note": "Grade B. Supports: without mature governance, decentralised data leads to silos. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Dehghani, Data Mesh Principles, federated computational governance",
+      "date": "2026-12-30",
+      "note": "Grade C, the expert who proposed data mesh. Supports: the platform carries out the shared rules automatically. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -65,5 +86,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Silos by Design\n\n## Problem\n\nTeams get full freedom over their data. Each one makes sensible choices for itself, and together they do not fit.\n\n## Symptoms\n\n- Two teams use different numbers for the same customer.\n- Every question that crosses teams becomes a project.\n- Each team buys its own tools.\n\n## Root Causes\n\n- \"Decentralised\" was understood as \"no shared rules\".\n- Nobody is responsible for what crosses the borders of a team.\n\n## Consequences\n\n- Reports for the whole organisation contradict each other.\n- The organisation goes back to one central team, and the bottleneck returns.\n\n## Detection\n\nTry to combine the customers of two teams, and count how many do not match.\n\n## Remediation\n\nDecide centrally on a short list: identifiers that cross teams, how data is described and found, access and privacy, minimum quality. Leave the rest to the teams. See [[Federated Data Ownership]].\n\n## Alternative Patterns\n\n[[Federated Data Ownership]] with its short list of shared rules. [[Central Data Team]] when nobody can keep such rules.\n\n## When It May Be Acceptable\n\nWhen the teams never share data, for example in companies that are run separately.\n"
+  "body_markdown": "# Data Silos by Design\n\n## Problem\n\nTeams get full freedom over their data. Each one makes sensible choices for itself, and together they do not fit.\n\n## Symptoms\n\n- Two teams use different numbers for the same customer.\n- Every question that crosses teams becomes a project.\n- Each team buys its own tools.\n\n## Root Causes\n\n- \"Decentralised\" was understood as \"no shared rules\".\n- Nobody is responsible for what crosses the borders of a team.\n\n## Consequences\n\n- Reports for the whole organisation contradict each other.\n- The organisation goes back to one central team, and the bottleneck returns.\n\n## Detection\n\nTry to combine the customers of two teams, and count how many do not match.\n\n## Remediation\n\nDecide centrally on a short list: identifiers that cross teams, how data is described and found, access and privacy, minimum quality. Leave the rest to the teams. Let the shared platform check the common rules automatically where possible. See [[Federated Data Ownership]].\n\n## Alternative Patterns\n\n[[Federated Data Ownership]] with its short list of shared rules. [[Central Data Team]] when nobody can keep such rules.\n\n## When It May Be Acceptable\n\nWhen the teams never share data, for example in companies that are run separately.\n"
 }

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Overloaded Attribute</h1>
   <p class="lead">One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A field such as <code>date_1</code> holds the start date for policies and the birth date for persons; <code>code</code> means different code lists per record type.</p>
@@ -79,6 +79,7 @@
 </ul>
 <h2>Remediation</h2>
 <ul>
+<li>Record separately why a value is empty, for example unknown or not applicable.</li>
 <li>Split into distinct attributes linked to distinct concepts; during migration, map per context.</li>
 </ul>
 <h2>Alternative Patterns</h2>
@@ -86,7 +87,7 @@
 <h2>When It May Be Acceptable</h2>
 <p>Generic key-value stores where the key explicitly identifies the meaning (then it is metadata-driven, not overloaded).</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0002</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>information, logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Overloaded%20Attribute.md">19-architecture-patterns/anti-patterns/Overloaded Attribute.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0002</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>information, logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Overloaded%20Attribute.md">19-architecture-patterns/anti-patterns/Overloaded Attribute.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a><span class="muted">Principle</span></td></tr><tr><td><code>caused-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0001.html">Implicit Semantics</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>caused-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0005.html">Migration Without Data Profiling</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Bob Lambert, A Field Guide to Overloaded Data, 2014, updated 2021, <a href="https://robertlambert.net/2014/09/a-field-guide-to-overloaded-data">https://robertlambert.net/2014/09/a-field-guide-to-overloaded-data</a></li><li>Joe Celko, The DIS-Information Principle: A Splitting Headache, Simple Talk, 17 August 2010, <a href="https://www.red-gate.com/simple-talk/databases/sql-server/t-sql-programming-sql-server/the-dis-information-principle-a-splitting-headache/">https://www.red-gate.com/simple-talk/databases/sql-server/t-sql-programming-sql-server/the-dis-information-principle-a-splitting-headache/</a></li></ul>

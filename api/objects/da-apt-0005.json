@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Migration mappings are designed from documentation and schema only, without profiling the actual source data.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Migration Without Data Profiling.md",
   "relationships": [
     {
@@ -60,6 +67,14 @@
       "ref": "The National Archives 2017, questions about data quality",
       "date": "2026-12-23",
       "note": "Grade B. Supports: ask before the migration whether the source has quality problems. Neither source describes the damage to history that this object names. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -71,5 +86,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Migration Without Data Profiling\n\n## Problem\n\nMappings assume documented behaviour; actual data contains undocumented codes, overloaded fields and invalid combinations.\n\n## Symptoms\n\n- Load failures late in the project; manual fix lists; reconciliation that never balances.\n\n## Root Causes\n\n- Schedule pressure; source access restrictions; overconfidence in documentation.\n\n## Consequences\n\n- Delays, data loss, corrupted history in the target.\n\n## Detection\n\n- No profiling results linked to mapping specifications.\n\n## Remediation\n\n- Profile early (value distributions, nulls, patterns, referential integrity); revise mappings; add [[Data Quality Gate|quality gates]] to rehearsals.\n\n## Alternative Patterns\n\n[[Phased Data Migration]] (learning between waves), [[Big Bang Data Migration]] with repeated rehearsals.\n\n## When It May Be Acceptable\n\nTiny, fully understood data sets.\n"
+  "body_markdown": "# Migration Without Data Profiling\n\n## Problem\n\nMappings assume documented behaviour; actual data contains undocumented codes, overloaded fields and invalid combinations.\n\n## Symptoms\n\n- Load failures late in the project; manual fix lists; reconciliation that never balances.\n\n## Root Causes\n\n- Schedule pressure; source access restrictions; overconfidence in documentation.\n\n## Consequences\n\n- Delays, data loss, corrupted history in the target.\n\n## Detection\n\n- No profiling results linked to mapping specifications.\n\n## Remediation\n\n- Profile the real data and not a test set, because a test set rarely holds the odd cases. Protect personal data while you do: limit who can see it, and look at counts and patterns where that is enough.\n- Profile again shortly before the move, because the data keeps changing.\n- Profile early (value distributions, nulls, patterns, referential integrity); revise mappings; add [[Data Quality Gate|quality gates]] to rehearsals.\n\n## Alternative Patterns\n\n[[Phased Data Migration]] (learning between waves), [[Big Bang Data Migration]] with repeated rehearsals.\n\n## When It May Be Acceptable\n\nTiny, fully understood data sets.\n"
 }

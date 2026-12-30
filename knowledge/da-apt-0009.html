@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-governance.html">Data Governance</a></p>
   <h1>Data Silos by Design</h1>
   <p class="lead">Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Teams get full freedom over their data. Each one makes sensible choices for itself, and together they do not fit.</p>
@@ -77,13 +77,13 @@
 <h2>Detection</h2>
 <p>Try to combine the customers of two teams, and count how many do not match.</p>
 <h2>Remediation</h2>
-<p>Decide centrally on a short list: identifiers that cross teams, how data is described and found, access and privacy, minimum quality. Leave the rest to the teams. See <a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a>.</p>
+<p>Decide centrally on a short list: identifiers that cross teams, how data is described and found, access and privacy, minimum quality. Leave the rest to the teams. Let the shared platform check the common rules automatically where possible. See <a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a>.</p>
 <h2>Alternative Patterns</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a> with its short list of shared rules. <a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a> when nobody can keep such rules.</p>
 <h2>When It May Be Acceptable</h2>
 <p>When the teams never share data, for example in companies that are run separately.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0009</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Data%20Silos%20by%20Design.md">19-architecture-patterns/anti-patterns/Data Silos by Design.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0009</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Data%20Silos%20by%20Design.md">19-architecture-patterns/anti-patterns/Data Silos by Design.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0011.html">Data Ownership Model Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Dehghani, Data Mesh Principles and Logical Architecture, 2020, <a href="https://martinfowler.com/articles/data-mesh-principles.html">https://martinfowler.com/articles/data-mesh-principles.html</a></li><li>Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, <a href="https://arxiv.org/abs/2304.01062">https://arxiv.org/abs/2304.01062</a></li></ul>

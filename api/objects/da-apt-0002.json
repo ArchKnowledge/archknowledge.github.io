@@ -14,7 +14,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
   "updated": "2026-12-30",
   "summary": "One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.",
@@ -22,6 +22,13 @@
     "Column Overloading",
     "Multipurpose Field"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Overloaded Attribute.md",
   "relationships": [
     {
@@ -65,6 +72,14 @@
       "ref": "Celko, The DIS-Information Principle, section Column Overloading",
       "date": "2026-12-30",
       "note": "Grade C, an independent expert. Supports: a column holds one attribute with one scale, without a second column or rule that tells what the value means; an empty value with several meanings is the most common form. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -77,5 +92,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Overloaded Attribute\n\n## Problem\n\nA field such as `date_1` holds the start date for policies and the birth date for persons; `code` means different code lists per record type.\n\n## Symptoms\n\n- Interpretation depends on another column's value.\n- Many CASE expressions in consumers.\n- Quality rules that differ per record type for the same field.\n- An empty value means \"unknown\" in one row and \"does not apply\" in another.\n\n## Root Causes\n\n- Avoiding schema changes; generic \"flexible\" designs; reuse of legacy fields.\n\n## Consequences\n\n- Ambiguous reports; failed validations; migration mapping errors.\n\n## Detection\n\n- Profiling: value distributions differing strongly by record type; comments like \"if type = X then \u2026\".\n\n## Remediation\n\n- Split into distinct attributes linked to distinct concepts; during migration, map per context.\n\n## Alternative Patterns\n\n[[Concept-to-Model Traceability]].\n\n## When It May Be Acceptable\n\nGeneric key-value stores where the key explicitly identifies the meaning (then it is metadata-driven, not overloaded).\n"
+  "body_markdown": "# Overloaded Attribute\n\n## Problem\n\nA field such as `date_1` holds the start date for policies and the birth date for persons; `code` means different code lists per record type.\n\n## Symptoms\n\n- Interpretation depends on another column's value.\n- Many CASE expressions in consumers.\n- Quality rules that differ per record type for the same field.\n- An empty value means \"unknown\" in one row and \"does not apply\" in another.\n\n## Root Causes\n\n- Avoiding schema changes; generic \"flexible\" designs; reuse of legacy fields.\n\n## Consequences\n\n- Ambiguous reports; failed validations; migration mapping errors.\n\n## Detection\n\n- Profiling: value distributions differing strongly by record type; comments like \"if type = X then \u2026\".\n\n## Remediation\n\n- Record separately why a value is empty, for example unknown or not applicable.\n- Split into distinct attributes linked to distinct concepts; during migration, map per context.\n\n## Alternative Patterns\n\n[[Concept-to-Model Traceability]].\n\n## When It May Be Acceptable\n\nGeneric key-value stores where the key explicitly identifies the meaning (then it is metadata-driven, not overloaded).\n"
 }

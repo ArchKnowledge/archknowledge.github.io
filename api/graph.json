@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-3b1d6e918d",
+  "version": "2026-12-30-478263500d",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -7259,11 +7259,18 @@
       "owner": "unassigned",
       "version": "0.1.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "A running second copy counts as the backup, until a mistake is copied along.",
       "aliases": [
         "Replication as Backup"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.1.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/A Second Copy Instead of a Backup.md"
     },
     {
@@ -7356,10 +7363,17 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Data Silos by Design.md"
     },
     {
@@ -7397,10 +7411,17 @@
       "confidence": "medium",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-09-29",
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "summary": "Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Governance as Afterthought.md"
     },
     {
@@ -7442,10 +7463,17 @@
       "confidence": "medium",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-09-29",
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "summary": "The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Implicit Semantics.md"
     },
     {
@@ -7515,12 +7543,19 @@
       "owner": "unassigned",
       "version": "0.1.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
       "aliases": [
         "Irreversible Merge",
         "Destructive Deduplication"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.1.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Merging Without a Way Back.md"
     },
     {
@@ -7538,10 +7573,17 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Migration mappings are designed from documentation and schema only, without profiling the actual source data.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Migration Without Data Profiling.md"
     },
     {
@@ -7608,7 +7650,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
       "updated": "2026-12-30",
       "summary": "One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.",
@@ -7616,6 +7658,13 @@
         "Column Overloading",
         "Multipurpose Field"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Overloaded Attribute.md"
     },
     {
@@ -7699,10 +7748,17 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "summary": "Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md"
     },
     {
@@ -7745,14 +7801,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.",
       "aliases": [
         "Downstream Data Fixes",
         "Sticking-Plaster Fix"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Repair in Every Report.md"
     },
     {
@@ -7842,14 +7905,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Somebody changes the structure or meaning of shared data, and the users find out when something breaks.",
       "aliases": [
         "Breaking Change without Notice",
         "Schema Drift"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/anti-patterns/Unannounced Breaking Change.md"
     },
     {

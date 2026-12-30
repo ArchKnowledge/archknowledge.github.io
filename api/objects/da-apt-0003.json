@@ -13,10 +13,17 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "summary": "Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Point-to-Point Integration Sprawl.md",
   "relationships": [
     {
@@ -58,7 +65,8 @@
   ],
   "sources": [
     "Russom, Data Integration Architecture: What It Does, Where It's Going, and Why You Should Care, TDWI, 2008-05-27, https://tdwi.org/articles/2008/05/27/data-integration-architecture-what-it-does-where-its-going-and-why-you-should-care.aspx",
-    "Hohpe & Woolf, Canonical Data Model, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html"
+    "Hohpe & Woolf, Canonical Data Model, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html",
+    "Lewis & Fowler, Microservices, 2014, https://martinfowler.com/articles/microservices.html"
   ],
   "evidence": [
     {
@@ -72,6 +80,20 @@
       "ref": "Enterprise Integration Patterns, Canonical Data Model",
       "date": "2026-12-26",
       "note": "Grade C, independent of the first. Supports: six systems that all send to each other need 30 translations, against 12 with a common model. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Lewis & Fowler, Microservices, smart endpoints and dumb pipes",
+      "date": "2026-12-30",
+      "note": "Grade C, experts, about separate services. Supports: keep the rules in the applications, and use a simple channel between them. That changes otherwise wait for the team of the hub is our own explanation. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -83,5 +105,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Point-to-Point Integration Sprawl\n\n## Problem\n\nEvery new need creates another direct interface; the number of connections grows towards n \u00d7 (n\u22121) / 2, and the number of translations towards n \u00d7 (n\u22121) when data flows both ways. Twelve systems can need 66 connections.\n\n## Symptoms\n\n- Nobody has an overview of interfaces.\n- The same data transformed differently in several interfaces.\n- Changes in one system break unknown consumers.\n\n## Root Causes\n\n- Project-by-project funding; no integration architecture or authoritative sources.\n\n## Consequences\n\n- High change cost; inconsistent data; fragile landscape.\n\n## Detection\n\n- Interface inventory and [[Data Lineage|lineage]] show multiple copies of the same entity with different transformations.\n\n## Remediation\n\n- Designate authoritative sources; introduce hubs or shared platforms; govern interfaces with [[Data Contract|contracts]].\n- Choose the format per subject; see [[Select Canonical Model or Direct Mappings]].\n\n## Alternative Patterns\n\n[[Master Data Hub]], [[Change Data Capture]] to a shared platform, [[Data Contract]].\n\n## When It May Be Acceptable\n\nVery few systems with stable interfaces; see [[Direct Mapping]].\n"
+  "body_markdown": "# Point-to-Point Integration Sprawl\n\n## Problem\n\nEvery new need creates another direct interface; the number of connections grows towards n \u00d7 (n\u22121) / 2, and the number of translations towards n \u00d7 (n\u22121) when data flows both ways. Twelve systems can need 66 connections.\n\n## Symptoms\n\n- Nobody has an overview of interfaces.\n- The same data transformed differently in several interfaces.\n- Changes in one system break unknown consumers.\n\n## Root Causes\n\n- Project-by-project funding; no integration architecture or authoritative sources.\n\n## Consequences\n\n- High change cost; inconsistent data; fragile landscape.\n\n## Detection\n\n- Interface inventory and [[Data Lineage|lineage]] show multiple copies of the same entity with different transformations.\n\n## Remediation\n\n- Designate authoritative sources; introduce hubs or shared platforms; govern interfaces with [[Data Contract|contracts]].\n- Do not put business rules in the central hub. Let it only pass data on, otherwise every change has to wait for the team of the hub.\n- Choose the format per subject; see [[Select Canonical Model or Direct Mappings]].\n\n## Alternative Patterns\n\n[[Master Data Hub]], [[Change Data Capture]] to a shared platform, [[Data Contract]].\n\n## When It May Be Acceptable\n\nVery few systems with stable interfaces; see [[Direct Mapping]].\n"
 }

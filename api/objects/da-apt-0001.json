@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "summary": "The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Implicit Semantics.md",
   "relationships": [
     {
@@ -65,6 +72,14 @@
       "ref": "Government Data Quality Framework, principle 4.2 and the data lifecycle",
       "date": "2026-12-26",
       "note": "Grade B. Supports: sharing metadata reduces ambiguity, and a lack of informative metadata is a possible quality problem. Neither source covers the other symptoms and consequences listed here. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -75,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Implicit Semantics\n\n## Problem\n\nData meaning is inferred from names (`status`, `date1`, `klant_type`) and code, never stated.\n\n## Symptoms\n\n- Recurring discussions about \"what this field really means\".\n- Two reports with the same KPI name and different numbers.\n- Migration mappings based on column names only.\n\n## Root Causes\n\n- Delivery pressure; no semantic role; modeling starts at the physical layer ([[Physical-Model-First Design]]).\n\n## Consequences\n\n- Integration errors, misreporting, costly migrations, regulatory risk.\n\n## Detection\n\n- Sample columns of key tables: can a definition, owner and concept link be found for each? Coverage below an agreed threshold indicates the anti-pattern.\n\n## Remediation\n\n- Introduce governed [[Business Concept|concepts]] for high-value data first; link models ([[Concept-to-Model Traceability]]); require definitions in [[Data Contract|data contracts]].\n\n## Alternative Patterns\n\n[[Concept-to-Model Traceability]], [[Data Contract]].\n\n## When It May Be Acceptable\n\nLocal, short-lived data with a single producer and consumer.\n"
+  "body_markdown": "# Implicit Semantics\n\n## Problem\n\nData meaning is inferred from names (`status`, `date1`, `klant_type`) and code, never stated.\n\n## Symptoms\n\n- Recurring discussions about \"what this field really means\".\n- Two reports with the same KPI name and different numbers.\n- Migration mappings based on column names only.\n\n## Root Causes\n\n- Delivery pressure; no semantic role; modeling starts at the physical layer ([[Physical-Model-First Design]]).\n\n## Consequences\n\n- Integration errors, misreporting, costly migrations, regulatory risk.\n\n## Detection\n\n- Sample columns of key tables: can a definition, owner and concept link be found for each? Coverage below an agreed threshold indicates the anti-pattern.\n\n## Remediation\n\n- Introduce governed [[Business Concept|concepts]] for high-value data first; link models ([[Concept-to-Model Traceability]]); require definitions in [[Data Contract|data contracts]].\n- An AI tool may propose a meaning. A person who knows the data confirms it before others use it.\n\n## Alternative Patterns\n\n[[Concept-to-Model Traceability]], [[Data Contract]].\n\n## When It May Be Acceptable\n\nLocal, short-lived data with a single producer and consumer.\n"
 }

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
   <h1>Governance as Afterthought</h1>
   <p class="lead">Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Architecture review and data governance happen after design is finished, as a gate to "get the stamp".</p>
@@ -78,6 +78,7 @@
 </ul>
 <h2>Remediation</h2>
 <ul>
+<li>Let a colleague and automated tests check normal changes during the work. Changes with a high risk get more attention; see <a class="ref t-principle" href="../knowledge/da-pri-0009.html">Governance Is Embedded in Delivery</a>.</li>
 <li>Define decision rights per layer (<a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>); embed controls in the workflow (<a class="ref t-gov" href="../knowledge/da-gov-0005.html">Architecture Change Process</a>); automate evidence.</li>
 </ul>
 <h2>Alternative Patterns</h2>
@@ -85,7 +86,7 @@
 <h2>When It May Be Acceptable</h2>
 <p>Never as a default; post-hoc review is acceptable for emergency changes, with retroactive recording.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0004</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Governance%20as%20Afterthought.md">19-architecture-patterns/anti-patterns/Governance as Afterthought.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0004</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Governance%20as%20Afterthought.md">19-architecture-patterns/anti-patterns/Governance as Afterthought.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0009.html">Governance Is Embedded in Delivery</a><span class="muted">Principle</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0005.html">Architecture Change Process</a><span class="muted">Governance model</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0004.html">Architecture Review Control</a><span class="muted">Control</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>DORA, Capabilities: Streamlining change approval, <a href="https://dora.dev/capabilities/streamlining-change-approval/">https://dora.dev/capabilities/streamlining-change-approval/</a></li></ul>
