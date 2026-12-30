@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Show users only a part of a sensitive value, or none of it, while the stored data stays complete.",
   "aliases": [
     "Dynamic Data Masking"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Masking.md",
   "relationships": [
     {
@@ -62,6 +69,14 @@
       "ref": "Microsoft, Dynamic data masking, overview and security note",
       "date": "2026-12-23",
       "note": "Grade A for SQL Server, grade C for masking in general. Supports: the stored data does not change, privileged users see the real values, and users who can write their own queries can still find out masked values. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -73,5 +88,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Masking\n\n## Problem\n\nEmployees need a record to do their work, but not every sensitive field in it.\n\n## Context\n\nService desks, administration screens and support on production data.\n\n## Forces\n\n- Enough detail to do the work vs. as little exposure as possible.\n\n## Solution\n\nHide or shorten sensitive fields when data is shown, for example only the last four digits of an account number. Rules per role decide who sees the complete value. The stored value does not change.\n\n## Architecture\n\n```text\nStored data (complete) \u2192 masking rule per role \u2192 screen or report (partly hidden)\n```\n\n## Advantages\n\n- Existing screens and queries keep working.\n- Quick to introduce, field by field.\n\n## Disadvantages\n\n- The complete data is still there, so the storage needs full protection.\n- Every sensitive field needs a rule.\n\n## Risks\n\n- Users who can write their own queries can find a masked value by trying values in a filter.\n- Copies and exports made with a privileged account contain the real values.\n\n## When to Use\n\n- Users work with single records through fixed screens or reports and do not need every field.\n\n## When Not to Use\n\n- Data goes to analysts who write their own queries \u2192 [[Pseudonymisation]].\n- Data leaves the organisation \u2192 [[Anonymisation]] or [[Pseudonymisation]].\n\n## Alternatives\n\n[[Pseudonymisation]], or leaving the field out.\n\n## Examples\n\n- A service desk sees `**** **** **** 4821` and the name of the customer.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
+  "body_markdown": "# Data Masking\n\n## Problem\n\nEmployees need a record to do their work, but not every sensitive field in it.\n\n## Context\n\nService desks, administration screens and support on production data.\n\n## Forces\n\n- Enough detail to do the work vs. as little exposure as possible.\n\n## Solution\n\nHide or shorten sensitive fields when data is shown, for example only the last four digits of an account number. Rules per role decide who sees the complete value. Apply them in the database or on the server, before the data goes to the screen. Otherwise the complete value is still in the browser, where a user can find it. The stored value does not change.\n\n## Architecture\n\n```text\nStored data (complete) \u2192 masking rule per role \u2192 screen or report (partly hidden)\n```\n\n## Advantages\n\n- Existing screens and queries keep working.\n- Quick to introduce, field by field.\n\n## Disadvantages\n\n- The complete data is still there, so the storage needs full protection.\n- Every sensitive field needs a rule.\n\n## Risks\n\n- Users who can write their own queries can find a masked value by trying values in a filter.\n- Copies and exports made with a privileged account contain the real values.\n\n## When to Use\n\n- Users work with single records through fixed screens or reports and do not need every field.\n\n## When Not to Use\n\n- Data goes to analysts who write their own queries \u2192 [[Pseudonymisation]].\n- Data leaves the organisation \u2192 [[Anonymisation]] or [[Pseudonymisation]].\n\n## Alternatives\n\n[[Pseudonymisation]], or leaving the field out.\n\n## Examples\n\n- A service desk sees `**** **** **** 4821` and the name of the customer.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
 }

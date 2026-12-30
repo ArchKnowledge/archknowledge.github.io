@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 157 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Anonymisation</h1>
   <p class="lead">Change or combine data so that nobody can be identified any more, not even with other data.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Data is useful for statistics or publication, but the people in it must stay unknown for good.</p>
@@ -65,7 +65,7 @@
 <li>Detail in the data vs. certainty that nobody can be recognised.</li>
 </ul>
 <h2>Solution</h2>
-<p>Combine records into totals, make values less precise (age group instead of birth date), or add noise. Then test three things: can someone single out one person, link records of one person, or draw conclusions about a person? Delete the original data if it is no longer needed.</p>
+<p>Combine records into totals, make values less precise (age group instead of birth date), or add noise. Then test three things: can someone single out one person, link records of one person, or draw conclusions about a person? Delete the original data if it is no longer needed. Repeat the test from time to time, because recognising people gets easier over the years.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Personal data → combine, generalise or add noise → test for recognisable persons → share
 </code></pre>
@@ -82,7 +82,8 @@
 <h2>Risks</h2>
 <ul>
 <li>Removing names is taken for anonymisation, while the rest still points to a person.</li>
-<li>Data that is anonymous today can become recognisable through data that is published later.</li>
+<li>Data that is anonymous today can become recognisable through data that is published later. It is then personal data again, with all duties that come with it.</li>
+<li>Data can be anonymous for one party and not for another, because one of them knows more. Judge it for each party that gets the data.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -104,10 +105,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0023</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Anonymisation.md">19-architecture-patterns/Anonymisation.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0023</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Anonymisation.md">19-architecture-patterns/Anonymisation.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a><span class="muted">Standard</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0008.html">Personal Data Protection Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0020.html">Retention and Archiving Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0033.html">ARX</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0008.html">Personal Data Protection Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0020.html">Retention and Archiving Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216), 2014, <a href="https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf">https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf</a></li><li>Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></li></ul>
+      <h2>Sources</h2><ul><li>Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216), 2014, <a href="https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf">https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf</a></li><li>Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></li><li>EDPB, Guidelines 02/2026 on Anonymisation, version for public consultation, 2026, <a href="https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf">https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0023%20-%20Anonymisation">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

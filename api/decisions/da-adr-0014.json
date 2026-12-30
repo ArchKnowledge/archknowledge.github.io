@@ -166,14 +166,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0125.html",
           "summary": "Made-up records that look like real ones, so that software can be tested without data about real people.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "It only contains the cases that somebody thought of.",
             "The rules have to change along with the software."
           ],
           "risks": [
             "Data made from real data is called synthetic and therefore treated as safe, without a test.",
-            "A made-up e-mail address or phone number belongs to somebody. Use values that cannot exist, and block sending from the test system."
+            "A made-up e-mail address or phone number belongs to somebody. Use values that are reserved for testing, such as addresses at `example.com`, and block sending from the test system."
           ]
         }
       ],
@@ -189,14 +189,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0023.html",
           "summary": "Change or combine data so that nobody can be identified any more, not even with other data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Detail is lost, and cannot come back.",
             "Records of one person cannot be followed over time."
           ],
           "risks": [
             "Removing names is taken for anonymisation, while the rest still points to a person.",
-            "Data that is anonymous today can become recognisable through data that is published later."
+            "Data that is anonymous today can become recognisable through data that is published later. It is then personal data again, with all duties that come with it.",
+            "Data can be anonymous for one party and not for another, because one of them knows more. Judge it for each party that gets the data."
           ],
           "example_products": [
             {
@@ -218,7 +219,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0022.html",
           "summary": "Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "For you, and for everybody else who can link the codes to a person, the result is still personal data under the GDPR, so all duties continue.",
             "It may not be personal data for a recipient who cannot undo the codes and cannot recognise anybody in another way either. That has to be judged per case. You still have to tell people beforehand who receives the data.",
@@ -250,7 +251,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0024.html",
           "summary": "Show users only a part of a sensitive value, or none of it, while the stored data stays complete.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "The complete data is still there, so the storage needs full protection.",
             "Every sensitive field needs a rule."
@@ -279,7 +280,7 @@
           "status": "proposed",
           "href": "knowledge/da-ctl-0008.html",
           "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.",
-          "trust": "Control, medium confidence, not reviewed yet, no source"
+          "trust": "Control, medium confidence, reviewed, 2 sources"
         }
       ],
       "avoid": []
@@ -294,7 +295,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0025.html",
           "summary": "Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Every reader needs access to the key store, which becomes critical.",
             "Searching in encrypted fields is hard.",

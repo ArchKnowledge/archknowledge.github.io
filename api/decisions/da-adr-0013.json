@@ -166,7 +166,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0020.html",
           "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "A role does not know which records someone may see, such as only their own region.",
             "Exceptions lead to extra roles."
@@ -195,7 +195,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0020.html",
           "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "A role does not know which records someone may see, such as only their own region.",
             "Exceptions lead to extra roles."
@@ -217,7 +217,7 @@
           "status": "proposed",
           "href": "knowledge/da-ctl-0008.html",
           "summary": "Every governed data set carries a security classification that drives access, storage and sharing controls.",
-          "trust": "Control, medium confidence, not reviewed yet, no source"
+          "trust": "Control, medium confidence, reviewed, 2 sources"
         }
       ],
       "avoid": []
@@ -232,7 +232,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0020.html",
           "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "A role does not know which records someone may see, such as only their own region.",
             "Exceptions lead to extra roles."
@@ -261,13 +261,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0127.html",
           "summary": "Decide on access by the link between a person and a record, such as a doctor and their own patients.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Every check needs the current links.",
             "It is harder to list everyone who has access to a record."
           ],
           "risks": [
             "Links that nobody ends give access for ever. Give them an end date.",
+            "A link has ended, but the check still works with an old copy of the links. Somebody then sees information that was added afterwards. Make sure that ending a link works at once.",
             "Somebody has to help outside their own cases → Emergency Access."
           ]
         },
@@ -277,7 +278,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0020.html",
           "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "A role does not know which records someone may see, such as only their own region.",
             "Exceptions lead to extra roles."
@@ -306,7 +307,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0021.html",
           "summary": "Decide on access with rules that compare properties of the user, the data and the situation.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "It is harder to answer \"who can see this record?\", because the answer has to be calculated.",
             "Rules need testing and version control, like software."
@@ -328,7 +329,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0020.html",
           "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "A role does not know which records someone may see, such as only their own region.",
             "Exceptions lead to extra roles."
@@ -357,7 +358,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0128.html",
           "summary": "Let people open data in an emergency that they normally may not see, record it, and check it afterwards.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Somebody has to check every use."
           ],

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 157 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Encryption Before Storing</h1>
   <p class="lead">Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>The supplier of the store, or an administrator of the database, may not be able to read the data.</p>
@@ -65,7 +65,7 @@
 <li>Nobody else can read it vs. the store can do nothing with it.</li>
 </ul>
 <h2>Solution</h2>
-<p>Choose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work.</p>
+<p>Choose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work. Test replacing a key before you go live.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">application (encrypts, has the right to use the key) → unreadable field → store and backup
         └─ key in another system
@@ -77,7 +77,7 @@
 </ul>
 <h2>Disadvantages</h2>
 <ul>
-<li>The store cannot search, sort or add up the field.</li>
+<li>The store can do little with the field. Most stores cannot search, sort or add it up. Some databases can search encrypted fields, with limits. If equal values look equal after encryption, somebody can guess them from patterns.</li>
 <li>Every application that reads the field needs the key.</li>
 </ul>
 <h2>Risks</h2>
@@ -105,10 +105,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0107</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Encryption%20Before%20Storing.md">19-architecture-patterns/Encryption Before Storing.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0107</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Encryption%20Before%20Storing.md">19-architecture-patterns/Encryption Before Storing.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0027.html">Encryption Key Management Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0023.html">OpenBao</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0027.html">Encryption Key Management Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li><li>OWASP, Cryptographic Storage Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li><li>OWASP, Cryptographic Storage Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html</a></li><li>Microsoft, Always Encrypted, <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine">https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine</a></li><li>MongoDB, Queryable Encryption, <a href="https://www.mongodb.com/docs/manual/core/queryable-encryption/">https://www.mongodb.com/docs/manual/core/queryable-encryption/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0107%20-%20Encryption%20Before%20Storing">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

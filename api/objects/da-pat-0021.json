@@ -13,13 +13,20 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Decide on access with rules that compare properties of the user, the data and the situation.",
   "aliases": [
     "ABAC"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Attribute-Based Access Control.md",
   "relationships": [
     {
@@ -54,7 +61,8 @@
     }
   ],
   "sources": [
-    "NIST SP 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, https://csrc.nist.gov/pubs/sp/800/162/upd2/final"
+    "NIST SP 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+    "NIST, Computer Security Resource Center Glossary, policy-based access control, https://csrc.nist.gov/glossary/term/policy_based_access_control"
   ],
   "evidence": [
     {
@@ -62,6 +70,20 @@
       "ref": "NIST SP 800-162, abstract, and its definition in the NIST glossary",
       "date": "2026-12-23",
       "note": "Grade B. Supports: access is decided by comparing attributes of the user, the data and the circumstances with rules. Only the abstract and the glossary were read, not the whole guide. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "NIST glossary, policy-based access control",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports only that several definitions exist. The choice for this knowledge base is our own. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked. The reviewer settled how this knowledge base uses the name policy-based."
     }
   ],
   "governance": {
@@ -73,5 +95,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Attribute-Based Access Control\n\n## Problem\n\nWho may see a record depends on the record itself, such as its region or classification. A role for every combination cannot be managed.\n\n## Context\n\nData sets shared by many departments, regions or companies, with rules per record.\n\n## Forces\n\n- Precise access vs. rules that people still understand.\n- Rules in one place vs. speed of every query.\n\n## Solution\n\nRecord properties of users (department, region) and of data (region, classification). Write rules that compare them, for example \"a handler sees claims from their own region\". A central component evaluates the rules for each request.\n\n## Architecture\n\n```text\nRequest \u2192 rule check (user properties + data properties + situation) \u2192 allow or deny \u2192 data\n```\n\n## Advantages\n\n- One rule replaces many roles.\n- Access changes by itself when a property changes, for example when someone moves to another region.\n- Rules can use the situation, such as the purpose or the time.\n\n## Disadvantages\n\n- It is harder to answer \"who can see this record?\", because the answer has to be calculated.\n- Rules need testing and version control, like software.\n\n## Risks\n\n- Wrong or missing properties give wrong access. The quality of these properties becomes a security matter.\n- Rules spread over several tools and start to differ.\n\n## When to Use\n\n- Access depends on properties of records, and there are many combinations.\n- The properties are recorded reliably for both users and data.\n\n## When Not to Use\n\n- Access follows from the job alone \u2192 [[Role-Based Access Control]] is simpler.\n- Data has no classification yet. Start with the [[Security Classification Control]].\n\n## Alternatives\n\n[[Role-Based Access Control]], with a few filters on records.\n\n## Examples\n\n- A group of hospitals shares one data set; staff see only the patients of their own hospital.\n\n## Related Decisions\n\n- [[Select Data Access Model]]\n\n## Open Questions\n\n- \"Policy-based access control\" is used both as another name for this pattern and for managing any access rules as code. This knowledge base has not chosen a definition yet.\n"
+  "body_markdown": "# Attribute-Based Access Control\n\n## Problem\n\nWho may see a record depends on the record itself, such as its region or classification. A role for every combination cannot be managed.\n\n## Context\n\nData sets shared by many departments, regions or companies, with rules per record.\n\n## Forces\n\n- Precise access vs. rules that people still understand.\n- Rules in one place vs. speed of every query.\n\n## Solution\n\nRecord properties of users (department, region) and of data (region, classification). Write rules that compare them, for example \"a handler sees claims from their own region\". A central component evaluates the rules for each request. When a property is missing, it refuses access. Where that can harm somebody, such as in care, offer [[Emergency Access]].\n\nThis pattern is about what decides: properties. \"Policy-based access control\" means something else here: managing the rules in one place, as a policy, whichever pattern the rules follow. Others use that name in other ways.\n\n## Architecture\n\n```text\nRequest \u2192 rule check (user properties + data properties + situation) \u2192 allow or deny \u2192 data\n```\n\n## Advantages\n\n- One rule replaces many roles.\n- Access changes by itself when a property changes, for example when someone moves to another region.\n- Rules can use the situation, such as the purpose or the time.\n\n## Disadvantages\n\n- It is harder to answer \"who can see this record?\", because the answer has to be calculated.\n- Rules need testing and version control, like software.\n\n## Risks\n\n- Wrong or missing properties give wrong access. The quality of these properties becomes a security matter.\n- Rules spread over several tools and start to differ.\n\n## When to Use\n\n- Access depends on properties of records, and there are many combinations.\n- The properties are recorded reliably for both users and data.\n\n## When Not to Use\n\n- Access follows from the job alone \u2192 [[Role-Based Access Control]] is simpler.\n- Data has no classification yet. Start with the [[Security Classification Control]].\n\n## Alternatives\n\n[[Role-Based Access Control]], with a few filters on records.\n\n## Examples\n\n- A group of hospitals shares one data set; staff see only the patients of their own hospital.\n\n## Related Decisions\n\n- [[Select Data Access Model]]\n"
 }

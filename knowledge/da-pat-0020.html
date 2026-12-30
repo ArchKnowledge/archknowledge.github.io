@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 157 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Role-Based Access Control</h1>
   <p class="lead">Give permissions to roles that follow from a job, and give people roles instead of separate permissions.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Permissions given to each person separately cannot be kept up to date or explained.</p>
@@ -66,7 +66,7 @@
 <li>Few, understandable roles vs. exceptions for single cases.</li>
 </ul>
 <h2>Solution</h2>
-<p>Define a role for each job function, for example claims handler. Give permissions to the role and roles to people. Remove a role when someone changes jobs.</p>
+<p>Define a role for each job function, for example claims handler. Give permissions to the role and roles to people. Remove a role automatically when someone changes jobs, for example from the staff system, and check the list each year. Make roles exclude each other where one person must not do both, such as entering and approving payments.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Person → role → permission → data set
 </code></pre>
@@ -105,7 +105,7 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0020</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-28</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Role-Based%20Access%20Control.md">19-architecture-patterns/Role-Based Access Control.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0020</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Role-Based%20Access%20Control.md">19-architecture-patterns/Role-Based Access Control.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0030.html">Data Access Control</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0007.html">Data Access Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0024.html">Data Masking</a><span class="muted">Pattern</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0004.html">PostgreSQL</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0007.html">Data Access Model Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a><span class="muted">Control</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Sandhu, Coyne, Feinstein &amp; Youman, Role-Based Access Control Models, IEEE Computer 29(2), 1996, <a href="https://csrc.nist.gov/csrc/media/projects/role-based-access-control/documents/sandhu96.pdf">https://csrc.nist.gov/csrc/media/projects/role-based-access-control/documents/sandhu96.pdf</a></li></ul>

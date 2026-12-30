@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Let the platform encrypt all stored data, and look after the keys by itself.",
   "aliases": [
     "Platform-Managed Keys",
     "Provider-Managed Keys"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Keys Managed by the Platform.md",
   "relationships": [
     {
@@ -58,6 +65,20 @@
       "ref": "NCSC, Choosing and configuring a KMS",
       "date": "2026-12-24",
       "note": "Grade B, a government agency. Supports: use the key service of the platform when it meets your needs, and do not build your own. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Data encryption models, on connections",
+      "date": "2026-12-30",
+      "note": "Grade A for this platform. Supports: encryption of the connection is separate from the choice of a model for stored data, and is always advised. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/211",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -69,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Keys Managed by the Platform\n\n## Problem\n\nStored data must be encrypted, and nobody in the team is a specialist in keys.\n\n## Context\n\nA cloud platform, or a database product with encryption built in.\n\n## Forces\n\n- No work and no lost keys vs. no say over the keys.\n\n## Solution\n\nCheck that encryption of stored data is on for every store, also for backups. Leave making, replacing and backing up keys to the platform. Control who may read the data with rights; see [[Data Access Control]].\n\n## Architecture\n\n```text\napplication \u2192 platform (encrypts, keeps the key) \u2192 disk and backup\n```\n\n## Advantages\n\n- Nothing to set up, and no key that you can lose.\n- All functions of the platform keep working.\n\n## Disadvantages\n\n- You cannot block a key yourself, or see each use of it.\n\n## Risks\n\n- False safety. It protects against a stolen disk. It does not protect against somebody who logs in with too many rights.\n\n## When to Use\n\n- Always, as the minimum.\n\n## When Not to Use\n\n- You must be able to block the key yourself \u2192 [[Own Keys in the Key Service]].\n\n## Alternatives\n\n[[Own Keys in the Key Service]].\n\n## Examples\n\n- A webshop stores its orders in a managed database, with the standard encryption.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+  "body_markdown": "# Keys Managed by the Platform\n\n## Problem\n\nStored data must be encrypted, and nobody in the team is a specialist in keys.\n\n## Context\n\nA cloud platform, or a database product with encryption built in.\n\n## Forces\n\n- No work and no lost keys vs. no say over the keys.\n\n## Solution\n\nCheck that encryption of stored data is on for every store, also for backups. Encrypt the connections too, because this option only protects stored data. Leave making, replacing and backing up keys to the platform. Control who may read the data with rights; see [[Data Access Control]].\n\n## Architecture\n\n```text\napplication \u2192 platform (encrypts, keeps the key) \u2192 disk and backup\n```\n\n## Advantages\n\n- Nothing to set up, and no key that you can lose.\n- All functions of the platform keep working.\n\n## Disadvantages\n\n- You cannot block a key yourself, or see each use of it.\n\n## Risks\n\n- False safety. It protects against a stolen disk. It does not protect against somebody who logs in with too many rights.\n\n## When to Use\n\n- Always, as the minimum.\n\n## When Not to Use\n\n- You must be able to block the key yourself \u2192 [[Own Keys in the Key Service]].\n\n## Alternatives\n\n[[Own Keys in the Key Service]].\n\n## Examples\n\n- A webshop stores its orders in a managed database, with the standard encryption.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
 }

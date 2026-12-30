@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
   "updated": "2026-12-30",
   "summary": "Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.",
@@ -22,6 +22,13 @@
     "Application-Level Encryption",
     "Field-Level Encryption"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Encryption Before Storing.md",
   "relationships": [
     {
@@ -57,7 +64,9 @@
   ],
   "sources": [
     "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models",
-    "OWASP, Cryptographic Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+    "OWASP, Cryptographic Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+    "Microsoft, Always Encrypted, https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine",
+    "MongoDB, Queryable Encryption, https://www.mongodb.com/docs/manual/core/queryable-encryption/"
   ],
   "evidence": [
     {
@@ -71,6 +80,32 @@
       "ref": "OWASP, Cryptographic Storage Cheat Sheet",
       "date": "2026-12-24",
       "note": "Grade B. Supports: the layer at which you encrypt decides what you are protected against. Encryption by hardware does not help against an attacker who enters the server from a distance. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Always Encrypted",
+      "date": "2026-12-30",
+      "note": "Grade A for SQL Server. Supports: fixed encrypted values allow searching for one exact value, but others may guess values from patterns. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "MongoDB, Queryable Encryption",
+      "date": "2026-12-30",
+      "note": "Grade A for MongoDB. Supports: a database can search encrypted fields for equal values and for ranges. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OWASP, Cryptographic Storage Cheat Sheet, on replacing keys",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: the code and the steps to replace a key must be there before they are needed. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/211",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -82,5 +117,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Encryption Before Storing\n\n## Problem\n\nThe supplier of the store, or an administrator of the database, may not be able to read the data.\n\n## Context\n\nA few very sensitive fields, and an application that you can change.\n\n## Forces\n\n- Nobody else can read it vs. the store can do nothing with it.\n\n## Solution\n\nChoose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work.\n\n## Architecture\n\n```text\napplication (encrypts, has the right to use the key) \u2192 unreadable field \u2192 store and backup\n        \u2514\u2500 key in another system\n```\n\n## Advantages\n\n- A stolen copy, a curious administrator and the supplier all see nothing.\n- Works the same with every store.\n\n## Disadvantages\n\n- The store cannot search, sort or add up the field.\n- Every application that reads the field needs the key.\n\n## Risks\n\n- A lost key means lost data.\n- Replacing a key or the method later is hard when nobody thought of it at the start. Save with each field which key and which method were used.\n\n## When to Use\n\n- The party that stores the data must not be able to read it.\n- Deletion by destroying a key; see [[Crypto-Shredding]].\n\n## When Not to Use\n\n- People search or count on the field every day \u2192 [[Own Keys in the Key Service]] with strict rights.\n\n## Alternatives\n\nDo not store the field at all; [[Pseudonymisation]].\n\n## Examples\n\n- A care app encrypts the notes of the doctor on the phone, before they go to the server.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+  "body_markdown": "# Encryption Before Storing\n\n## Problem\n\nThe supplier of the store, or an administrator of the database, may not be able to read the data.\n\n## Context\n\nA few very sensitive fields, and an application that you can change.\n\n## Forces\n\n- Nobody else can read it vs. the store can do nothing with it.\n\n## Solution\n\nChoose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work. Test replacing a key before you go live.\n\n## Architecture\n\n```text\napplication (encrypts, has the right to use the key) \u2192 unreadable field \u2192 store and backup\n        \u2514\u2500 key in another system\n```\n\n## Advantages\n\n- A stolen copy, a curious administrator and the supplier all see nothing.\n- Works the same with every store.\n\n## Disadvantages\n\n- The store can do little with the field. Most stores cannot search, sort or add it up. Some databases can search encrypted fields, with limits. If equal values look equal after encryption, somebody can guess them from patterns.\n- Every application that reads the field needs the key.\n\n## Risks\n\n- A lost key means lost data.\n- Replacing a key or the method later is hard when nobody thought of it at the start. Save with each field which key and which method were used.\n\n## When to Use\n\n- The party that stores the data must not be able to read it.\n- Deletion by destroying a key; see [[Crypto-Shredding]].\n\n## When Not to Use\n\n- People search or count on the field every day \u2192 [[Own Keys in the Key Service]] with strict rights.\n\n## Alternatives\n\nDo not store the field at all; [[Pseudonymisation]].\n\n## Examples\n\n- A care app encrypts the notes of the doctor on the phone, before they go to the server.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
 }

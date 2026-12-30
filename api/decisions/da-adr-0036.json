@@ -168,9 +168,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0107.html",
           "summary": "Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
-            "The store cannot search, sort or add up the field.",
+            "The store can do little with the field. Most stores cannot search, sort or add it up. Some databases can search encrypted fields, with limits. If equal values look equal after encryption, somebody can guess them from patterns.",
             "Every application that reads the field needs the key."
           ],
           "risks": [
@@ -215,14 +215,16 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0106.html",
           "summary": "Keep the keys in a system that the platform does not manage, and let the platform ask for each use.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Slower, more expensive, and not possible with every service.",
             "During the use, the platform still handles readable data."
           ],
           "risks": [
             "When the key system stops, all applications that depend on it stop.",
-            "Nobody else can recover a lost key."
+            "Nobody else can recover a lost key.",
+            "For most organisations, the chance of failures and delays weighs more than the benefit. A large cloud supplier says this about its own service.",
+            "It does not always solve the problem of a foreign government that demands access. When the supplier has to read the data to process it, a key elsewhere may not be enough. Ask a lawyer."
           ]
         }
       ],
@@ -256,14 +258,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0105.html",
           "summary": "Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 5 sources",
           "disadvantages": [
             "Costs money and work for every key.",
             "The platform still does the encryption, so it handles the data in readable form."
           ],
           "risks": [
             "A deleted key means that the data is lost, also in the backups.",
-            "A mistake in the rights stops the application."
+            "A mistake in the rights stops the application.",
+            "People think that a new key protects the old data. Replacing the main key does not always encrypt existing data again. If the key that encrypts the data itself has leaked, the data has to be encrypted again."
           ]
         }
       ],
@@ -297,7 +300,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0104.html",
           "summary": "Let the platform encrypt all stored data, and look after the keys by itself.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "You cannot block a key yourself, or see each use of it."
           ],
@@ -336,7 +339,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0104.html",
           "summary": "Let the platform encrypt all stored data, and look after the keys by itself.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "You cannot block a key yourself, or see each use of it."
           ],

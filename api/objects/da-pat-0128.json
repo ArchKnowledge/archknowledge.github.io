@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
   "updated": "2026-12-30",
   "summary": "Let people open data in an emergency that they normally may not see, record it, and check it afterwards.",
@@ -21,6 +21,13 @@
     "Break Glass",
     "Break-Glass Access"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Emergency Access.md",
   "relationships": [
     {
@@ -37,7 +44,8 @@
     }
   ],
   "sources": [
-    "United States, 45 CFR 164.312 Technical safeguards (HIPAA Security Rule), https://www.law.cornell.edu/cfr/text/45/164.312"
+    "United States, 45 CFR 164.312 Technical safeguards (HIPAA Security Rule), https://www.law.cornell.edu/cfr/text/45/164.312",
+    "Regulation (EU) 2025/327 on the European Health Data Space, Articles 9, 10 and 105, https://eur-lex.europa.eu/eli/reg/2025/327/oj"
   ],
   "evidence": [
     {
@@ -45,6 +53,20 @@
       "ref": "45 CFR 164.312(a)(2)(ii)",
       "date": "2026-12-30",
       "note": "Grade A for health data in the United States, grade C elsewhere. Supports: a procedure for getting necessary health information during an emergency is required. The check afterwards is our own addition. Read on the site of the Legal Information Institute. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Regulation (EU) 2025/327, Articles 9, 10 and 105",
+      "date": "2026-12-30",
+      "note": "Grade A for health data in the EU. Supports: people can see who accessed their record and when; and countries may allow access to protect vital interests, also when a patient has opted out. Applies in steps from 26 March 2029. Read in the text of the EU Publications Office. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -56,5 +78,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Emergency Access\n\n## Problem\n\nAccess rules are never complete. When a patient is unconscious, a doctor who does not treat this patient still needs the file now.\n\n## Context\n\nPlaces where refusing access at a bad moment harms people: hospitals, emergency services, control rooms.\n\n## Forces\n\n- Help at once vs. nobody looking around without a reason.\n\n## Solution\n\nGive certain roles a way to open a record outside the normal rules. Ask for a reason, warn that it is recorded, and end the access after a short time. Report each use to the owner of the data, and check every one afterwards. If it happens often, the normal rules are wrong.\n\n## Architecture\n\n```text\nAccess refused \u2192 \"emergency\" + reason \u2192 access for a short time \u2192 record \u2192 check afterwards\n```\n\n## Advantages\n\n- The normal rules can be strict, because there is a way out.\n\n## Disadvantages\n\n- Somebody has to check every use.\n\n## Risks\n\n- It becomes a habit, because it is quicker than asking for access.\n- Nobody checks, so everyone can see everything. Without a check afterwards, do not start with it.\n\n## When to Use\n\n- People can be harmed when access is refused at the wrong moment.\n\n## When Not to Use\n\n- Waiting for permission only costs time. Make a quick way to ask for access instead.\n\n## Alternatives\n\nSomebody who can give access day and night.\n\n## Examples\n\n- An ambulance nurse opens the file of an unknown patient and gives a reason. The privacy team looks at all such cases each week.\n\n## Related Decisions\n\n- [[Select Data Access Model]]\n"
+  "body_markdown": "# Emergency Access\n\n## Problem\n\nAccess rules are never complete. When a patient is unconscious, a doctor who does not treat this patient still needs the file now.\n\n## Context\n\nPlaces where refusing access at a bad moment harms people: hospitals, emergency services, control rooms.\n\n## Forces\n\n- Help at once vs. nobody looking around without a reason.\n\n## Solution\n\nGive certain roles a way to open a record outside the normal rules. Ask for a reason, warn that it is recorded, and end the access after a short time. Report each use to the owner of the data, and check every one afterwards. Let people see who opened their own record, where the law asks for it or where it helps trust. If it happens often, the normal rules are wrong.\n\n## Architecture\n\n```text\nAccess refused \u2192 \"emergency\" + reason \u2192 access for a short time \u2192 record \u2192 check afterwards\n```\n\n## Advantages\n\n- The normal rules can be strict, because there is a way out.\n\n## Disadvantages\n\n- Somebody has to check every use.\n\n## Risks\n\n- It becomes a habit, because it is quicker than asking for access.\n- Nobody checks, so everyone can see everything. Without a check afterwards, do not start with it.\n\n## When to Use\n\n- People can be harmed when access is refused at the wrong moment.\n\n## When Not to Use\n\n- Waiting for permission only costs time. Make a quick way to ask for access instead.\n\n## Alternatives\n\nSomebody who can give access day and night.\n\n## Examples\n\n- An ambulance nurse opens the file of an unknown patient and gives a reason. The privacy team looks at all such cases each week.\n\n## Related Decisions\n\n- [[Select Data Access Model]]\n"
 }

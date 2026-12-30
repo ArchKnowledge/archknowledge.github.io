@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "summary": "Keep the keys in a system that the platform does not manage, and let the platform ask for each use.",
   "aliases": [
     "External Key Management",
     "Hold Your Own Key"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Keys Kept Outside the Platform.md",
   "relationships": [
     {
@@ -44,7 +51,9 @@
   ],
   "sources": [
     "Google Cloud, Cloud External Key Manager, https://cloud.google.com/kms/docs/ekm",
-    "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
+    "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models",
+    "Amazon Web Services, External key stores, https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html",
+    "EDPB, Recommendations 01/2020 on supplementary measures, version 2.0, 2021, https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf"
   ],
   "evidence": [
     {
@@ -58,6 +67,32 @@
       "ref": "Microsoft, Data encryption models",
       "date": "2026-12-24",
       "note": "Grade A for this platform. Supports: keys on hardware of the customer are complex to set up and work with a limited number of services. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google Cloud, Cloud External Key Manager, on reasons for access",
+      "date": "2026-12-30",
+      "note": "Grade A for this platform. Supports: each request can carry a reason, and the key system can refuse reasons that were not agreed. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Amazon Web Services, External key stores",
+      "date": "2026-12-30",
+      "note": "Grade A for this platform. Supports: for most customers the risks for availability and speed exceed the benefits. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "EDPB, Recommendations 01/2020, use case 6",
+      "date": "2026-12-30",
+      "note": "Grade B, about personal data that goes to countries outside the EU whose laws give the government too much access. Supports: when the supplier needs readable data, no effective technical measure is known. Written in 2021. Applying it to keys kept outside the platform is our own conclusion. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/211",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -69,5 +104,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Keys Kept Outside the Platform\n\n## Problem\n\nA law or contract says that the keys may not be with the supplier who stores the data.\n\n## Context\n\nA cloud platform that can work with keys from outside, and an organisation or partner that can keep a key system running day and night.\n\n## Forces\n\n- Independent of the platform vs. a second system that everything depends on.\n\n## Solution\n\nKeep the main key in your own hardware, or with a partner. The platform asks for each use, and you can refuse. Run the key system in at least two places. Decide beforehand how long the application may continue when the key system does not answer.\n\n## Architecture\n\n```text\napplication \u2192 platform \u2500\u2500 may I use the key? \u2500\u2500\u25ba key system outside (yes / no, log)\n```\n\n## Advantages\n\n- You can stop the access of the platform from outside.\n- Keys and data are with different parties.\n\n## Disadvantages\n\n- Slower, more expensive, and not possible with every service.\n- During the use, the platform still handles readable data.\n\n## Risks\n\n- When the key system stops, all applications that depend on it stop.\n- Nobody else can recover a lost key.\n\n## When to Use\n\n- A written requirement says that keys stay outside the platform.\n\n## When Not to Use\n\n- Only control and a log are needed \u2192 [[Own Keys in the Key Service]].\n\n## Alternatives\n\n[[Encryption Before Storing]], when the platform may never see the data.\n\n## Examples\n\n- A government body stores files with a cloud supplier, and the keys with a national partner.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
+  "body_markdown": "# Keys Kept Outside the Platform\n\n## Problem\n\nA law or contract says that the keys may not be with the supplier who stores the data.\n\n## Context\n\nA cloud platform that can work with keys from outside, and an organisation or partner that can keep a key system running day and night.\n\n## Forces\n\n- Independent of the platform vs. a second system that everything depends on.\n\n## Solution\n\nKeep the main key in your own hardware, or with a partner. The platform asks for each use, and you can refuse. If the platform can give a reason for each use, allow only the reasons that you agreed to. Run the key system in at least two places. Decide beforehand how long the application may continue when the key system does not answer.\n\n## Architecture\n\n```text\napplication \u2192 platform \u2500\u2500 may I use the key? \u2500\u2500\u25ba key system outside (yes / no, log)\n```\n\n## Advantages\n\n- You can stop the access of the platform from outside.\n- Keys and data are with different parties.\n\n## Disadvantages\n\n- Slower, more expensive, and not possible with every service.\n- During the use, the platform still handles readable data.\n\n## Risks\n\n- When the key system stops, all applications that depend on it stop.\n- Nobody else can recover a lost key.\n- For most organisations, the chance of failures and delays weighs more than the benefit. A large cloud supplier says this about its own service.\n- It does not always solve the problem of a foreign government that demands access. When the supplier has to read the data to process it, a key elsewhere may not be enough. Ask a lawyer.\n\n## When to Use\n\n- A written requirement says that keys stay outside the platform.\n\n## When Not to Use\n\n- Only control and a log are needed \u2192 [[Own Keys in the Key Service]].\n\n## Alternatives\n\n[[Encryption Before Storing]], when the platform may never see the data.\n\n## Examples\n\n- A government body stores files with a cloud supplier, and the keys with a national partner.\n\n## Related Decisions\n\n- [[Select Encryption Key Management]]\n"
 }

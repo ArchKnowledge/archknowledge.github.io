@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 157 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Keys Kept Outside the Platform</h1>
   <p class="lead">Keep the keys in a system that the platform does not manage, and let the platform ask for each use.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A law or contract says that the keys may not be with the supplier who stores the data.</p>
@@ -65,7 +65,7 @@
 <li>Independent of the platform vs. a second system that everything depends on.</li>
 </ul>
 <h2>Solution</h2>
-<p>Keep the main key in your own hardware, or with a partner. The platform asks for each use, and you can refuse. Run the key system in at least two places. Decide beforehand how long the application may continue when the key system does not answer.</p>
+<p>Keep the main key in your own hardware, or with a partner. The platform asks for each use, and you can refuse. If the platform can give a reason for each use, allow only the reasons that you agreed to. Run the key system in at least two places. Decide beforehand how long the application may continue when the key system does not answer.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">application → platform ── may I use the key? ──► key system outside (yes / no, log)
 </code></pre>
@@ -83,6 +83,8 @@
 <ul>
 <li>When the key system stops, all applications that depend on it stop.</li>
 <li>Nobody else can recover a lost key.</li>
+<li>For most organisations, the chance of failures and delays weighs more than the benefit. A large cloud supplier says this about its own service.</li>
+<li>It does not always solve the problem of a foreign government that demands access. When the supplier has to read the data to process it, a key elsewhere may not be enough. Ask a lawyer.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -103,10 +105,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0106</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Example product</dt><dd>None. It is a choice of place or supplier. Naming one would be advertising.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Keys%20Kept%20Outside%20the%20Platform.md">19-architecture-patterns/Keys Kept Outside the Platform.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0106</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a choice of place or supplier. Naming one would be advertising.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Keys%20Kept%20Outside%20the%20Platform.md">19-architecture-patterns/Keys Kept Outside the Platform.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0027.html">Encryption Key Management Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0027.html">Encryption Key Management Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Google Cloud, Cloud External Key Manager, <a href="https://cloud.google.com/kms/docs/ekm">https://cloud.google.com/kms/docs/ekm</a></li><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li></ul>
+      <h2>Sources</h2><ul><li>Google Cloud, Cloud External Key Manager, <a href="https://cloud.google.com/kms/docs/ekm">https://cloud.google.com/kms/docs/ekm</a></li><li>Microsoft, Data encryption models in Microsoft Azure, <a href="https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models">https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models</a></li><li>Amazon Web Services, External key stores, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html">https://docs.aws.amazon.com/kms/latest/developerguide/keystore-external.html</a></li><li>EDPB, Recommendations 01/2020 on supplementary measures, version 2.0, 2021, <a href="https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf">https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0106%20-%20Keys%20Kept%20Outside%20the%20Platform">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
