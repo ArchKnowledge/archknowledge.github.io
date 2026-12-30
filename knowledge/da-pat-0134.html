@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 221 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 232 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-migration.html">Data Migration</a></p>
   <h1>Migration with a Running Copy</h1>
   <p class="lead">Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>The old system may not stop for hours, and its data cannot be moved in parts.</p>
@@ -65,7 +65,7 @@
 <li>Hardly any interruption vs. more technology that has to work at the same time.</li>
 </ul>
 <h2>Solution</h2>
-<p>Make a full copy in the new system while people work on in the old one. Then pass on every change, for example with <a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a>, until the new system is only seconds behind. Compare the two for days or weeks. Choose a quiet moment, stop the old system, let the last changes arrive, compare once more, and switch. Decide beforehand who may call it off, and up to which moment you can go back.</p>
+<p>Make a full copy in the new system while people work on in the old one. Then pass on every change, for example with <a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a>, until the new system is only seconds behind. Check what the copy leaves out, such as the counters that give out new numbers. Compare the two for days or weeks: let a tool compare every row, and not only the totals. If that takes too long or slows down the systems, compare a sample. Choose a quiet moment, stop the old system, let the last changes arrive, compare once more, and switch. Decide beforehand who may call it off, and up to which moment you can go back.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">old system ── full copy ──────────► new system
      └────── every change since ──►     │ compare
@@ -106,10 +106,10 @@ quiet moment: stop old → last changes → compare → switch
 <li><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0134</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a way to plan the work. The tools are the ones that you already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Migration%20with%20a%20Running%20Copy.md">19-architecture-patterns/Migration with a Running Copy.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0134</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a way to plan the work. The tools are the ones that you already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Migration%20with%20a%20Running%20Copy.md">19-architecture-patterns/Migration with a Running Copy.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a><span class="muted">Pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0004.html">Migration Approach Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0004.html">Data Migration Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Microsoft, Migration execution, Cloud Adoption Framework, <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration</a></li></ul>
+      <h2>Sources</h2><ul><li>Microsoft, Migration execution, Cloud Adoption Framework, <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration</a></li><li>PostgreSQL documentation, Logical Replication, Restrictions, <a href="https://www.postgresql.org/docs/current/logical-replication-restrictions.html">https://www.postgresql.org/docs/current/logical-replication-restrictions.html</a></li><li>AWS, AWS DMS data validation, <a href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html">https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0134%20-%20Migration%20with%20a%20Running%20Copy">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

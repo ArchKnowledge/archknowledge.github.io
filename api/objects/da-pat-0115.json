@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-24",
   "updated": "2026-12-30",
   "summary": "Run the application at a large cloud supplier, and let that supplier manage as much as possible.",
@@ -21,6 +21,13 @@
     "Public Cloud",
     "Cloud Hosting"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Public Cloud with Managed Services.md",
   "relationships": [
     {
@@ -52,7 +59,8 @@
     "UK Government, Use cloud first, last updated 17 December 2026, https://www.gov.uk/guidance/use-cloud-first",
     "UK National Cyber Security Centre, Cloud security shared responsibility model, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model",
     "European Commission, Data Act explained, https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained",
-    "Regulation (EU) 2023/2854 (Data Act), https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202302854"
+    "Regulation (EU) 2023/2854 (Data Act), https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202302854",
+    "Google Cloud, Create, edit, or delete budgets and budget alerts, https://cloud.google.com/billing/docs/how-to/budgets"
   ],
   "evidence": [
     {
@@ -78,6 +86,20 @@
       "ref": "Data Act, articles 25, 29, 31 and 34",
       "date": "2026-12-30",
       "note": "Grade A for the EU. Supports: a contract has to allow switching, in principle within 30 days after the notice period, no switching charges from 12 January 2027 and only the costs of the switch before that, and exceptions for services built for one customer and for using two suppliers side by side. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google Cloud, budgets and budget alerts",
+      "date": "2026-12-30",
+      "note": "Grade A for this supplier. Supports: a budget with only alerts does not stop use or costs; a real limit exists for some services. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -89,5 +111,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Public Cloud with Managed Services\n\n## Problem\n\nA team spends more time on servers, updates and backups than on the application itself.\n\n## Context\n\nAn application without a reason to stay in the building, and a load that is unknown or goes up and down.\n\n## Forces\n\n- Less work and room to grow vs. a bill that grows along, and a supplier that is hard to leave.\n\n## Solution\n\nUse services that the supplier manages, such as a database and a queue, instead of renting servers and doing everything yourself. Describe the whole environment in files, so that you can build it again. Set a limit and a warning on the costs. Write down what leaving would take, and decide which parts may depend on this supplier. Choose the region where the data may be.\n\n## Architecture\n\n```text\nyour part: application, rights, settings, data\nsupplier: database, queue, servers, building, power\n```\n\n## Advantages\n\n- Start within a day, and grow or shrink with the load.\n- Updates and repairs of the base are done for you.\n\n## Disadvantages\n\n- With a steady, heavy load, it can cost more than servers of your own.\n- Some services exist at one supplier only.\n- Leaving takes work. In the EU, a supplier may not charge for the switch itself from 12 January 2027, and that includes moving your data out. Your own work to adapt the application stays, and so do normal fees and a penalty for ending a contract early.\n\n## Risks\n\n- A wrong setting makes data public. That part stays your own task.\n- Nobody watches the bill.\n\n## When to Use\n\n- No written rule or physical reason against it, and no calculation that shows another option is clearly cheaper.\n\n## When Not to Use\n\n- A machine needs an answer within milliseconds, or a rule forbids it \u2192 [[Own Data Centre]] or [[Servers Run by a Hosting Partner]].\n\n## Alternatives\n\n[[Servers Run by a Hosting Partner]].\n\n## Examples\n\n- A ticket shop pays for ten times as many servers on one day a year, and not on the other days.\n\n## Related Decisions\n\n- [[Select Cloud or Own Data Centre]]\n"
+  "body_markdown": "# Public Cloud with Managed Services\n\n## Problem\n\nA team spends more time on servers, updates and backups than on the application itself.\n\n## Context\n\nAn application without a reason to stay in the building, and a load that is unknown or goes up and down.\n\n## Forces\n\n- Less work and room to grow vs. a bill that grows along, and a supplier that is hard to leave.\n\n## Solution\n\nUse services that the supplier manages, such as a database and a queue, instead of renting servers and doing everything yourself. Describe the whole environment in files, so that you can build it again. Set a budget with a warning on the costs, and check whether it also stops anything, because often it only sends a message. Write down what leaving would take, and decide which parts may depend on this supplier. Choose the region where the data may be.\n\n## Architecture\n\n```text\nyour part: application, rights, settings, data\nsupplier: database, queue, servers, building, power\n```\n\n## Advantages\n\n- Start within a day, and grow or shrink with the load.\n- Updates and repairs of the base are done for you.\n\n## Disadvantages\n\n- With a steady, heavy load, it can cost more than servers of your own.\n- Some services exist at one supplier only.\n- Leaving takes work. In the EU, a supplier may not charge for the switch itself from 12 January 2027, and that includes moving your data out. Your own work to adapt the application stays, and so do normal fees and a penalty for ending a contract early.\n\n## Risks\n\n- A wrong setting makes data public. That part stays your own task.\n- Nobody watches the bill.\n\n## When to Use\n\n- No written rule or physical reason against it, and no calculation that shows another option is clearly cheaper.\n\n## When Not to Use\n\n- A machine needs an answer within milliseconds, or a rule forbids it \u2192 [[Own Data Centre]] or [[Servers Run by a Hosting Partner]].\n\n## Alternatives\n\n[[Servers Run by a Hosting Partner]].\n\n## Examples\n\n- A ticket shop pays for ten times as many servers on one day a year, and not on the other days.\n\n## Related Decisions\n\n- [[Select Cloud or Own Data Centre]]\n"
 }

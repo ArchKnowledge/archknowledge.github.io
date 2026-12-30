@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
   "updated": "2026-12-30",
   "summary": "Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.",
@@ -21,6 +21,13 @@
     "Near-Zero Downtime Migration",
     "Online Data Migration"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Migration with a Running Copy.md",
   "relationships": [
     {
@@ -49,7 +56,9 @@
     }
   ],
   "sources": [
-    "Microsoft, Migration execution, Cloud Adoption Framework, https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration"
+    "Microsoft, Migration execution, Cloud Adoption Framework, https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration",
+    "PostgreSQL documentation, Logical Replication, Restrictions, https://www.postgresql.org/docs/current/logical-replication-restrictions.html",
+    "AWS, AWS DMS data validation, https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html"
   ],
   "evidence": [
     {
@@ -57,6 +66,26 @@
       "ref": "Microsoft, Migration execution, section 2.2",
       "date": "2026-12-30",
       "note": "Grade C, a supplier on a subject wider than its product. Supports: for a move with hardly any downtime, copy the data while the source works on, keep both the same, and switch at the end with a short interruption. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL documentation, Logical Replication, Restrictions",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: changes of number counters are not passed on, so they have to be set before the switch. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, AWS DMS data validation",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: a tool can compare each row in the source and the target, which takes extra work from both systems. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -68,5 +97,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Migration with a Running Copy\n\n## Problem\n\nThe old system may not stop for hours, and its data cannot be moved in parts.\n\n## Context\n\nEverything belongs together, and people work with it nearly all the time. A break of a few minutes is possible.\n\n## Forces\n\n- Hardly any interruption vs. more technology that has to work at the same time.\n\n## Solution\n\nMake a full copy in the new system while people work on in the old one. Then pass on every change, for example with [[Change Data Capture]], until the new system is only seconds behind. Compare the two for days or weeks. Choose a quiet moment, stop the old system, let the last changes arrive, compare once more, and switch. Decide beforehand who may call it off, and up to which moment you can go back.\n\n## Architecture\n\n```text\nold system \u2500\u2500 full copy \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25ba new system\n     \u2514\u2500\u2500\u2500\u2500\u2500\u2500 every change since \u2500\u2500\u25ba     \u2502 compare\nquiet moment: stop old \u2192 last changes \u2192 compare \u2192 switch\n```\n\n## Advantages\n\n- People notice only a few minutes.\n- You can compare with real data for a long time before the switch.\n\n## Disadvantages\n\n- Passing on changes between two different structures is hard to build and to test.\n- Still one switch for everybody.\n\n## Risks\n\n- A change is missed, and nobody notices without a comparison.\n- After the switch, new data exists only in the new system. Going back then needs a stream of changes in the other direction.\n\n## When to Use\n\n- The system may stop for minutes but not for hours, and the data cannot be split.\n\n## When Not to Use\n\n- A quiet weekend is available \u2192 [[Big Bang Data Migration]]. That is simpler.\n- The data can be split \u2192 [[Phased Data Migration]], which has less at stake each time.\n\n## Alternatives\n\n[[Big Bang Data Migration]]; [[Phased Data Migration]].\n\n## Examples\n\n- A hospital copies its planning system in advance, and switches in ten minutes on a Sunday night.\n\n## Related Decisions\n\n- [[Select Data Migration Approach]]\n"
+  "body_markdown": "# Migration with a Running Copy\n\n## Problem\n\nThe old system may not stop for hours, and its data cannot be moved in parts.\n\n## Context\n\nEverything belongs together, and people work with it nearly all the time. A break of a few minutes is possible.\n\n## Forces\n\n- Hardly any interruption vs. more technology that has to work at the same time.\n\n## Solution\n\nMake a full copy in the new system while people work on in the old one. Then pass on every change, for example with [[Change Data Capture]], until the new system is only seconds behind. Check what the copy leaves out, such as the counters that give out new numbers. Compare the two for days or weeks: let a tool compare every row, and not only the totals. If that takes too long or slows down the systems, compare a sample. Choose a quiet moment, stop the old system, let the last changes arrive, compare once more, and switch. Decide beforehand who may call it off, and up to which moment you can go back.\n\n## Architecture\n\n```text\nold system \u2500\u2500 full copy \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25ba new system\n     \u2514\u2500\u2500\u2500\u2500\u2500\u2500 every change since \u2500\u2500\u25ba     \u2502 compare\nquiet moment: stop old \u2192 last changes \u2192 compare \u2192 switch\n```\n\n## Advantages\n\n- People notice only a few minutes.\n- You can compare with real data for a long time before the switch.\n\n## Disadvantages\n\n- Passing on changes between two different structures is hard to build and to test.\n- Still one switch for everybody.\n\n## Risks\n\n- A change is missed, and nobody notices without a comparison.\n- After the switch, new data exists only in the new system. Going back then needs a stream of changes in the other direction.\n\n## When to Use\n\n- The system may stop for minutes but not for hours, and the data cannot be split.\n\n## When Not to Use\n\n- A quiet weekend is available \u2192 [[Big Bang Data Migration]]. That is simpler.\n- The data can be split \u2192 [[Phased Data Migration]], which has less at stake each time.\n\n## Alternatives\n\n[[Big Bang Data Migration]]; [[Phased Data Migration]].\n\n## Examples\n\n- A hospital copies its planning system in advance, and switches in ten minutes on a Sunday night.\n\n## Related Decisions\n\n- [[Select Data Migration Approach]]\n"
 }

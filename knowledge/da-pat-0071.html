@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 221 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 232 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Custom Software</h1>
   <p class="lead">Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>No product does what you need, because nobody else needs it, or because it is what makes you better than others.</p>
@@ -65,7 +65,7 @@
 <li>Exactly right and free to change vs. all the work is yours.</li>
 </ul>
 <h2>Solution</h2>
-<p>Build only the part that is special, and use ready-made parts for the rest, such as the database and signing in. Begin small, let real users try it, and add to it. Give it an owner and a fixed team, also after the start. When a supplier builds it, agree that the program and the data are yours, and that others can take over.</p>
+<p>Build only the part that is special, and use ready-made parts for the rest, such as the database and signing in. From the first day, check those parts automatically for known security problems. Begin small, let real users try it, and add to it. Give it an owner and a fixed team, also after the start. When a supplier builds it, agree that the program and the data are yours, and that others can take over.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Users → your own software (the special part) → bought or open source parts (database, sign-in, sending mail)
 </code></pre>
@@ -106,10 +106,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0027.html">Select Build or Buy</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0071</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is a choice of place or supplier. Naming one would be advertising.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Custom%20Software.md">19-architecture-patterns/Custom Software.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0071</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a choice of place or supplier. Naming one would be advertising.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Custom%20Software.md">19-architecture-patterns/Custom Software.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0040.html">Software Sourcing</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0019.html">Build or Buy Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0019.html">Build or Buy Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, <a href="https://www.gov.uk/guidance/define-your-purchasing-strategy">https://www.gov.uk/guidance/define-your-purchasing-strategy</a></li><li>18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, <a href="https://guides.18f.org/derisking-government-tech/software-solutions/">https://guides.18f.org/derisking-government-tech/software-solutions/</a></li><li>Fowler, Utility Vs Strategic Dichotomy, 2010, <a href="https://martinfowler.com/bliki/UtilityVsStrategicDichotomy.html">https://martinfowler.com/bliki/UtilityVsStrategicDichotomy.html</a></li></ul>
+      <h2>Sources</h2><ul><li>UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, <a href="https://www.gov.uk/guidance/define-your-purchasing-strategy">https://www.gov.uk/guidance/define-your-purchasing-strategy</a></li><li>18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, <a href="https://guides.18f.org/derisking-government-tech/software-solutions/">https://guides.18f.org/derisking-government-tech/software-solutions/</a></li><li>Fowler, Utility Vs Strategic Dichotomy, 2010, <a href="https://martinfowler.com/bliki/UtilityVsStrategicDichotomy.html">https://martinfowler.com/bliki/UtilityVsStrategicDichotomy.html</a></li><li>OWASP, Vulnerable Dependency Management Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0071%20-%20Custom%20Software">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

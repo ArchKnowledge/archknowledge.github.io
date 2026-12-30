@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Take a product that many others use, adjust only its settings, and adapt your way of working to it.",
   "aliases": [
     "Commercial Off-the-Shelf Software",
     "Standard Package",
     "Software as a Service"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Ready-Made Software.md",
   "relationships": [
     {
@@ -66,6 +73,20 @@
       "ref": "Basili and Boehm 2001",
       "date": "2026-12-24",
       "note": "Grade B, called hypotheses by its authors, and from 2001. Supports: costs after the start are higher than before it, and products get new versions that you have to follow. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "UK Government, Define your purchasing strategy, on costs",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: understand as much of the full cost as possible, and the whole life of a product until it is retired. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -77,5 +98,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Ready-Made Software\n\n## Problem\n\nYou need something that thousands of organisations need too. Making it yourself takes years, and does not make you better than they are.\n\n## Context\n\nCommon tasks, such as e-mail, bookkeeping, salaries and planning. Also open source products that others maintain.\n\n## Forces\n\n- Quickly something good vs. exactly what you had in mind.\n- The supplier does the work vs. the supplier decides.\n\n## Solution\n\nChoose a product that does most of what is needed. Use its settings, and leave its program alone. Where it works differently from what people are used to, change the way of working first. Try the most difficult task in a short test, with your own data and your own connections. Before you sign, arrange how you get your data out and what leaving costs.\n\n## Architecture\n\n```text\nYour way of working \u2192 adapted to \u2192 product, with your settings\nYour other systems  \u2194 the published interfaces of the product\n```\n\n## Advantages\n\n- Soon in use.\n- The supplier repairs, secures and improves it.\n- New employees may already know it.\n\n## Disadvantages\n\n- Costs every year, and the supplier sets the price.\n- You follow the versions and the plans of the supplier.\n- Your competitors can have the same.\n\n## Risks\n\n- One change at a time, it becomes a [[Product Rebuilt to Fit]].\n- Your data is hard to get out, so that you cannot leave.\n- The supplier stops, or is taken over.\n\n## When to Use\n\n- Many others have the same need, and a product covers most of it with settings alone.\n\n## When Not to Use\n\n- The task is what sets you apart \u2192 [[Custom Part Beside a Product]] or [[Custom Software]].\n\n## Alternatives\n\n[[Reuse of Existing Software]], which should be looked at first.\n\n## Examples\n\n- A school buys a timetable program and changes the way in which teachers hand in their wishes, because the program asks for them differently.\n\n## Related Decisions\n\n- [[Select Build or Buy]]\n"
+  "body_markdown": "# Ready-Made Software\n\n## Problem\n\nYou need something that thousands of organisations need too. Making it yourself takes years, and does not make you better than they are.\n\n## Context\n\nCommon tasks, such as e-mail, bookkeeping, salaries and planning. Also open source products that others maintain.\n\n## Forces\n\n- Quickly something good vs. exactly what you had in mind.\n- The supplier does the work vs. the supplier decides.\n\n## Solution\n\nChoose a product that does most of what is needed. Use its settings, and leave its program alone. Where it works differently from what people are used to, change the way of working first. Try the most difficult task in a short test, with your own data and your own connections. Compare the full costs, from buying to replacing, and not only the price of the licence. Before you sign, arrange how you get your data out and what leaving costs.\n\n## Architecture\n\n```text\nYour way of working \u2192 adapted to \u2192 product, with your settings\nYour other systems  \u2194 the published interfaces of the product\n```\n\n## Advantages\n\n- Soon in use.\n- The supplier repairs, secures and improves it.\n- New employees may already know it.\n\n## Disadvantages\n\n- Costs every year, and the supplier sets the price.\n- You follow the versions and the plans of the supplier.\n- Your competitors can have the same.\n\n## Risks\n\n- One change at a time, it becomes a [[Product Rebuilt to Fit]].\n- Your data is hard to get out, so that you cannot leave.\n- The supplier stops, or is taken over.\n\n## When to Use\n\n- Many others have the same need, and a product covers most of it with settings alone.\n\n## When Not to Use\n\n- The task is what sets you apart \u2192 [[Custom Part Beside a Product]] or [[Custom Software]].\n\n## Alternatives\n\n[[Reuse of Existing Software]], which should be looked at first.\n\n## Examples\n\n- A school buys a timetable program and changes the way in which teachers hand in their wishes, because the program asks for them differently.\n\n## Related Decisions\n\n- [[Select Build or Buy]]\n"
 }
