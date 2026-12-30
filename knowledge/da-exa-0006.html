@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Data Change Example · Architecture Knowledge Graph</title>
+<meta name="description" content="Fictitious worked example of finding out what a change to the orders of a web shop breaks, and which systems notice it.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-exa-0006.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Shared Data Change Example">
+<meta property="og:description" content="Fictitious worked example of finding out what a change to the orders of a web shop breaks, and which systems notice it.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-exa-0006.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
+  <h1>Shared Data Change Example</h1>
+  <p class="lead">Fictitious worked example of finding out what a change to the orders of a web shop breaks, and which systems notice it.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p><strong>Fictitious.</strong> The web shop from <a class="ref t-concept" href="../knowledge/da-exa-0005.html">Architecture Check Example</a> wants to change its orders. The team makes four changes at once: it splits the name of the customer, lets the amount include tax, adds the status "returned", and adds an optional delivery window.</p>
+<h2>Illustration</h2>
+<p>Both versions of the <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a> are in <code>23-examples/shared-data-change/</code>. The <a class="ref t-tech" href="../knowledge/da-tec-0041.html">Data Contract CLI</a> compares them. Its result is already in that folder, so you can skip this step:</p>
+<pre tabindex="0" role="group" aria-label="Text block: Illustration"><code class="language-bash">pip install datacontract-cli
+cd 23-examples/shared-data-change
+datacontract breaking orders-v1.odcs.yaml orders-v2.odcs.yaml --no-inline-references --output-format json &gt; orders-changes.json
+</code></pre>
+<p>This command, in the main folder, adds which systems get the data and what a person must judge:</p>
+<pre tabindex="0" role="group" aria-label="Text block: Illustration"><code class="language-bash">python 00-system/validation/dakb.py impact 23-examples/shared-data-change/orders-changes.json \
+  --architecture 23-examples/architecture-check/web-shop.yaml --data Order --system Shop
+</code></pre>
+<p>The answer:</p>
+<pre tabindex="0" role="group" aria-label="Text block: Illustration"><code class="language-text">Order, changed in Shop
+Breaks programs that use it:
+  orders.customer_name: removed
+  orders.status.enum.returned.value: added 'returned'
+A person must judge whether the meaning, or what is allowed with it, changes:
+  orders.amount.description: 'Total amount without tax' became 'Total amount with tax'
+Safe for programs that ignore what they do not know:
+  orders.delivery_window: added
+  orders.first_name: added
+  orders.last_name: added
+Systems that get Order:
+  Warehouse
+  Reporting
+  Parcel service, through Warehouse
+Ask each of them which of these fields they use: the description does not say that.
+How to go on: Select Schema Change Policy
+  python 00-system/validation/dakb.py advise DA-ADR-0025 --fact schema.users_unaffected=no
+2 breaking, 1 to judge, 3 safe; 3 systems get the data
+</code></pre>
+<p>A test compares this answer with the real one after each change.</p>
+<h2>Lessons</h2>
+<ul>
+<li>The amount is the most dangerous change. Every program keeps running, and every total is wrong. The comparison alone calls it harmless.</li>
+<li>The parcel service gets orders through the warehouse. The team of the shop may not know that.</li>
+<li>One change can hold several decisions. The delivery window can go live today; the split name needs a plan. Make them separately.</li>
+<li>The check only knows the flows that somebody wrote down.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0006</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Shared%20Data%20Change%20Example.md">23-examples/Shared Data Change Example.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0039.html">Compatible Change</a><span class="muted">Concept</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a><span class="muted">Decision</span></td></tr></tbody></table>
+      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-EXA-0006%20-%20Shared%20Data%20Change%20Example">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

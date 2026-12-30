@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
   "aliases": [
     "Additive Change",
@@ -41,6 +41,12 @@
       "direction": "out",
       "target": "DA-PAT-0065",
       "title": "Tolerant Reader"
+    },
+    {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0041",
+      "title": "Data Contract CLI"
     },
     {
       "type": "supports",
@@ -95,5 +101,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Compatible Changes Only\n\n## Problem\n\nShared data has to change regularly, and nobody wants to ask all users for permission each time.\n\n## Context\n\nTables, files, messages and interfaces that others use.\n\n## Forces\n\n- Changing fast vs. never disturbing the users.\n- A clean structure vs. fields that have to stay.\n\n## Solution\n\nAgree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that.\n\n## Architecture\n\n```text\nNew structure \u2192 compare with earlier ones \u2192 only additions \u2192 publish\n                                          \u2198 something else \u2192 stop, and choose another way\n```\n\n## Advantages\n\n- Users do not have to do anything.\n- No meeting is needed for small changes.\n\n## Disadvantages\n\n- Old fields stay, so the structure gets less clear over the years.\n\n## Risks\n\n- The tool checks only the structure, and a changed meaning slips through.\n- Optional fields are never filled in, because nothing asks for them.\n\n## When to Use\n\n- For every change where this is possible. It is the cheapest way.\n\n## When Not to Use\n\n- The structure is wrong, and adding a field does not repair it \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], [[Versions Side by Side]].\n\n## Examples\n\n- A team adds \"delivery window\" to its order messages. Programs that do not know the field ignore it.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+  "body_markdown": "# Compatible Changes Only\n\n## Problem\n\nShared data has to change regularly, and nobody wants to ask all users for permission each time.\n\n## Context\n\nTables, files, messages and interfaces that others use.\n\n## Forces\n\n- Changing fast vs. never disturbing the users.\n- A clean structure vs. fields that have to stay.\n\n## Solution\n\nAgree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that.\n\n## Architecture\n\n```text\nNew structure \u2192 compare with earlier ones \u2192 only additions \u2192 publish\n                                          \u2198 something else \u2192 stop, and choose another way\n```\n\n## Advantages\n\n- Users do not have to do anything.\n- No meeting is needed for small changes.\n\n## Disadvantages\n\n- Old fields stay, so the structure gets less clear over the years.\n\n## Risks\n\n- The tool checks only the structure, and a changed meaning slips through. [[Shared Data Change Example]] shows how to put it before a person.\n- Optional fields are never filled in, because nothing asks for them.\n\n## When to Use\n\n- For every change where this is possible. It is the cheapest way.\n\n## When Not to Use\n\n- The structure is wrong, and adding a field does not repair it \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], [[Versions Side by Side]].\n\n## Examples\n\n- A team adds \"delivery window\" to its order messages. Programs that do not know the field ignore it.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
 }

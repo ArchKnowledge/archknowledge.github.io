@@ -1,0 +1,48 @@
+{
+  "id": "DA-EXA-0006",
+  "type": "example",
+  "title": "Shared Data Change Example",
+  "domain": "Examples & Case Studies",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "hypothesis",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Fictitious worked example of finding out what a change to the orders of a web shop breaks, and which systems notice it.",
+  "path": "23-examples/Shared Data Change Example.md",
+  "relationships": [
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-PAT-0008",
+      "title": "Data Contract"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-CON-0039",
+      "title": "Compatible Change"
+    },
+    {
+      "type": "consumes",
+      "direction": "out",
+      "target": "DA-ADR-0025",
+      "title": "Select Schema Change Policy"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Shared Data Change Example\n\n## Context\n\n**Fictitious.** The web shop from [[Architecture Check Example]] wants to change its orders. The team makes four changes at once: it splits the name of the customer, lets the amount include tax, adds the status \"returned\", and adds an optional delivery window.\n\n## Illustration\n\nBoth versions of the [[Data Contract]] are in `23-examples/shared-data-change/`. The [[Data Contract CLI]] compares them. Its result is already in that folder, so you can skip this step:\n\n```bash\npip install datacontract-cli\ncd 23-examples/shared-data-change\ndatacontract breaking orders-v1.odcs.yaml orders-v2.odcs.yaml --no-inline-references --output-format json > orders-changes.json\n```\n\nThis command, in the main folder, adds which systems get the data and what a person must judge:\n\n```bash\npython 00-system/validation/dakb.py impact 23-examples/shared-data-change/orders-changes.json \\\n  --architecture 23-examples/architecture-check/web-shop.yaml --data Order --system Shop\n```\n\nThe answer:\n\n```text\nOrder, changed in Shop\nBreaks programs that use it:\n  orders.customer_name: removed\n  orders.status.enum.returned.value: added 'returned'\nA person must judge whether the meaning, or what is allowed with it, changes:\n  orders.amount.description: 'Total amount without tax' became 'Total amount with tax'\nSafe for programs that ignore what they do not know:\n  orders.delivery_window: added\n  orders.first_name: added\n  orders.last_name: added\nSystems that get Order:\n  Warehouse\n  Reporting\n  Parcel service, through Warehouse\nAsk each of them which of these fields they use: the description does not say that.\nHow to go on: Select Schema Change Policy\n  python 00-system/validation/dakb.py advise DA-ADR-0025 --fact schema.users_unaffected=no\n2 breaking, 1 to judge, 3 safe; 3 systems get the data\n```\n\nA test compares this answer with the real one after each change.\n\n## Lessons\n\n- The amount is the most dangerous change. Every program keeps running, and every total is wrong. The comparison alone calls it harmless.\n- The parcel service gets orders through the warehouse. The team of the shop may not know that.\n- One change can hold several decisions. The delivery window can go live today; the split name needs a plan. Make them separately.\n- The check only knows the flows that somebody wrote down.\n"
+}

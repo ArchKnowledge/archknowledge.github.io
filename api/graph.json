@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-8004dd71ba",
+  "version": "2026-12-30-200121cec8",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -2468,6 +2468,23 @@
       "path": "17-technology/integration/Cube.md"
     },
     {
+      "id": "DA-TEC-0041",
+      "type": "technology",
+      "title": "Data Contract CLI",
+      "domain": "Technologies",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "Open-source command-line tool that checks data contracts, and compares two versions to find changes that break the users.",
+      "path": "17-technology/integration/Data Contract CLI.md"
+    },
+    {
       "id": "DA-TEC-0018",
       "type": "technology",
       "title": "DataHub",
@@ -2952,9 +2969,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.",
       "aliases": [
         "Architecture Fitness Functions",
@@ -3377,9 +3394,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
       "aliases": [
         "Additive Change",
@@ -3601,9 +3618,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
       "path": "19-architecture-patterns/Data Contract.md"
     },
@@ -7518,6 +7535,26 @@
       "path": "20-architecture-decisions/records/Use Title-Based File Names for Knowledge Objects.md"
     },
     {
+      "id": "DA-ADR-0044",
+      "type": "decision",
+      "title": "Use an Existing Tool to Compare Data Contracts",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "Let the open-source Data Contract CLI find what a change breaks, and build only what it does not say.",
+      "path": "20-architecture-decisions/records/Use an Existing Tool to Compare Data Contracts.md"
+    },
+    {
       "id": "DA-ADR-0043",
       "type": "decision",
       "title": "Use w3id.org for Permanent Addresses",
@@ -7910,6 +7947,23 @@
       "updated": "2026-09-29",
       "summary": "Fictitious example requirement: the policy administration must reproduce any policy as it was valid on a date and as it was recorded at another date.",
       "path": "23-examples/Policy State Is Reproducible As Known At Any Past Date.md"
+    },
+    {
+      "id": "DA-EXA-0006",
+      "type": "example",
+      "title": "Shared Data Change Example",
+      "domain": "Examples & Case Studies",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "hypothesis",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "Fictitious worked example of finding out what a change to the orders of a web shop breaks, and which systems notice it.",
+      "path": "23-examples/Shared Data Change Example.md"
     },
     {
       "id": "DA-STD-0009",
@@ -10786,6 +10840,16 @@
       "target": "DA-PAT-0038"
     },
     {
+      "source": "DA-TEC-0041",
+      "type": "implements",
+      "target": "DA-PAT-0061"
+    },
+    {
+      "source": "DA-TEC-0041",
+      "type": "implements",
+      "target": "DA-PAT-0008"
+    },
+    {
       "source": "DA-TEC-0018",
       "type": "implements",
       "target": "DA-PAT-0102"
@@ -12761,6 +12825,11 @@
       "target": "DA-ADR-0001"
     },
     {
+      "source": "DA-ADR-0044",
+      "type": "depends-on",
+      "target": "DA-ADR-0041"
+    },
+    {
       "source": "DA-ADR-0043",
       "type": "governed-by",
       "target": "DA-GOV-0007"
@@ -13099,6 +13168,21 @@
       "source": "DA-PAT-0001",
       "type": "addresses",
       "target": "DA-REQ-0001"
+    },
+    {
+      "source": "DA-EXA-0006",
+      "type": "consumes",
+      "target": "DA-PAT-0008"
+    },
+    {
+      "source": "DA-EXA-0006",
+      "type": "consumes",
+      "target": "DA-CON-0039"
+    },
+    {
+      "source": "DA-EXA-0006",
+      "type": "consumes",
+      "target": "DA-ADR-0025"
     },
     {
       "source": "DA-STD-0009",

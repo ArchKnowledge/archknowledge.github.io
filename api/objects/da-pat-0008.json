@@ -13,9 +13,9 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "created": "2026-09-29",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
   "path": "19-architecture-patterns/Data Contract.md",
   "relationships": [
@@ -68,6 +68,12 @@
       "title": "Data Integration"
     },
     {
+      "type": "implemented-by",
+      "direction": "in",
+      "target": "DA-TEC-0041",
+      "title": "Data Contract CLI"
+    },
+    {
       "type": "dependency-of",
       "direction": "in",
       "target": "DA-PAT-0028",
@@ -78,6 +84,12 @@
       "direction": "in",
       "target": "DA-PAT-0035",
       "title": "Federated Data Ownership"
+    },
+    {
+      "type": "consumed-by",
+      "direction": "in",
+      "target": "DA-EXA-0006",
+      "title": "Shared Data Change Example"
     },
     {
       "type": "recommended-by",
