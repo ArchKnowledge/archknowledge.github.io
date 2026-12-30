@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-30",
   "summary": "The meaning of a concept is defined and governed before, and independently of, its representation in information and data models.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "04-semantic-architecture/Meaning Before Representation.md",
   "relationships": [
     {
@@ -92,8 +99,25 @@
       "title": "Data Model Review Checklist"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Fowler, Bounded Context, 2014, https://martinfowler.com/bliki/BoundedContext.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Fowler, Bounded Context",
+      "date": "2026-12-30",
+      "note": "Grade C, an expert. Supports: parts of a large organisation use the same word in different ways, and one model for everything is not feasible. It does not say that meaning has to be governed first. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -103,5 +127,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Meaning Before Representation\n\n## Statement\n\nThe meaning of a concept shall be defined and governed before, and independently of, its representation in information and data models.\n\n## Rationale\n\nWhen meaning is only implicit in models, code or column names, every consumer reinterprets it. Integration, migration and analytics then fail on semantic mismatch rather than on technology.\n\n## Implications\n\n- A governed [[Business Concept]] exists (at least `proposed`) before an entity representing it is approved.\n- Model elements link to concepts ([[Concept-to-Model Traceability]]).\n- Changing a definition is a semantic governance decision, not a model change ([[Decision Rights Model]]).\n\n## Consequences\n\n- Positive: stable meaning across systems; cheaper integration and migration.\n- Negative: upfront effort; risk of analysis paralysis if applied dogmatically to low-value data.\n\n## Applicability\n\nShared, integrated and regulated data; master and reference data.\n\n## Exceptions\n\nLocal, single-application data without sharing ambitions. Prototypes, provided concepts are backfilled before production.\n\n## Related Principles\n\n- [[Decisions Belong to Their Layer]]\n"
+  "body_markdown": "# Meaning Before Representation\n\n## Statement\n\nThe meaning of a concept shall be defined and governed before, and independently of, its representation in information and data models.\n\n## Rationale\n\nWhen meaning is only implicit in models, code or column names, every consumer reinterprets it. Integration, migration and analytics then fail on semantic mismatch rather than on technology.\n\n## Implications\n\n- A governed [[Business Concept]] exists (at least `proposed`) before an entity representing it is approved.\n- One word may have several meanings. Do not force departments to agree on one, but write down each meaning and where it holds; see [[Bounded Context]].\n- Model elements link to concepts ([[Concept-to-Model Traceability]]).\n- Changing a definition is a semantic governance decision, not a model change ([[Decision Rights Model]]).\n\n## Consequences\n\n- Positive: stable meaning across systems; cheaper integration and migration.\n- Negative: upfront effort; risk of analysis paralysis if applied dogmatically to low-value data.\n\n## Applicability\n\nShared, integrated and regulated data; master and reference data.\n\n## Exceptions\n\nLocal, single-application data without sharing ambitions. Prototypes, provided concepts are backfilled before production.\n\n## Related Principles\n\n- [[Decisions Belong to Their Layer]]\n"
 }

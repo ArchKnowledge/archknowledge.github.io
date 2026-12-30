@@ -15,10 +15,17 @@
   "confidence": "high",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Architecture is expressed in technology-neutral concepts and patterns first; technology-specific choices reference and realize them.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "02-architecture/principles/Technology-Neutral Architecture First.md",
   "relationships": [
     {
@@ -52,8 +59,25 @@
       "title": "Technology Implements a Generic Pattern"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Hohpe, Don't get locked up into avoiding lock-in, 2019, https://martinfowler.com/articles/oss-lockin.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Hohpe, Don't get locked up into avoiding lock-in",
+      "date": "2026-12-30",
+      "note": "Grade C, an expert. Supports: some lock-in cannot be avoided, and it is acceptable when the return is good enough. It does not ask for neutral designs first. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -64,5 +88,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Technology-Neutral Architecture First\n\n## Statement\n\nArchitecture shall be expressed in technology-neutral concepts and patterns first; technology-specific choices shall reference and realize them.\n\n## Rationale\n\nTechnologies change faster than business meaning and architectural intent. Neutral architecture survives product replacement and allows fair comparison of alternatives.\n\n## Implications\n\n- Every [[SQL Server Temporal Tables|technology object]] links to the generic concept or pattern it implements.\n- Requirements are stated as capabilities before product selection; see [[Select Build or Buy]].\n\n## Consequences\n\n- Positive: portability, clearer evaluation of products.\n- Negative: an extra abstraction step; risk of \"neutral\" designs that ignore real platform constraints.\n\n## Applicability\n\nConceptual through logical layers; platform capability models.\n\n## Exceptions\n\nWhen a technology is a hard constraint (e.g. mandated by enterprise standard), record it as a constraint in the relevant [[Architecture Decision]].\n\n## Related Principles\n\n- [[Decisions Belong to Their Layer]]\n"
+  "body_markdown": "# Technology-Neutral Architecture First\n\n## Statement\n\nArchitecture shall be expressed in technology-neutral concepts and patterns first; technology-specific choices shall reference and realize them.\n\n## Rationale\n\nTechnologies change faster than business meaning and architectural intent. Neutral architecture survives product replacement and allows fair comparison of alternatives.\n\n## Implications\n\n- Every [[SQL Server Temporal Tables|technology object]] links to the generic concept or pattern it implements.\n- Being tied to a product is acceptable when it is a conscious choice that gives enough in return. Avoiding every tie costs money too.\n- Requirements are stated as capabilities before product selection; see [[Select Build or Buy]].\n\n## Consequences\n\n- Positive: portability, clearer evaluation of products.\n- Negative: an extra abstraction step; risk of \"neutral\" designs that ignore real platform constraints.\n\n## Applicability\n\nConceptual through logical layers; platform capability models.\n\n## Exceptions\n\nWhen a technology is a hard constraint (e.g. mandated by enterprise standard), record it as a constraint in the relevant [[Architecture Decision]].\n\n## Related Principles\n\n- [[Decisions Belong to Their Layer]]\n"
 }

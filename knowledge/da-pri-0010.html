@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 236 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-principle"></span>Principle · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
   <h1>Historical Requirements Are Explicit</h1>
   <p class="lead">Requirements for history — which data, which time dimensions, which reconstruction questions and retention — are stated explicitly at the information layer before a history mechanism is chosen.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Statement</h2>
 <p>Requirements for history — which data, which time dimensions (valid time, transaction time), which reconstruction questions and which retention — shall be stated explicitly at the information layer before a history mechanism is chosen.</p>
@@ -63,6 +63,8 @@
 <h2>Implications</h2>
 <ul>
 <li>Information models annotate history requirements per entity/attribute.</li>
+<li>Record for personal data how long it may be kept. The law does not allow keeping it for longer than the purpose needs.</li>
+<li>When you are not sure whether history is needed, and it is not personal data, keep the changes. They cannot be recovered later. Compare this with the cost of storing them.</li>
 <li>The mechanism is selected with <a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a>.</li>
 </ul>
 <h2>Consequences</h2>
@@ -79,10 +81,10 @@
 <li><a class="ref t-principle" href="../knowledge/da-pri-0003.html">Decisions Belong to Their Layer</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0010</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/10-data-lifecycle/Historical%20Requirements%20Are%20Explicit.md">10-data-lifecycle/Historical Requirements Are Explicit.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0010</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/10-data-lifecycle/Historical%20Requirements%20Are%20Explicit.md">10-data-lifecycle/Historical Requirements Are Explicit.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0005.html">History Requirements Are Specified</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a><span class="muted">Concept</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-req-0001.html">Policy State Is Reproducible As Known At Any Past Date</a><span class="muted">Requirement</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a><span class="muted">Concept</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a><span class="muted">Decision</span></td></tr><tr><td><code>source-of</code></td><td><a class="ref t-tool" href="../knowledge/da-tpl-0003.html">Data Model Review Checklist</a><span class="muted">Template</span></td></tr><tr><td><code>source-of</code></td><td><a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a><span class="muted">Recommendation rule</span></td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Sources</h2><ul><li>General Data Protection Regulation, article 5, <a href="https://gdpr-info.eu/art-5-gdpr/">https://gdpr-info.eu/art-5-gdpr/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PRI-0010%20-%20Historical%20Requirements%20Are%20Explicit">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

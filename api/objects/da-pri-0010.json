@@ -13,10 +13,17 @@
   "confidence": "high",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-30",
   "summary": "Requirements for history \u2014 which data, which time dimensions, which reconstruction questions and retention \u2014 are stated explicitly at the information layer before a history mechanism is chosen.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "10-data-lifecycle/Historical Requirements Are Explicit.md",
   "relationships": [
     {
@@ -68,8 +75,25 @@
       "title": "Retroactive Corrections Call for Bitemporal History"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "General Data Protection Regulation, article 5, https://gdpr-info.eu/art-5-gdpr/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 5(1)(e)",
+      "date": "2026-12-30",
+      "note": "Grade A, the law. Supports: personal data is kept no longer than the purpose needs, with exceptions for archives, research and statistics. It says nothing about time dimensions. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -79,5 +103,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Historical Requirements Are Explicit\n\n## Statement\n\nRequirements for history \u2014 which data, which time dimensions (valid time, transaction time), which reconstruction questions and which retention \u2014 shall be stated explicitly at the information layer before a history mechanism is chosen.\n\n## Rationale\n\nHistory mechanisms are expensive to change after go-live. Choosing [[System-Versioned History Table|system versioning]] when the business needs valid-time corrections \u2014 or vice versa \u2014 is a common and costly mistake.\n\n## Implications\n\n- Information models annotate history requirements per entity/attribute.\n- The mechanism is selected with [[Database History Pattern Decision Tree]].\n\n## Consequences\n\n- Positive: right-sized history, fewer rebuilds.\n- Negative: requires business stakeholders to answer temporal questions they rarely consider.\n\n## Applicability\n\nOperational and analytical data subject to audit, correction or regulatory reconstruction.\n\n## Exceptions\n\nData without any history requirement is explicitly marked as \"current-state only\".\n\n## Related Principles\n\n- [[Decisions Belong to Their Layer]]\n"
+  "body_markdown": "# Historical Requirements Are Explicit\n\n## Statement\n\nRequirements for history \u2014 which data, which time dimensions (valid time, transaction time), which reconstruction questions and which retention \u2014 shall be stated explicitly at the information layer before a history mechanism is chosen.\n\n## Rationale\n\nHistory mechanisms are expensive to change after go-live. Choosing [[System-Versioned History Table|system versioning]] when the business needs valid-time corrections \u2014 or vice versa \u2014 is a common and costly mistake.\n\n## Implications\n\n- Information models annotate history requirements per entity/attribute.\n- Record for personal data how long it may be kept. The law does not allow keeping it for longer than the purpose needs.\n- When you are not sure whether history is needed, and it is not personal data, keep the changes. They cannot be recovered later. Compare this with the cost of storing them.\n- The mechanism is selected with [[Database History Pattern Decision Tree]].\n\n## Consequences\n\n- Positive: right-sized history, fewer rebuilds.\n- Negative: requires business stakeholders to answer temporal questions they rarely consider.\n\n## Applicability\n\nOperational and analytical data subject to audit, correction or regulatory reconstruction.\n\n## Exceptions\n\nData without any history requirement is explicitly marked as \"current-state only\".\n\n## Related Principles\n\n- [[Decisions Belong to Their Layer]]\n"
 }

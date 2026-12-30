@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 236 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-principle"></span>Principle · <a href="../explore/data-quality.html">Data Quality</a></p>
   <h1>Quality Is Managed at the Source</h1>
   <p class="lead">Data quality issues are prevented and corrected as close as possible to where data is created, rather than repaired downstream.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Statement</h2>
 <p>Data quality issues shall be prevented and corrected as close as possible to where data is created, rather than repaired downstream.</p>
@@ -68,21 +68,21 @@
 <h2>Consequences</h2>
 <ul>
 <li>Positive: single fix, consistent data.</li>
-<li>Negative: sources may be legacy or external systems that cannot be changed; then downstream correction is a documented, temporary exception.</li>
+<li>Negative: sources may be legacy or external systems that cannot be changed; then the correction downstream is a documented exception.</li>
 </ul>
 <h2>Applicability</h2>
 <p>All shared data.</p>
 <h2>Exceptions</h2>
-<p>External data sources beyond organisational control; migration cleansing (<a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a>) as a one-time activity.</p>
+<p>External data sources beyond organisational control; migration cleansing (<a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a>) as a one-time activity. When the source cannot be changed, correct the data in one place for everyone, and keep the original value. For an external source this can be permanent.</p>
 <h2>Related Principles</h2>
 <ul>
 <li><a class="ref t-principle" href="../knowledge/da-pri-0001.html">Data Has an Accountable Owner</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0005</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>business, cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/07-data-quality/Quality%20Is%20Managed%20at%20the%20Source.md">07-data-quality/Quality Is Managed at the Source.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0005</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>business, cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/07-data-quality/Quality%20Is%20Managed%20at%20the%20Source.md">07-data-quality/Quality Is Managed at the Source.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0006.html">Data Quality Rules Are Defined and Measured</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0066.html">Check at Entry</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>source-of</code></td><td><a class="ref t-decision" href="../knowledge/da-rrl-0002.html">Cross-Team Interfaces Need a Data Contract</a><span class="muted">Recommendation rule</span></td></tr><tr><td><code>violated-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0014.html">Repair in Every Report</a><span class="muted">Anti-pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Sources</h2><ul><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PRI-0005%20-%20Quality%20Is%20Managed%20at%20the%20Source">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

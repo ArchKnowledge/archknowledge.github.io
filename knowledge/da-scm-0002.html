@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integration Style Scoring Model · Architecture Knowledge Graph</title>
-<meta name="description" content="Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.">
+<meta name="description" content="Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0002.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Integration Style Scoring Model">
-<meta property="og:description" content="Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.">
+<meta property="og:description" content="Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0002.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 236 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
   <h1>Integration Style Scoring Model</h1>
-  <p class="lead">Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.</p>
+  <p class="lead">Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Make the trade-offs between integration styles explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0002.html">Data Integration Pattern Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
@@ -70,6 +70,7 @@
 <th>Carries business meaning (w1)</th>
 <th>No change to the source application (w1)</th>
 <th>Low effort to build and run (w1)</th>
+<th>Works when the source is down (w1)</th>
 <th>Weighted</th>
 </tr>
 </thead>
@@ -82,7 +83,8 @@
 <td>2</td>
 <td>4</td>
 <td>4</td>
-<td>56.7%</td>
+<td>4</td>
+<td>60.0%</td>
 </tr>
 <tr>
 <td><a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a></td>
@@ -92,7 +94,8 @@
 <td>2</td>
 <td>4</td>
 <td>3</td>
-<td>56.7%</td>
+<td>4</td>
+<td>60.0%</td>
 </tr>
 <tr>
 <td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></td>
@@ -102,7 +105,8 @@
 <td>1</td>
 <td>4</td>
 <td>2</td>
-<td>66.7%</td>
+<td>4</td>
+<td>68.6%</td>
 </tr>
 <tr>
 <td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></td>
@@ -112,7 +116,8 @@
 <td>5</td>
 <td>2</td>
 <td>2</td>
-<td>70.0%</td>
+<td>4</td>
+<td>71.4%</td>
 </tr>
 <tr>
 <td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></td>
@@ -122,7 +127,8 @@
 <td>3</td>
 <td>4</td>
 <td>4</td>
-<td>60.0%</td>
+<td>1</td>
+<td>54.3%</td>
 </tr>
 </tbody>
 </table></div>
@@ -135,6 +141,7 @@
 <li>Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.</li>
 <li>No change to the source application, 4: Needs read access only.</li>
 <li>Low effort to build and run, 4: Simple, easy to restart and to reconcile.</li>
+<li>Works when the source is down, 4: The receiver has its own copy, as old as the last run.</li>
 </ul>
 </li>
 <li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a></strong><ul>
@@ -144,6 +151,7 @@
 <li>Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.</li>
 <li>No change to the source application, 4: Needs read access only.</li>
 <li>Low effort to build and run, 3: Works like batch, but each run has to be finished before the next one starts.</li>
+<li>Works when the source is down, 4: The receiver has its own copy, some minutes old.</li>
 </ul>
 </li>
 <li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a></strong><ul>
@@ -153,6 +161,7 @@
 <li>Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.</li>
 <li>No change to the source application, 4: The application stays as it is, but the database must give access to its log.</li>
 <li>Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.</li>
+<li>Works when the source is down, 4: The receiver has its own copy; changes wait until the source is back.</li>
 </ul>
 </li>
 <li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></strong><ul>
@@ -162,6 +171,7 @@
 <li>Carries business meaning, 5: An event says what happened in business terms.</li>
 <li>No change to the source application, 2: The application has to publish the events.</li>
 <li>Low effort to build and run, 2: Needs a channel, agreements on events, and receivers that can handle a message twice.</li>
+<li>Works when the source is down, 4: The receiver works on with what it has kept; new events wait until the source is back.</li>
 </ul>
 </li>
 <li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a></strong><ul>
@@ -171,6 +181,7 @@
 <li>Carries business meaning, 3: The view can add shared names and definitions.</li>
 <li>No change to the source application, 4: Needs read access only.</li>
 <li>Low effort to build and run, 4: Quick to set up; there are no copies to manage.</li>
+<li>Works when the source is down, 1: Without the source there is no answer.</li>
 </ul>
 </li>
 </ul>
@@ -178,7 +189,7 @@
 <!-- END GENERATED -->
 
 <h2>Options</h2>
-<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.</p>
+<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under <code>evidence</code>.</p>
 <h2>How to Use</h2>
 <p>All weights start at 1, because the situation decides what matters. Set your own, for example:</p>
 <p><code>python 00-system/validation/dakb.py score "Integration Style Scoring Model" --weight freshness=3</code></p>
@@ -186,7 +197,7 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0002</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-28</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Integration%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Integration Style Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0002</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Integration%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Integration Style Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0026.html">Micro-Batch Processing</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

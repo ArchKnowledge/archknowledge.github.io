@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-30",
   "summary": "Governance controls are built into the delivery workflow as automated and review steps, rather than applied as a separate documentation phase at the end.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "16-architecture-governance/principles/Governance Is Embedded in Delivery.md",
   "relationships": [
     {
@@ -61,8 +68,25 @@
       "title": "Governance as Afterthought"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "DORA, Capabilities: Streamlining change approval, https://dora.dev/capabilities/streamlining-change-approval/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "DORA, Streamlining change approval",
+      "date": "2026-12-30",
+      "note": "Grade C, about software delivery only. Supports: review by a colleague and automated tests during the work; approval by outsiders slows delivery, and no evidence was found that it lowers the share of failed changes. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -71,5 +95,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Governance Is Embedded in Delivery\n\n## Statement\n\nGovernance controls shall be built into the delivery workflow as automated checks and review steps, rather than applied as a separate documentation phase at the end.\n\n## Rationale\n\nEnd-of-process governance finds problems when they are most expensive to fix and turns governance into paperwork.\n\n## Implications\n\n- Controls have triggers inside the workflow (pull request, model check-in, deployment).\n- Automated validation produces VALID / WARNING / BLOCKING ERROR, as this repository does with `00-system/validation/dakb.py`.\n\n## Consequences\n\n- Positive: earlier feedback, less bureaucracy, evidence generated automatically.\n- Negative: requires tooling and explicit, machine-checkable rules.\n\n## Applicability\n\nArchitecture and data delivery; this knowledge base itself.\n\n## Exceptions\n\nGovernance decisions requiring human judgement remain human ([[Knowledge Repository Governance]]); automation provides evidence, not approval.\n\n## Related Principles\n\n- [[Metadata Is Captured by Design]]\n"
+  "body_markdown": "# Governance Is Embedded in Delivery\n\n## Statement\n\nGovernance controls shall be built into the delivery workflow as automated checks and review steps, rather than applied as a separate documentation phase at the end.\n\n## Rationale\n\nEnd-of-process governance finds problems when they are most expensive to fix and turns governance into paperwork.\n\n## Implications\n\n- Controls have triggers inside the workflow (pull request, model check-in, deployment).\n- A colleague and automated tests check normal changes. Changes with a high risk get more attention.\n- Automated validation produces VALID / WARNING / BLOCKING ERROR, as this repository does with `00-system/validation/dakb.py`.\n\n## Consequences\n\n- Positive: earlier feedback, less bureaucracy, evidence generated automatically.\n- Negative: requires tooling and explicit, machine-checkable rules.\n\n## Applicability\n\nArchitecture and data delivery; this knowledge base itself.\n\n## Exceptions\n\nGovernance decisions requiring human judgement remain human ([[Knowledge Repository Governance]]); automation provides evidence, not approval.\n\n## Related Principles\n\n- [[Metadata Is Captured by Design]]\n"
 }

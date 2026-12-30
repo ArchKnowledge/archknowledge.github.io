@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 236 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 248 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-principle"></span>Principle · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Decisions Belong to Their Layer</h1>
   <p class="lead">Each architecture decision is taken at the layer where it belongs, by the role with decision rights for that layer, and lower layers do not silently override higher-layer decisions.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Statement</h2>
 <p>Each architecture decision shall be taken at the <a class="ref t-concept" href="../knowledge/da-con-0003.html">layer</a> where it belongs, by the role with decision rights for that layer; lower layers shall not silently override decisions of higher layers.</p>
@@ -62,6 +62,7 @@
 <p>Mixing layers produces technology lock-in of meaning (e.g. semantics defined by a database product) and untraceable decisions.</p>
 <h2>Implications</h2>
 <ul>
+<li>Within a layer, let the team that does the work decide where possible, after asking the people who are affected and people who know the subject.</li>
 <li>Decision records state their layer (<code>layer</code> metadata).</li>
 <li>A physical design that cannot honour an information-level requirement is escalated, not worked around (<a class="ref t-gov" href="../knowledge/da-gov-0005.html">Architecture Change Process</a>).</li>
 </ul>
@@ -80,10 +81,10 @@
 <li><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0003</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/principles/Decisions%20Belong%20to%20Their%20Layer.md">02-architecture/principles/Decisions Belong to Their Layer.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0003</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/principles/Decisions%20Belong%20to%20Their%20Layer.md">02-architecture/principles/Decisions Belong to Their Layer.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0004.html">Architecture Decision</a><span class="muted">Concept</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0004.html">Technology-Neutral Architecture First</a><span class="muted">Principle</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0003.html">Architecture Layers Are Separated</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0003.html">Architecture Layer</a><span class="muted">Concept</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0001.html">Data Architecture</a><span class="muted">Concept</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>source-of</code></td><td><a class="ref t-tool" href="../knowledge/da-tpl-0003.html">Data Model Review Checklist</a><span class="muted">Template</span></td></tr><tr><td><code>source-of</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0002.html">Separate Decision per Governance Level</a><span class="muted">Governance rule</span></td></tr><tr><td><code>violated-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0006.html">Physical-Model-First Design</a><span class="muted">Anti-pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Sources</h2><ul><li>Harmel-Law, Scaling the Practice of Architecture, Conversationally, 2021, <a href="https://martinfowler.com/articles/scaling-architecture-conversationally.html">https://martinfowler.com/articles/scaling-architecture-conversationally.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PRI-0003%20-%20Decisions%20Belong%20to%20Their%20Layer">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
