@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Start processing as soon as the data is there, instead of at a fixed time.",
   "aliases": [
     "Event-Triggered Pipeline",
     "Data-Aware Scheduling"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Start When Data Arrives.md",
   "relationships": [
     {
@@ -56,7 +63,8 @@
   ],
   "sources": [
     "Apache Airflow 3.4.1 documentation, Asset-Aware Scheduling, https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html",
-    "Microsoft, Choreography pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography"
+    "Microsoft, Choreography pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography",
+    "AWS, Using a manifest to specify data files, https://docs.aws.amazon.com/redshift/latest/dg/loading-data-files-using-manifest.html"
   ],
   "evidence": [
     {
@@ -70,6 +78,20 @@
       "ref": "Azure Architecture Center, Choreography pattern",
       "date": "2026-12-24",
       "note": "Grade C, a supplier. Supports: parts that react to a message instead of a central director are easier to replace, but this suits simple flows better than complex ones. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Using a manifest to specify data files",
+      "date": "2026-12-30",
+      "note": "Grade A for Amazon Redshift. Supports: a list of files makes sure that all of them are loaded and no others. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -81,5 +103,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Start When Data Arrives\n\n## Problem\n\nData arrives at changing moments. A fixed time is too early on one day, and needlessly late on another.\n\n## Context\n\nFiles from partners, or data sets that another team finishes when it is ready.\n\n## Forces\n\n- No waiting for nothing vs. harder to see that something is missing.\n\n## Solution\n\nLet the arrival of a complete data set start the processing. The sender says when it is complete, for example with a separate last file or a message. Decide what happens when the same data arrives twice, and when only a part arrives. Also set a latest moment: if nothing has arrived by then, somebody gets a message.\n\n## Architecture\n\n```text\ndata set complete \u2192 message \u2192 processing starts\nnothing by 08:00  \u2192 message to a person\n```\n\n## Advantages\n\n- Results are ready as early as possible.\n- Teams do not have to know each other's timetable.\n\n## Disadvantages\n\n- Nothing happens when nothing arrives, and that is easy to miss.\n- It is harder to see what will run today.\n\n## Risks\n\n- Processing starts on half a file.\n- A chain of reactions grows that nobody can follow.\n\n## When to Use\n\n- The moment of arrival changes, or depends on another team.\n\n## When Not to Use\n\n- Each separate record needs a reaction \u2192 [[Stream Processing]].\n\n## Alternatives\n\nA fixed time with a check whether everything is there; [[Event-Driven Integration]].\n\n## Examples\n\n- A hospital sends its figures somewhere between the first and the fifth of the month.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+  "body_markdown": "# Start When Data Arrives\n\n## Problem\n\nData arrives at changing moments. A fixed time is too early on one day, and needlessly late on another.\n\n## Context\n\nFiles from partners, or data sets that another team finishes when it is ready.\n\n## Forces\n\n- No waiting for nothing vs. harder to see that something is missing.\n\n## Solution\n\nLet the arrival of a complete data set start the processing. The sender says when it is complete, for example with a separate last file or a message. A list of all files, made by the sender, shows whether something is missing. Decide what happens when the same data arrives twice, and when only a part arrives. Also set a latest moment: if nothing has arrived by then, somebody gets a message.\n\n## Architecture\n\n```text\ndata set complete \u2192 message \u2192 processing starts\nnothing by 08:00  \u2192 message to a person\n```\n\n## Advantages\n\n- Results are ready as early as possible.\n- Teams do not have to know each other's timetable.\n\n## Disadvantages\n\n- Nothing happens when nothing arrives, and that is easy to miss.\n- It is harder to see what will run today.\n\n## Risks\n\n- Processing starts on half a file.\n- A chain of reactions grows that nobody can follow.\n\n## When to Use\n\n- The moment of arrival changes, or depends on another team.\n\n## When Not to Use\n\n- Each separate record needs a reaction \u2192 [[Stream Processing]].\n\n## Alternatives\n\nA fixed time with a check whether everything is there; [[Event-Driven Integration]].\n\n## Examples\n\n- A hospital sends its figures somewhere between the first and the fifth of the month.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
 }

@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Let one separate tool start the steps in all other tools, in the right order.",
   "aliases": [
     "Workflow Orchestrator",
     "Data Orchestrator"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Separate Orchestrator.md",
   "relationships": [
     {
@@ -56,7 +63,9 @@
   ],
   "sources": [
     "Apache Airflow 3.4.1 documentation, What is Airflow?, https://airflow.apache.org/docs/apache-airflow/stable/index.html",
-    "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+    "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+    "Apache Airflow documentation, Checking Airflow Health Status, https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/check-health.html",
+    "Apache Airflow documentation, Secrets Backend, https://airflow.apache.org/docs/apache-airflow/stable/security/secrets/secrets-backend/index.html"
   ],
   "evidence": [
     {
@@ -70,6 +79,26 @@
       "ref": "Apache Airflow, Dags",
       "date": "2026-12-24",
       "note": "Grade A for this product. Supports: the orchestrator does not care what happens inside a step, only about order, repeating and time limits. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Checking Airflow Health Status",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: other systems can ask at an address whether it is still healthy. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Airflow, Secrets Backend",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: passwords and connections can be kept in a separate system for secrets. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -81,5 +110,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Separate Orchestrator\n\n## Problem\n\nA result needs steps in several tools, and no tool sees them all.\n\n## Context\n\nFor example: fetch files, load a database, start a calculation elsewhere, refresh a report.\n\n## Forces\n\n- One overview of everything vs. one more important system to maintain.\n\n## Solution\n\nDescribe the whole workflow as code in a separate tool. It starts each step in the tool where that step belongs, waits for the result, and starts the next one. Keep the heavy work out of the orchestrator itself. Test and review the workflows like other code. Make it possible to run one step again, or a period in the past.\n\n## Architecture\n\n```text\n              orchestrator: order, repeat, messages, overview\n               \u2502            \u2502             \u2502             \u2502\n          fetch files \u2192 load database \u2192 calculate \u2192 refresh report\n```\n\n## Advantages\n\n- One place that shows what ran, what failed and what waits for it.\n- Only the failed part has to run again.\n\n## Disadvantages\n\n- An extra system, with updates, access rights and support.\n- People have to learn it, and usually to write code.\n\n## Risks\n\n- When it stops, everything stops.\n- It holds the keys to all other systems, which makes it a target.\n\n## When to Use\n\n- Steps depend on each other and run in several tools.\n\n## When Not to Use\n\n- Everything runs in one platform \u2192 [[Workflow Inside the Platform]].\n- Each record has to be processed within seconds \u2192 [[Stream Processing]].\n\n## Alternatives\n\n[[Workflow Inside the Platform]]; [[Start When Data Arrives]].\n\n## Examples\n\n- Every night: fetch files from three partners, load them, train a model elsewhere, and refresh a report.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+  "body_markdown": "# Separate Orchestrator\n\n## Problem\n\nA result needs steps in several tools, and no tool sees them all.\n\n## Context\n\nFor example: fetch files, load a database, start a calculation elsewhere, refresh a report.\n\n## Forces\n\n- One overview of everything vs. one more important system to maintain.\n\n## Solution\n\nDescribe the whole workflow as code in a separate tool. It starts each step in the tool where that step belongs, waits for the result, and starts the next one. Keep the heavy work out of the orchestrator itself. Test and review the workflows like other code. Make it possible to run one step again, or a period in the past.\n\n## Architecture\n\n```text\n              orchestrator: order, repeat, messages, overview\n               \u2502            \u2502             \u2502             \u2502\n          fetch files \u2192 load database \u2192 calculate \u2192 refresh report\n```\n\n## Advantages\n\n- One place that shows what ran, what failed and what waits for it.\n- Only the failed part has to run again.\n\n## Disadvantages\n\n- An extra system, with updates, access rights and support.\n- People have to learn it, and usually to write code.\n\n## Risks\n\n- When it stops, everything stops. Let another system watch whether it is still running, because it cannot report its own failure.\n- It holds the keys to all other systems, which makes it a target. Keep those in a separate safe for secrets, and give it only the rights that it needs.\n\n## When to Use\n\n- Steps depend on each other and run in several tools.\n\n## When Not to Use\n\n- Everything runs in one platform \u2192 [[Workflow Inside the Platform]].\n- Each record has to be processed within seconds \u2192 [[Stream Processing]].\n\n## Alternatives\n\n[[Workflow Inside the Platform]]; [[Start When Data Arrives]].\n\n## Examples\n\n- Every night: fetch files from three partners, load them, train a model elsewhere, and refresh a report.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
 }

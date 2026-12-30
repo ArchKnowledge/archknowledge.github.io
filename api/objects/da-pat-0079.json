@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.",
   "aliases": [
     "Probabilistic Matching",
     "Fuzzy Matching",
     "Machine-Learned Matching"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Matching by Score.md",
   "relationships": [
     {
@@ -79,6 +86,20 @@
       "ref": "Splink, What are Blocking Rules?",
       "date": "2026-12-24",
       "note": "Grade A for Splink, grade C in general. Supports: a million records give about 500 billion pairs, so you compare only pairs that already have something in common. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Splink documentation, What are Blocking Rules?, on several rules",
+      "date": "2026-12-30",
+      "note": "Grade A for Splink, grade C in general. Supports: with one way to choose pairs, a typing mistake in that field hides a match; a second way still finds it. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -90,5 +111,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Matching by Score\n\n## Problem\n\nThe records are full of typing mistakes, old addresses and empty fields. No simple rule finds them all.\n\n## Context\n\nLarge lists of people or companies from different sources, without a shared number.\n\n## Forces\n\n- Finding more matches vs. explaining each one.\n\n## Solution\n\nCompare several fields. Agreement on something rare, such as an unusual last name, counts for more than agreement on something common, such as the city. Add up the points. Choose two limits: above the high one is a match, below the low one is not, and in between a person decides. The points can be set by statistics, or learned from pairs that people have judged. Compare only pairs that share something, such as the postcode or the first letters of the name. Otherwise there are far too many pairs.\n\n## Architecture\n\n```text\nPairs that share something \u2192 compare each field \u2192 add up points\n   above the high limit \u2192 link\n   in between           \u2192 a person decides\n   below the low limit  \u2192 no link\n```\n\n## Advantages\n\n- Still finds a match when one field is wrong or empty.\n- You can move the limit when the use changes.\n\n## Disadvantages\n\n- Harder to explain than a rule.\n- Needs somebody who understands it, and regular tests.\n\n## Risks\n\n- Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.\n- A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.\n- Names from some languages are matched less well than others. Measure this per group.\n\n## When to Use\n\n- Rules miss too many matches in a test with real records.\n\n## When Not to Use\n\n- The list is small enough for people to go through.\n- Every link must be explained by one simple rule.\n\n## Alternatives\n\n[[Matching with Fixed Rules]].\n\n## Examples\n\n- A statistics office links two surveys without a shared number.\n\n## Related Decisions\n\n- [[Select Record Matching Approach]]\n"
+  "body_markdown": "# Matching by Score\n\n## Problem\n\nThe records are full of typing mistakes, old addresses and empty fields. No simple rule finds them all.\n\n## Context\n\nLarge lists of people or companies from different sources, without a shared number.\n\n## Forces\n\n- Finding more matches vs. explaining each one.\n\n## Solution\n\nCompare several fields. Agreement on something rare, such as an unusual last name, counts for more than agreement on something common, such as the city. Add up the points. Choose two limits: above the high one is a match, below the low one is not, and in between a person decides. The points can be set by statistics, or learned from pairs that people have judged. Compare only pairs that share something, such as the postcode or the first letters of the name. Otherwise there are far too many pairs. Choose the pairs in several ways, for example by name and also by postcode, or a typing mistake in the name hides a match. Save the score and the version of the model with each link, so that you can explain it later.\n\n## Architecture\n\n```text\nPairs that share something \u2192 compare each field \u2192 add up points\n   above the high limit \u2192 link\n   in between           \u2192 a person decides\n   below the low limit  \u2192 no link\n```\n\n## Advantages\n\n- Still finds a match when one field is wrong or empty.\n- You can move the limit when the use changes.\n\n## Disadvantages\n\n- Harder to explain than a rule.\n- Needs somebody who understands it, and regular tests.\n\n## Risks\n\n- Nobody knows how many matches are missed, because nobody sees them. Test with pairs of which you know the answer.\n- A chain grows: A looks like B, and B looks like C, so A and C become one person. Look at the largest groups by hand.\n- Names from some languages are matched less well than others. Measure this per group.\n\n## When to Use\n\n- Rules miss too many matches in a test with real records.\n\n## When Not to Use\n\n- The list is small enough for people to go through.\n- Every link must be explained by one simple rule.\n\n## Alternatives\n\n[[Matching with Fixed Rules]].\n\n## Examples\n\n- A statistics office links two surveys without a shared number.\n\n## Related Decisions\n\n- [[Select Record Matching Approach]]\n"
 }

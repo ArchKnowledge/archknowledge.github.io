@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-24",
   "updated": "2026-12-30",
   "summary": "Start each job at its own fixed time, independent of all others.",
@@ -21,6 +21,13 @@
     "Scheduled Jobs",
     "Cron Jobs"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Separate Timers.md",
   "relationships": [
     {
@@ -65,6 +72,20 @@
       "ref": "cron(8), description",
       "date": "2026-12-30",
       "note": "Grade A for this scheduler. Supports: it treats the change to and from summer time in a special way, runs skipped jobs at once and avoids running the same job twice. Other schedulers may not. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google, Site Reliability Engineering, chapter 24, on spikes",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: when many teams start their daily job at midnight, the load has large peaks; spreading the times helps. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -76,5 +97,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Separate Timers\n\n## Problem\n\nA job has to run every night or every hour.\n\n## Context\n\nThe job needs nothing from other jobs.\n\n## Forces\n\n- Very simple vs. nobody sees the whole.\n\n## Solution\n\nGive each job its own time. Decide what happens when the last run is not finished yet: wait, skip or stop the old one. Let someone know when a run failed, and also when a run did not start at all. Find out what your scheduler does when summer time starts or ends. If you do not know, choose a time outside those hours, or let the scheduler use UTC.\n\n## Architecture\n\n```text\n02:00 \u2192 job A          03:00 \u2192 job B          (A and B do not need each other)\n```\n\n## Advantages\n\n- Every system can do it, without an extra product.\n- A problem with one job does not touch the others.\n\n## Disadvantages\n\n- No overview of all jobs in one place.\n- Running again after a failure is done by hand.\n\n## Risks\n\n- Jobs start to depend on each other without anyone noticing; see [[Guessing When the Previous Step Is Done]].\n- A run is skipped, or starts twice. This can happen in the nights when summer time starts and ends: one hour does not exist, and another comes twice.\n\n## When to Use\n\n- A few jobs that do not need each other.\n\n## When Not to Use\n\n- A job needs the result of another job \u2192 [[Workflow Inside the Platform]] or [[Separate Orchestrator]].\n\n## Alternatives\n\n[[Start When Data Arrives]].\n\n## Examples\n\n- Clean up old temporary files every night.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+  "body_markdown": "# Separate Timers\n\n## Problem\n\nA job has to run every night or every hour.\n\n## Context\n\nThe job needs nothing from other jobs.\n\n## Forces\n\n- Very simple vs. nobody sees the whole.\n\n## Solution\n\nGive each job its own time. Spread the times, and do not start everything at midnight. Decide what happens when the last run is not finished yet: wait, skip or stop the old one. Let someone know when a run failed, and also when a run did not start at all. Find out what your scheduler does when summer time starts or ends. If you do not know, choose a time outside those hours, or let the scheduler use UTC.\n\n## Architecture\n\n```text\n02:00 \u2192 job A          03:00 \u2192 job B          (A and B do not need each other)\n```\n\n## Advantages\n\n- Every system can do it, without an extra product.\n- A problem with one job does not touch the others.\n\n## Disadvantages\n\n- No overview of all jobs in one place.\n- Running again after a failure is done by hand.\n\n## Risks\n\n- Jobs start to depend on each other without anyone noticing; see [[Guessing When the Previous Step Is Done]].\n- A run is skipped, or starts twice. This can happen in the nights when summer time starts and ends: one hour does not exist, and another comes twice.\n\n## When to Use\n\n- A few jobs that do not need each other.\n\n## When Not to Use\n\n- A job needs the result of another job \u2192 [[Workflow Inside the Platform]] or [[Separate Orchestrator]].\n\n## Alternatives\n\n[[Start When Data Arrives]].\n\n## Examples\n\n- Clean up old temporary files every night.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
 }

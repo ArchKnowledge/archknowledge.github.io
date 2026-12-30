@@ -153,7 +153,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0099.html",
           "summary": "Build each step so that running it again gives the same result, without double or half data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Replacing a period costs more than only adding the new records.",
             "Needs a source that still has the old period."
@@ -175,7 +175,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0098.html",
           "summary": "Start processing as soon as the data is there, instead of at a fixed time.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Nothing happens when nothing arrives, and that is easy to miss.",
             "It is harder to see what will run today."
@@ -228,7 +228,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0095.html",
           "summary": "Start each job at its own fixed time, independent of all others.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "No overview of all jobs in one place.",
             "Running again after a failure is done by hand."
@@ -251,14 +251,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0097.html",
           "summary": "Let one separate tool start the steps in all other tools, in the right order.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "An extra system, with updates, access rights and support.",
             "People have to learn it, and usually to write code."
           ],
           "risks": [
-            "When it stops, everything stops.",
-            "It holds the keys to all other systems, which makes it a target."
+            "When it stops, everything stops. Let another system watch whether it is still running, because it cannot report its own failure.",
+            "It holds the keys to all other systems, which makes it a target. Keep those in a separate safe for secrets, and give it only the rights that it needs."
           ],
           "example_products": [
             {
@@ -298,7 +298,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0096.html",
           "summary": "Use the workflow function of the data platform or tool that you already have, for steps that all run there.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Sees nothing outside the platform.",
             "Moving to another platform means building the workflows again."
