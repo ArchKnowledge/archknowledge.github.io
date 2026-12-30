@@ -13,9 +13,9 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.",
   "aliases": [
     "Pseudonymization",
@@ -57,14 +57,15 @@
   "sources": [
     "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj",
     "EDPB, Guidelines 01/2025 on Pseudonymisation, version for public consultation, 2025, https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf",
-    "Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216), 2014, https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf"
+    "Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216), 2014, https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf",
+    "Court of Justice of the EU, EDPS v SRB, case C-413/23 P, 4 September 2025, https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413"
   ],
   "evidence": [
     {
       "type": "source-check",
       "ref": "GDPR, article 4(5) and recital 26",
       "date": "2026-12-23",
-      "note": "Grade A for the legal definition: data that cannot be linked to a person without additional information, which is kept separately and protected; such data stays personal data. Read in the text of the EU Publications Office. Checked by an AI assistant."
+      "note": "Grade A for the legal definition: data that cannot be linked to a person without additional information, which is kept separately and protected; such data is still considered information on a person who can be identified. Read in the text of the EU Publications Office. Checked by an AI assistant."
     },
     {
       "type": "source-check",
@@ -77,6 +78,12 @@
       "ref": "WP216, executive summary and the section on pseudonymisation",
       "date": "2026-12-23",
       "note": "Grade B. Supports: a useful security measure, but not a form of anonymisation. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "EDPS v SRB, paragraphs 52, 76, 77, 86, 111 and 112",
+      "date": "2026-12-30",
+      "note": "Grade A for the rules for EU institutions; the Court calls their definition of personal data essentially identical to that of the GDPR. Supports: pseudonymised data stays personal data for whoever can link it to a person, need not be so for a recipient who cannot, and the duty to inform is judged from the side of the sender when the data is collected. Checked by an AI assistant."
     }
   ],
   "governance": {
@@ -88,5 +95,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Pseudonymisation\n\n## Problem\n\nAnalysts need records per person, but not who the person is. With names in the data, every leak or curious colleague is a risk.\n\n## Context\n\nAnalysis, testing and data science on personal data.\n\n## Forces\n\n- Useful data, with records per person over time vs. little risk if it leaks.\n- A way back to the person for the few who need it vs. a secret that must be guarded.\n\n## Solution\n\nReplace identifiers by codes, with a secret key or with a table that links code and person. Keep the key or table apart, with its own access. Also look at other fields: a postcode with a birth date can point to one person.\n\n## Architecture\n\n```text\nSource \u2192 replace identifiers \u2192 data with codes \u2192 analysts\n              \u2514\u2192 key or link table (separate, few people) \u2192 way back when it is allowed\n```\n\n## Advantages\n\n- Records of the same person can still be combined.\n- A leak of the coded data alone does less harm.\n- The way back stays possible, for example to warn a patient.\n\n## Disadvantages\n\n- The result is still personal data under the [[GDPR]], so all duties continue.\n- The key or link table needs its own protection and management.\n\n## Risks\n\n- People treat the data as anonymous and share it.\n- Someone recognises a person by combining the remaining fields.\n- A plain hash of a phone number or customer number can be guessed by trying all values.\n\n## When to Use\n\n- The purpose needs records per person, but not the identity.\n\n## When Not to Use\n\n- Totals or statistics are enough \u2192 [[Anonymisation]].\n- The user has to contact the person \u2192 [[Data Masking]] for the fields they do not need.\n\n## Alternatives\n\n[[Anonymisation]], [[Data Masking]]. [[Crypto-Shredding]] when data must become unreadable in places where it cannot be deleted.\n\n## Examples\n\n- Researchers follow the treatments of patient `P-81723`; only the hospital can find out who that is.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
+  "body_markdown": "# Pseudonymisation\n\n## Problem\n\nAnalysts need records per person, but not who the person is. With names in the data, every leak or curious colleague is a risk.\n\n## Context\n\nAnalysis, testing and data science on personal data.\n\n## Forces\n\n- Useful data, with records per person over time vs. little risk if it leaks.\n- A way back to the person for the few who need it vs. a secret that must be guarded.\n\n## Solution\n\nReplace identifiers by codes, with a secret key or with a table that links code and person. Keep the key or table apart, with its own access. Also look at other fields: a postcode with a birth date can point to one person.\n\n## Architecture\n\n```text\nSource \u2192 replace identifiers \u2192 data with codes \u2192 analysts\n              \u2514\u2192 key or link table (separate, few people) \u2192 way back when it is allowed\n```\n\n## Advantages\n\n- Records of the same person can still be combined.\n- A leak of the coded data alone does less harm.\n- The way back stays possible, for example to warn a patient.\n\n## Disadvantages\n\n- For you, and for everybody else who can link the codes to a person, the result is still personal data under the [[GDPR]], so all duties continue.\n- It may not be personal data for a recipient who cannot undo the codes and cannot recognise anybody in another way either. That has to be judged per case. You still have to tell people beforehand who receives the data.\n- The key or link table needs its own protection and management.\n\n## Risks\n\n- People treat the data as anonymous and share it.\n- A recipient passes the data on to somebody who can recognise a person.\n- Someone recognises a person by combining the remaining fields.\n- A plain hash of a phone number or customer number can be guessed by trying all values.\n\n## When to Use\n\n- The purpose needs records per person, but not the identity.\n\n## When Not to Use\n\n- Totals or statistics are enough \u2192 [[Anonymisation]].\n- The user has to contact the person \u2192 [[Data Masking]] for the fields they do not need.\n\n## Alternatives\n\n[[Anonymisation]], [[Data Masking]]. [[Crypto-Shredding]] when data must become unreadable in places where it cannot be deleted.\n\n## Examples\n\n- Researchers follow the treatments of patient `P-81723`; only the hospital can find out who that is.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
 }
