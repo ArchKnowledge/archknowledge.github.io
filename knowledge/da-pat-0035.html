@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 184 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 195 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-governance.html">Data Governance</a></p>
   <h1>Federated Data Ownership</h1>
   <p class="lead">Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>One central team cannot keep up. It also lacks the knowledge to judge the data of every department.</p>
@@ -93,6 +93,7 @@
 </tbody>
 </table></div>
 <p>A small group with people from the teams decides on the rules for all. The platform checks them automatically where possible.</p>
+<p>Start with a few small, cheap data products that several teams will use.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Team A → data product ─┐
 Team B → data product ─┼→ users in other teams
@@ -113,6 +114,7 @@ Shared rules and shared platform below all teams
 <ul>
 <li>Teams get the responsibility without the people → <a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a>.</li>
 <li>Each team makes its own rules → <a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a>.</li>
+<li>A team is split up or stops, and nobody looks after its data. Agree beforehand who takes over.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -138,7 +140,7 @@ Shared rules and shared platform below all teams
 <li><a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0035</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.2</dd><dt>Updated</dt><dd>2026-12-28</dd><dt>Example product</dt><dd>None. It divides work between people. No product does that.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Federated%20Data%20Ownership.md">19-architecture-patterns/Federated Data Ownership.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0035</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It divides work between people. No product does that.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Federated%20Data%20Ownership.md">19-architecture-patterns/Federated Data Ownership.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0019.html">Data Ownership</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0011.html">Data Ownership Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0011.html">Data Ownership Model Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Dehghani, Data Mesh Principles and Logical Architecture, 2020, <a href="https://martinfowler.com/articles/data-mesh-principles.html">https://martinfowler.com/articles/data-mesh-principles.html</a></li><li>Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, <a href="https://arxiv.org/abs/2302.01713">https://arxiv.org/abs/2302.01713</a></li><li>Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, <a href="https://arxiv.org/abs/2304.01062">https://arxiv.org/abs/2304.01062</a></li></ul>

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 184 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 195 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/master-data.html">Master Data</a></p>
   <h1>Master Data Hub</h1>
   <p class="lead">Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>The same business entity exists in many systems with conflicting values and identifiers.</p>
@@ -112,11 +112,12 @@
 </ul>
 <h2>Disadvantages</h2>
 <ul>
-<li>Organisational change; hub becomes critical infrastructure.</li>
+<li>Organisational change; hub becomes critical infrastructure. Let systems keep working with their own copy when the hub is down.</li>
 </ul>
 <h2>Risks</h2>
 <ul>
 <li>Technology-first MDM without ownership and definitions fails.</li>
+<li>Two customers are merged by mistake. Keep the original records, so that a merge can be undone; see <a class="ref t-anti" href="../knowledge/da-apt-0017.html">Merging Without a Way Back</a>.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -142,7 +143,7 @@
 <li>The names and number of hub styles differ per source: four in Vaughan &amp; Stedman (2024), three in Wolter (2008), who calls them registry, repository and hybrid. No source of grade A or B has been found yet.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0012</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Master%20Data%20Hub.md">19-architecture-patterns/Master Data Hub.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0012</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Master%20Data%20Hub.md">19-architecture-patterns/Master Data Hub.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0002.html">Master Data Management Reference Architecture</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>produces</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0026.html">Golden Record</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0008.html">Each Data Element Has an Authoritative Source</a><span class="muted">Principle</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a><span class="muted">Concept</span></td></tr><tr><td><code>alternative-to</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0003.html">Master Data Hub Style Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0037.html">Semarchy xDM</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Vaughan &amp; Stedman, What is master data management (MDM)?, TechTarget, 2024-07-05, <a href="https://www.techtarget.com/searchdatamanagement/definition/master-data-management">https://www.techtarget.com/searchdatamanagement/definition/master-data-management</a></li><li>Wolter, Choosing MDM Hub styles, Microsoft Learn archive, 2008-05-27, <a href="https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles">https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles</a></li></ul>

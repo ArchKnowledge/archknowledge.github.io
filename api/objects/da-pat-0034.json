@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-23",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "summary": "One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.",
   "aliases": [
     "Centralised Data Ownership",
     "Centralized Data Team"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Central Data Team.md",
   "relationships": [
     {
@@ -43,7 +50,8 @@
     }
   ],
   "sources": [
-    "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
+    "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062",
+    "Microsoft, Fabric adoption roadmap: Content ownership and management, https://learn.microsoft.com/en-us/power-bi/guidance/fabric-adoption-roadmap-content-ownership-and-management"
   ],
   "evidence": [
     {
@@ -51,6 +59,20 @@
       "ref": "Goedegebuure et al. 2024, applicability",
       "date": "2026-12-23",
       "note": "Grade B. Supports: a central approach suits organisations with few data sources and uses, few independent teams, or little experience with governance. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Fabric adoption roadmap: Content ownership and management",
+      "date": "2026-12-30",
+      "note": "Grade C, a supplier. Supports: a central team can own the data while departments make their own reports, which it calls managed self-service. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/219",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -62,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Central Data Team\n\n## Problem\n\nData from several departments must be combined, but the departments have no people who can do that.\n\n## Context\n\nSmall and medium-sized organisations, or organisations that are starting with data.\n\n## Forces\n\n- Scarce skills in one place vs. knowledge of the business in the departments.\n\n## Solution\n\nOne team builds and maintains all data flows, the platform and the shared models. Each data set still has an owner in the business ([[Data Has an Accountable Owner]]), who decides on meaning, quality and access.\n\n## Architecture\n\n```text\nDepartments (owners) \u2192 central data team (build and maintain) \u2192 users\n```\n\n## Advantages\n\n- Scarce skills are used well.\n- One way of working, one set of definitions.\n\n## Disadvantages\n\n- All requests go through one team.\n- The team knows less about the data than the departments.\n\n## Risks\n\n- The team becomes the bottleneck, and departments start their own copies.\n- The business leaves ownership to the team, because the team has the data.\n\n## When to Use\n\n- Few data sources and few uses.\n- Departments have no people to build and maintain data.\n\n## When Not to Use\n\n- Teams wait for months, and they have the people to do it themselves \u2192 [[Federated Data Ownership]].\n- The team does not know the data of the departments well enough, and the departments have no people for data \u2192 [[Central Team with Embedded Specialists]].\n\n## Alternatives\n\n[[Central Team with Embedded Specialists]], [[Federated Data Ownership]].\n\n## Examples\n\n- A hospital has four data engineers in one team. The head of each clinic owns the definitions.\n\n## Related Decisions\n\n- [[Select Data Ownership Model]]\n"
+  "body_markdown": "# Central Data Team\n\n## Problem\n\nData from several departments must be combined, but the departments have no people who can do that.\n\n## Context\n\nSmall and medium-sized organisations, or organisations that are starting with data.\n\n## Forces\n\n- Scarce skills in one place vs. knowledge of the business in the departments.\n\n## Solution\n\nOne team builds and maintains all data flows, the platform and the shared models. Each data set still has an owner in the business ([[Data Has an Accountable Owner]]), who decides on meaning, quality and access. Let departments make their own reports on data that the team maintains, which shortens the queue.\n\n## Architecture\n\n```text\nDepartments (owners) \u2192 central data team (build and maintain) \u2192 users\n```\n\n## Advantages\n\n- Scarce skills are used well.\n- One way of working, one set of definitions.\n\n## Disadvantages\n\n- All requests go through one team.\n- The team knows less about the data than the departments.\n\n## Risks\n\n- The team becomes the bottleneck, and departments start their own copies. Measure how long requests wait, so that you see it in time.\n- The business leaves ownership to the team, because the team has the data.\n\n## When to Use\n\n- Few data sources and few uses.\n- Departments have no people to build and maintain data.\n\n## When Not to Use\n\n- Teams wait for months, and they have the people to do it themselves \u2192 [[Federated Data Ownership]].\n- The team does not know the data of the departments well enough, and the departments have no people for data \u2192 [[Central Team with Embedded Specialists]].\n\n## Alternatives\n\n[[Central Team with Embedded Specialists]], [[Federated Data Ownership]].\n\n## Examples\n\n- A hospital has four data engineers in one team. The head of each clinic owns the definitions.\n\n## Related Decisions\n\n- [[Select Data Ownership Model]]\n"
 }

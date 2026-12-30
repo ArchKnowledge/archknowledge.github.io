@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Keep a table that says which code in one list stands for which code in the other, and how well they match.",
   "aliases": [
     "Code Translation",
     "Crosswalk",
     "Code Conversion Table"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Code List Mapping.md",
   "relationships": [
     {
@@ -46,7 +53,8 @@
   "sources": [
     "W3C, SKOS Simple Knowledge Organization System Reference, https://www.w3.org/TR/skos-reference/",
     "HL7, FHIR R4, ConceptMap, https://hl7.org/fhir/R4/conceptmap.html",
-    "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf"
+    "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf",
+    "Matentzoglu et al., A Simple Standard for Sharing Ontological Mappings (SSSOM), 2021, https://arxiv.org/abs/2112.07051"
   ],
   "evidence": [
     {
@@ -66,6 +74,20 @@
       "ref": "Guidelines for the Use of Code Lists",
       "date": "2026-12-24",
       "note": "Grade B. Supports: translations between lists are needed when data is combined, and should be published for people and machines. Section 3.6. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "SSSOM, abstract",
+      "date": "2026-12-30",
+      "note": "Grade C, read as a preprint, abstract only. Supports: matches between lists are hard to reuse when nobody knows how they were made; the format is a table that records this. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/219",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -77,5 +99,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Code List Mapping\n\n## Problem\n\nTwo systems use different codes for the same thing, and at least one of them cannot change.\n\n## Context\n\nBought software, old systems, reports to an authority, and data from partners.\n\n## Forces\n\n- Leaving systems as they are vs. losing detail in the translation.\n\n## Solution\n\nMake one table per direction, with the code on both sides, how well they match, and from when until when it counts. Say it openly when there is no match, or when several codes become one. Let somebody who knows the subject make the choices, not the programmer. Keep the table with the lists, in one place, instead of in the code of each interface. Set a code that is not in the table aside, and do not guess. Keep the original code next to the translated one.\n\n## Architecture\n\n```text\nSystem A: \"01\" \u2500\u2192 table (01 = NL, exact, since 2020) \u2500\u2192 system B: \"NL\"\nSystem A: \"99\" \u2500\u2192 not in the table \u2500\u2192 set aside, ask the steward\n```\n\n## Advantages\n\n- Systems that cannot change can still work together.\n- The choices are visible, and can be discussed.\n\n## Disadvantages\n\n- Each new code asks for work in the table too.\n- Detail is lost when several codes become one.\n\n## Risks\n\n- A table is used the other way round, where it is not correct.\n- A table that was made for reports is used for payments.\n- With five lists and no common list in the middle, you need twenty tables.\n\n## When to Use\n\n- A system or partner cannot take over the shared codes.\n\n## When Not to Use\n\n- Every system can change to the shared list. That solves the problem for good.\n\n## Alternatives\n\nChange the codes in the system itself, during its next large change.\n\n## Examples\n\n- Claim codes of an insurer are translated to those of the regulator.\n\n## Related Decisions\n\n- [[Select Reference Data Management Style]]\n"
+  "body_markdown": "# Code List Mapping\n\n## Problem\n\nTwo systems use different codes for the same thing, and at least one of them cannot change.\n\n## Context\n\nBought software, old systems, reports to an authority, and data from partners.\n\n## Forces\n\n- Leaving systems as they are vs. losing detail in the translation.\n\n## Solution\n\nMake one table per direction, with the code on both sides, how well they match, and from when until when it counts. Say it openly when there is no match, or when several codes become one. Let somebody who knows the subject make the choices, not the programmer. Keep the table with the lists, in one place, instead of in the code of each interface. Record how each match was made; there is an open format for that. Set a code that is not in the table aside, and do not guess. Count how many are set aside, so that you notice when the table falls behind. Keep the original code next to the translated one.\n\n## Architecture\n\n```text\nSystem A: \"01\" \u2500\u2192 table (01 = NL, exact, since 2020) \u2500\u2192 system B: \"NL\"\nSystem A: \"99\" \u2500\u2192 not in the table \u2500\u2192 set aside, ask the steward\n```\n\n## Advantages\n\n- Systems that cannot change can still work together.\n- The choices are visible, and can be discussed.\n\n## Disadvantages\n\n- Each new code asks for work in the table too.\n- Detail is lost when several codes become one.\n\n## Risks\n\n- A table is used the other way round, where it is not correct.\n- A table that was made for reports is used for payments.\n- With five lists and no common list in the middle, you need twenty tables.\n\n## When to Use\n\n- A system or partner cannot take over the shared codes.\n\n## When Not to Use\n\n- Every system can change to the shared list. That solves the problem for good.\n\n## Alternatives\n\nChange the codes in the system itself, during its next large change.\n\n## Examples\n\n- Claim codes of an insurer are translated to those of the regulator.\n\n## Related Decisions\n\n- [[Select Reference Data Management Style]]\n"
 }
