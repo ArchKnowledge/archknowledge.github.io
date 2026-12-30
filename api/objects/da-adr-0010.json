@@ -12,10 +12,13 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-09-29",
   "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing the formality of a semantic model \u2014 controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology \u2014 and its link to information models.",
+  "aliases": [
+    "Glossary, Taxonomy or Ontology"
+  ],
   "last_review": {
     "by": "DaLuSt",
     "date": "2026-12-30",
@@ -75,5 +78,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Semantic Modeling Formalism\n\n## Context\n\nMeaning must be made explicit for a domain. Decision archetype.\n\n## Problem\n\nHow formal should the semantic model be?\n\n## Options\n\n1. [[Controlled Vocabulary]]\n2. [[Taxonomy]] / thesaurus in [[SKOS]]\n3. [[Ontology]] in [[OWL 2]]\nCross-cutting: [[Concept-to-Model Traceability]] to information and data models.\n\nGoes with each of them: rules that software can check. Use [[SHACL]] when the data is in RDF, and constraints in the database or data quality rules when it is not.\n\n## Evaluation Criteria\n\nNeed for machine reasoning; need for hierarchy and synonyms; interoperability with external vocabularies; available skills; tooling.\n\n## Trade-offs\n\nFormality increases expressiveness and automation potential, and also cost and required skills.\n\n## Decision\n\nPending \u2014 per context; decided by [[Semantic Architect]] with domain [[Data Owner|data owners]].\n\n## Consequences\n\nDrawing conclusions and checking data are two different jobs. OWL treats a missing fact as unknown, so it does not report that something is missing. Checking needs rules of its own.\n\nOWL ontologies require an [[Ontology Engineer]] and an open-world mindset; SKOS models are easier to govern by business stewards.\n\n## Assumptions\n\n- Business concepts have owners.\n\n## Constraints\n\n- Tooling available in the organisation.\n\n## Related Architecture\n\n- [[Metadata Management Reference Architecture]]\n"
+  "body_markdown": "# Select Semantic Modeling Formalism\n\n## Context\n\nMeaning must be made explicit for a domain. Decision archetype.\n\n## Problem\n\nHow formal should the semantic model be?\n\n## Options\n\n1. [[Controlled Vocabulary]], for example a [[Business Glossary]]\n2. [[Taxonomy]] / thesaurus in [[SKOS]]\n3. [[Ontology]] in [[OWL 2]]\nCross-cutting: [[Concept-to-Model Traceability]] to information and data models.\n\nGoes with each of them: rules that software can check. Use [[SHACL]] when the data is in RDF, and constraints in the database or data quality rules when it is not.\n\n## Evaluation Criteria\n\nNeed for machine reasoning; need for hierarchy and synonyms; interoperability with external vocabularies; available skills; tooling.\n\n## Trade-offs\n\nFormality increases expressiveness and automation potential, and also cost and required skills.\n\n## Decision\n\nPending \u2014 per context; decided by [[Semantic Architect]] with domain [[Data Owner|data owners]].\n\n## Consequences\n\nDrawing conclusions and checking data are two different jobs. OWL treats a missing fact as unknown, so it does not report that something is missing. Checking needs rules of its own.\n\nOWL ontologies require an [[Ontology Engineer]] and an open-world mindset; SKOS models are easier to govern by business stewards.\n\n## Assumptions\n\n- Business concepts have owners.\n\n## Constraints\n\n- Tooling available in the organisation.\n\n## Related Architecture\n\n- [[Metadata Management Reference Architecture]]\n"
 }

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Glossary · Architecture Knowledge Graph</title>
+<meta name="description" content="One list with the words of the business, what each word means, and who decides about it.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0135.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Business Glossary">
+<meta property="og:description" content="One list with the words of the business, what each word means, and who decides about it.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0135.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 266 of the 455 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/metadata-management.html">Metadata Management</a></p>
+  <h1>Business Glossary</h1>
+  <p class="lead">One list with the words of the business, what each word means, and who decides about it.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Two reports show a different number of customers. Both are right, because each department means something else by "customer".</p>
+<h2>Context</h2>
+<p>People from several departments use the same words in reports, rules and systems.</p>
+<h2>Forces</h2>
+<ul>
+<li>One clear meaning vs. departments that really need different meanings.</li>
+</ul>
+<h2>Solution</h2>
+<p>Make one list of the words that cause confusion. Write down for each word what it means, and who decides about that. When two departments mean different things, give each meaning its own name or its own context, and do not force them to agree; see <a class="ref t-concept" href="../knowledge/da-con-0044.html">Bounded Context</a>. Start with ten to twenty words from a report that people argue about. Put the list where everybody can read it, and link to it from reports.</p>
+<h2>What Belongs in It</h2>
+<p>One entry for each meaning.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: What Belongs in It"><table>
+<thead>
+<tr>
+<th>Write down</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The word that everybody uses</td>
+<td>Active customer</td>
+</tr>
+<tr>
+<td>What it means, in one or two sentences</td>
+<td>Somebody who bought something in the last twelve months</td>
+</tr>
+<tr>
+<td>What it does not include</td>
+<td>Somebody who only asked for a quotation</td>
+</tr>
+<tr>
+<td>Other words for the same thing</td>
+<td>Buyer</td>
+</tr>
+<tr>
+<td>Where this meaning holds</td>
+<td>Sales and marketing</td>
+</tr>
+<tr>
+<td>Related words</td>
+<td>Customer, Former customer</td>
+</tr>
+<tr>
+<td>Where the meaning comes from, such as a law</td>
+<td>Decision of the sales team, 2026</td>
+</tr>
+<tr>
+<td>Who decides about it</td>
+<td>Head of Sales</td>
+</tr>
+<tr>
+<td>Draft or agreed, and since when</td>
+<td>Agreed, 1 March 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Does not belong in it:</strong> names of tables and columns, data types, and where the data is. Those belong in a <a class="ref t-pattern" href="../knowledge/da-pat-0136.html">Data Dictionary</a> or a <a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">word → meaning → who decides
+  └→ is used in: reports, rules, fields in a data dictionary, data sets in a catalogue
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>People stop arguing about numbers that measure different things.</li>
+<li>A dictionary and a catalogue can refer to it, so that each word is explained only once.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Agreeing takes time, and people who may decide.</li>
+<li>Does not tell where the data is, or what is in a field.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>A list of hundreds of words that nobody asked for.</li>
+<li>IT writes the meanings, and the business does not recognise them.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The same word means different things to different people, or nobody can say what it means.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>The words are clear, but the fields in the data are not → <a class="ref t-pattern" href="../knowledge/da-pat-0136.html">Data Dictionary</a>.</li>
+<li>People cannot find the data → <a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>A taxonomy or an ontology, when the relations between the words matter too; see <a class="ref t-decision" href="../knowledge/da-adr-0010.html">Select Semantic Modeling Formalism</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>Sales counts everybody who bought something this year. Finance counts everybody with an open invoice. The glossary calls them "active customer" and "debtor".</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0045.html">Select Glossary, Dictionary or Catalogue</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0135</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>semantic</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. A shared page or a spreadsheet is enough to start. Many catalogue products have a part for it.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Business%20Glossary.md">19-architecture-patterns/Business Glossary.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0011.html">Business Concept</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0032.html">Glossary, Dictionary or Catalogue Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0032.html">Glossary, Dictionary or Catalogue Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Geonovum, NL-SBB: Standaard voor het beschrijven van begrippen, version 1.0.1, consultation version of 25 November 2026, <a href="https://docs.geostandaarden.nl/nl-sbb/nl-sbb/">https://docs.geostandaarden.nl/nl-sbb/nl-sbb/</a></li><li>OpenMetadata documentation, version 2.1, Glossary, <a href="https://docs.open-metadata.org/latest/how-to-guides/data-governance/glossary">https://docs.open-metadata.org/latest/how-to-guides/data-governance/glossary</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0135%20-%20Business%20Glossary">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 455 objects, 1145 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

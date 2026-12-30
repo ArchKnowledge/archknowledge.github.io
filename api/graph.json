@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-bee1c45912",
+  "version": "2026-12-30-344de118f3",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -3339,6 +3339,30 @@
       "path": "19-architecture-patterns/Bitemporal Data Model.md"
     },
     {
+      "id": "DA-PAT-0135",
+      "type": "pattern",
+      "title": "Business Glossary",
+      "domain": "Metadata Management",
+      "layer": [
+        "semantic"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "One list with the words of the business, what each word means, and who decides about it.",
+      "aliases": [
+        "Glossary of Terms",
+        "List of Business Terms"
+      ],
+      "path": "19-architecture-patterns/Business Glossary.md"
+    },
+    {
       "id": "DA-PAT-0034",
       "type": "pattern",
       "title": "Central Data Team",
@@ -3929,9 +3953,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-24",
       "summary": "Use a product that collects technical facts from all systems by itself, and lets people add the meaning.",
       "aliases": [
         "Data Catalog",
@@ -3942,7 +3966,7 @@
         "date": "2026-12-30",
         "version": "0.2.0",
         "next": "2028-12-30",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "19-architecture-patterns/Data Catalogue.md"
     },
@@ -4004,6 +4028,32 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/Data Contract.md"
+    },
+    {
+      "id": "DA-PAT-0136",
+      "type": "pattern",
+      "title": "Data Dictionary",
+      "domain": "Metadata Management",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "A description of every field or column in one data set, with its meaning, unit, codes and allowed values.",
+      "aliases": [
+        "Codebook",
+        "Field Descriptions",
+        "Column Descriptions"
+      ],
+      "path": "19-architecture-patterns/Data Dictionary.md"
     },
     {
       "id": "DA-PAT-0018",
@@ -8560,6 +8610,32 @@
       "path": "20-architecture-decisions/records/Select Encryption Key Management.md"
     },
     {
+      "id": "DA-ADR-0045",
+      "type": "decision",
+      "title": "Select Glossary, Dictionary or Catalogue",
+      "domain": "Metadata Management",
+      "layer": [
+        "semantic",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.",
+      "aliases": [
+        "Business Glossary or Data Dictionary or Data Catalogue",
+        "Difference Between Data Catalogue, Data Dictionary and Business Glossary",
+        "Data Catalog vs Data Dictionary vs Business Glossary"
+      ],
+      "path": "20-architecture-decisions/records/Select Glossary, Dictionary or Catalogue.md"
+    },
+    {
       "id": "DA-ADR-0006",
       "type": "decision",
       "title": "Select Historical Data Strategy",
@@ -8726,9 +8802,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-24",
       "summary": "Reusable decision record for choosing how people find out which data exists, what it means and whom to ask.",
       "aliases": [
         "Data Catalogue Selection",
@@ -8980,10 +9056,13 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
       "updated": "2026-12-30",
       "summary": "Reusable decision record for choosing the formality of a semantic model \u2014 controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology \u2014 and its link to information models.",
+      "aliases": [
+        "Glossary, Taxonomy or Ontology"
+      ],
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-30",
@@ -10458,6 +10537,27 @@
       "path": "25-decision-intelligence/decision-trees/Exchange Model Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0032",
+      "type": "decision-tree",
+      "title": "Glossary, Dictionary or Catalogue Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "semantic",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "Leads to one answer - a business glossary, a data dictionary or a data catalogue - and says why.",
+      "path": "25-decision-intelligence/decision-trees/Glossary, Dictionary or Catalogue Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0030",
       "type": "decision-tree",
       "title": "Hosting Decision Tree",
@@ -11217,6 +11317,23 @@
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/scoring-models/Exchange Model Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0032",
+      "type": "scoring-model",
+      "title": "Glossary, Dictionary or Catalogue Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "summary": "Comparison of a glossary, a dictionary, a catalogue and a simple list on words, fields, finding, staying current and set-up.",
+      "path": "25-decision-intelligence/scoring-models/Glossary, Dictionary or Catalogue Scoring Model.md"
     },
     {
       "id": "DA-SCM-0001",
@@ -13209,6 +13326,11 @@
       "target": "DA-STD-0010"
     },
     {
+      "source": "DA-PAT-0135",
+      "type": "realizes",
+      "target": "DA-CON-0011"
+    },
+    {
       "source": "DA-PAT-0034",
       "type": "realizes",
       "target": "DA-CON-0019"
@@ -13392,6 +13514,11 @@
       "source": "DA-PAT-0008",
       "type": "mitigates",
       "target": "DA-APT-0001"
+    },
+    {
+      "source": "DA-PAT-0136",
+      "type": "realizes",
+      "target": "DA-CON-0016"
     },
     {
       "source": "DA-PAT-0018",
@@ -14637,6 +14764,21 @@
       "source": "DA-CON-0031",
       "type": "decided-by",
       "target": "DA-ADR-0036"
+    },
+    {
+      "source": "DA-ADR-0045",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0045",
+      "type": "supported-by",
+      "target": "DA-DTR-0032"
+    },
+    {
+      "source": "DA-CON-0016",
+      "type": "decided-by",
+      "target": "DA-ADR-0045"
     },
     {
       "source": "DA-ADR-0006",
@@ -15944,6 +16086,31 @@
       "target": "DA-APT-0019"
     },
     {
+      "source": "DA-DTR-0032",
+      "type": "recommends",
+      "target": "DA-PAT-0135"
+    },
+    {
+      "source": "DA-DTR-0032",
+      "type": "recommends",
+      "target": "DA-PAT-0136"
+    },
+    {
+      "source": "DA-DTR-0032",
+      "type": "recommends",
+      "target": "DA-PAT-0102"
+    },
+    {
+      "source": "DA-DTR-0032",
+      "type": "recommends",
+      "target": "DA-PAT-0101"
+    },
+    {
+      "source": "DA-DTR-0032",
+      "type": "warns-against",
+      "target": "DA-APT-0022"
+    },
+    {
       "source": "DA-DTR-0030",
       "type": "recommends",
       "target": "DA-PAT-0117"
@@ -16790,6 +16957,36 @@
     },
     {
       "source": "DA-SCM-0023",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0032",
+      "type": "assesses",
+      "target": "DA-PAT-0135"
+    },
+    {
+      "source": "DA-SCM-0032",
+      "type": "assesses",
+      "target": "DA-PAT-0136"
+    },
+    {
+      "source": "DA-SCM-0032",
+      "type": "assesses",
+      "target": "DA-PAT-0102"
+    },
+    {
+      "source": "DA-SCM-0032",
+      "type": "assesses",
+      "target": "DA-PAT-0101"
+    },
+    {
+      "source": "DA-ADR-0045",
+      "type": "supported-by",
+      "target": "DA-SCM-0032"
+    },
+    {
+      "source": "DA-SCM-0032",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

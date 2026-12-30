@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Dictionary · Architecture Knowledge Graph</title>
+<meta name="description" content="A description of every field or column in one data set, with its meaning, unit, codes and allowed values.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0136.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Data Dictionary">
+<meta property="og:description" content="A description of every field or column in one data set, with its meaning, unit, codes and allowed values.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0136.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 266 of the 455 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/metadata-management.html">Metadata Management</a></p>
+  <h1>Data Dictionary</h1>
+  <p class="lead">A description of every field or column in one data set, with its meaning, unit, codes and allowed values.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>A column is called <code>stat_cd</code> and contains 1, 2 and 9. Nobody knows what the codes stand for.</p>
+<h2>Context</h2>
+<p>People already have the right data set, and want to use it.</p>
+<h2>Forces</h2>
+<ul>
+<li>Complete for every field vs. time that the makers do not have.</li>
+</ul>
+<h2>Solution</h2>
+<p>Describe each field of the data set. Take the names and types from the database automatically, and let the people who make the data write the rest. Explain what the name does not tell you: the unit, the codes, and what an empty field means. Keep it beside the data and change it in the same step; see <a class="ref t-pattern" href="../knowledge/da-pat-0100.html">Descriptions Beside the Data</a>. Start with the data set that causes most questions.</p>
+<h2>What Belongs in It</h2>
+<p>For the whole data set: its name, what one row stands for, who maintains it, and the version or date. Then one entry for each field.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: What Belongs in It"><table>
+<thead>
+<tr>
+<th>Write down</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The name, exactly as in the data</td>
+<td><code>stat_cd</code></td>
+</tr>
+<tr>
+<td>A readable name</td>
+<td>Status of the order</td>
+</tr>
+<tr>
+<td>What it means, with a link to the glossary if there is one</td>
+<td>The last step that the order reached</td>
+</tr>
+<tr>
+<td>Type and format</td>
+<td>Whole number, one digit</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>Does not apply</td>
+</tr>
+<tr>
+<td>Allowed values, and what each one means</td>
+<td>1 = received, 2 = sent, 9 = cancelled</td>
+</tr>
+<tr>
+<td>Whether it may be empty, and what empty means</td>
+<td>Never empty</td>
+</tr>
+<tr>
+<td>Whether it identifies the row, or refers to other data</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Where it comes from, or how it is calculated</td>
+<td>Order system</td>
+</tr>
+<tr>
+<td>Whether it says something about a person</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use invented examples, and never real data about people.</p>
+<p><strong>Does not belong in it:</strong> discussions about what a word means for the whole business, and data sets of others. Those belong in a <a class="ref t-pattern" href="../knowledge/da-pat-0135.html">Business Glossary</a> or a <a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">database → names and types ─┐
+makers → meaning, codes, unit ─┴→ data dictionary of one data set → people who use the data
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Fewer mistakes with codes, units and empty fields.</li>
+<li>Can be checked automatically: a new field without a description is noticed.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Useful only when people already know which data set they need.</li>
+<li>Each data set needs its own.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Descriptions that repeat the name: "status code: the code of the status".</li>
+<li>It is made once, and the data changes after that.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>People have the data, but do not understand the fields or the codes.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>People argue about the word itself → <a class="ref t-pattern" href="../knowledge/da-pat-0135.html">Business Glossary</a>.</li>
+<li>People do not know which data exists → <a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>A <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a>, when other teams depend on the data and changes must be agreed too.</p>
+<h2>Examples</h2>
+<ul>
+<li>A team that sells bicycles explains that <code>amount</code> is in euro cents and without VAT. Until then, two reports were wrong by a factor of a hundred.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0045.html">Select Glossary, Dictionary or Catalogue</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0136</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. A shared page or a spreadsheet is enough to start. Many catalogue products have a part for it.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Dictionary.md">19-architecture-patterns/Data Dictionary.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0016.html">Metadata</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0032.html">Glossary, Dictionary or Catalogue Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0032.html">Glossary, Dictionary or Catalogue Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Network of the National Library of Medicine, Data Dictionary, <a href="https://www.nnlm.gov/guides/data-glossary/data-dictionary">https://www.nnlm.gov/guides/data-glossary/data-dictionary</a></li><li>OSF Support, How to Make a Data Dictionary, <a href="https://help.osf.io/article/217-how-to-make-a-data-dictionary">https://help.osf.io/article/217-how-to-make-a-data-dictionary</a></li><li>IBM, What is a data catalog?, <a href="https://www.ibm.com/think/topics/data-catalog">https://www.ibm.com/think/topics/data-catalog</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0136%20-%20Data%20Dictionary">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 455 objects, 1145 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

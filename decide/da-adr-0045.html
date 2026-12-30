@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Glossary, Dictionary or Catalogue — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0045.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Glossary, Dictionary or Catalogue — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0045.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 266 of the 455 topics, and approved 0.</p>
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Glossary, Dictionary or Catalogue</h1>
+  <p class="lead">Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Which question about data do people ask most often, without getting a good answer?</strong> <code>metadata.main_question</code><ul>
+<li><strong>What does this word mean?</strong> → A business glossary - people first have to agree on what the words mean: <a class="ref t-pattern" href="../knowledge/da-pat-0135.html">Business Glossary</a></li>
+<li><strong>What is in this field or code?</strong> → A data dictionary - people have the data, but do not understand the fields: <a class="ref t-pattern" href="../knowledge/da-pat-0136.html">Data Dictionary</a></li>
+<li><strong>Which data exists, and where is it?</strong> →<ul>
+<li><strong>q4. Are there more than about fifty data sets, or do they change nearly every week?</strong> <code>metadata.many_or_changing</code><ul>
+<li><strong>YES</strong> → A data catalogue - people cannot find data, and there is too much to list by hand: <a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0022.html">Catalogue That Nobody Uses</a></li>
+<li><strong>NO</strong> → A data catalogue in its simplest form, a shared list - people cannot find data, and there is little enough to list by hand: <a class="ref t-pattern" href="../knowledge/da-pat-0101.html">Shared List of Data Sets</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0022.html">Catalogue That Nobody Uses</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Several of these equally often</strong> →<ul>
+<li><strong>q2. Do people use the same word for different things, such as 'customer' in sales and in finance?</strong> <code>metadata.words_differ</code><ul>
+<li><strong>YES</strong> → A business glossary - people first have to agree on what the words mean: <a class="ref t-pattern" href="../knowledge/da-pat-0135.html">Business Glossary</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Do people usually know which data set they need?</strong> <code>metadata.right_set_known</code><ul>
+<li><strong>YES</strong> → A data dictionary - people have the data, but do not understand the fields: <a class="ref t-pattern" href="../knowledge/da-pat-0136.html">Data Dictionary</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q4. Are there more than about fifty data sets, or do they change nearly every week?</strong> <code>metadata.many_or_changing</code><ul>
+<li><strong>YES</strong> → A data catalogue - people cannot find data, and there is too much to list by hand: <a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0022.html">Catalogue That Nobody Uses</a></li>
+<li><strong>NO</strong> → A data catalogue in its simplest form, a shared list - people cannot find data, and there is little enough to list by hand: <a class="ref t-pattern" href="../knowledge/da-pat-0101.html">Shared List of Data Sets</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0022.html">Catalogue That Nobody Uses</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>None of these</strong> → None of the three now - nobody has a question that they would answer: <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0022.html">Catalogue That Nobody Uses</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0045.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0032.html">Glossary, Dictionary or Catalogue Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0045.html">Select Glossary, Dictionary or Catalogue</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0045", "title": "Select Glossary, Dictionary or Catalogue"}, "tree": {"id": "DA-DTR-0032", "title": "Glossary, Dictionary or Catalogue Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Data Architect", "start": "q1", "facts": {"metadata.main_question": {"fact": "metadata.main_question", "question": "Which question about data do people ask most often, without getting a good answer?", "type": "choice", "answers": ["word", "field", "find", "several", "nothing"], "values": {"word": "What does this word mean?", "field": "What is in this field or code?", "find": "Which data exists, and where is it?", "several": "Several of these equally often", "nothing": "None of these"}, "candidates": ["word", "field", "find", "several", "nothing"]}, "metadata.words_differ": {"fact": "metadata.words_differ", "question": "Do people use the same word for different things, such as 'customer' in sales and in finance?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "metadata.right_set_known": {"fact": "metadata.right_set_known", "question": "Do people usually know which data set they need?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "metadata.many_or_changing": {"fact": "metadata.many_or_changing", "question": "Are there more than about fifty data sets, or do they change nearly every week?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "metadata.main_question", "question": "Which question about data do people ask most often, without getting a good answer?", "test": null, "answers": {"word": {"label": "What does this word mean?", "outcome": "glossary"}, "field": {"label": "What is in this field or code?", "outcome": "dictionary"}, "find": {"label": "Which data exists, and where is it?", "next": "q4"}, "several": {"label": "Several of these equally often", "next": "q2"}, "nothing": {"label": "None of these", "outcome": "nothing"}}}, "q2": {"fact": "metadata.words_differ", "question": "Do people use the same word for different things, such as 'customer' in sales and in finance?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "glossary"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "metadata.right_set_known", "question": "Do people usually know which data set they need?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "dictionary"}, "no": {"label": "no", "next": "q4"}}}, "q4": {"fact": "metadata.many_or_changing", "question": "Are there more than about fifty data sets, or do they change nearly every week?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "catalogue"}, "no": {"label": "no", "outcome": "list"}}}}, "outcomes": {"glossary": {"label": "A business glossary - people first have to agree on what the words mean", "next": null, "options": [{"id": "DA-PAT-0135", "title": "Business Glossary", "status": "proposed", "href": "knowledge/da-pat-0135.html", "summary": "One list with the words of the business, what each word means, and who decides about it.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Agreeing takes time, and people who may decide.", "Does not tell where the data is, or what is in a field."], "risks": ["A list of hundreds of words that nobody asked for.", "IT writes the meanings, and the business does not recognise them."]}], "avoid": []}, "dictionary": {"label": "A data dictionary - people have the data, but do not understand the fields", "next": null, "options": [{"id": "DA-PAT-0136", "title": "Data Dictionary", "status": "proposed", "href": "knowledge/da-pat-0136.html", "summary": "A description of every field or column in one data set, with its meaning, unit, codes and allowed values.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["Useful only when people already know which data set they need.", "Each data set needs its own."], "risks": ["Descriptions that repeat the name: \"status code: the code of the status\".", "It is made once, and the data changes after that."]}], "avoid": []}, "catalogue": {"label": "A data catalogue - people cannot find data, and there is too much to list by hand", "next": null, "options": [{"id": "DA-PAT-0102", "title": "Data Catalogue", "status": "proposed", "href": "knowledge/da-pat-0102.html", "summary": "Use a product that collects technical facts from all systems by itself, and lets people add the meaning.", "trust": "Pattern, medium confidence, not reviewed yet, 5 sources", "disadvantages": ["A product to pay for or maintain, with a connection to each system.", "Adding the meaning remains work for people."], "risks": ["Thousands of tables without an explanation; see Catalogue That Nobody Uses.", "The supplier stops the product.", "The catalogue shows where sensitive data is. Limit who sees that.", "The product suggests which columns contain personal data, and people trust it blindly. Let a person confirm each suggestion. No suggestion does not mean that there is no personal data."], "example_products": [{"title": "DataHub", "href": "knowledge/da-tec-0018.html"}]}], "avoid": [{"id": "DA-APT-0022", "title": "Catalogue That Nobody Uses", "status": "proposed", "href": "knowledge/da-apt-0022.html", "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["The costs continue without a result.", "The next attempt gets less support."], "remediation": ["Start again with one question that people really have, such as \"which turnover table is right?\".", "Describe the most used data sets first, and hide the rest from ordinary users. Keep the rest findable for administrators, because it may contain personal data.", "Make the description part of the work; see Metadata Is Captured by Design."]}]}, "list": {"label": "A data catalogue in its simplest form, a shared list - people cannot find data, and there is little enough to list by hand", "next": null, "options": [{"id": "DA-PAT-0101", "title": "Shared List of Data Sets", "status": "proposed", "href": "knowledge/da-pat-0101.html", "summary": "Keep one simple list with a few facts about each important data set, and a person who answers questions.", "trust": "Pattern, medium confidence, not reviewed yet, 2 sources", "disadvantages": ["Maintained by hand, so it stays small.", "Shows no columns, and no origin of data."], "risks": ["After a year, nobody knows whether it is still right."]}], "avoid": [{"id": "DA-APT-0022", "title": "Catalogue That Nobody Uses", "status": "proposed", "href": "knowledge/da-apt-0022.html", "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["The costs continue without a result.", "The next attempt gets less support."], "remediation": ["Start again with one question that people really have, such as \"which turnover table is right?\".", "Describe the most used data sets first, and hide the rest from ordinary users. Keep the rest findable for administrators, because it may contain personal data.", "Make the description part of the work; see Metadata Is Captured by Design."]}]}, "nothing": {"label": "None of the three now - nobody has a question that they would answer", "next": null, "options": [], "avoid": [{"id": "DA-APT-0022", "title": "Catalogue That Nobody Uses", "status": "proposed", "href": "knowledge/da-apt-0022.html", "summary": "An organisation buys a catalogue, loads all tables into it, and expects people to come.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["The costs continue without a result.", "The next attempt gets less support."], "remediation": ["Start again with one question that people really have, such as \"which turnover table is right?\".", "Describe the most used data sets first, and hide the rest from ordinary users. Keep the rest findable for administrators, because it may contain personal data.", "Make the description part of the work; see Metadata Is Captured by Design."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 455 objects, 1145 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

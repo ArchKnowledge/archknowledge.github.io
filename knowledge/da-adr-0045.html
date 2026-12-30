@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Glossary, Dictionary or Catalogue · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0045.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Glossary, Dictionary or Catalogue">
+<meta property="og:description" content="Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0045.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 266 of the 455 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/metadata-management.html">Metadata Management</a></p>
+  <h1>Select Glossary, Dictionary or Catalogue</h1>
+  <p class="lead">Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0045.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>People do not understand each other, their data, or where to find it. Somebody proposes a glossary, a dictionary or a catalogue, and the three words are used for the same thing. Decision archetype.</p>
+<h2>Problem</h2>
+<p>Which of the three do you need first, and why?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0135.html">Business Glossary</a>: what does this <strong>word</strong> mean?</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0136.html">Data Dictionary</a>: what is in this <strong>field</strong>?</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a>: which <strong>data</strong> exists, and where is it? For a few dozen data sets, a <a class="ref t-pattern" href="../knowledge/da-pat-0101.html">Shared List of Data Sets</a> is enough.</li>
+</ol>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Options"><table>
+<thead>
+<tr>
+<th></th>
+<th>Business glossary</th>
+<th>Data dictionary</th>
+<th>Data catalogue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers</td>
+<td>What does this word mean?</td>
+<td>What is in this field?</td>
+<td>Which data exists, where is it, and whom do I ask?</td>
+</tr>
+<tr>
+<td>Is about</td>
+<td>the whole business, without looking at systems</td>
+<td>one data set</td>
+<td>all data sets together</td>
+</tr>
+<tr>
+<td>One entry is</td>
+<td>a word with one meaning</td>
+<td>a field</td>
+<td>a data set</td>
+</tr>
+<tr>
+<td>Made for</td>
+<td>everybody</td>
+<td>people who work with that data</td>
+<td>people who search for data</td>
+</tr>
+<tr>
+<td>Who writes it</td>
+<td>the business</td>
+<td>the team that makes the data</td>
+<td>a tool collects the facts, and owners add the meaning</td>
+</tr>
+<tr>
+<td>Changes when</td>
+<td>the business agrees on another meaning</td>
+<td>the data gets another structure</td>
+<td>data sets come, change or go</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>"Active customer" is somebody who bought something in the last twelve months</td>
+<td><code>cust_act</code> is 1 for an active customer and 0 for others</td>
+<td>The customer data is in the sales system, belongs to the Head of Sales, and can be requested there</td>
+</tr>
+</tbody>
+</table></div>
+<p>What belongs in an entry is on the page of each option, under "What Belongs in It".</p>
+<h2>Evaluation Criteria</h2>
+<p>Explains the words; explains the fields; helps to find data; stays current; little to set up.</p>
+<h2>Trade-offs</h2>
+<p>A glossary costs little technique, but people have to agree. A dictionary can partly be filled automatically, but covers one data set. A catalogue covers everything, but takes most work, and does not explain a word or a code by itself.</p>
+<h2>Decision</h2>
+<p>Pending — per organisation. The <a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a> decides, together with the people who have the questions.</p>
+<h2>Consequences</h2>
+<ul>
+<li>You start with one. Add another when people ask questions that the first one does not answer.</li>
+<li>When you have more than one, link them and explain nothing twice: the catalogue points to the dictionary of a data set, and the dictionary points to the words in the glossary.</li>
+<li>A catalogue product often has a place for all three. Buying it does not fill them.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>When several questions come up equally often, unclear words go first, because the other two use those words. This order is our own advice.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Somebody has to have the time and the right to decide what a word or a field means.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0034.html">Select Metadata Catalogue Approach</a>: which form a catalogue gets.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0010.html">Select Semantic Modeling Formalism</a>: when a glossary is not enough.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0018.html">Select Where Metrics Are Defined</a>: when the question is how a figure is calculated.</li>
+<li><a class="ref t-refarch" href="../knowledge/da-rar-0003.html">Metadata Management Reference Architecture</a></li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>Suppliers use the three names in different ways, and sometimes call everything a catalogue. Ask what is in an entry, and not what the product is called.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0045</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>semantic, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Glossary%2C%20Dictionary%20or%20Catalogue.md">20-architecture-decisions/records/Select Glossary, Dictionary or Catalogue.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0032.html">Glossary, Dictionary or Catalogue Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0032.html">Glossary, Dictionary or Catalogue Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0016.html">Metadata</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>IBM, What is a data catalog?, <a href="https://www.ibm.com/think/topics/data-catalog">https://www.ibm.com/think/topics/data-catalog</a></li><li>OpenMetadata documentation, version 2.1, Glossary, <a href="https://docs.open-metadata.org/latest/how-to-guides/data-governance/glossary">https://docs.open-metadata.org/latest/how-to-guides/data-governance/glossary</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0045%20-%20Select%20Glossary%2C%20Dictionary%20or%20Catalogue">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 455 objects, 1145 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

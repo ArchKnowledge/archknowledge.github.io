@@ -122,7 +122,7 @@
     {
       "id": "DA-ADR-0010",
       "title": "Select Semantic Modeling Formalism",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "state": "done",
       "next_review": "2028-12-30",
       "last_review": {
@@ -278,7 +278,7 @@
     {
       "id": "DA-ADR-0034",
       "title": "Select Metadata Catalogue Approach",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "state": "done",
       "next_review": "2028-12-30",
       "last_review": {
@@ -404,6 +404,16 @@
       },
       "changed": [],
       "page": "review/da-adr-0042.html"
+    },
+    {
+      "id": "DA-ADR-0045",
+      "title": "Select Glossary, Dictionary or Catalogue",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "changed": [],
+      "page": "review/da-adr-0045.html"
     }
   ],
   "options": [
@@ -2075,15 +2085,16 @@
       "id": "DA-PAT-0102",
       "title": "Data Catalogue",
       "type": "pattern",
-      "version": "0.2.0",
-      "state": "done",
+      "version": "0.3.0",
+      "state": "changed",
       "next_review": "2028-12-30",
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-30"
       },
       "recommended_by": [
-        "DA-ADR-0034"
+        "DA-ADR-0034",
+        "DA-ADR-0045"
       ],
       "page": "knowledge/da-pat-0102.html"
     },
@@ -2099,7 +2110,8 @@
         "date": "2026-12-30"
       },
       "recommended_by": [
-        "DA-ADR-0034"
+        "DA-ADR-0034",
+        "DA-ADR-0045"
       ],
       "page": "knowledge/da-pat-0101.html"
     },
@@ -2694,6 +2706,32 @@
         "DA-ADR-0042"
       ],
       "page": "knowledge/da-pat-0122.html"
+    },
+    {
+      "id": "DA-PAT-0135",
+      "title": "Business Glossary",
+      "type": "pattern",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "recommended_by": [
+        "DA-ADR-0045"
+      ],
+      "page": "knowledge/da-pat-0135.html"
+    },
+    {
+      "id": "DA-PAT-0136",
+      "title": "Data Dictionary",
+      "type": "pattern",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "recommended_by": [
+        "DA-ADR-0045"
+      ],
+      "page": "knowledge/da-pat-0136.html"
     }
   ],
   "check": [
@@ -2714,6 +2752,15 @@
       "reason": "source",
       "quote": "EDPB, Guidelines 02/2026 on Anonymisation, version for public consultation, 2026, https://www.edpb.europa.eu/system/files/2026-09/edpb_guidelines_202602_anonymisation_v1_en_0.pdf",
       "page": "knowledge/da-pat-0023.html"
+    },
+    {
+      "id": "DA-PAT-0135",
+      "title": "Business Glossary",
+      "type": "pattern",
+      "version": "0.1.0",
+      "reason": "source",
+      "quote": "Geonovum, NL-SBB: Standaard voor het beschrijven van begrippen, version 1.0.1, consultation version of 25 November 2026, https://docs.geostandaarden.nl/nl-sbb/nl-sbb/",
+      "page": "knowledge/da-pat-0135.html"
     },
     {
       "id": "DA-STD-0003",

@@ -1,0 +1,71 @@
+{
+  "id": "DA-PAT-0135",
+  "type": "pattern",
+  "title": "Business Glossary",
+  "domain": "Metadata Management",
+  "layer": [
+    "semantic"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "One list with the words of the business, what each word means, and who decides about it.",
+  "aliases": [
+    "Glossary of Terms",
+    "List of Business Terms"
+  ],
+  "path": "19-architecture-patterns/Business Glossary.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0011",
+      "title": "Business Concept"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0032",
+      "title": "Glossary, Dictionary or Catalogue Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0032",
+      "title": "Glossary, Dictionary or Catalogue Scoring Model"
+    }
+  ],
+  "sources": [
+    "Geonovum, NL-SBB: Standaard voor het beschrijven van begrippen, version 1.0.1, consultation version of 25 November 2026, https://docs.geostandaarden.nl/nl-sbb/nl-sbb/",
+    "OpenMetadata documentation, version 2.1, Glossary, https://docs.open-metadata.org/latest/how-to-guides/data-governance/glossary"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Geonovum, NL-SBB, chapters 1 and 2",
+      "date": "2026-12-30",
+      "note": "Grade B, a Dutch standard for describing terms, in Dutch. Supports: one preferred term with alternatives, a definition, an explanation in plain language, a source, relations and examples, with somebody responsible for each domain. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenMetadata, Glossary",
+      "date": "2026-12-30",
+      "note": "Grade C, the documentation of a product. Supports: a glossary holds the words of the business, and its terms can be attached to data. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Business Glossary\n\n## Problem\n\nTwo reports show a different number of customers. Both are right, because each department means something else by \"customer\".\n\n## Context\n\nPeople from several departments use the same words in reports, rules and systems.\n\n## Forces\n\n- One clear meaning vs. departments that really need different meanings.\n\n## Solution\n\nMake one list of the words that cause confusion. Write down for each word what it means, and who decides about that. When two departments mean different things, give each meaning its own name or its own context, and do not force them to agree; see [[Bounded Context]]. Start with ten to twenty words from a report that people argue about. Put the list where everybody can read it, and link to it from reports.\n\n## What Belongs in It\n\nOne entry for each meaning.\n\n| Write down | Example |\n|---|---|\n| The word that everybody uses | Active customer |\n| What it means, in one or two sentences | Somebody who bought something in the last twelve months |\n| What it does not include | Somebody who only asked for a quotation |\n| Other words for the same thing | Buyer |\n| Where this meaning holds | Sales and marketing |\n| Related words | Customer, Former customer |\n| Where the meaning comes from, such as a law | Decision of the sales team, 2026 |\n| Who decides about it | Head of Sales |\n| Draft or agreed, and since when | Agreed, 1 March 2026 |\n\n**Does not belong in it:** names of tables and columns, data types, and where the data is. Those belong in a [[Data Dictionary]] or a [[Data Catalogue]].\n\n## Architecture\n\n```text\nword \u2192 meaning \u2192 who decides\n  \u2514\u2192 is used in: reports, rules, fields in a data dictionary, data sets in a catalogue\n```\n\n## Advantages\n\n- People stop arguing about numbers that measure different things.\n- A dictionary and a catalogue can refer to it, so that each word is explained only once.\n\n## Disadvantages\n\n- Agreeing takes time, and people who may decide.\n- Does not tell where the data is, or what is in a field.\n\n## Risks\n\n- A list of hundreds of words that nobody asked for.\n- IT writes the meanings, and the business does not recognise them.\n\n## When to Use\n\n- The same word means different things to different people, or nobody can say what it means.\n\n## When Not to Use\n\n- The words are clear, but the fields in the data are not \u2192 [[Data Dictionary]].\n- People cannot find the data \u2192 [[Data Catalogue]].\n\n## Alternatives\n\nA taxonomy or an ontology, when the relations between the words matter too; see [[Select Semantic Modeling Formalism]].\n\n## Examples\n\n- Sales counts everybody who bought something this year. Finance counts everybody with an open invoice. The glossary calls them \"active customer\" and \"debtor\".\n\n## Related Decisions\n\n- [[Select Glossary, Dictionary or Catalogue]]\n"
+}

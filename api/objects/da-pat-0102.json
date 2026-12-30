@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-24",
-  "updated": "2026-12-30",
+  "updated": "2026-12-24",
   "summary": "Use a product that collects technical facts from all systems by itself, and lets people add the meaning.",
   "aliases": [
     "Data Catalog",
@@ -26,7 +26,7 @@
     "date": "2026-12-30",
     "version": "0.2.0",
     "next": "2028-12-30",
-    "covers_this_version": true
+    "covers_this_version": false
   },
   "path": "19-architecture-patterns/Data Catalogue.md",
   "relationships": [
@@ -51,8 +51,20 @@
     {
       "type": "recommended-by",
       "direction": "in",
+      "target": "DA-DTR-0032",
+      "title": "Glossary, Dictionary or Catalogue Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
       "target": "DA-DTR-0026",
       "title": "Metadata Catalogue Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0032",
+      "title": "Glossary, Dictionary or Catalogue Scoring Model"
     },
     {
       "type": "assessed-by",
@@ -65,7 +77,8 @@
     "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://research.google/pubs/goods-organizing-googles-datasets/",
     "OpenMetadata documentation, version 2.1, Data Discovery, https://docs.open-metadata.org/latest/how-to-guides/data-discovery",
     "Microsoft, Learn about Microsoft Purview Unified Catalog, https://learn.microsoft.com/en-us/purview/unified-catalog",
-    "OpenMetadata documentation, Auto-Classification, https://docs.open-metadata.org/latest/how-to-guides/data-governance/classification/auto-classification"
+    "OpenMetadata documentation, Auto-Classification, https://docs.open-metadata.org/latest/how-to-guides/data-governance/classification/auto-classification",
+    "W3C, Data Catalog Vocabulary (DCAT), version 3, https://www.w3.org/TR/vocab-dcat-3/"
   ],
   "evidence": [
     {
@@ -93,6 +106,12 @@
       "note": "Grade A for this product. Supports: a catalogue can suggest which columns contain personal data, from their names and from sample records. Checked by an AI assistant."
     },
     {
+      "type": "source-check",
+      "ref": "W3C, DCAT 3, sections 6.3, 6.4 and 6.6",
+      "date": "2026-12-30",
+      "note": "Grade A, an international standard. Supports most fields of an entry: title, description, theme, keywords, contact, publisher, access rights, licence, frequency, period and area. Quality, limits of use and personal data are our own additions. Checked by an AI assistant."
+    },
+    {
       "type": "review",
       "by": "DaLuSt",
       "date": "2026-12-30",
@@ -110,5 +129,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Catalogue\n\n## Problem\n\nThere are hundreds of tables in many systems. No list by hand can keep up.\n\n## Context\n\nMany teams that make and use data.\n\n## Forces\n\n- Always current for technical facts vs. meaning that only people can add.\n\n## Solution\n\nCollect tables, columns and use automatically; see [[Metadata Harvesting]]. Let the people who know the data add the meaning and the owner, starting with what is used most. Offer search, and show where data comes from. Look regularly at searches that found nothing, because they show what is missing. Put it in the way of daily work, for example where people ask for access. Check beforehand that you can take your descriptions with you to another product.\n\n## Architecture\n\n```text\ndatabases, pipelines, reports \u2192 collected every night \u2500\u2510\nowners and experts \u2192 meaning, owner, rules            \u2500\u2534\u2192 catalogue \u2192 search, origin, ask for access\n```\n\n## Advantages\n\n- Technical facts are current without work by hand.\n- Shows what is affected when a table changes.\n\n## Disadvantages\n\n- A product to pay for or maintain, with a connection to each system.\n- Adding the meaning remains work for people.\n\n## Risks\n\n- Thousands of tables without an explanation; see [[Catalogue That Nobody Uses]].\n- The supplier stops the product.\n- The catalogue shows where sensitive data is. Limit who sees that.\n- The product suggests which columns contain personal data, and people trust it blindly. Let a person confirm each suggestion. No suggestion does not mean that there is no personal data.\n\n## When to Use\n\n- Many systems that change often, and people from many teams who search.\n\n## When Not to Use\n\n- A few dozen data sets that do not change much \u2192 [[Shared List of Data Sets]].\n\n## Alternatives\n\n[[Shared List of Data Sets]]; [[Connected Catalogues]].\n\n## Examples\n\n- An analyst searches for \"turnover\", sees which of nine tables is approved, and asks for access there.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+  "body_markdown": "# Data Catalogue\n\n## Problem\n\nThere are hundreds of tables in many systems. No list by hand can keep up.\n\n## Context\n\nMany teams that make and use data.\n\n## Forces\n\n- Always current for technical facts vs. meaning that only people can add.\n\n## Solution\n\nCollect tables, columns and use automatically; see [[Metadata Harvesting]]. Let the people who know the data add the meaning and the owner, starting with what is used most. Offer search, and show where data comes from. Look regularly at searches that found nothing, because they show what is missing. Put it in the way of daily work, for example where people ask for access. Check beforehand that you can take your descriptions with you to another product.\n\n## What Belongs in It\n\nOne entry for each data set.\n\n| Write down | Example |\n|---|---|\n| Name, and what it is about | Orders of the web shop, one row for each order |\n| Subject and words to search for | Sales; order, purchase |\n| Who owns it, and whom to ask | Head of Sales; the sales data team |\n| Where it is, and in which form | Data warehouse, table |\n| Who may use it, and how to ask for access | Employees of sales; others ask the owner |\n| How often it is updated, and when that last happened | Every night |\n| Which period and area it covers | From 2020, the Netherlands |\n| Whether it contains personal or confidential data | Personal data |\n| Where it comes from, and what uses it | From the order system; used in the sales report |\n| How good it is, and what it is not suitable for | Orders by telephone are missing |\n| Links to its data dictionary and to the glossary | |\n\n**Does not belong in it:** the data itself, and discussions about what a word means. Those belong in the source and in a [[Business Glossary]]. The meaning of each field belongs in a [[Data Dictionary]], which a product can show in the same place.\n\n## Architecture\n\n```text\ndatabases, pipelines, reports \u2192 collected every night \u2500\u2510\nowners and experts \u2192 meaning, owner, rules            \u2500\u2534\u2192 catalogue \u2192 search, origin, ask for access\n```\n\n## Advantages\n\n- Technical facts are current without work by hand.\n- Shows what is affected when a table changes.\n\n## Disadvantages\n\n- A product to pay for or maintain, with a connection to each system.\n- Adding the meaning remains work for people.\n\n## Risks\n\n- Thousands of tables without an explanation; see [[Catalogue That Nobody Uses]].\n- The supplier stops the product.\n- The catalogue shows where sensitive data is. Limit who sees that.\n- The product suggests which columns contain personal data, and people trust it blindly. Let a person confirm each suggestion. No suggestion does not mean that there is no personal data.\n\n## When to Use\n\n- Many systems that change often, and people from many teams who search.\n\n## When Not to Use\n\n- A few dozen data sets that do not change much \u2192 [[Shared List of Data Sets]].\n\n## Alternatives\n\n[[Shared List of Data Sets]]; [[Connected Catalogues]].\n\n## Examples\n\n- An analyst searches for \"turnover\", sees which of nine tables is approved, and asks for access there.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n- [[Select Glossary, Dictionary or Catalogue]]\n"
 }

@@ -1,0 +1,169 @@
+{
+  "id": "DA-SCM-0032",
+  "type": "scoring-model",
+  "title": "Glossary, Dictionary or Catalogue Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Comparison of a glossary, a dictionary, a catalogue and a simple list on words, fields, finding, staying current and set-up.",
+  "path": "25-decision-intelligence/scoring-models/Glossary, Dictionary or Catalogue Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0135",
+      "title": "Business Glossary"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0136",
+      "title": "Data Dictionary"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0102",
+      "title": "Data Catalogue"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0101",
+      "title": "Shared List of Data Sets"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0045",
+      "title": "Select Glossary, Dictionary or Catalogue"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Glossary, Dictionary or Catalogue Scoring Model\n\n## Purpose\n\nMake the trade-offs between a business glossary, a data dictionary and a data catalogue explicit. The [[Glossary, Dictionary or Catalogue Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Explains the words (w1) | Explains the fields (w1) | Helps to find data (w1) | Stays current (w1) | Little to set up (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Business Glossary]] | 5 | 1 | 2 | 3 | 3 | 56.0% |\n| [[Data Dictionary]] | 2 | 5 | 1 | 4 | 3 | 60.0% |\n| [[Data Catalogue]] | 2 | 3 | 5 | 4 | 1 | 60.0% |\n| [[Shared List of Data Sets]] | 2 | 1 | 4 | 2 | 5 | 56.0% |\n\nWhy these scores:\n\n- **[[Business Glossary]]**\n    - Explains the words, 5: Made for exactly that.\n    - Explains the fields, 1: Knows no fields or codes.\n    - Helps to find data, 2: At most it names the systems.\n    - Stays current, 3: Words change slowly, but somebody has to ask now and then.\n    - Little to set up, 3: Little technique, but departments have to agree.\n- **[[Data Dictionary]]**\n    - Explains the words, 2: Only the words in one data set.\n    - Explains the fields, 5: Every field, with its unit and codes.\n    - Helps to find data, 1: Useful only when you have the data already.\n    - Stays current, 4: Names and types come from the database; the rest changes in the same step.\n    - Little to set up, 3: One data set at a time.\n- **[[Data Catalogue]]**\n    - Explains the words, 2: Only where people have added the meaning.\n    - Explains the fields, 3: Shows all fields, but explains few of them by itself.\n    - Helps to find data, 5: Search over all systems.\n    - Stays current, 4: Technical facts by themselves; the meaning by hand.\n    - Little to set up, 1: A product and a connection to each system.\n- **[[Shared List of Data Sets]]**\n    - Explains the words, 2: A few lines for each data set.\n    - Explains the fields, 1: Shows no fields.\n    - Helps to find data, 4: One list that everybody can read.\n    - Stays current, 2: By hand, confirmed once a year.\n    - Little to set up, 5: Can start this week.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Glossary, Dictionary or Catalogue Scoring Model\" --weight words=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "words",
+        "name": "Explains the words",
+        "weight": 1
+      },
+      {
+        "id": "fields",
+        "name": "Explains the fields",
+        "weight": 1
+      },
+      {
+        "id": "find",
+        "name": "Helps to find data",
+        "weight": 1
+      },
+      {
+        "id": "current",
+        "name": "Stays current",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to set up",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Business Glossary]]",
+        "scores": {
+          "words": 5,
+          "fields": 1,
+          "find": 2,
+          "current": 3,
+          "effort": 3
+        },
+        "because": {
+          "words": "Made for exactly that.",
+          "fields": "Knows no fields or codes.",
+          "find": "At most it names the systems.",
+          "current": "Words change slowly, but somebody has to ask now and then.",
+          "effort": "Little technique, but departments have to agree."
+        }
+      },
+      {
+        "option": "[[Data Dictionary]]",
+        "scores": {
+          "words": 2,
+          "fields": 5,
+          "find": 1,
+          "current": 4,
+          "effort": 3
+        },
+        "because": {
+          "words": "Only the words in one data set.",
+          "fields": "Every field, with its unit and codes.",
+          "find": "Useful only when you have the data already.",
+          "current": "Names and types come from the database; the rest changes in the same step.",
+          "effort": "One data set at a time."
+        }
+      },
+      {
+        "option": "[[Data Catalogue]]",
+        "scores": {
+          "words": 2,
+          "fields": 3,
+          "find": 5,
+          "current": 4,
+          "effort": 1
+        },
+        "because": {
+          "words": "Only where people have added the meaning.",
+          "fields": "Shows all fields, but explains few of them by itself.",
+          "find": "Search over all systems.",
+          "current": "Technical facts by themselves; the meaning by hand.",
+          "effort": "A product and a connection to each system."
+        }
+      },
+      {
+        "option": "[[Shared List of Data Sets]]",
+        "scores": {
+          "words": 2,
+          "fields": 1,
+          "find": 4,
+          "current": 2,
+          "effort": 5
+        },
+        "because": {
+          "words": "A few lines for each data set.",
+          "fields": "Shows no fields.",
+          "find": "One list that everybody can read.",
+          "current": "By hand, confirmed once a year.",
+          "effort": "Can start this week."
+        }
+      }
+    ]
+  }
+}
