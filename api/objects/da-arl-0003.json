@@ -9,9 +9,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Every set of data in a described architecture names exactly one accountable owner.",
   "path": "25-decision-intelligence/architecture-rules/Data Set Names One Owner.md",
   "relationships": [
@@ -38,7 +38,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Set Names One Owner\n\n## Rule\n\nEvery set of data has exactly one value in `owner`.\n\n## Rationale\n\n[[Data Has an Accountable Owner]]: without one owner, nobody decides what the data means and who may use it.\n\n## Enforcement\n\n`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.\n\n## Exceptions\n\nNo good reason is known for having no owner. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.\n",
+  "body_markdown": "# Data Set Names One Owner\n\n## Rule\n\nEvery set of data has exactly one value in `owner`. When one person or role owns everything, write `owner` once at the top of the file. It counts for all data that names no owner of its own, and the answer says for which.\n\n## Rationale\n\n[[Data Has an Accountable Owner]]: without one owner, nobody decides what the data means and who may use it.\n\n## Enforcement\n\n`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.\n\n## Exceptions\n\nNo good reason is known for having no owner. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.\n",
   "rule": {
     "scope": "architecture",
     "for_type": "data",

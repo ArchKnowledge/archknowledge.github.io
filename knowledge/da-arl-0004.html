@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data Set Names One Source · Architecture Knowledge Graph</title>
-<meta name="description" content="Every set of data in a described architecture names exactly one authoritative source system.">
+<meta name="description" content="Every set of data in a described architecture names exactly one authoritative source system, unless each source holds its own part.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-arl-0004.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Data Set Names One Source">
-<meta property="og:description" content="Every set of data in a described architecture names exactly one authoritative source system.">
+<meta property="og:description" content="Every set of data in a described architecture names exactly one authoritative source system, unless each source holds its own part.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-arl-0004.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -52,12 +52,13 @@
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-gov"></span>Architecture rule · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
   <h1>Data Set Names One Source</h1>
-  <p class="lead">Every set of data in a described architecture names exactly one authoritative source system.</p>
+  <p class="lead">Every set of data in a described architecture names exactly one authoritative source system, unless each source holds its own part.</p>
   
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Rule</h2>
 <p>Every set of data has exactly one system in <code>source</code>: the system whose version counts when copies differ.</p>
+<p>Some data comes from several systems that each hold their own part, such as vacancies from two portals. Then write <code>separate_sources: true</code>. Do this only if the same record is never in two of them.</p>
 <h2>Rationale</h2>
 <p><a class="ref t-principle" href="../knowledge/da-pri-0008.html">Each Data Element Has an Authoritative Source</a>: with two sources, two different answers can both be right.</p>
 <h2>Enforcement</h2>
@@ -65,7 +66,7 @@
 <h2>Exceptions</h2>
 <p>During a move from an old to a new system, there can be two for a short time. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ARL-0004</code></dd><dt>Type</dt><dd>Architecture rule</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/architecture-rules/Data%20Set%20Names%20One%20Source.md">25-decision-intelligence/architecture-rules/Data Set Names One Source.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ARL-0004</code></dd><dt>Type</dt><dd>Architecture rule</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/architecture-rules/Data%20Set%20Names%20One%20Source.md">25-decision-intelligence/architecture-rules/Data Set Names One Source.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0008.html">Each Data Element Has an Authoritative Source</a><span class="muted">Principle</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0005.html">Architecture Check Example</a><span class="muted">Example</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
