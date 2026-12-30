@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.",
   "aliases": [
     "Time-Based Dependency",
     "Schedule Guessing"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Guessing When the Previous Step Is Done.md",
   "relationships": [
     {
@@ -64,6 +71,14 @@
       "ref": "Google SRE workbook, chapter 13",
       "date": "2026-12-24",
       "note": "Grade B. Supports: a pipeline has to expect that the steps before it are late or fail. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -75,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Guessing When the Previous Step Is Done\n\n## Problem\n\nOne job needs the result of another, but only the clock connects them.\n\n## Symptoms\n\n- Reports sometimes show the figures of the day before, without a warning.\n- After each delay, somebody moves the starting times.\n- There is an hour of waiting between two jobs, \"to be safe\".\n\n## Root Causes\n\n- It began with one job, and others were added.\n- The two jobs belong to different teams.\n\n## Consequences\n\n- Wrong results that nobody notices, because no job failed.\n- The night becomes too short, although the computers mostly wait.\n\n## Detection\n\n- For each job, ask what it reads, and who makes that. Look whether the timetable knows it.\n- Compare the starting times with the longest running time of the job before it.\n\n## Remediation\n\n- State the order: [[Workflow Inside the Platform]] or [[Separate Orchestrator]].\n- Between teams: [[Start When Data Arrives]].\n- As a first step, let a job check whether its input is complete, and stop if it is not.\n\n## Alternative Patterns\n\n[[Workflow Inside the Platform]], [[Separate Orchestrator]], [[Start When Data Arrives]].\n\n## When It May Be Acceptable\n\nWhen the later job checks its input itself, and old figures do no harm.\n"
+  "body_markdown": "# Guessing When the Previous Step Is Done\n\n## Problem\n\nOne job needs the result of another, but only the clock connects them.\n\n## Symptoms\n\n- Reports sometimes show the figures of the day before, without a warning.\n- After each delay, somebody moves the starting times.\n- There is an hour of waiting between two jobs, \"to be safe\".\n\n## Root Causes\n\n- It began with one job, and others were added.\n- The two jobs belong to different teams.\n\n## Consequences\n\n- Wrong results that nobody notices, because no job failed.\n- The night becomes too short, although the computers mostly wait.\n\n## Detection\n\n- For each job, ask what it reads, and who makes that. Look whether the timetable knows it.\n- Compare the starting times with the longest running time of the job before it.\n\n## Remediation\n\n- State the order: [[Workflow Inside the Platform]] or [[Separate Orchestrator]].\n- Between teams: [[Start When Data Arrives]].\n- Show on each report how recent the data is, so that readers notice old figures.\n- As a first step, let a job check whether its input is complete, and stop if it is not.\n\n## Alternative Patterns\n\n[[Workflow Inside the Platform]], [[Separate Orchestrator]], [[Start When Data Arrives]].\n\n## When It May Be Acceptable\n\nWhen the later job checks its input itself, and old figures do no harm.\n"
 }

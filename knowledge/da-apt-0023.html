@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 267 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Key Stored Beside the Data</h1>
   <p class="lead">The data is encrypted, but the key is in the same database, the same backup or the code.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>The lock is good, and the key hangs next to the door.</p>
@@ -81,7 +81,8 @@
 </ul>
 <h2>Remediation</h2>
 <ul>
-<li>Make a new key in a key service, and encrypt the data again.</li>
+<li>A leaked password or access key: block it first, and clean up the code after that.</li>
+<li>A leaked encryption key: make a new key in a key service, encrypt the data again, check that it worked, and only then destroy the old key.</li>
 <li>Treat the old key as leaked, also when you removed it from the code. The history still has it.</li>
 <li>Let a check stop code that contains a key.</li>
 </ul>
@@ -90,10 +91,10 @@
 <h2>When It May Be Acceptable</h2>
 <p>With invented data on your own computer.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0023</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Key%20Stored%20Beside%20the%20Data.md">19-architecture-patterns/anti-patterns/Key Stored Beside the Data.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0023</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Key%20Stored%20Beside%20the%20Data.md">19-architecture-patterns/anti-patterns/Key Stored Beside the Data.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0105.html">Own Keys in the Key Service</a><span class="muted">Pattern</span></td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0027.html">Encryption Key Management Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>OWASP, Cryptographic Storage Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html</a></li></ul>
+      <h2>Sources</h2><ul><li>OWASP, Cryptographic Storage Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html</a></li><li>GitHub Docs, Removing sensitive data from a repository, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a></li><li>OWASP, Secrets Management Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-APT-0023%20-%20Key%20Stored%20Beside%20the%20Data">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

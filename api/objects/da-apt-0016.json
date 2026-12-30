@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Nothing is ever deleted, because storage is cheap and the data may be useful one day.",
   "aliases": [
     "Data Hoarding",
     "Endless Retention"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Keep Everything Forever.md",
   "relationships": [
     {
@@ -52,6 +59,20 @@
       "ref": "The National Archives, Disposing of records",
       "date": "2026-12-24",
       "note": "Grade B. Supports: keep information only for as long as it is needed; getting rid of it is an important part of managing it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 17(3)(b)",
+      "date": "2026-12-30",
+      "note": "Grade A for personal data in the European Union. Supports: the right to have data erased does not apply where a law requires the processing. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -63,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Keep Everything Forever\n\n## Problem\n\nNobody decides how long data is kept, so everything stays.\n\n## Symptoms\n\n- \"Storage costs nothing\" is the answer to every question about deletion.\n- Customers who left fifteen years ago are still in the search results.\n- Nobody can say which systems hold data about one person.\n\n## Root Causes\n\n- There is no [[Retention Period]], or it exists only on paper.\n- Deleting feels dangerous, and nobody is asked to do it.\n\n## Consequences\n\n- When data is stolen, far more people are affected than necessary.\n- Personal data stays longer than the [[GDPR]] allows.\n- Every search, copy and migration takes longer.\n- In a dispute, all of it may have to be searched.\n\n## Detection\n\n- Look up the oldest record in each system, and ask why it is there.\n- Ask when data was last deleted, and by which rule.\n\n## Remediation\n\n- Begin with one kind of personal data that nobody uses.\n- Write down its [[Retention Period]] with the [[Data Owner]].\n- Let the system do the work: [[Deletion on Schedule]].\n- Set the end date when new data comes in, not years later.\n\n## Alternative Patterns\n\n[[Deletion on Schedule]], [[Separate Archive]], [[Anonymisation]].\n\n## When It May Be Acceptable\n\nData without personal data that is unique and small, such as measurements of the weather, and archives that a law sets up to keep everything.\n"
+  "body_markdown": "# Keep Everything Forever\n\n## Problem\n\nNobody decides how long data is kept, so everything stays.\n\n## Symptoms\n\n- \"Storage costs nothing\" is the answer to every question about deletion.\n- Customers who left fifteen years ago are still in the search results.\n- Nobody can say which systems hold data about one person.\n\n## Root Causes\n\n- There is no [[Retention Period]], or it exists only on paper.\n- Deleting feels dangerous, and nobody is asked to do it.\n\n## Consequences\n\n- When data is stolen, far more people are affected than necessary.\n- Personal data stays longer than the [[GDPR]] allows.\n- Every search, copy and migration takes longer.\n- In a dispute, all of it may have to be searched.\n\n## Detection\n\n- Look up the oldest record in each system, and ask why it is there.\n- Ask when data was last deleted, and by which rule.\n\n## Remediation\n\n- Begin with one kind of personal data that nobody uses. Check first whether a law requires you to keep it.\n- Write down its [[Retention Period]] with the [[Data Owner]].\n- Let the system do the work: [[Deletion on Schedule]].\n- Set the end date when new data comes in, not years later.\n\n## Alternative Patterns\n\n[[Deletion on Schedule]], [[Separate Archive]], [[Anonymisation]].\n\n## When It May Be Acceptable\n\nData without personal data that is unique and small, such as measurements of the weather, and archives that a law sets up to keep everything.\n\nWhen you are not sure whether history is needed, and it is not personal data, keep the changes for now, and set a date to decide again; see [[Historical Requirements Are Explicit]].\n"
 }

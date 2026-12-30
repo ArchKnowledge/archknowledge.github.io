@@ -13,10 +13,17 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Data Swamp.md",
   "relationships": [
     {
@@ -60,6 +67,14 @@
       "ref": "Hai et al. 2023, section 1",
       "date": "2026-12-23",
       "note": "Grade B. Supports: ingesting unlike data makes a lake unusable unless there is metadata management and governance. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -71,5 +86,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Swamp\n\n## Problem\n\nThe lake grows every day, but people cannot tell what a file contains, where it came from or whether it is right.\n\n## Symptoms\n\n- Users ask colleagues instead of the catalog.\n- The same data set is loaded several times under different names.\n- Nobody dares to delete anything.\n\n## Root Causes\n\n- \"Store everything first, describe it later\", and later never comes.\n- No owner for each data set.\n\n## Consequences\n\n- Analyses rest on wrong or old data.\n- Personal data stays longer than allowed, because nobody knows where it is.\n- Storage and search cost grow without use.\n\n## Detection\n\n- Count the data sets without an owner, a description or a known origin.\n- Count the data sets that nobody read in the last year.\n\n## Remediation\n\n- Refuse new data without an owner, origin and description.\n- Fill the catalog automatically with [[Metadata Harvesting]], and start with the data people use most.\n- Remove or archive what nobody claims.\n\n## Alternative Patterns\n\n[[Data Lake]] with a catalog and owners, [[Layered Data Refinement]], [[Data Lakehouse]].\n\n## When It May Be Acceptable\n\nA temporary, private area for an experiment, with a date on which it is deleted.\n"
+  "body_markdown": "# Data Swamp\n\n## Problem\n\nThe lake grows every day, but people cannot tell what a file contains, where it came from or whether it is right.\n\n## Symptoms\n\n- Users ask colleagues instead of the catalog.\n- The same data set is loaded several times under different names.\n- Nobody dares to delete anything.\n\n## Root Causes\n\n- \"Store everything first, describe it later\", and later never comes.\n- No owner for each data set.\n\n## Consequences\n\n- Analyses rest on wrong or old data.\n- Personal data stays longer than allowed, because nobody knows where it is.\n- Storage and search cost grow without use.\n\n## Detection\n\n- Count the data sets without an owner, a description or a known origin.\n- Count the data sets that nobody read in the last year.\n\n## Remediation\n\n- Refuse new data without an owner, origin and description.\n- Fill the catalog automatically with [[Metadata Harvesting]], and start with the data people use most.\n- Remove or archive what nobody claims. First check whether you are required to keep it. Then block access for a while, to see whether anybody misses it. Wait long enough for work that happens once a year.\n\n## Alternative Patterns\n\n[[Data Lake]] with a catalog and owners, [[Layered Data Refinement]], [[Data Lakehouse]].\n\n## When It May Be Acceptable\n\nA temporary, private area for an experiment, with a date on which it is deleted.\n"
 }

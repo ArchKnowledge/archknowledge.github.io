@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 267 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Data Swamp</h1>
   <p class="lead">Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>The lake grows every day, but people cannot tell what a file contains, where it came from or whether it is right.</p>
@@ -84,14 +84,14 @@
 <ul>
 <li>Refuse new data without an owner, origin and description.</li>
 <li>Fill the catalog automatically with <a class="ref t-pattern" href="../knowledge/da-pat-0011.html">Metadata Harvesting</a>, and start with the data people use most.</li>
-<li>Remove or archive what nobody claims.</li>
+<li>Remove or archive what nobody claims. First check whether you are required to keep it. Then block access for a while, to see whether anybody misses it. Wait long enough for work that happens once a year.</li>
 </ul>
 <h2>Alternative Patterns</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a> with a catalog and owners, <a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a>.</p>
 <h2>When It May Be Acceptable</h2>
 <p>A temporary, private area for an experiment, with a date on which it is deleted.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0007</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Data%20Swamp.md">19-architecture-patterns/anti-patterns/Data Swamp.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0007</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Data%20Swamp.md">19-architecture-patterns/anti-patterns/Data Swamp.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0011.html">Metadata Harvesting</a><span class="muted">Pattern</span></td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Nargesian et al., Data Lake Management: Challenges and Opportunities, PVLDB 12(12), 2019, <a href="https://doi.org/10.14778/3352063.3352116">https://doi.org/10.14778/3352063.3352116</a></li><li>Hai, Koutras, Quix &amp; Jarke, Data Lakes: A Survey of Functions and Systems, 2023, <a href="https://arxiv.org/abs/2106.09592">https://arxiv.org/abs/2106.09592</a></li></ul>

@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.",
   "aliases": [
     "Synchronous Call Chain",
     "Cascading Failure"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Chain of Waiting Calls.md",
   "relationships": [
     {
@@ -52,6 +59,20 @@
       "ref": "AWS, Timeouts, retries, and backoff with jitter",
       "date": "2026-12-24",
       "note": "Grade C, a supplier. Supports: with five layers that each try three times, the load on the last one grows 243 times. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, Timeouts, retries, and backoff with jitter, on side effects",
+      "date": "2026-12-30",
+      "note": "Grade C, a supplier. Supports: a call that changes something is not safe to repeat, unless the receiver makes sure that it happens only once. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -63,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Chain of Waiting Calls\n\n## Problem\n\nSystem A waits for B, B waits for C, and C waits for D. If D is slow, everything is slow.\n\n## Symptoms\n\n- One small system goes down, and the web shop stops.\n- Everything is slow, and each team says that its own system is fine.\n\n## Root Causes\n\n- Calling another system is the only way that people know.\n- Nobody has an overview of who calls whom.\n\n## Consequences\n\n- The chain fails more often than each of its parts. With four systems that each work 99.5% of the time, about 98% is left.\n- When every layer tries again after a failure, the last system gets many times more work, exactly when it cannot handle it.\n\n## Detection\n\n- Follow one request through all systems, and count how many wait at the same time.\n\n## Remediation\n\n- Ask for each step whether the customer has to wait for it. If not, use a [[Message Queue]] or an event.\n- Keep a copy of data that you need all the time.\n- Set a time limit on each call, and let only one layer try again.\n\n## Alternative Patterns\n\n[[Message Queue]], [[Event-Driven Integration]], [[Asynchronous Request and Reply]].\n\n## When It May Be Acceptable\n\nA short chain where every answer is really needed, with time limits and a plan for failure.\n"
+  "body_markdown": "# Chain of Waiting Calls\n\n## Problem\n\nSystem A waits for B, B waits for C, and C waits for D. If D is slow, everything is slow.\n\n## Symptoms\n\n- One small system goes down, and the web shop stops.\n- Everything is slow, and each team says that its own system is fine.\n\n## Root Causes\n\n- Calling another system is the only way that people know.\n- Nobody has an overview of who calls whom.\n\n## Consequences\n\n- The chain fails more often than each of its parts. With four systems that each work 99.5% of the time, about 98% is left.\n- When every layer tries again after a failure, the last system gets many times more work, exactly when it cannot handle it.\n\n## Detection\n\n- Follow one request through all systems, and count how many wait at the same time.\n\n## Remediation\n\n- Ask for each step whether the customer has to wait for it. If not, use a [[Message Queue]] or an event.\n- Keep a copy of data that you need all the time.\n- Set a time limit on each call, and let only one layer try again.\n- Repeat a call automatically only if doing it twice does no harm; see [[Idempotent Receiver]]. Otherwise a customer may pay twice.\n\n## Alternative Patterns\n\n[[Message Queue]], [[Event-Driven Integration]], [[Asynchronous Request and Reply]].\n\n## When It May Be Acceptable\n\nA short chain where every answer is really needed, with time limits and a plan for failure.\n"
 }

@@ -213,7 +213,7 @@
           "status": "proposed",
           "href": "knowledge/da-apt-0012.html",
           "summary": "One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.",
-          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Anti-pattern, medium confidence, reviewed, 2 sources",
           "consequences": [
             "The chain fails more often than each of its parts. With four systems that each work 99.5% of the time, about 98% is left.",
             "When every layer tries again after a failure, the last system gets many times more work, exactly when it cannot handle it."
@@ -221,7 +221,8 @@
           "remediation": [
             "Ask for each step whether the customer has to wait for it. If not, use a Message Queue or an event.",
             "Keep a copy of data that you need all the time.",
-            "Set a time limit on each call, and let only one layer try again."
+            "Set a time limit on each call, and let only one layer try again.",
+            "Repeat a call automatically only if doing it twice does no harm; see Idempotent Receiver. Otherwise a customer may pay twice."
           ]
         }
       ]

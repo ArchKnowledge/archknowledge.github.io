@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 258 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 267 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Guessing When the Previous Step Is Done</h1>
   <p class="lead">A job starts at three o&#x27;clock, because the job before it is usually done by half past two.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>One job needs the result of another, but only the clock connects them.</p>
@@ -83,6 +83,7 @@
 <ul>
 <li>State the order: <a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a> or <a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a>.</li>
 <li>Between teams: <a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a>.</li>
+<li>Show on each report how recent the data is, so that readers notice old figures.</li>
 <li>As a first step, let a job check whether its input is complete, and stop if it is not.</li>
 </ul>
 <h2>Alternative Patterns</h2>
@@ -90,7 +91,7 @@
 <h2>When It May Be Acceptable</h2>
 <p>When the later job checks its input itself, and old figures do no harm.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0021</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Guessing%20When%20the%20Previous%20Step%20Is%20Done.md">19-architecture-patterns/anti-patterns/Guessing When the Previous Step Is Done.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0021</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Guessing%20When%20the%20Previous%20Step%20Is%20Done.md">19-architecture-patterns/anti-patterns/Guessing When the Previous Step Is Done.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a><span class="muted">Pattern</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a><span class="muted">Pattern</span></td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Apache Airflow 3.4.1 documentation, Dags, <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html">https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html</a></li><li>Google, The Site Reliability Workbook, chapter 13: Data Processing Pipelines, <a href="https://sre.google/workbook/data-processing/">https://sre.google/workbook/data-processing/</a></li></ul>
