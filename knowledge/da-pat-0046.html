@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 195 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 204 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Sequence Number</h1>
   <p class="lead">Let the database give each new record the next number.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Records need a short identifier that never has to change.</p>
@@ -65,7 +65,7 @@
 <li>Small and fast vs. one place that gives out the numbers.</li>
 </ul>
 <h2>Solution</h2>
-<p>The database gives each new record the next number. The number has no meaning. Existing numbers from the business are kept in their own field, with a rule that they are unique.</p>
+<p>The database gives each new record the next number. The number has no meaning. Choose a large enough number type from the start, because changing it later is a lot of work. The usual one in PostgreSQL stops at about 2.1 billion. Existing numbers from the business are kept in their own field, with a rule that they are unique.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">New record → database gives the next number → other tables refer to it
 </code></pre>
@@ -104,10 +104,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0046</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Sequence%20Number.md">19-architecture-patterns/Sequence Number.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0046</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Sequence%20Number.md">19-architecture-patterns/Sequence Number.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0036.html">Identifier</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0014.html">Identifier Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0004.html">PostgreSQL</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0014.html">Identifier Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Kimball Group, Dimension Surrogate Keys, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/</a></li><li>PostgreSQL documentation, Identity Columns, <a href="https://www.postgresql.org/docs/current/ddl-identity-columns.html">https://www.postgresql.org/docs/current/ddl-identity-columns.html</a></li><li>Google Cloud, Spanner, Schemas overview, <a href="https://docs.cloud.google.com/spanner/docs/schema-and-data-model">https://docs.cloud.google.com/spanner/docs/schema-and-data-model</a></li></ul>
+      <h2>Sources</h2><ul><li>Kimball Group, Dimension Surrogate Keys, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/</a></li><li>PostgreSQL documentation, Identity Columns, <a href="https://www.postgresql.org/docs/current/ddl-identity-columns.html">https://www.postgresql.org/docs/current/ddl-identity-columns.html</a></li><li>Google Cloud, Spanner, Schemas overview, <a href="https://docs.cloud.google.com/spanner/docs/schema-and-data-model">https://docs.cloud.google.com/spanner/docs/schema-and-data-model</a></li><li>PostgreSQL documentation, Numeric Types, <a href="https://www.postgresql.org/docs/current/datatype-numeric.html">https://www.postgresql.org/docs/current/datatype-numeric.html</a></li><li>PostgreSQL documentation, Sequence Manipulation Functions, <a href="https://www.postgresql.org/docs/current/functions-sequence.html">https://www.postgresql.org/docs/current/functions-sequence.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0046%20-%20Sequence%20Number">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

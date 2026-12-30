@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 195 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 204 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-quality.html">Data Quality</a></p>
   <h1>Data Quality Monitoring</h1>
   <p class="lead">Let data through, measure its quality regularly, and warn somebody when it differs from normal.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Nobody knows whether the data gets better or worse, and strange values are found by chance.</p>
@@ -65,7 +65,7 @@
 <li>Seeing everything vs. too many warnings.</li>
 </ul>
 <h2>Solution</h2>
-<p>Measure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.</p>
+<p>Measure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Show them to the users too, next to the data. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Data → measure → history of measurements → different from normal? → message to the owner → cause at the source
 </code></pre>
@@ -80,7 +80,7 @@
 </ul>
 <h2>Risks</h2>
 <ul>
-<li>So many warnings that nobody reads them. Start with a few.</li>
+<li>So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.</li>
 <li>Slowly growing mistakes start to look normal.</li>
 </ul>
 <h2>When to Use</h2>
@@ -102,10 +102,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0026.html">Select Where Data Quality Is Checked</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0068</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Quality%20Monitoring.md">19-architecture-patterns/Data Quality Monitoring.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0068</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Quality%20Monitoring.md">19-architecture-patterns/Data Quality Monitoring.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0018.html">Data Quality Check Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0021.html">Great Expectations</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0018.html">Data Quality Check Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li><li>UK Government, The Government Data Quality Framework: guidance, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>AWS, AWS Glue Data Quality, <a href="https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html">https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li><li>UK Government, The Government Data Quality Framework: guidance, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>AWS, AWS Glue Data Quality, <a href="https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html">https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html</a></li><li>Google, Site Reliability Engineering, chapter 6, Monitoring Distributed Systems, <a href="https://sre.google/sre-book/monitoring-distributed-systems/">https://sre.google/sre-book/monitoring-distributed-systems/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0068%20-%20Data%20Quality%20Monitoring">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

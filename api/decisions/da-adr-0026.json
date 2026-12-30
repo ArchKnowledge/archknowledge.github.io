@@ -110,14 +110,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0066.html",
           "summary": "Check data at the moment that somebody enters it, when the person who knows the answer is still there.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Only works in systems that you can change.",
             "Rules that need data from other systems are hard to check here."
           ],
           "risks": [
             "Too many obligatory fields lead to invented answers that look right.",
-            "A value can have the right form and still be wrong."
+            "A value can have the right form and still be wrong.",
+            "Rules for names are too strict. Not everybody has a first and a last name."
           ],
           "example_products": [
             {
@@ -132,12 +133,12 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0068.html",
           "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "The wrong data has already been used when the warning comes."
           ],
           "risks": [
-            "So many warnings that nobody reads them. Start with a few.",
+            "So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.",
             "Slowly growing mistakes start to look normal."
           ],
           "example_products": [
@@ -178,9 +179,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0010.html",
           "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
-            "Rule sprawl; false positives."
+            "Rule sprawl; false positives. Start a new rule as a warning, see how often it goes off, and only then let it block. Do not do that where a mistake does direct harm, such as in payments."
           ],
           "risks": [
             "Gates that only warn become ignored."
@@ -198,13 +199,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0067.html",
           "summary": "Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Costs extra time and storage.",
             "Users wait longer when a check fails."
           ],
           "risks": [
-            "A check that is too strict keeps good data away. Then people learn to switch it off.",
+            "A check that is too strict keeps good data away. Then people learn to switch it off. Agree who may publish anyway after a failed check, and record it.",
             "Nobody notices that the data has been old for a week. Show the date."
           ]
         },
@@ -214,12 +215,12 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0068.html",
           "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "The wrong data has already been used when the warning comes."
           ],
           "risks": [
-            "So many warnings that nobody reads them. Start with a few.",
+            "So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.",
             "Slowly growing mistakes start to look normal."
           ],
           "example_products": [
@@ -260,13 +261,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0067.html",
           "summary": "Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Costs extra time and storage.",
             "Users wait longer when a check fails."
           ],
           "risks": [
-            "A check that is too strict keeps good data away. Then people learn to switch it off.",
+            "A check that is too strict keeps good data away. Then people learn to switch it off. Agree who may publish anyway after a failed check, and record it.",
             "Nobody notices that the data has been old for a week. Show the date."
           ]
         },
@@ -276,12 +277,12 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0068.html",
           "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "The wrong data has already been used when the warning comes."
           ],
           "risks": [
-            "So many warnings that nobody reads them. Start with a few.",
+            "So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.",
             "Slowly growing mistakes start to look normal."
           ],
           "example_products": [
@@ -322,12 +323,12 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0068.html",
           "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "The wrong data has already been used when the warning comes."
           ],
           "risks": [
-            "So many warnings that nobody reads them. Start with a few.",
+            "So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.",
             "Slowly growing mistakes start to look normal."
           ],
           "example_products": [

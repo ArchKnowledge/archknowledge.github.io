@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "created": "2026-09-29",
   "updated": "2026-12-30",
   "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
   "aliases": [
     "Quality Firewall"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.4.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Quality Gate.md",
   "relationships": [
     {
@@ -102,7 +109,8 @@
     }
   ],
   "sources": [
-    "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
+    "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867",
+    "dbt Labs, severity, error_if, and warn_if, https://docs.getdbt.com/reference/resource-configs/severity"
   ],
   "evidence": [
     {
@@ -110,6 +118,20 @@
       "ref": "Schelter et al. 2018, sections 3.1 and 6, listing 1",
       "date": "2026-12-23",
       "note": "Grade B. Supports in part: declared checks with a level (error or warning) that run in ingestion pipelines, and producers that stop publishing when data fails. Not covered: quarantine and routing issues to a steward. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "dbt Labs, severity",
+      "date": "2026-12-30",
+      "note": "Grade A for dbt. Supports: a rule can have one limit for a warning and another for an error. The order, first warn and then block, is our advice. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.4.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -121,5 +143,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Quality Gate\n\n## Problem\n\nBad data propagates silently to consumers and is discovered late.\n\n## Context\n\nPipelines between layers, producer interfaces, migrations.\n\n## Forces\n\n- Blocking protects consumers but can halt the business.\n- Rule maintenance effort.\n\n## Solution\n\nAt each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.\n\n## Architecture\n\n```text\nInput \u2192 rule engine (rules from contract/catalog) \u2192 pass \u2192 next layer\n                                               \u2198 fail(blocking) \u2192 quarantine + issue\n                                               \u2198 fail(warning) \u2192 pass + flag\n```\n\nThis repository applies the same pattern to knowledge: VALID / WARNING / BLOCKING ERROR.\n\n## Advantages\n\n- Early detection; measurable quality; evidence for audits.\n\n## Disadvantages\n\n- Rule sprawl; false positives.\n\n## Risks\n\n- Gates that only warn become ignored.\n\n## When to Use\n\n- Any promotion to a trusted layer; migration loads.\n\n## When Not to Use\n\n- Exploratory sandboxes.\n- Mistakes that show only in the whole load, such as missing data \u2192 [[Check Before Publishing]].\n\n## Alternatives\n\nDownstream reconciliation only (weaker).\n\n## Examples\n\n- Blocking rule \"policy has exactly one holder\"; warning rule \"email present\".\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n- [[Select Data Migration Approach]]\n"
+  "body_markdown": "# Data Quality Gate\n\n## Problem\n\nBad data propagates silently to consumers and is discovered late.\n\n## Context\n\nPipelines between layers, producer interfaces, migrations.\n\n## Forces\n\n- Blocking protects consumers but can halt the business.\n- Rule maintenance effort.\n\n## Solution\n\nAt each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward. Give records that are set aside an owner and a deadline, or they stay there and are missing from every report. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.\n\n## Architecture\n\n```text\nInput \u2192 rule engine (rules from contract/catalog) \u2192 pass \u2192 next layer\n                                               \u2198 fail(blocking) \u2192 quarantine + issue\n                                               \u2198 fail(warning) \u2192 pass + flag\n```\n\nThis repository applies the same pattern to knowledge: VALID / WARNING / BLOCKING ERROR.\n\n## Advantages\n\n- Early detection; measurable quality; evidence for audits.\n\n## Disadvantages\n\n- Rule sprawl; false positives. Start a new rule as a warning, see how often it goes off, and only then let it block. Do not do that where a mistake does direct harm, such as in payments.\n\n## Risks\n\n- Gates that only warn become ignored.\n\n## When to Use\n\n- Any promotion to a trusted layer; migration loads.\n\n## When Not to Use\n\n- Exploratory sandboxes.\n- Mistakes that show only in the whole load, such as missing data \u2192 [[Check Before Publishing]].\n\n## Alternatives\n\nDownstream reconciliation only (weaker).\n\n## Examples\n\n- Blocking rule \"policy has exactly one holder\"; warning rule \"email present\".\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n- [[Select Data Migration Approach]]\n"
 }

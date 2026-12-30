@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Let the database give each new record the next number.",
   "aliases": [
     "Surrogate Key",
     "Auto-Increment",
     "Identity Column"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Sequence Number.md",
   "relationships": [
     {
@@ -52,7 +59,9 @@
   "sources": [
     "Kimball Group, Dimension Surrogate Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/",
     "PostgreSQL documentation, Identity Columns, https://www.postgresql.org/docs/current/ddl-identity-columns.html",
-    "Google Cloud, Spanner, Schemas overview, https://docs.cloud.google.com/spanner/docs/schema-and-data-model"
+    "Google Cloud, Spanner, Schemas overview, https://docs.cloud.google.com/spanner/docs/schema-and-data-model",
+    "PostgreSQL documentation, Numeric Types, https://www.postgresql.org/docs/current/datatype-numeric.html",
+    "PostgreSQL documentation, Sequence Manipulation Functions, https://www.postgresql.org/docs/current/functions-sequence.html"
   ],
   "evidence": [
     {
@@ -72,6 +81,26 @@
       "ref": "Google Cloud, Spanner, choosing a primary key",
       "date": "2026-12-23",
       "note": "Grade A for Spanner. Supports the limit: in a database that spreads data over servers, rising numbers all go to one server. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL documentation, Numeric Types",
+      "date": "2026-12-30",
+      "note": "Grade A for PostgreSQL. Supports: the type integer goes up to 2,147,483,647, and bigint much further. That changing it later is much work is our own remark. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL documentation, Sequence Manipulation Functions",
+      "date": "2026-12-30",
+      "note": "Grade A for PostgreSQL. Supports: a number is not given out again when storing fails, so there can be gaps. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -83,5 +112,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Sequence Number\n\n## Problem\n\nRecords need a short identifier that never has to change.\n\n## Context\n\nOne database creates the records.\n\n## Forces\n\n- Small and fast vs. one place that gives out the numbers.\n\n## Solution\n\nThe database gives each new record the next number. The number has no meaning. Existing numbers from the business are kept in their own field, with a rule that they are unique.\n\n## Architecture\n\n```text\nNew record \u2192 database gives the next number \u2192 other tables refer to it\n```\n\n## Advantages\n\n- Short, fast and easy to read out.\n\n## Disadvantages\n\n- The record has no identifier until the database has stored it.\n- Two databases give out the same numbers, so combining them needs translation.\n\n## Risks\n\n- Outsiders see the number. They can guess the next one, and estimate how many orders you have.\n- People expect no gaps. Gaps are normal, so do not use it as an invoice number that must be consecutive.\n\n## When to Use\n\n- One database, and the number stays inside.\n\n## When Not to Use\n\n- Records are created in several places \u2192 [[Time-Ordered UUID]].\n- Outsiders see the identifier \u2192 add a [[Separate Public Identifier]].\n- A database that spreads data over many servers by key.\n\n## Alternatives\n\n[[Time-Ordered UUID]], [[Natural Identifier]].\n\n## Examples\n\n- Order lines in the database of a webshop.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+  "body_markdown": "# Sequence Number\n\n## Problem\n\nRecords need a short identifier that never has to change.\n\n## Context\n\nOne database creates the records.\n\n## Forces\n\n- Small and fast vs. one place that gives out the numbers.\n\n## Solution\n\nThe database gives each new record the next number. The number has no meaning. Choose a large enough number type from the start, because changing it later is a lot of work. The usual one in PostgreSQL stops at about 2.1 billion. Existing numbers from the business are kept in their own field, with a rule that they are unique.\n\n## Architecture\n\n```text\nNew record \u2192 database gives the next number \u2192 other tables refer to it\n```\n\n## Advantages\n\n- Short, fast and easy to read out.\n\n## Disadvantages\n\n- The record has no identifier until the database has stored it.\n- Two databases give out the same numbers, so combining them needs translation.\n\n## Risks\n\n- Outsiders see the number. They can guess the next one, and estimate how many orders you have.\n- People expect no gaps. Gaps are normal, so do not use it as an invoice number that must be consecutive.\n\n## When to Use\n\n- One database, and the number stays inside.\n\n## When Not to Use\n\n- Records are created in several places \u2192 [[Time-Ordered UUID]].\n- Outsiders see the identifier \u2192 add a [[Separate Public Identifier]].\n- A database that spreads data over many servers by key.\n\n## Alternatives\n\n[[Time-Ordered UUID]], [[Natural Identifier]].\n\n## Examples\n\n- Order lines in the database of a webshop.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
 }

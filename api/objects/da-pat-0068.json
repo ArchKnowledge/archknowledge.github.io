@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Let data through, measure its quality regularly, and warn somebody when it differs from normal.",
   "aliases": [
     "Data Observability",
     "Data Quality Dashboard",
     "Anomaly Detection on Data"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Quality Monitoring.md",
   "relationships": [
     {
@@ -52,7 +59,8 @@
   "sources": [
     "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867",
     "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
-    "AWS, AWS Glue Data Quality, https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
+    "AWS, AWS Glue Data Quality, https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+    "Google, Site Reliability Engineering, chapter 6, Monitoring Distributed Systems, https://sre.google/sre-book/monitoring-distributed-systems/"
   ],
   "evidence": [
     {
@@ -72,6 +80,26 @@
       "ref": "AWS, Glue Data Quality",
       "date": "2026-12-24",
       "note": "Grade A for AWS Glue, grade C in general. Supports: data can be checked while it moves and while it is stored, and unusual values can be found automatically. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google, Site Reliability Engineering, chapter 6",
+      "date": "2026-12-30",
+      "note": "Grade B, about systems and not about data. Supports: every alarm must ask for action, or people stop reading them. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "The Government Data Quality Framework: guidance, on reporting",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: tell the users about the quality of the data, so that they can use it in the right way. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -83,5 +111,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Quality Monitoring\n\n## Problem\n\nNobody knows whether the data gets better or worse, and strange values are found by chance.\n\n## Context\n\nMuch data with small mistakes, or mistakes that no fixed rule describes.\n\n## Forces\n\n- Seeing everything vs. too many warnings.\n\n## Solution\n\nMeasure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.\n\n## Architecture\n\n```text\nData \u2192 measure \u2192 history of measurements \u2192 different from normal? \u2192 message to the owner \u2192 cause at the source\n```\n\n## Advantages\n\n- Nothing stops, so the work goes on.\n- Finds problems that nobody made a rule for.\n\n## Disadvantages\n\n- The wrong data has already been used when the warning comes.\n\n## Risks\n\n- So many warnings that nobody reads them. Start with a few.\n- Slowly growing mistakes start to look normal.\n\n## When to Use\n\n- Beside every other check, and by itself when a mistake does little harm.\n\n## When Not to Use\n\n- As the only check on data that is used to pay people or to decide about them.\n\n## Alternatives\n\nA yearly inspection by hand. That finds other things, but late.\n\n## Examples\n\n- The share of customers without an e-mail address goes from 4% to 19% in one night. A new form turned out to be the cause.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
+  "body_markdown": "# Data Quality Monitoring\n\n## Problem\n\nNobody knows whether the data gets better or worse, and strange values are found by chance.\n\n## Context\n\nMuch data with small mistakes, or mistakes that no fixed rule describes.\n\n## Forces\n\n- Seeing everything vs. too many warnings.\n\n## Solution\n\nMeasure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Show them to the users too, next to the data. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.\n\n## Architecture\n\n```text\nData \u2192 measure \u2192 history of measurements \u2192 different from normal? \u2192 message to the owner \u2192 cause at the source\n```\n\n## Advantages\n\n- Nothing stops, so the work goes on.\n- Finds problems that nobody made a rule for.\n\n## Disadvantages\n\n- The wrong data has already been used when the warning comes.\n\n## Risks\n\n- So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.\n- Slowly growing mistakes start to look normal.\n\n## When to Use\n\n- Beside every other check, and by itself when a mistake does little harm.\n\n## When Not to Use\n\n- As the only check on data that is used to pay people or to decide about them.\n\n## Alternatives\n\nA yearly inspection by hand. That finds other things, but late.\n\n## Examples\n\n- The share of customers without an e-mail address goes from 4% to 19% in one night. A new form turned out to be the cause.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
 }

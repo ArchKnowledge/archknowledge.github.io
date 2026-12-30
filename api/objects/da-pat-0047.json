@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.",
   "aliases": [
     "UUIDv7",
     "Universally Unique Identifier",
     "GUID"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Time-Ordered UUID.md",
   "relationships": [
     {
@@ -58,6 +65,20 @@
       "ref": "IETF, RFC 9562",
       "date": "2026-12-23",
       "note": "Grade A. Supports: no central body is needed; version 7 starts with the time, so new values are close together in an index; random versions can be much slower there; do not assume that a UUID is hard to guess. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RFC 9562, sections 6.1 and 6.13",
+      "date": "2026-12-30",
+      "note": "Grade A. Supports: no guarantee about how close the time in it is to the real time; store it as 128 bits where possible, because text takes 288 bits. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -69,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Time-Ordered UUID\n\n## Problem\n\nSeveral systems or devices create records at the same time and cannot ask one place for a number.\n\n## Context\n\nApps that work offline, several databases, and data that is combined later.\n\n## Forces\n\n- Independent of each other vs. long and unreadable.\n\n## Solution\n\nEach place creates a UUID of version 7 itself. The first part is the time, the rest is random. The chance that two are equal is very small. Because new values follow each other, the index of the database stays fast. With a fully random version 4 it can become much slower.\n\n## Architecture\n\n```text\nDevice A \u2192 UUID \u2510\nDevice B \u2192 UUID \u253c\u2192 one database, no translation\nSystem C \u2192 UUID \u2518\n```\n\n## Advantages\n\n- A record has its identifier before it is stored.\n- Data from several sources can be combined without clashes.\n\n## Disadvantages\n\n- 16 bytes, where a number takes 4 or 8.\n- Nobody can read it out over the phone.\n\n## Risks\n\n- It is treated as a secret. The standard says not to do that: always check who may see the record.\n- The identifier shows when the record was made. If that must stay hidden, add a [[Separate Public Identifier]].\n\n## When to Use\n\n- Records are created in more than one place.\n\n## When Not to Use\n\n- One database is enough and size matters \u2192 [[Sequence Number]].\n\n## Alternatives\n\n[[Sequence Number]].\n\n## Examples\n\n- Inspectors make reports on a tablet without a connection. The reports are sent in later and keep their identifier.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+  "body_markdown": "# Time-Ordered UUID\n\n## Problem\n\nSeveral systems or devices create records at the same time and cannot ask one place for a number.\n\n## Context\n\nApps that work offline, several databases, and data that is combined later.\n\n## Forces\n\n- Independent of each other vs. long and unreadable.\n\n## Solution\n\nEach place creates a UUID of version 7 itself. The first part is the time, the rest is random. The chance that two are equal is very small. Because new values follow each other, the index of the database stays fast. With a fully random version 4 it can become much slower.\n\n## Architecture\n\n```text\nDevice A \u2192 UUID \u2510\nDevice B \u2192 UUID \u253c\u2192 one database, no translation\nSystem C \u2192 UUID \u2518\n```\n\n## Advantages\n\n- A record has its identifier before it is stored.\n- Data from several sources can be combined without clashes.\n\n## Disadvantages\n\n- 16 bytes, where a number takes 4 or 8. Store it as a UUID and not as text, which takes more than twice the space.\n- Nobody can read it out over the phone.\n\n## Risks\n\n- It is treated as a secret. The standard says not to do that: always check who may see the record.\n- The time in it is used as the date of the record. The standard does not guarantee that it is right, so keep a separate date field.\n- The identifier shows when the record was made. If that must stay hidden, add a [[Separate Public Identifier]].\n\n## When to Use\n\n- Records are created in more than one place.\n\n## When Not to Use\n\n- One database is enough and size matters \u2192 [[Sequence Number]].\n\n## Alternatives\n\n[[Sequence Number]].\n\n## Examples\n\n- Inspectors make reports on a tablet without a connection. The reports are sent in later and keep their identifier.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
 }

@@ -12,7 +12,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
   "updated": "2026-12-30",
   "summary": "Add a calculated digit to a number, so that most typing mistakes are noticed at once.",
@@ -20,6 +20,13 @@
     "Control Digit",
     "Checksum Digit"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Check Digit.md",
   "relationships": [
     {
@@ -37,7 +44,9 @@
   ],
   "sources": [
     "Wikipedia, Luhn algorithm, https://en.wikipedia.org/wiki/Luhn_algorithm",
-    "United States, 45 CFR 162.406 Standard unique health identifier for health care providers, https://www.law.cornell.edu/cfr/text/45/162.406"
+    "United States, 45 CFR 162.406 Standard unique health identifier for health care providers, https://www.law.cornell.edu/cfr/text/45/162.406",
+    "Centers for Medicare & Medicaid Services, Requirements for NPI Check Digit, https://www.cms.gov/Regulations-and-Guidance/Administrative-Simplification/NationalProvIdentStand/Downloads/NPIcheckdigit.pdf",
+    "Wikipedia, International Bank Account Number, https://en.wikipedia.org/wiki/International_Bank_Account_Number"
   ],
   "evidence": [
     {
@@ -51,6 +60,26 @@
       "ref": "45 CFR 162.406(a)",
       "date": "2026-12-30",
       "note": "Grade A, as an example of its use. Supports: the national number for care providers in the United States has a check digit in the tenth position. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "CMS, Requirements for NPI Check Digit",
+      "date": "2026-12-30",
+      "note": "Grade A for this number. Supports: the calculation of Luhn, step by step. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Wikipedia, International Bank Account Number",
+      "date": "2026-12-30",
+      "note": "Grade D. Supports: an IBAN has two check digits, calculated with MOD 97-10. The numbers of the test are our own; the issue of the review describes it. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -61,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Check Digit\n\n## Problem\n\nSomebody types one wrong digit, and gets the record of another person.\n\n## Context\n\nNumbers that people copy from paper, read out on the phone or type into a form.\n\n## Forces\n\n- One digit more to type vs. mistakes that nobody notices.\n\n## Solution\n\nCalculate one extra digit from the others, and put it at the end. Every form does the same calculation and refuses a number that is not right. Use a known method, such as Luhn, and not one of your own.\n\n## Architecture\n\n```text\nNumber 7992739871 \u2192 calculate \u2192 3 \u2192 people see 79927398713\nTyped: 79927398731 \u2192 calculation is not right \u2192 \"check the number\"\n```\n\n## Advantages\n\n- The mistake shows while the person is still there.\n- It works without asking the database.\n\n## Disadvantages\n\n- It does not find every mistake.\n- Existing numbers have no check digit. Adding one changes all of them.\n\n## Risks\n\n- It is taken for security. Anyone can calculate it.\n\n## When to Use\n\n- People type the number or read it out.\n\n## When Not to Use\n\n- Only computers pass the number on.\n\n## Alternatives\n\nShow the name that belongs to the number, and ask whether it is right.\n\n## Examples\n\n- A library puts a check digit in the numbers of its members, because they are often read out on the phone.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+  "body_markdown": "# Check Digit\n\n## Problem\n\nSomebody types one wrong digit, and gets the record of another person.\n\n## Context\n\nNumbers that people copy from paper, read out on the phone or type into a form.\n\n## Forces\n\n- One digit more to type vs. mistakes that nobody notices.\n\n## Solution\n\nCalculate one extra digit from the others, and put it at the end. Every form does the same calculation and refuses a number that is not right. Use a known method, such as Luhn, and not one of your own.\n\n## Architecture\n\n```text\nNumber 7992739871 \u2192 calculate \u2192 3 \u2192 people see 79927398713\nTyped: 79927398731 \u2192 calculation is not right \u2192 \"check the number\"\n```\n\n## Advantages\n\n- The mistake shows while the person is still there.\n- It works without asking the database.\n\n## Disadvantages\n\n- It does not find every mistake. Two check digits find more, as in bank account numbers (IBAN). In a test with 3,000 made-up numbers for each method, Luhn missed about 2% of the swapped neighbours and the two digits missed none.\n- Existing numbers have no check digit. Adding one changes all of them.\n\n## Risks\n\n- It is taken for security. Anyone can calculate it.\n\n## When to Use\n\n- People type the number or read it out.\n\n## When Not to Use\n\n- Only computers pass the number on.\n\n## Alternatives\n\nShow the name that belongs to the number, and ask whether it is right.\n\n## Examples\n\n- A library puts a check digit in the numbers of its members, because they are often read out on the phone.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
 }

@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Use a number or code that already exists outside your systems, such as a country code.",
   "aliases": [
     "Natural Key",
     "Business Key"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Natural Identifier.md",
   "relationships": [
     {
@@ -56,7 +63,8 @@
   ],
   "sources": [
     "Kimball Group, Natural, Durable, and Supernatural Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/natural-durable-supernatural-key/",
-    "Kimball Group, Dimension Surrogate Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/"
+    "Kimball Group, Dimension Surrogate Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/",
+    "GDPR, Article 87, Processing of the national identification number, https://gdpr-info.eu/art-87-gdpr/"
   ],
   "evidence": [
     {
@@ -70,6 +78,20 @@
       "ref": "Kimball Group, surrogate keys",
       "date": "2026-12-23",
       "note": "Grade B. Supports the warning: such numbers from several systems can clash or be badly managed. Written about data warehouses. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GDPR, Article 87",
+      "date": "2026-12-30",
+      "note": "Grade A, read in an unofficial copy. Supports: each country can set its own conditions for the use of a national identity number. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {

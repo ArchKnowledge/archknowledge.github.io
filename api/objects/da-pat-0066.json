@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Check data at the moment that somebody enters it, when the person who knows the answer is still there.",
   "aliases": [
     "Input Validation",
     "Validation at Entry"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Check at Entry.md",
   "relationships": [
     {
@@ -56,7 +63,9 @@
   ],
   "sources": [
     "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
-    "PostgreSQL documentation, Constraints, https://www.postgresql.org/docs/current/ddl-constraints.html"
+    "PostgreSQL documentation, Constraints, https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "OWASP, Input Validation Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+    "W3C, Personal names around the world, https://www.w3.org/International/questions/qa-personal-names"
   ],
   "evidence": [
     {
@@ -70,6 +79,26 @@
       "ref": "PostgreSQL, Constraints",
       "date": "2026-12-24",
       "note": "Grade A for PostgreSQL. Supports: a database can refuse values that break a rule, whatever program sends them. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OWASP, Input Validation Cheat Sheet",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: checks in the browser can be bypassed, so repeat them on the server. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "W3C, Personal names around the world",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: names are built in many ways, and forms often assume too much. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -81,5 +110,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Check at Entry\n\n## Problem\n\nMistakes go in without anyone noticing, and are found weeks later by somebody who does not know the right answer.\n\n## Context\n\nForms, apps and interfaces of systems that you can change.\n\n## Forces\n\n- Correct data vs. getting on with the work.\n\n## Solution\n\nCheck each value while it is entered, and say what is wrong in plain words. Put the hardest rules in the database too, so that no program can go around them. Be careful with obligatory fields: people who do not know the answer make something up. Offer \"unknown\" as an answer.\n\n## Architecture\n\n```text\nPerson or system \u2192 form or interface: \"this date is in the future\" \u2192 database refuses what breaks a hard rule\n```\n\n## Advantages\n\n- The mistake is repaired once, by the person who knows.\n- Everyone who uses the data later profits.\n\n## Disadvantages\n\n- Only works in systems that you can change.\n- Rules that need data from other systems are hard to check here.\n\n## Risks\n\n- Too many obligatory fields lead to invented answers that look right.\n- A value can have the right form and still be wrong.\n\n## When to Use\n\n- Wherever the system can be changed. Start here.\n\n## When Not to Use\n\n- Data from suppliers or old systems that you cannot change \u2192 [[Data Quality Gate]] or [[Check Before Publishing]].\n\n## Alternatives\n\nChoose from a list instead of typing. That prevents mistakes rather than finding them.\n\n## Examples\n\n- A form refuses a date of birth in the future, and asks again when an age above 110 comes out.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
+  "body_markdown": "# Check at Entry\n\n## Problem\n\nMistakes go in without anyone noticing, and are found weeks later by somebody who does not know the right answer.\n\n## Context\n\nForms, apps and interfaces of systems that you can change.\n\n## Forces\n\n- Correct data vs. getting on with the work.\n\n## Solution\n\nCheck each value while it is entered, and say what is wrong in plain words. Put the hardest rules in the database too, so that no program can go around them. Always repeat a check of the browser on the server, because the one in the browser can be bypassed. Be careful with obligatory fields: people who do not know the answer make something up. Offer \"unknown\" as an answer.\n\n## Architecture\n\n```text\nPerson or system \u2192 form or interface: \"this date is in the future\" \u2192 database refuses what breaks a hard rule\n```\n\n## Advantages\n\n- The mistake is repaired once, by the person who knows.\n- Everyone who uses the data later profits.\n\n## Disadvantages\n\n- Only works in systems that you can change.\n- Rules that need data from other systems are hard to check here.\n\n## Risks\n\n- Too many obligatory fields lead to invented answers that look right.\n- A value can have the right form and still be wrong.\n- Rules for names are too strict. Not everybody has a first and a last name.\n\n## When to Use\n\n- Wherever the system can be changed. Start here.\n\n## When Not to Use\n\n- Data from suppliers or old systems that you cannot change \u2192 [[Data Quality Gate]] or [[Check Before Publishing]].\n\n## Alternatives\n\nChoose from a list instead of typing. That prevents mistakes rather than finding them.\n\n## Examples\n\n- A form refuses a date of birth in the future, and asks again when an age above 110 comes out.\n\n## Related Decisions\n\n- [[Select Where Data Quality Is Checked]]\n"
 }

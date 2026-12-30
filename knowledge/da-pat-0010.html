@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 195 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 204 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-quality.html">Data Quality</a></p>
   <h1>Data Quality Gate</h1>
   <p class="lead">Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Bad data propagates silently to consumers and is discovered late.</p>
@@ -66,7 +66,7 @@
 <li>Rule maintenance effort.</li>
 </ul>
 <h2>Solution</h2>
-<p>At each gate, evaluate owned rules (per <a class="ref t-concept" href="../knowledge/da-con-0022.html">dimension</a>) with a severity: <strong>blocking</strong> (stop/quarantine), <strong>warning</strong> (pass and flag), <strong>info</strong>. Record results as quality metadata and route issues to the owning steward. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.</p>
+<p>At each gate, evaluate owned rules (per <a class="ref t-concept" href="../knowledge/da-con-0022.html">dimension</a>) with a severity: <strong>blocking</strong> (stop/quarantine), <strong>warning</strong> (pass and flag), <strong>info</strong>. Record results as quality metadata and route issues to the owning steward. Give records that are set aside an owner and a deadline, or they stay there and are missing from every report. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Input → rule engine (rules from contract/catalog) → pass → next layer
                                                ↘ fail(blocking) → quarantine + issue
@@ -79,7 +79,7 @@
 </ul>
 <h2>Disadvantages</h2>
 <ul>
-<li>Rule sprawl; false positives.</li>
+<li>Rule sprawl; false positives. Start a new rule as a warning, see how often it goes off, and only then let it block. Do not do that where a mistake does direct harm, such as in payments.</li>
 </ul>
 <h2>Risks</h2>
 <ul>
@@ -106,10 +106,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0010</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Quality%20Gate.md">19-architecture-patterns/Data Quality Gate.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0010</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-quality.html">Data Quality</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.4.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Quality%20Gate.md">19-architecture-patterns/Data Quality Gate.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>measured-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0022.html">Data Quality Dimension</a><span class="muted">Concept</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0007.html">Data Swamp</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0005.html">Migration Without Data Profiling</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0004.html">Data Migration Reference Architecture</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0005.html">Quality Is Managed at the Source</a><span class="muted">Principle</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-tool" href="../knowledge/da-tpl-0001.html">Data Quality Rule Specification</a><span class="muted">Template</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0018.html">Data Quality Check Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0021.html">Great Expectations</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0004.html">Data Migration Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0018.html">Data Quality Check Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li></ul>
+      <h2>Sources</h2><ul><li>Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, <a href="https://doi.org/10.14778/3229863.3229867">https://doi.org/10.14778/3229863.3229867</a></li><li>dbt Labs, severity, error_if, and warn_if, <a href="https://docs.getdbt.com/reference/resource-configs/severity">https://docs.getdbt.com/reference/resource-configs/severity</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0010%20-%20Data%20Quality%20Gate">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
