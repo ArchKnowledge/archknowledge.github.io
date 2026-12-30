@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0016",
     "title": "Interaction Style Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -63,6 +63,32 @@
         true,
         false
       ]
+    },
+    "interaction.receiver_can_be_called": {
+      "fact": "interaction.receiver_can_be_called",
+      "question": "Does the receiver have an address that you can call at any time?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "interaction.saves_and_sends": {
+      "fact": "interaction.saves_and_sends",
+      "question": "Does the sender also save something itself, and must that never disagree with the message?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -103,7 +129,7 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "webhook"
+          "next": "q5"
         },
         "no": {
           "label": "no",
@@ -123,6 +149,36 @@
         "no": {
           "label": "no",
           "outcome": "queue"
+        }
+      }
+    },
+    "q5": {
+      "fact": "interaction.receiver_can_be_called",
+      "question": "Does the receiver have an address that you can call at any time?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "webhook"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "collect"
+        }
+      }
+    },
+    "q6": {
+      "fact": "interaction.saves_and_sends",
+      "question": "Does the sender also save something itself, and must that never disagree with the message?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "outbox"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "no-outbox"
         }
       }
     }
@@ -208,7 +264,7 @@
     },
     "webhook": {
       "label": "A call to an address of the receiver, for each event",
-      "next": null,
+      "next": "q6",
       "options": [
         {
           "id": "DA-PAT-0059",
@@ -244,9 +300,76 @@
       ],
       "avoid": []
     },
+    "collect": {
+      "label": "Offer a list of changes that the receiver collects",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0133",
+          "title": "Polling for Changes",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0133.html",
+          "summary": "Offer a list of changes, and let each receiver collect what is new when it suits them.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "News arrives as late as the time between two questions.",
+            "Most questions get an empty answer."
+          ],
+          "risks": [
+            "The receiver goes by time instead of number, and misses changes that were saved late.",
+            "Changes are removed before everyone has collected them."
+          ]
+        },
+        {
+          "id": "DA-PAT-0060",
+          "title": "Idempotent Receiver",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0060.html",
+          "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "The receiver has to save numbers, and to decide how long."
+          ],
+          "risks": [
+            "The sender makes a new number for each attempt, and the check does not work.",
+            "The work is done, but the number is not saved."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "outbox": {
+      "label": "Save the message together with the data, and send it afterwards",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0132",
+          "title": "Transactional Outbox",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0132.html",
+          "summary": "Save the message together with the data, and send it afterwards, so that the two never disagree.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "The message goes out a little later.",
+            "The outbox has to be emptied and watched."
+          ],
+          "risks": [
+            "A message is sent twice. The receiver needs an Idempotent Receiver.",
+            "The sending process stops and nobody notices. Watch the age of the oldest message."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "no-outbox": {
+      "label": "No outbox needed",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "events": {
       "label": "Publish what happened, and let other systems react",
-      "next": null,
+      "next": "q6",
       "options": [
         {
           "id": "DA-PAT-0028",
@@ -290,7 +413,7 @@
     },
     "queue": {
       "label": "A queue with one receiver per message",
-      "next": null,
+      "next": "q6",
       "options": [
         {
           "id": "DA-PAT-0058",

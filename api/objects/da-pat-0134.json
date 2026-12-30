@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0134",
+  "type": "pattern",
+  "title": "Migration with a Running Copy",
+  "domain": "Data Migration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.",
+  "aliases": [
+    "Near-Zero Downtime Migration",
+    "Online Data Migration"
+  ],
+  "path": "19-architecture-patterns/Migration with a Running Copy.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0024",
+      "title": "Data Migration"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PAT-0005",
+      "title": "Change Data Capture"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0004",
+      "title": "Data Migration Approach Decision Tree"
+    }
+  ],
+  "sources": [
+    "Microsoft, Migration execution, Cloud Adoption Framework, https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Migration execution, section 2.2",
+      "date": "2026-12-30",
+      "note": "Grade C, a supplier on a subject wider than its product. Supports: for a move with hardly any downtime, copy the data while the source works on, keep both the same, and switch at the end with a short interruption. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Migration with a Running Copy\n\n## Problem\n\nThe old system may not stop for hours, and its data cannot be moved in parts.\n\n## Context\n\nEverything belongs together, and people work with it nearly all the time. A break of a few minutes is possible.\n\n## Forces\n\n- Hardly any interruption vs. more technology that has to work at the same time.\n\n## Solution\n\nMake a full copy in the new system while people work on in the old one. Then pass on every change, for example with [[Change Data Capture]], until the new system is only seconds behind. Compare the two for days or weeks. Choose a quiet moment, stop the old system, let the last changes arrive, compare once more, and switch. Decide beforehand who may call it off, and up to which moment you can go back.\n\n## Architecture\n\n```text\nold system \u2500\u2500 full copy \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25ba new system\n     \u2514\u2500\u2500\u2500\u2500\u2500\u2500 every change since \u2500\u2500\u25ba     \u2502 compare\nquiet moment: stop old \u2192 last changes \u2192 compare \u2192 switch\n```\n\n## Advantages\n\n- People notice only a few minutes.\n- You can compare with real data for a long time before the switch.\n\n## Disadvantages\n\n- Passing on changes between two different structures is hard to build and to test.\n- Still one switch for everybody.\n\n## Risks\n\n- A change is missed, and nobody notices without a comparison.\n- After the switch, new data exists only in the new system. Going back then needs a stream of changes in the other direction.\n\n## When to Use\n\n- The system may stop for minutes but not for hours, and the data cannot be split.\n\n## When Not to Use\n\n- A quiet weekend is available \u2192 [[Big Bang Data Migration]]. That is simpler.\n- The data can be split \u2192 [[Phased Data Migration]], which has less at stake each time.\n\n## Alternatives\n\n[[Big Bang Data Migration]]; [[Phased Data Migration]].\n\n## Examples\n\n- A hospital copies its planning system in advance, and switches in ten minutes on a Sunday night.\n\n## Related Decisions\n\n- [[Select Data Migration Approach]]\n"
+}

@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing how to find out which records are about the same person, organisation or thing \u2014 by a shared number, with rules, with a score, and with or without people who check.",
   "aliases": [
     "Entity Resolution Strategy",
     "Deduplication Approach",
     "Customer Matching"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select Record Matching Approach.md",
   "relationships": [
     {
@@ -56,7 +63,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -66,5 +82,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Record Matching Approach\n\n## Context\n\nThe same customer, supplier or product is in several systems, or several times in one. Before you can bring the records together, you have to know which ones belong together. Decision archetype.\n\n## Problem\n\nHow do we decide that two records are about the same person, organisation or thing?\n\n## Options\n\n1. [[Matching on a Shared Identifier]]\n2. [[Matching with Fixed Rules]]\n3. [[Matching by Score]]\n\nWith each of them, [[Human Review of Doubtful Matches]] can be added.\n\n## Evaluation Criteria\n\nFalse matches; missed matches; can you explain a link; how well it deals with mistakes and empty fields; how much work it is.\n\n## Trade-offs\n\nRules are easy to explain, but miss records with a typing mistake. A score finds more, but needs somebody who understands and tests it. People prevent false matches, but cost time each week.\n\n## Decision\n\nPending \u2014 per context. Decide per kind of record: suppliers may have a number, while customers do not.\n\n## Consequences\n\n- The [[Data Owner]] says which mistake is worse, a false match or a missed one.\n- Links are saved next to the original records, and can be undone.\n- The quality is measured again when a source is added or changes.\n\n## Assumptions\n\n- There is a set of real pairs that people have judged, to test with.\n\n## Constraints\n\n- For data about people, you need a lawful reason to link the records; see [[GDPR]].\n\n## Related Architecture\n\n- [[Master Data Hub]] and [[Select Master Data Hub Style]]: where the linked records come together.\n- [[Golden Record]]: which value wins after the match.\n- [[Select Identifier Strategy]]: prevents part of this work for new records.\n\n## Open Questions\n\n- Should a program that learns from examples be a separate option? The sources say that the methods overlap, and that large comparisons are missing. It is now part of [[Matching by Score]].\n"
+  "body_markdown": "# Select Record Matching Approach\n\n## Context\n\nThe same customer, supplier or product is in several systems, or several times in one. Before you can bring the records together, you have to know which ones belong together. Decision archetype.\n\n## Problem\n\nHow do we decide that two records are about the same person, organisation or thing?\n\n## Options\n\n1. [[Matching on a Shared Identifier]]\n2. [[Matching with Fixed Rules]]\n3. [[Matching by Score]]\n\nWith each of them, [[Human Review of Doubtful Matches]] can be added. Option 1 often needs option 2 or 3 as well, for the records without the number.\n\n## Evaluation Criteria\n\nFalse matches; missed matches; can you explain a link; how well it deals with mistakes and empty fields; how much work it is.\n\n## Trade-offs\n\nRules are easy to explain, but miss records with a typing mistake. A score finds more, but needs somebody who understands and tests it. People prevent false matches, but cost time each week.\n\n## Decision\n\nPending \u2014 per context. Decide per kind of record: suppliers may have a number, while customers do not.\n\n## Consequences\n\n- The [[Data Owner]] says which mistake is worse, a false match or a missed one.\n- Links are saved next to the original records, and can be undone.\n- The quality is measured again when a source is added or changes.\n\n## Assumptions\n\n- There is a set of real pairs that people have judged, to test with.\n\n## Constraints\n\n- For data about people, you need a lawful reason to link the records; see [[GDPR]].\n\n## Related Architecture\n\n- [[Master Data Hub]] and [[Select Master Data Hub Style]]: where the linked records come together.\n- [[Golden Record]]: which value wins after the match.\n- [[Select Identifier Strategy]]: prevents part of this work for new records.\n\n## Open Questions\n\n- Should a program that learns from examples be a separate option? The sources say that the methods overlap, and that large comparisons are missing. It is now part of [[Matching by Score]].\n"
 }

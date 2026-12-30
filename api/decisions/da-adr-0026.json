@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0018",
     "title": "Data Quality Check Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
@@ -102,7 +102,7 @@
   "outcomes": {
     "entry": {
       "label": "Check while the data is entered, and keep measuring afterwards",
-      "next": null,
+      "next": "q2",
       "options": [
         {
           "id": "DA-PAT-0066",
@@ -169,7 +169,7 @@
       ]
     },
     "gate": {
-      "label": "Check each record on the way, and set the wrong ones aside",
+      "label": "Check each record on the way, set the wrong ones aside, and hold back the whole load when too many fail",
       "next": null,
       "options": [
         {
@@ -190,6 +190,22 @@
               "title": "Great Expectations",
               "href": "knowledge/da-tec-0021.html"
             }
+          ]
+        },
+        {
+          "id": "DA-PAT-0067",
+          "title": "Check Before Publishing",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0067.html",
+          "summary": "Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Costs extra time and storage.",
+            "Users wait longer when a check fails."
+          ],
+          "risks": [
+            "A check that is too strict keeps good data away. Then people learn to switch it off.",
+            "Nobody notices that the data has been old for a week. Show the date."
           ]
         },
         {

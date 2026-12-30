@@ -1,0 +1,60 @@
+{
+  "id": "DA-PAT-0128",
+  "type": "pattern",
+  "title": "Emergency Access",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "business",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Let people open data in an emergency that they normally may not see, record it, and check it afterwards.",
+  "aliases": [
+    "Break Glass",
+    "Break-Glass Access"
+  ],
+  "path": "19-architecture-patterns/Emergency Access.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0030",
+      "title": "Data Access Control"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0007",
+      "title": "Data Access Model Decision Tree"
+    }
+  ],
+  "sources": [
+    "United States, 45 CFR 164.312 Technical safeguards (HIPAA Security Rule), https://www.law.cornell.edu/cfr/text/45/164.312"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "45 CFR 164.312(a)(2)(ii)",
+      "date": "2026-12-30",
+      "note": "Grade A for health data in the United States, grade C elsewhere. Supports: a procedure for getting necessary health information during an emergency is required. The check afterwards is our own addition. Read on the site of the Legal Information Institute. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Emergency Access\n\n## Problem\n\nAccess rules are never complete. When a patient is unconscious, a doctor who does not treat this patient still needs the file now.\n\n## Context\n\nPlaces where refusing access at a bad moment harms people: hospitals, emergency services, control rooms.\n\n## Forces\n\n- Help at once vs. nobody looking around without a reason.\n\n## Solution\n\nGive certain roles a way to open a record outside the normal rules. Ask for a reason, warn that it is recorded, and end the access after a short time. Report each use to the owner of the data, and check every one afterwards. If it happens often, the normal rules are wrong.\n\n## Architecture\n\n```text\nAccess refused \u2192 \"emergency\" + reason \u2192 access for a short time \u2192 record \u2192 check afterwards\n```\n\n## Advantages\n\n- The normal rules can be strict, because there is a way out.\n\n## Disadvantages\n\n- Somebody has to check every use.\n\n## Risks\n\n- It becomes a habit, because it is quicker than asking for access.\n- Nobody checks, so everyone can see everything. Without a check afterwards, do not start with it.\n\n## When to Use\n\n- People can be harmed when access is refused at the wrong moment.\n\n## When Not to Use\n\n- Waiting for permission only costs time. Make a quick way to ask for access instead.\n\n## Alternatives\n\nSomebody who can give access day and night.\n\n## Examples\n\n- An ambulance nurse opens the file of an unknown patient and gives a reason. The privacy team looks at all such cases each week.\n\n## Related Decisions\n\n- [[Select Data Access Model]]\n"
+}

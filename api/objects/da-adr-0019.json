@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.",
   "aliases": [
     "RAG or Knowledge Graph",
     "AI Knowledge Access"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select How AI Answers Are Grounded.md",
   "relationships": [
     {
@@ -61,7 +68,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -71,5 +87,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select How AI Answers Are Grounded\n\n## Context\n\nAn AI assistant must answer questions about the organisation. Decision archetype. The field changes fast: check the reasoning again every quarter.\n\n## Problem\n\nWhere does the assistant get its facts, so that people can check the answers?\n\n## Options\n\n1. [[Retrieval from Documents]]\n2. [[Retrieval over a Knowledge Graph]]\n3. [[Questions Turned into Queries]]\n4. [[All Sources in the Prompt]]\n\nIn all cases: [[Answers Within User Rights]]. Not an option for facts: [[Training a Model to Teach It Facts]].\n\n## Evaluation Criteria\n\nRight answers for the questions that are asked; traceable to a source; up to date; effort to build and maintain; room to grow.\n\n## Trade-offs\n\nDocuments are the usual start. A graph handles connections, and costs more to maintain. Queries are the only good way to get figures. Sending everything is simplest, for as long as it fits.\n\n## Decision\n\nPending \u2014 per context. Collect fifty real questions first, with the right answers. They show which option fits, and they are the test afterwards.\n\n## Consequences\n\nThe quality of the sources becomes visible in the answers. Old, double and contradictory documents have to be cleaned up.\n\n## Assumptions\n\n- The sources exist and someone looks after them.\n\n## Constraints\n\n- Access rules, privacy, and where the model may run.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
+  "body_markdown": "# Select How AI Answers Are Grounded\n\n## Context\n\nAn AI assistant must answer questions about the organisation. Decision archetype. The field changes fast: check the reasoning again every quarter.\n\n## Problem\n\nWhere does the assistant get its facts, so that people can check the answers?\n\n## Options\n\n1. [[Retrieval from Documents]]\n2. [[Retrieval over a Knowledge Graph]]\n3. [[Questions Turned into Queries]]\n4. [[All Sources in the Prompt]]\n5. A combination: queries for figures, and one of the others for texts\n\nIn all cases: [[Answers Within User Rights]]. Not an option for facts: [[Training a Model to Teach It Facts]].\n\n## Evaluation Criteria\n\nRight answers for the questions that are asked; traceable to a source; up to date; effort to build and maintain; room to grow.\n\n## Trade-offs\n\nDocuments are the usual start. A graph handles connections, and costs more to maintain. Queries are the only good way to get figures. Sending everything is simplest, for as long as it fits. A combination answers more kinds of questions, but the assistant then has to choose the right way for each question, and that choice needs a test too.\n\n## Decision\n\nPending \u2014 per context. Collect fifty real questions first, with the right answers. They show which option fits, and they are the test afterwards.\n\n## Consequences\n\nThe quality of the sources becomes visible in the answers. Old, double and contradictory documents have to be cleaned up.\n\n## Assumptions\n\n- The sources exist and someone looks after them.\n\n## Constraints\n\n- Access rules, privacy, and where the model may run.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n"
 }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Select Personal Data Protection Technique · Architecture Knowledge Graph</title>
-<meta name="description" content="Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.">
+<meta name="description" content="Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0014.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Select Personal Data Protection Technique">
-<meta property="og:description" content="Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.">
+<meta property="og:description" content="Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0014.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Select Personal Data Protection Technique</h1>
-  <p class="lead">Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.</p>
+  <p class="lead">Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0014.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Personal data will be used for a new purpose, or by new people. Decision archetype.</p>
@@ -66,6 +66,7 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0024.html">Data Masking</a></li>
 <li>Identifiable data with strict access rules</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0125.html">Synthetic Data</a>, for testing software</li>
 </ol>
 <p>For data that must be stored where records cannot be deleted: add <a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a>.</p>
 <h2>Evaluation Criteria</h2>
@@ -75,7 +76,8 @@
 <h2>Decision</h2>
 <p>Pending — per context. The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> decides, with advice from the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a>.</p>
 <h2>Consequences</h2>
-<p>For your own organisation, every option except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.</p>
+<p>Totals can still point to a person when a group is small: "3 people in this district use care" says much about each of them. Leave out or combine small groups, and test the result; see <a class="ref t-pattern" href="../knowledge/da-pat-0023.html">Anonymisation</a>.</p>
+<p>For your own organisation, every option for real data except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.</p>
 <h2>Assumptions</h2>
 <ul>
 <li>There is a legal basis for the purpose. This decision does not check that.</li>
@@ -91,7 +93,7 @@
 <li><a class="ref t-concept" href="../knowledge/da-con-0023.html">Data Lifecycle</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0014</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Personal%20Data%20Protection%20Technique.md">20-architecture-decisions/records/Select Personal Data Protection Technique.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0014</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Personal%20Data%20Protection%20Technique.md">20-architecture-decisions/records/Select Personal Data Protection Technique.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a><span class="muted">Standard</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0008.html">Personal Data Protection Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0008.html">Personal Data Protection Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0003.html">Merged Clinics Patient Data Example</a><span class="muted">Example</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a><span class="muted">Reference architecture</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -107,7 +109,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

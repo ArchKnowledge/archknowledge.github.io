@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0004",
     "title": "Data Migration Approach Decision Tree",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
@@ -54,6 +54,45 @@
     "migration.single_event_risk_acceptable": {
       "fact": "migration.single_event_risk_acceptable",
       "question": "Is the risk of one cut-over event acceptable after rehearsals?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "migration.brief_switch_acceptable": {
+      "fact": "migration.brief_switch_acceptable",
+      "question": "Is one switch with a few minutes without the system acceptable, when everything has been copied beforehand?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "migration.old_history_needed": {
+      "fact": "migration.old_history_needed",
+      "question": "Does somebody or a rule still need the history that people no longer use every day?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "migration.history_in_new_system": {
+      "fact": "migration.history_in_new_system",
+      "question": "Must that history be in the new system itself, for example for calculations or overviews?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -137,7 +176,52 @@
         },
         "no": {
           "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "migration.brief_switch_acceptable",
+      "question": "Is one switch with a few minutes without the system acceptable, when everything has been copied beforehand?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "running-copy"
+        },
+        "no": {
+          "label": "no",
           "outcome": "conflict"
+        }
+      }
+    },
+    "q6": {
+      "fact": "migration.old_history_needed",
+      "question": "Does somebody or a rule still need the history that people no longer use every day?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q7"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "current"
+        }
+      }
+    },
+    "q7": {
+      "fact": "migration.history_in_new_system",
+      "question": "Must that history be in the new system itself, for example for calculations or overviews?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "full"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "archive"
         }
       }
     }
@@ -166,7 +250,7 @@
     },
     "phased": {
       "label": "Phased migration with synchronisation and quality gates per wave",
-      "next": null,
+      "next": "q6",
       "options": [
         {
           "id": "DA-PAT-0015",
@@ -229,7 +313,7 @@
     },
     "big-bang": {
       "label": "Big-bang migration after rehearsals, with quality gates",
-      "next": null,
+      "next": "q6",
       "options": [
         {
           "id": "DA-PAT-0016",
@@ -266,6 +350,112 @@
           ]
         }
       ],
+      "avoid": []
+    },
+    "running-copy": {
+      "label": "Copy everything while the old system runs, keep the copy up to date, and then switch briefly",
+      "next": "q6",
+      "options": [
+        {
+          "id": "DA-PAT-0134",
+          "title": "Migration with a Running Copy",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0134.html",
+          "summary": "Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Passing on changes between two different structures is hard to build and to test.",
+            "Still one switch for everybody."
+          ],
+          "risks": [
+            "A change is missed, and nobody notices without a comparison.",
+            "After the switch, new data exists only in the new system. Going back then needs a stream of changes in the other direction."
+          ]
+        },
+        {
+          "id": "DA-PAT-0005",
+          "title": "Change Data Capture",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0005.html",
+          "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Exposes the source's physical schema as an implicit contract.",
+            "Row-level changes lack business intent."
+          ],
+          "risks": [
+            "Source schema changes break consumers → mitigate with a Data Contract.",
+            "Log retention and connector outages cause gaps; needs reconciliation."
+          ],
+          "example_products": [
+            {
+              "title": "Debezium",
+              "href": "knowledge/da-tec-0003.html"
+            }
+          ]
+        },
+        {
+          "id": "DA-PAT-0010",
+          "title": "Data Quality Gate",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0010.html",
+          "summary": "Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Rule sprawl; false positives."
+          ],
+          "risks": [
+            "Gates that only warn become ignored."
+          ],
+          "example_products": [
+            {
+              "title": "Great Expectations",
+              "href": "knowledge/da-tec-0021.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "full": {
+      "label": "Move the full history along",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
+    "archive": {
+      "label": "Move what people use every day, and put the older history in an archive that they can still read",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0074",
+          "title": "Separate Archive",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0074.html",
+          "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "An answer takes hours or days.",
+            "Fetching data costs money, and so does removing it early from some kinds of storage."
+          ],
+          "risks": [
+            "After ten years nobody can read or understand it. Try each year to read something.",
+            "The archive is forgotten when a person asks for their data or its deletion."
+          ],
+          "example_products": [
+            {
+              "title": "Archivematica",
+              "href": "knowledge/da-tec-0040.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "current": {
+      "label": "Move only what people use every day, and decide whether the rest may be deleted",
+      "next": null,
+      "options": [],
       "avoid": []
     },
     "conflict": {

@@ -9,10 +9,17 @@
   "confidence": "low",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Comparison of three ways to divide an application on teams, growth, running, borders and data.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.1.1",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "25-decision-intelligence/scoring-models/Application Division Scoring Model.md",
   "relationships": [
     {
@@ -47,7 +54,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.1.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -56,7 +72,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Application Division Scoring Model\n\n## Purpose\n\nMake the trade-offs between three ways to divide an application explicit. The [[Application Division Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Teams can release on their own (w1) | Parts can grow apart (w1) | Simple to run (w1) | Easy to move a border (w1) | Data stays consistent (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[One Application with Modules]] | 2 | 2 | 5 | 4 | 5 | 72.0% |\n| [[One Part as a Separate Service]] | 3 | 4 | 3 | 3 | 4 | 68.0% |\n| [[Separate Services per Domain]] | 5 | 5 | 1 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[One Application with Modules]]**\n    - Teams can release on their own, 2: One common release, though it can be daily.\n    - Parts can grow apart, 2: All parts grow together.\n    - Simple to run, 5: One thing to release and watch.\n    - Easy to move a border, 4: Moving code inside one application.\n    - Data stays consistent, 5: One transaction can cover everything.\n- **[[One Part as a Separate Service]]**\n    - Teams can release on their own, 3: Only for the part that was split off.\n    - Parts can grow apart, 4: The busy part grows alone.\n    - Simple to run, 3: Two things, and a call that can fail.\n    - Easy to move a border, 3: Easy inside, harder around the service.\n    - Data stays consistent, 4: Only one border to guard.\n- **[[Separate Services per Domain]]**\n    - Teams can release on their own, 5: Each team at its own moment.\n    - Parts can grow apart, 5: Each service apart.\n    - Simple to run, 1: Many things to set up, watch and secure.\n    - Easy to move a border, 1: Code, data and teams have to move.\n    - Data stays consistent, 2: No common transaction between services.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Application Division Scoring Model\" --weight teams=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "body_markdown": "# Application Division Scoring Model\n\n## Purpose\n\nMake the trade-offs between three ways to divide an application explicit. The [[Application Division Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Teams can release on their own (w1) | Parts can grow apart (w1) | Simple to run (w1) | Easy to move a border (w1) | Data stays consistent (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[One Application with Modules]] | 2 | 2 | 5 | 4 | 5 | 72.0% |\n| [[One Part as a Separate Service]] | 3 | 4 | 3 | 3 | 4 | 68.0% |\n| [[Separate Services per Domain]] | 5 | 5 | 1 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[One Application with Modules]]**\n    - Teams can release on their own, 2: One common release, though it can be daily.\n    - Parts can grow apart, 2: All parts grow together.\n    - Simple to run, 5: One thing to release and watch.\n    - Easy to move a border, 4: Moving code inside one application.\n    - Data stays consistent, 5: One transaction can cover everything.\n- **[[One Part as a Separate Service]]**\n    - Teams can release on their own, 3: Only for the part that was split off.\n    - Parts can grow apart, 4: The busy part grows alone.\n    - Simple to run, 3: Two things, and a call that can fail.\n    - Easy to move a border, 3: Easy inside, harder around the service.\n    - Data stays consistent, 4: Only one border to guard.\n- **[[Separate Services per Domain]]**\n    - Teams can release on their own, 5: Each team at its own moment.\n    - Parts can grow apart, 5: Each service apart.\n    - Simple to run, 1: Many things to set up, watch and secure.\n    - Easy to move a border, 1: Code, data and teams have to move.\n    - Data stays consistent, 2: No common transaction between services.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Application Division Scoring Model\" --weight teams=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
   "scoring_model": {
     "scale": {
       "min": 1,

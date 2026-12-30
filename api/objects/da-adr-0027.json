@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.",
   "aliases": [
     "Make or Buy Decision",
     "Software Sourcing Strategy",
     "Buy Versus Build"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select Build or Buy.md",
   "relationships": [
     {
@@ -49,8 +56,25 @@
       "title": "Software Sourcing"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, https://www.eu-data-act.com/Data_Act_Article_25.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Data Act, article 25(1) and (2)",
+      "date": "2026-12-30",
+      "note": "Grade A for the text of the law, read on a site that copies it. Supports: a written contract with the rights to switch, help from the supplier, in principle at most 30 days after a notice period of at most two months, and a list of the data that can be moved. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -60,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Build or Buy\n\n## Context\n\nA task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.\n\n## Problem\n\nDo we use what is there, take a product, have our own software made, or combine these?\n\n## Options\n\n1. [[Reuse of Existing Software]]\n2. [[Ready-Made Software]]\n3. [[Custom Part Beside a Product]]\n4. [[Custom Software]]\n\n## Evaluation Criteria\n\nHow soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.\n\n## Trade-offs\n\nA product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.\n\n## Decision\n\nPending \u2014 per context. Decide for each part, and write down why the special parts are special.\n\n## Consequences\n\n- With a product, somebody follows its versions, its price and its supplier.\n- With your own software, there is a team and a budget for every year that it is used.\n- In both cases, it is arranged how you get your data out.\n\n## Assumptions\n\n- The need is written down as what people must be able to do, not as a product.\n- Costs are compared over the whole life, not only up to the start.\n\n## Constraints\n\n- Rules for purchasing, for example in government.\n- Contracts that already run.\n\n## Related Architecture\n\n- [[Technology-Neutral Architecture First]]\n- [[Select Data Integration Style]] and [[Select Interaction Style Between Systems]]: how a product is connected.\n\n## Open Questions\n\n- Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.\n- The strongest sources are written for governments. Do the same rules hold for a company that is starting up?\n"
+  "body_markdown": "# Select Build or Buy\n\n## Context\n\nA task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.\n\n## Problem\n\nDo we use what is there, take a product, have our own software made, or combine these?\n\n## Options\n\n1. [[Reuse of Existing Software]]\n2. [[Ready-Made Software]]\n3. [[Custom Part Beside a Product]]\n4. [[Custom Software]]\n\n## Evaluation Criteria\n\nHow soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.\n\n## Trade-offs\n\nA product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.\n\n## Decision\n\nPending \u2014 per context. Decide for each part, and write down why the special parts are special.\n\n## Consequences\n\n- With software that is already there, its owner agrees to the extra users and keeps maintaining it.\n- With a product, somebody follows its versions, its price and its supplier.\n- With your own software, there is a team and a budget for every year that it is used.\n- In both cases, it is arranged how you get your data out.\n\n## Assumptions\n\n- The need is written down as what people must be able to do, not as a product.\n- Costs are compared over the whole life, not only up to the start.\n\n## Constraints\n\n- Rules for purchasing, for example in government.\n- Contracts that already run.\n- For cloud services in the EU, the Data Act says that the contract must state how you can switch to another supplier: what help you get, how long it takes, and which data you can take along. Check this before you sign. This is no legal advice.\n\n## Related Architecture\n\n- [[Technology-Neutral Architecture First]]\n- [[Select Data Integration Style]] and [[Select Interaction Style Between Systems]]: how a product is connected.\n\n## Open Questions\n\n- Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.\n- The strongest sources are written for governments. Do the same rules hold for a company that is starting up?\n"
 }

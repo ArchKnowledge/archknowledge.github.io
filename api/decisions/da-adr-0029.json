@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0021",
     "title": "Record Matching Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Owner",
@@ -41,6 +41,19 @@
     "matching.false_match_harmful": {
       "fact": "matching.false_match_harmful",
       "question": "Does a false match do real harm, such as showing the data of one person to another?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "matching.some_without_number": {
+      "fact": "matching.some_without_number",
+      "question": "Are there also records without that number, which you have to match as well?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -112,12 +125,27 @@
           "outcome": "score"
         }
       }
+    },
+    "q5": {
+      "fact": "matching.some_without_number",
+      "question": "Are there also records without that number, which you have to match as well?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "enough"
+        }
+      }
     }
   },
   "outcomes": {
     "number": {
       "label": "Match on the shared number, and compare the name as a check",
-      "next": null,
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0077",
@@ -156,6 +184,12 @@
           ]
         }
       ]
+    },
+    "enough": {
+      "label": "The number is enough, so no second round is needed",
+      "next": null,
+      "options": [],
+      "avoid": []
     },
     "rulesreview": {
       "label": "Match with strict rules, and let a person decide about the rest",

@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0010",
     "title": "Data Modeling Paradigm Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
@@ -38,9 +38,35 @@
         false
       ]
     },
+    "modeling.single_use": {
+      "fact": "modeling.single_use",
+      "question": "Is it for one report or one analysis only, and will nothing else use it?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
     "modeling.many_changing_sources": {
       "fact": "modeling.many_changing_sources",
       "question": "Does it combine many changing sources, and must you show later what each source delivered?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.can_maintain_vault": {
+      "fact": "modeling.can_maintain_vault",
+      "question": "Does the team have the people and tools to build and maintain a Data Vault?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -88,11 +114,26 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "next": "q3"
+          "next": "q2a"
         },
         "no": {
           "label": "no",
           "next": "q4"
+        }
+      }
+    },
+    "q2a": {
+      "fact": "modeling.single_use",
+      "question": "Is it for one report or one analysis only, and will nothing else use it?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "wide"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
         }
       }
     },
@@ -103,11 +144,26 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "vault"
+          "next": "q3a"
         },
         "no": {
           "label": "no",
           "outcome": "dimensional"
+        }
+      }
+    },
+    "q3a": {
+      "fact": "modeling.can_maintain_vault",
+      "question": "Does the team have the people and tools to build and maintain a Data Vault?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "vault"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "deliveries"
         }
       }
     },
@@ -190,6 +246,72 @@
           "risks": [
             "Rows of different detail in one fact table give wrong totals.",
             "Each team builds its own customer dimension, and the figures no longer match."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "deliveries": {
+      "label": "Keep each delivery as it was received, with a dimensional model on top for users",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0009",
+          "title": "Layered Data Refinement",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0009.html",
+          "summary": "Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Data duplication; added latency."
+          ],
+          "risks": [
+            "Layers named but without guarantees (\"gold\" that nobody owns).",
+            "Semantic integration postponed indefinitely in the conformed layer."
+          ],
+          "example_products": [
+            {
+              "title": "Apache Iceberg",
+              "href": "knowledge/da-tec-0002.html"
+            }
+          ]
+        },
+        {
+          "id": "DA-PAT-0030",
+          "title": "Dimensional Model",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0030.html",
+          "summary": "Arrange data for reports as measurements surrounded by the things people want to group them by.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Descriptions are repeated, so it is not meant for daily changes by users.",
+            "A new level of detail often means loading the facts again."
+          ],
+          "risks": [
+            "Rows of different detail in one fact table give wrong totals.",
+            "Each team builds its own customer dimension, and the figures no longer match."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "wide": {
+      "label": "One wide table",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0129",
+          "title": "Wide Table",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0129.html",
+          "summary": "Put everything that one report or analysis needs in one table, with a column for each property.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "A name that changes has to change in many rows.",
+            "One table has one level of detail. Totals go wrong when something at another level is added."
+          ],
+          "risks": [
+            "Every report gets its own wide table, each with its own calculation → different figures for the same thing."
           ]
         }
       ],

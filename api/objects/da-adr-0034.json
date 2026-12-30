@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing how people find out which data exists, what it means and whom to ask.",
   "aliases": [
     "Data Catalogue Selection",
     "Metadata Architecture"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select Metadata Catalogue Approach.md",
   "relationships": [
     {
@@ -54,8 +61,25 @@
       "title": "Municipal Reporting Example"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "GDPR, article 30 Records of processing activities, https://gdpr-info.eu/art-30-gdpr/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GDPR, article 30(1) and 30(5)",
+      "date": "2026-12-30",
+      "note": "Grade A for the text of the law, read on a site that copies it. Supports: the contents of the register, and an exemption under 250 employees that has exceptions. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -65,5 +89,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Metadata Catalogue Approach\n\n## Context\n\nPeople lose time because they cannot find data, or do not know what it means. Decision archetype.\n\n## Problem\n\nHow do people find out which data exists, what it means, and whom to ask?\n\n## Options\n\n1. [[Descriptions Beside the Data]]\n2. [[Shared List of Data Sets]]\n3. [[Data Catalogue]]\n4. [[Connected Catalogues]]\n\nThe options build on each other. A catalogue works better when the descriptions are kept beside the data.\n\n## Evaluation Criteria\n\nEasy to find for others; stays current; explains the meaning; shows the origin; little to set up.\n\n## Trade-offs\n\nA list by hand is ready in weeks, and shows what people need. A product keeps up with hundreds of tables, but costs money and does not write the explanations. The work of describing remains in every option.\n\n## Decision\n\nPending \u2014 per organisation. The [[Data Architect]] decides, together with the people who search for data.\n\n## Consequences\n\n- Every described data set has a [[Data Owner]].\n- Describing data is part of making it; see [[Metadata Is Captured by Design]].\n\n## Assumptions\n\n- The border of about fifty data sets in the tree is this knowledge base's own choice. It is about what one person can keep up by hand.\n\n## Constraints\n\n- Who may see that sensitive data exists.\n\n## Related Architecture\n\n- [[Metadata Management Reference Architecture]]\n- [[Select Data Ownership Model]]: who describes and maintains.\n- [[Select Build or Buy]]: when you need a product.\n\n## Open Questions\n\n- Not covered: a list of processing of personal data that a law asks for. That has its own contents.\n"
+  "body_markdown": "# Select Metadata Catalogue Approach\n\n## Context\n\nPeople lose time because they cannot find data, or do not know what it means. Decision archetype.\n\n## Problem\n\nHow do people find out which data exists, what it means, and whom to ask?\n\n## Options\n\n1. [[Descriptions Beside the Data]]\n2. [[Shared List of Data Sets]]\n3. [[Data Catalogue]]\n4. [[Connected Catalogues]]\n\nThe options build on each other. A catalogue works better when the descriptions are kept beside the data.\n\n## Evaluation Criteria\n\nEasy to find for others; stays current; explains the meaning; shows the origin; little to set up.\n\n## Trade-offs\n\nA list by hand is ready in weeks, and shows what people need. A product keeps up with hundreds of tables, but costs money and does not write the explanations. The work of describing remains in every option.\n\n## Decision\n\nPending \u2014 per organisation. The [[Data Architect]] decides, together with the people who search for data.\n\n## Consequences\n\n- Every described data set has a [[Data Owner]].\n- Describing data is part of making it; see [[Metadata Is Captured by Design]].\n\n## Assumptions\n\n- The border of about fifty data sets in the tree is this knowledge base's own choice. It is about what one person can keep up by hand.\n\n## Constraints\n\n- Who may see that sensitive data exists.\n- The [[GDPR]] asks many organisations for a register of what they do with personal data: why, about whom, which kinds of data, and who receives it. Keep that register separate, because it describes activities and not data sets. Link each activity to its data sets in the catalogue, so that nobody describes the same data twice.\n\n## Related Architecture\n\n- [[Metadata Management Reference Architecture]]\n- [[Select Data Ownership Model]]: who describes and maintains.\n- [[Select Build or Buy]]: when you need a product.\n\n## Open Questions\n\n- Not covered: which organisations are exempt from the register of personal data processing. The exemption for fewer than 250 employees has exceptions. Ask the [[Privacy Specialist]].\n"
 }

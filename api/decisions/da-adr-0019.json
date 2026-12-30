@@ -6,12 +6,25 @@
   "tree": {
     "id": "DA-DTR-0013",
     "title": "AI Grounding Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
-  "start": "q1",
+  "start": "q0",
   "facts": {
+    "ai.figures_and_texts": {
+      "fact": "ai.figures_and_texts",
+      "question": "Will people ask the AI assistant both for figures or records and for things that are written in texts, such as rules or explanations?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
     "ai.asks_for_figures": {
       "fact": "ai.asks_for_figures",
       "question": "Do most questions to the AI assistant ask for figures or single records, such as revenue per region or the status of an order?",
@@ -53,6 +66,21 @@
     }
   },
   "nodes": {
+    "q0": {
+      "fact": "ai.figures_and_texts",
+      "question": "Will people ask the AI assistant both for figures or records and for things that are written in texts, such as rules or explanations?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "both"
+        },
+        "no": {
+          "label": "no",
+          "next": "q1"
+        }
+      }
+    },
     "q1": {
       "fact": "ai.asks_for_figures",
       "question": "Do most questions to the AI assistant ask for figures or single records, such as revenue per region or the status of an order?",
@@ -100,6 +128,49 @@
     }
   },
   "outcomes": {
+    "both": {
+      "label": "Combine two ways - queries for the figures, and for the texts the way below",
+      "next": "q2",
+      "options": [
+        {
+          "id": "DA-PAT-0042",
+          "title": "Questions Turned into Queries",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0042.html",
+          "summary": "Let the model turn the question into a query on governed data, run it, and show the result together with the query.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Depends on good descriptions. Without them, many queries are wrong."
+          ],
+          "risks": [
+            "A wrong query gives a neat-looking number. Test with questions whose answers are known.",
+            "Heavy queries slow down a system that others need."
+          ],
+          "example_products": [
+            {
+              "title": "WrenAI",
+              "href": "knowledge/da-tec-0038.html"
+            }
+          ]
+        },
+        {
+          "id": "DA-PAT-0044",
+          "title": "Answers Within User Rights",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0044.html",
+          "summary": "Give the model only what the person who asks may see, by filtering before the model gets the sources.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Rights have to be copied into the index and kept up to date."
+          ],
+          "risks": [
+            "Text from outside contains instructions to the model. Let it only read, and do not let it send data elsewhere on its own.",
+            "Summaries made beforehand mix sources with different rights."
+          ]
+        }
+      ],
+      "avoid": []
+    },
     "query": {
       "label": "Turn questions into queries on governed data",
       "next": null,

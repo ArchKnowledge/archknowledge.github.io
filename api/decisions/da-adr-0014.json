@@ -6,12 +6,25 @@
   "tree": {
     "id": "DA-DTR-0008",
     "title": "Personal Data Protection Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Owner",
-  "start": "q1",
+  "start": "q0",
   "facts": {
+    "privacy.only_for_testing": {
+      "fact": "privacy.only_for_testing",
+      "question": "Is the data only meant for building or testing software?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
     "privacy.records_per_person": {
       "fact": "privacy.records_per_person",
       "question": "Does the purpose need separate records per person, rather than totals?",
@@ -66,6 +79,21 @@
     }
   },
   "nodes": {
+    "q0": {
+      "fact": "privacy.only_for_testing",
+      "question": "Is the data only meant for building or testing software?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "synthetic"
+        },
+        "no": {
+          "label": "no",
+          "next": "q1"
+        }
+      }
+    },
     "q1": {
       "fact": "privacy.records_per_person",
       "question": "Does the purpose need separate records per person, rather than totals?",
@@ -128,8 +156,31 @@
     }
   },
   "outcomes": {
+    "synthetic": {
+      "label": "Made-up data, without real people",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0125",
+          "title": "Synthetic Data",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0125.html",
+          "summary": "Made-up records that look like real ones, so that software can be tested without data about real people.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It only contains the cases that somebody thought of.",
+            "The rules have to change along with the software."
+          ],
+          "risks": [
+            "Data made from real data is called synthetic and therefore treated as safe, without a test.",
+            "A made-up e-mail address or phone number belongs to somebody. Use values that cannot exist, and block sending from the test system."
+          ]
+        }
+      ],
+      "avoid": []
+    },
     "anonymise": {
-      "label": "Anonymous data",
+      "label": "Anonymous data - leave out or combine small groups",
       "next": null,
       "options": [
         {

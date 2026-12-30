@@ -47,7 +47,7 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
@@ -78,14 +78,16 @@
 <li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a></li>
 </ul>
 </li>
-<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a></strong>. A doctor may only see patients whom they treat. Who treats whom is recorded well. A role for each combination would be endless.<ul>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a></strong>. A doctor may only see patients whom they treat. Who treats whom is recorded well. In an emergency, another doctor must be able to open the file at once.<ul>
 <li>Does access depend on the record itself, such as its region or classification, and not only on someone's job? <strong>Yes</strong></li>
 <li>Are the properties that decide this recorded reliably, for both users and data? <strong>Yes</strong></li>
-<li>Would a role for every combination lead to more roles than you can oversee? <strong>Yes</strong></li>
-<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0021.html">Attribute-Based Access Control</a></li>
+<li>Does the link between a person and a single record decide, such as a doctor and their own patients, rather than a shared property such as a region? <strong>Yes</strong></li>
+<li>Can people be harmed when access is refused at the wrong moment, such as in an emergency? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0127.html">Relationship-Based Access Control</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0128.html">Emergency Access</a></li>
 </ul>
 </li>
 <li><strong><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a></strong>. Researchers follow the course of an illness per patient, but do not need to know who it is.<ul>
+<li>Is the data only meant for building or testing software? <strong>No</strong></li>
 <li>Does the purpose need separate records per person, rather than totals? <strong>Yes</strong></li>
 <li>Must the user know who the person is, for example to contact them? <strong>No</strong></li>
 <li>Will the data be stored where single records cannot be deleted, such as an event store? <strong>No</strong></li>
@@ -103,6 +105,7 @@
 <li><strong><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a></strong>. Files of patients who left must be kept for years, but are seldom opened.<ul>
 <li>Is the data needed for a running or expected dispute, investigation or audit? <strong>No</strong></li>
 <li>Is there still a legal duty to keep the data, or a purpose that is written down? <strong>Yes</strong></li>
+<li>Must the data be kept for good, for example because a law on public archives says so? <strong>No</strong></li>
 <li>Do people need the data regularly, or must they have it within seconds? <strong>No</strong></li>
 <li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a></li>
 </ul>
@@ -117,7 +120,7 @@
 <li>The advice does not say how long files must be kept, or whether the research is allowed. Those are questions for the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> and the law of the country.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0003</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Merged%20Clinics%20Patient%20Data%20Example.md">23-examples/Merged Clinics Patient Data Example.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0003</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Merged%20Clinics%20Patient%20Data%20Example.md">23-examples/Merged Clinics Patient Data Example.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -133,7 +136,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

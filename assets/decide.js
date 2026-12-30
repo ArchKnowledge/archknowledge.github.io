@@ -185,7 +185,7 @@
       return el('li', {}, [el('h4', {}, link(o)), el('p', { 'class': 'muted' }, o.trust), o.summary ? el('p', {}, o.summary) : null]
         .concat(points('Downsides', o.disadvantages), points('Risks', o.risks), points('Example products, not a recommendation', o.example_products)));
     }
-    function advice(outcome) {
+    function advice(outcome, i, all) {
       var o = logic.outcomes[outcome.id], parts = [el('h3', {}, o.label)];
       outcome.only_if.forEach(function (needs, i) {
         parts.push(el('div', { 'class': 'only-if' }, [el('p', {}, i ? 'Or if:' : 'Only if:'),
@@ -193,6 +193,8 @@
       });
       if (o.options.length) parts.push(el('ol', { 'class': 'options' }, o.options.map(option)));
       o.avoid.forEach(function (a) {
+        // one warning is enough, unless the first holds only under a condition
+        if (all.slice(0, i).some(function (x) { return !x.only_if.length && logic.outcomes[x.id].avoid.some(function (b) { return b.title === a.title; }); })) return;
         parts.push(el('div', { 'class': 'notice' }, [el('p', {}, ['Avoid: ', link(a)])].concat(points('Leads to', a.consequences), points('Instead', a.remediation))));
       });
       return el('section', { 'class': 'outcome' }, parts);

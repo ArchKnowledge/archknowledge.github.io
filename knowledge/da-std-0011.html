@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHACL · Architecture Knowledge Graph</title>
+<meta name="description" content="Shapes Constraint Language - a W3C language for checking whether data in RDF follows a set of rules.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-std-0011.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="SHACL">
+<meta property="og:description" content="Shapes Constraint Language - a W3C language for checking whether data in RDF follows a set of rules.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-std-0011.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-standard"></span>Standard · <a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></p>
+  <h1>SHACL</h1>
+  <p class="lead">Shapes Constraint Language - a W3C language for checking whether data in RDF follows a set of rules.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Scope</h2>
+<p>Checking whether data in RDF is complete and follows the rules, for example that every order has exactly one customer.</p>
+<h2>Requirements</h2>
+<p>Rules are written as shapes (paraphrased): which things a shape is about, which properties they must have, how many, and which values are allowed. A check gives a report with the violations.</p>
+<h2>Applicability</h2>
+<p>Data in RDF, such as a knowledge graph or a published vocabulary. It does not fit data in ordinary tables: use the constraints of the database, or data quality rules.</p>
+<p>SHACL checks what is there. <a class="ref t-standard" href="../knowledge/da-std-0002.html">OWL 2</a> derives new facts, and treats a missing fact as unknown instead of wrong. They can be used together.</p>
+<h2>Related Architecture Concepts</h2>
+<p><a class="ref t-concept" href="../knowledge/da-con-0013.html">Ontology</a>, <a class="ref t-concept" href="../knowledge/da-con-0012.html">Semantic Model</a>.</p>
+<h2>Verification Notes</h2>
+<p>The abstract and the date were read in the specification. Version 1.2 was a draft in December 2026.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0011</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SHACL.md">24-standards-regulations/SHACL.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0003.html">RDF 1.1</a><span class="muted">Standard</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0005.html">Semantic Modeling Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>W3C, Shapes Constraint Language (SHACL), Recommendation of 20 July 2017, <a href="https://www.w3.org/TR/shacl/">https://www.w3.org/TR/shacl/</a></li><li>W3C, OWL 2 Web Ontology Language Primer (Second Edition), Recommendation of 11 December 2012, <a href="https://www.w3.org/TR/owl2-primer/">https://www.w3.org/TR/owl2-primer/</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-STD-0011%20-%20SHACL">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

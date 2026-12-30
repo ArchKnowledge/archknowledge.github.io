@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0014",
     "title": "Identifier Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
@@ -41,6 +41,19 @@
     "identifier.seen_outside": {
       "fact": "identifier.seen_outside",
       "question": "Will people outside the organisation see the identifier, for example in a web address?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "identifier.typed_by_people": {
+      "fact": "identifier.typed_by_people",
+      "question": "Do people type the number or read it out, for example on the phone?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -97,6 +110,36 @@
           "outcome": "sequence"
         }
       }
+    },
+    "q4": {
+      "fact": "identifier.seen_outside",
+      "question": "Will people outside the organisation see the identifier, for example in a web address?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "uuid-public"
+        },
+        "no": {
+          "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "identifier.typed_by_people",
+      "question": "Do people type the number or read it out, for example on the phone?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "check-digit"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "no-check-digit"
+        }
+      }
     }
   },
   "outcomes": {
@@ -124,7 +167,7 @@
     },
     "uuid": {
       "label": "Let each place create a time-ordered UUID",
-      "next": null,
+      "next": "q4",
       "options": [
         {
           "id": "DA-PAT-0047",
@@ -151,9 +194,58 @@
       ],
       "avoid": []
     },
+    "uuid-public": {
+      "label": "Give outsiders a separate random identifier, because the UUID shows when the record was made",
+      "next": "q5",
+      "options": [
+        {
+          "id": "DA-PAT-0048",
+          "title": "Separate Public Identifier",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0048.html",
+          "summary": "Keep a short number inside, and show outsiders a second, random identifier.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "One more field, one more index and a translation."
+          ],
+          "risks": [
+            "It takes the place of the access check. It must not."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "check-digit": {
+      "label": "Add a check digit to the number that people use",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0130",
+          "title": "Check Digit",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0130.html",
+          "summary": "Add a calculated digit to a number, so that most typing mistakes are noticed at once.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It does not find every mistake.",
+            "Existing numbers have no check digit. Adding one changes all of them."
+          ],
+          "risks": [
+            "It is taken for security. Anyone can calculate it."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "no-check-digit": {
+      "label": "No check digit needed",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "public": {
       "label": "A sequence number inside, and a separate identifier for outsiders",
-      "next": null,
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0046",
@@ -196,7 +288,7 @@
     },
     "sequence": {
       "label": "Use a sequence number",
-      "next": null,
+      "next": "q5",
       "options": [
         {
           "id": "DA-PAT-0046",

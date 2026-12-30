@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
   <h1>Data Quality Check Scoring Model</h1>
   <p class="lead">Comparison of four places to check data on how early mistakes are found, protection of users, going on with the work, kinds of mistakes and effort.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Make the trade-offs between places to check data quality explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0018.html">Data Quality Check Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
@@ -150,7 +150,7 @@
 <!-- END GENERATED -->
 
 <h2>Options</h2>
-<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.</p>
+<p>Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under <code>evidence</code>.</p>
 <h2>How to Use</h2>
 <p>All weights start at 1, because the situation decides what matters. Set your own, for example:</p>
 <p><code>python 00-system/validation/dakb.py score "Data Quality Check Scoring Model" --weight early=3</code></p>
@@ -158,7 +158,7 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0018</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Data%20Quality%20Check%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Data Quality Check Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0018</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Data%20Quality%20Check%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Data Quality Check Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0067.html">Check Before Publishing</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0066.html">Check at Entry</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0068.html">Data Quality Monitoring</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0026.html">Select Where Data Quality Is Checked</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -174,7 +174,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

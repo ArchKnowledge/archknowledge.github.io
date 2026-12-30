@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0015",
     "title": "Data Store Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -25,9 +25,9 @@
         false
       ]
     },
-    "modeling.for_analysis": {
-      "fact": "modeling.for_analysis",
-      "question": "Is the model mainly for reports and analysis?",
+    "datastore.measurements": {
+      "fact": "datastore.measurements",
+      "question": "Is this about a steady stream of measurements with a time, such as from sensors?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -41,6 +41,19 @@
     "datastore.proven_shortfall": {
       "fact": "datastore.proven_shortfall",
       "question": "Is there proof, such as a test with realistic data, that a relational database is not enough for this?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.for_analysis": {
+      "fact": "modeling.for_analysis",
+      "question": "Is the model mainly for reports and analysis?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -115,6 +128,19 @@
         true,
         false
       ]
+    },
+    "platform.one_database_enough": {
+      "fact": "platform.one_database_enough",
+      "question": "Can one ordinary database hold all this data and answer the questions fast enough, now and in the coming years?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -129,7 +155,37 @@
         },
         "no": {
           "label": "no",
+          "next": "q1a"
+        }
+      }
+    },
+    "q1a": {
+      "fact": "datastore.measurements",
+      "question": "Is this about a steady stream of measurements with a time, such as from sensors?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q1b"
+        },
+        "no": {
+          "label": "no",
           "next": "q2"
+        }
+      }
+    },
+    "q1b": {
+      "fact": "datastore.proven_shortfall",
+      "question": "Is there proof, such as a test with realistic data, that a relational database is not enough for this?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "timeseries"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "periods"
         }
       }
     },
@@ -230,11 +286,26 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "columns"
+          "next": "q9"
         },
         "no": {
           "label": "no",
           "outcome": "relational"
+        }
+      }
+    },
+    "q9": {
+      "fact": "platform.one_database_enough",
+      "question": "Can one ordinary database hold all this data and answer the questions fast enough, now and in the coming years?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "reporting-copy"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "columns"
         }
       }
     }
@@ -290,6 +361,113 @@
         }
       ],
       "avoid": []
+    },
+    "timeseries": {
+      "label": "A time-series database",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0131",
+          "title": "Time-Series Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0131.html",
+          "summary": "Use a database that is made for very many measurements with a time, such as from sensors.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "One more product to look after.",
+            "Weak at other questions, and at changing single rows."
+          ],
+          "risks": [
+            "Averages replace the detail, and later somebody needs the detail."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "periods": {
+      "label": "A relational database, with the measurements split by period",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0049",
+          "title": "Relational Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0049.html",
+          "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "Spreading writes over many servers takes extra work.",
+            "A question that combines many tables can become slow."
+          ],
+          "risks": [
+            "It is blamed for being slow, while an index is missing.",
+            "Large reports and daily work slow each other down in one database."
+          ],
+          "example_products": [
+            {
+              "title": "PostgreSQL",
+              "href": "knowledge/da-tec-0004.html"
+            }
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0011",
+          "title": "A New Database for Every Need",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0011.html",
+          "summary": "Each new need gets its own kind of database, until the team runs more products than it can look after.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "More updates, backups, access rules and knowledge to maintain.",
+            "Copies have to be kept the same."
+          ],
+          "remediation": [
+            "Start with the database you have, and test it with realistic data.",
+            "Add another kind only when the way of using the data clearly differs, and name who will run it."
+          ]
+        }
+      ]
+    },
+    "reporting-copy": {
+      "label": "A copy for reports in an ordinary database",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0126",
+          "title": "Reporting Database",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0126.html",
+          "summary": "Copy the data for reports to one ordinary database, apart from the systems for daily work.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "The figures are as old as the last run.",
+            "It becomes slow when the amount of data grows a lot."
+          ],
+          "risks": [
+            "It grows into a warehouse without rules, owners or checks. Agree on those from the start, and measure each year whether it is still fast enough."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0011",
+          "title": "A New Database for Every Need",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0011.html",
+          "summary": "Each new need gets its own kind of database, until the team runs more products than it can look after.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "More updates, backups, access rules and knowledge to maintain.",
+            "Copies have to be kept the same."
+          ],
+          "remediation": [
+            "Start with the database you have, and test it with realistic data.",
+            "Add another kind only when the way of using the data clearly differs, and name who will run it."
+          ]
+        }
+      ]
     },
     "columns": {
       "label": "A column-oriented database, separate from daily work",

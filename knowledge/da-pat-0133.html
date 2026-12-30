@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polling for Changes · Architecture Knowledge Graph</title>
+<meta name="description" content="Offer a list of changes, and let each receiver collect what is new when it suits them.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0133.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Polling for Changes">
+<meta property="og:description" content="Offer a list of changes, and let each receiver collect what is new when it suits them.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0133.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Polling for Changes</h1>
+  <p class="lead">Offer a list of changes, and let each receiver collect what is new when it suits them.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>A partner has to know what changed, but has no address that you can call: a small organisation, an old system or a closed network.</p>
+<h2>Context</h2>
+<p>Receivers outside your control, for whom some delay is fine.</p>
+<h2>Forces</h2>
+<ul>
+<li>Easy for the receiver vs. later news and many empty questions.</li>
+</ul>
+<h2>Solution</h2>
+<p>Offer a list of changes, in a fixed order and each with a number. The receiver asks at fixed times for everything after the last number that it handled. Keep the changes long enough for a receiver that was away for a week. Agree on how often they may ask.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Receiver → &quot;what came after 1041?&quot; → changes 1042 to 1057 → receiver saves 1057
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Nothing gets lost: the receiver asks again after a failure.</li>
+<li>The receiver only makes calls, so its network can stay closed.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>News arrives as late as the time between two questions.</li>
+<li>Most questions get an empty answer.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>The receiver goes by time instead of number, and misses changes that were saved late.</li>
+<li>Changes are removed before everyone has collected them.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The receiver cannot be called, or wants to decide itself when it gets the data.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>The receiver must hear at once and can be called → <a class="ref t-pattern" href="../knowledge/da-pat-0059.html">Webhook</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0059.html">Webhook</a>. The two go well together: a call for speed, and the list for what was missed.</p>
+<h2>Examples</h2>
+<ul>
+<li>A small care provider collects new referrals every fifteen minutes, because its system cannot be reached from outside.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0133</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Polling%20for%20Changes.md">19-architecture-patterns/Polling for Changes.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0038.html">Interaction Style</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0016.html">Interaction Style Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Nottingham, RFC 5005 Feed Paging and Archiving, 2007, <a href="https://www.rfc-editor.org/rfc/rfc5005.html">https://www.rfc-editor.org/rfc/rfc5005.html</a></li><li>Stripe, Process undelivered events, <a href="https://docs.stripe.com/webhooks/process-undelivered-events">https://docs.stripe.com/webhooks/process-undelivered-events</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0133%20-%20Polling%20for%20Changes">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

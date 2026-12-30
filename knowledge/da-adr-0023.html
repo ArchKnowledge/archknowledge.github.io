@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Select Data Store</h1>
   <p class="lead">Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0023.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>An application or a part of it needs a place to keep its data. Moving to another kind of store later is expensive, because the code depends on it. Decision archetype.</p>
@@ -69,6 +69,8 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0053.html">Column-Oriented Database</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0054.html">Search Index</a>, next to a main database</li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0055.html">Object Storage</a>, for files</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0131.html">Time-Series Database</a>, for very many measurements</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0126.html">Reporting Database</a>, a copy for reports</li>
 </ol>
 <h2>Evaluation Criteria</h2>
 <p>New questions later; rules that the database guards; speed for the main question; growth; work and knowledge to run it.</p>
@@ -96,7 +98,7 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a>: choosing a warehouse, lake or lakehouse for the whole organisation is a separate decision.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0023</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Store.md">20-architecture-decisions/records/Select Data Store.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0023</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Store.md">20-architecture-decisions/records/Select Data Store.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0015.html">Data Store Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0015.html">Data Store Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0002.html">Growing Web Shop Example</a><span class="muted">Example</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -112,7 +114,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -1,0 +1,66 @@
+{
+  "id": "DA-PAT-0131",
+  "type": "pattern",
+  "title": "Time-Series Database",
+  "domain": "Data Platforms",
+  "layer": [
+    "physical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Use a database that is made for very many measurements with a time, such as from sensors.",
+  "aliases": [
+    "Time Series Store",
+    "Sensor Data Store"
+  ],
+  "path": "19-architecture-patterns/Time-Series Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0037",
+      "title": "Data Store"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0015",
+      "title": "Data Store Decision Tree"
+    }
+  ],
+  "sources": [
+    "Amazon, What is Amazon Timestream for LiveAnalytics?, https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html",
+    "PostgreSQL, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Amazon Timestream, what it is",
+      "date": "2026-12-30",
+      "note": "Grade C, because it is the documentation of one product. Supports: functions for time series, and moving older data to cheaper storage by rules. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, table partitioning, overview",
+      "date": "2026-12-30",
+      "note": "Grade A for PostgreSQL. Supports the alternative: a table split into parts makes some queries much faster, and removing a part is far faster than deleting its rows. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Time-Series Database\n\n## Problem\n\nThousands of sensors send a value every second. The table grows by millions of rows a day, and old rows have to go.\n\n## Context\n\nMeasurements: a time, a source and some values. New rows come in all the time, and are hardly ever changed. Questions are about periods and averages.\n\n## Forces\n\n- Speed for one kind of data vs. one more product to look after.\n\n## Solution\n\nStore the measurements in a database that is made for them. Agree how long you keep each level of detail: for example every second for a month, and averages per hour for years. Keep what you know about the sensors in the relational database.\n\n## Architecture\n\n```text\nSensors \u2192 time-series database: detail for a month \u2192 averages per hour for years\nRelational database: what each sensor is and where it hangs\n```\n\n## Advantages\n\n- Takes in very many measurements, and answers questions about periods quickly.\n- Old data moves or goes by a rule.\n\n## Disadvantages\n\n- One more product to look after.\n- Weak at other questions, and at changing single rows.\n\n## Risks\n\n- Averages replace the detail, and later somebody needs the detail.\n\n## When to Use\n\n- A test shows that a relational database, with tables split by period, cannot keep up.\n\n## When Not to Use\n\n- There are few measurements \u2192 [[Relational Database]], with tables split by period.\n- Events of a business process, such as orders.\n\n## Alternatives\n\n[[Relational Database]] with tables split by period, or an extension for time series. [[Column-Oriented Database]] for large analyses afterwards.\n\n## Examples\n\n- A water company stores the pressure in its pipes every second, and keeps averages per hour for ten years.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+}

@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0007",
     "title": "Data Access Model Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Security Architect",
@@ -38,9 +38,35 @@
         false
       ]
     },
+    "access.by_relationship": {
+      "fact": "access.by_relationship",
+      "question": "Does the link between a person and a single record decide, such as a doctor and their own patients, rather than a shared property such as a region?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
     "access.many_combinations": {
       "fact": "access.many_combinations",
       "question": "Would a role for every combination lead to more roles than you can oversee?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "access.refusal_harms": {
+      "fact": "access.refusal_harms",
+      "question": "Can people be harmed when access is refused at the wrong moment, such as in an emergency?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -75,11 +101,26 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "next": "q3"
+          "next": "q2a"
         },
         "no": {
           "label": "no",
           "outcome": "roles-first"
+        }
+      }
+    },
+    "q2a": {
+      "fact": "access.by_relationship",
+      "question": "Does the link between a person and a single record decide, such as a doctor and their own patients, rather than a shared property such as a region?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "relationship"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
         }
       }
     },
@@ -95,6 +136,21 @@
         "no": {
           "label": "no",
           "outcome": "roles-with-rules"
+        }
+      }
+    },
+    "q4": {
+      "fact": "access.refusal_harms",
+      "question": "Can people be harmed when access is refused at the wrong moment, such as in an emergency?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "emergency"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "no-emergency"
         }
       }
     }
@@ -168,8 +224,53 @@
     },
     "roles-with-rules": {
       "label": "Access by role with a few rules on records",
-      "next": null,
+      "next": "q4",
       "options": [
+        {
+          "id": "DA-PAT-0020",
+          "title": "Role-Based Access Control",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0020.html",
+          "summary": "Give permissions to roles that follow from a job, and give people roles instead of separate permissions.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "A role does not know which records someone may see, such as only their own region.",
+            "Exceptions lead to extra roles."
+          ],
+          "risks": [
+            "With a role for every combination of job, region and classification, nobody can oversee the roles any more.",
+            "People collect roles when they change jobs and keep the old ones."
+          ],
+          "example_products": [
+            {
+              "title": "PostgreSQL",
+              "href": "knowledge/da-tec-0004.html"
+            }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "relationship": {
+      "label": "Access by relationship on top of roles",
+      "next": "q4",
+      "options": [
+        {
+          "id": "DA-PAT-0127",
+          "title": "Relationship-Based Access Control",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0127.html",
+          "summary": "Decide on access by the link between a person and a record, such as a doctor and their own patients.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Every check needs the current links.",
+            "It is harder to list everyone who has access to a record."
+          ],
+          "risks": [
+            "Links that nobody ends give access for ever. Give them an end date.",
+            "Somebody has to help outside their own cases → Emergency Access."
+          ]
+        },
         {
           "id": "DA-PAT-0020",
           "title": "Role-Based Access Control",
@@ -197,7 +298,7 @@
     },
     "attributes": {
       "label": "Access by attributes on top of roles",
-      "next": null,
+      "next": "q4",
       "options": [
         {
           "id": "DA-PAT-0021",
@@ -244,6 +345,34 @@
           ]
         }
       ],
+      "avoid": []
+    },
+    "emergency": {
+      "label": "Add emergency access that is recorded and checked afterwards",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0128",
+          "title": "Emergency Access",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0128.html",
+          "summary": "Let people open data in an emergency that they normally may not see, record it, and check it afterwards.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "Somebody has to check every use."
+          ],
+          "risks": [
+            "It becomes a habit, because it is quicker than asking for access.",
+            "Nobody checks, so everyone can see everything. Without a check afterwards, do not start with it."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "no-emergency": {
+      "label": "No emergency access needed",
+      "next": null,
+      "options": [],
       "avoid": []
     }
   }

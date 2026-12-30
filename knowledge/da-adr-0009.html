@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-migration.html">Data Migration</a></p>
   <h1>Select Data Migration Approach</h1>
   <p class="lead">Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0009.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Data must be moved to a new system. Decision archetype.</p>
@@ -63,13 +63,14 @@
 <h2>Options</h2>
 <ol>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a></li>
-<li><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a>
-Sub-decision on history: migrate full history / recent history + archive / current state + archive.</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0134.html">Migration with a Running Copy</a></li>
 </ol>
+<p>Decide on the history as well: move all of it, move what people use every day and put the rest in a <a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a>, or move only what people use every day.</p>
 <h2>Evaluation Criteria</h2>
 <p>Downtime tolerance; partitionability of data; volume; coexistence feasibility; regulatory history obligations; reconciliation effort.</p>
 <h2>Trade-offs</h2>
-<p>Big bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost.</p>
+<p>Big bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost. Running copy: hardly any interruption, but the hardest to build and still one switch.</p>
 <h2>Decision</h2>
 <p>Pending — per context; <a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a> proposes, business owner accepts the risk.</p>
 <h2>Consequences</h2>
@@ -87,7 +88,7 @@ Sub-decision on history: migrate full history / recent history + archive / curre
 <li><a class="ref t-refarch" href="../knowledge/da-rar-0004.html">Data Migration Reference Architecture</a>: the steps and building blocks that every approach needs.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0009</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Migration%20Approach.md">20-architecture-decisions/records/Select Data Migration Approach.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0009</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Migration%20Approach.md">20-architecture-decisions/records/Select Data Migration Approach.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0004.html">Data Migration Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0004.html">Migration Approach Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -103,7 +104,7 @@ Sub-decision on history: migrate full history / recent history + archive / curre
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

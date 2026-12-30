@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0029",
     "title": "Application Division Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -107,7 +107,7 @@
         },
         "no": {
           "label": "no",
-          "outcome": "practise"
+          "outcome": "automate"
         }
       }
     },
@@ -169,23 +169,23 @@
         }
       ]
     },
-    "practise": {
-      "label": "Split off one part first, and learn to release and watch it",
+    "automate": {
+      "label": "First automate the releases of the one application. Split off one part only if the teams still wait after that",
       "next": null,
       "options": [
         {
-          "id": "DA-PAT-0113",
-          "title": "One Part as a Separate Service",
+          "id": "DA-PAT-0112",
+          "title": "One Application with Modules",
           "status": "proposed",
-          "href": "knowledge/da-pat-0113.html",
-          "summary": "Keep one application, and move only the part that has very different needs to a service of its own.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "href": "knowledge/da-pat-0112.html",
+          "summary": "Build and release one application, with firm borders between the parts inside it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
           "disadvantages": [
-            "From now on, a call can fail or be slow.",
-            "Two things to release and watch."
+            "One mistake can stop everything.",
+            "All parts grow together, also when only one part is busy."
           ],
           "risks": [
-            "The service still reads the tables of the application, so nothing is really apart."
+            "Without a check, the borders disappear within a year."
           ]
         }
       ],

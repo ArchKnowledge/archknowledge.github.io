@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0025",
     "title": "Pipeline Orchestration Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -219,7 +219,7 @@
       "avoid": []
     },
     "timers": {
-      "label": "A fixed time for each job is enough",
+      "label": "A fixed time for each job is enough. Check what happens to a night job when summer time starts or ends",
       "next": null,
       "options": [
         {
@@ -228,14 +228,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0095.html",
           "summary": "Start each job at its own fixed time, independent of all others.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
           "disadvantages": [
             "No overview of all jobs in one place.",
             "Running again after a failure is done by hand."
           ],
           "risks": [
             "Jobs start to depend on each other without anyone noticing; see Guessing When the Previous Step Is Done.",
-            "A run is skipped, or starts twice."
+            "A run is skipped, or starts twice. This can happen in the nights when summer time starts and ends: one hour does not exist, and another comes twice."
           ]
         }
       ],

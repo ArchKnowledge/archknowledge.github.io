@@ -1,0 +1,65 @@
+{
+  "id": "DA-PAT-0130",
+  "type": "pattern",
+  "title": "Check Digit",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Add a calculated digit to a number, so that most typing mistakes are noticed at once.",
+  "aliases": [
+    "Control Digit",
+    "Checksum Digit"
+  ],
+  "path": "19-architecture-patterns/Check Digit.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0036",
+      "title": "Identifier"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0014",
+      "title": "Identifier Decision Tree"
+    }
+  ],
+  "sources": [
+    "Wikipedia, Luhn algorithm, https://en.wikipedia.org/wiki/Luhn_algorithm",
+    "United States, 45 CFR 162.406 Standard unique health identifier for health care providers, https://www.law.cornell.edu/cfr/text/45/162.406"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Wikipedia, Luhn algorithm, strengths and weaknesses",
+      "date": "2026-12-30",
+      "note": "Grade D, for the calculation. Supports: it finds every mistake in one digit and almost every swap of two digits next to each other, but not 09 and 90. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "45 CFR 162.406(a)",
+      "date": "2026-12-30",
+      "note": "Grade A, as an example of its use. Supports: the national number for care providers in the United States has a check digit in the tenth position. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Check Digit\n\n## Problem\n\nSomebody types one wrong digit, and gets the record of another person.\n\n## Context\n\nNumbers that people copy from paper, read out on the phone or type into a form.\n\n## Forces\n\n- One digit more to type vs. mistakes that nobody notices.\n\n## Solution\n\nCalculate one extra digit from the others, and put it at the end. Every form does the same calculation and refuses a number that is not right. Use a known method, such as Luhn, and not one of your own.\n\n## Architecture\n\n```text\nNumber 7992739871 \u2192 calculate \u2192 3 \u2192 people see 79927398713\nTyped: 79927398731 \u2192 calculation is not right \u2192 \"check the number\"\n```\n\n## Advantages\n\n- The mistake shows while the person is still there.\n- It works without asking the database.\n\n## Disadvantages\n\n- It does not find every mistake.\n- Existing numbers have no check digit. Adding one changes all of them.\n\n## Risks\n\n- It is taken for security. Anyone can calculate it.\n\n## When to Use\n\n- People type the number or read it out.\n\n## When Not to Use\n\n- Only computers pass the number on.\n\n## Alternatives\n\nShow the name that belongs to the number, and ask whether it is right.\n\n## Examples\n\n- A library puts a check digit in the numbers of its members, because they are often read out on the phone.\n\n## Related Decisions\n\n- [[Select Identifier Strategy]]\n"
+}

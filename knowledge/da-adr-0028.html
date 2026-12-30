@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
   <h1>Select Retention and Archiving Approach</h1>
   <p class="lead">Reusable decision record for choosing what happens to data when it is no longer in daily use — keep it at hand, archive it, make it anonymous or delete it.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0028.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Data that is no longer in daily use stays behind in systems. Laws say how long some data must be kept, and how long personal data may be kept. Decision archetype.</p>
@@ -63,7 +63,7 @@
 <h2>Options</h2>
 <ol>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0075.html">Old Data Kept in Place</a>, divided by age</li>
-<li><a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a>, with an end date, or for good when a rule asks for that</li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0023.html">Anonymisation</a>, which keeps the figures but not the persons</li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0073.html">Deletion on Schedule</a></li>
 </ol>
@@ -77,7 +77,7 @@
 <h2>Consequences</h2>
 <ul>
 <li>Each kind of data has a written <a class="ref t-concept" href="../knowledge/da-con-0041.html">Retention Period</a>, with an owner.</li>
-<li>Also when data is archived or kept in place, it is deleted at the end.</li>
+<li>Also when data is archived or kept in place, it is deleted at the end. The only exception is data that must be kept for good, such as the records that a government selects for a public archive. Write down which rule says so.</li>
 <li>Copies follow the same rule: reports, exports, test systems and backups.</li>
 </ul>
 <h2>Assumptions</h2>
@@ -100,10 +100,10 @@
 <li>How long may deleted personal data stay in backups? Organisations let old backups expire and delete again after a restore. Whether that is enough is a question for the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a>.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0028</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Retention%20and%20Archiving%20Approach.md">20-architecture-decisions/records/Select Retention and Archiving Approach.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0028</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Retention%20and%20Archiving%20Approach.md">20-architecture-decisions/records/Select Retention and Archiving Approach.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a><span class="muted">Standard</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0020.html">Retention and Archiving Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0020.html">Retention and Archiving Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0003.html">Merged Clinics Patient Data Example</a><span class="muted">Example</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0041.html">Retention Period</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Sources</h2><ul><li>Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0028%20-%20Select%20Retention%20and%20Archiving%20Approach">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -116,7 +116,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

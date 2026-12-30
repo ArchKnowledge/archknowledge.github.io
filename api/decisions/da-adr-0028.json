@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0020",
     "title": "Retention and Archiving Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Data Owner",
@@ -28,6 +28,19 @@
     "retention.reason_to_keep": {
       "fact": "retention.reason_to_keep",
       "question": "Is there still a legal duty to keep the data, or a purpose that is written down?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "retention.keep_for_good": {
+      "fact": "retention.keep_for_good",
+      "question": "Must the data be kept for good, for example because a law on public archives says so?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -88,11 +101,26 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "next": "q3"
+          "next": "q2a"
         },
         "no": {
           "label": "no",
           "next": "q4"
+        }
+      }
+    },
+    "q2a": {
+      "fact": "retention.keep_for_good",
+      "question": "Must the data be kept for good, for example because a law on public archives says so?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "permanent"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
         }
       }
     },
@@ -274,6 +302,56 @@
             "A mistake in the rule deletes too much. Begin by only listing what would go.",
             "Deleted data comes back when a backup is restored. Run the job again after each restore.",
             "Records that point to a deleted record stop working."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0016",
+          "title": "Keep Everything Forever",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0016.html",
+          "summary": "Nothing is ever deleted, because storage is cheap and the data may be useful one day.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "When data is stolen, far more people are affected than necessary.",
+            "Personal data stays longer than the GDPR allows.",
+            "Every search, copy and migration takes longer.",
+            "In a dispute, all of it may have to be searched."
+          ],
+          "remediation": [
+            "Begin with one kind of personal data that nobody uses.",
+            "Write down its Retention Period with the Data Owner.",
+            "Let the system do the work: Deletion on Schedule.",
+            "Set the end date when new data comes in, not years later."
+          ]
+        }
+      ]
+    },
+    "permanent": {
+      "label": "Keep it for good in an archive, and write down which rule says so",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0074",
+          "title": "Separate Archive",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0074.html",
+          "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "An answer takes hours or days.",
+            "Fetching data costs money, and so does removing it early from some kinds of storage."
+          ],
+          "risks": [
+            "After ten years nobody can read or understand it. Try each year to read something.",
+            "The archive is forgotten when a person asks for their data or its deletion."
+          ],
+          "example_products": [
+            {
+              "title": "Archivematica",
+              "href": "knowledge/da-tec-0040.html"
+            }
           ]
         }
       ],

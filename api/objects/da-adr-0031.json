@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing the format in which systems exchange data \u2014 translated directly, published by the source, a shared model or a standard of the industry.",
   "aliases": [
     "Exchange Format Strategy",
     "Canonical Data Model Decision"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select Canonical Model or Direct Mappings.md",
   "relationships": [
     {
@@ -49,7 +56,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -59,5 +75,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Canonical Model or Direct Mappings\n\n## Context\n\nSystems that exchange data rarely use the same format. Somebody has to translate, and the question is where, and into what. Decision archetype.\n\n## Problem\n\nIn which format do systems exchange data, and who decides what it looks like?\n\n## Options\n\n1. [[Direct Mapping]]\n2. [[Published Source Format]]\n3. [[Shared Exchange Model]]\n4. [[Adopted Industry Exchange Model]]\n\nWhen the format of the other side would bring a strange structure into your own system, [[Translation Layer at the Border]] is added.\n\n## Evaluation Criteria\n\nNumber of translations; how much has to be agreed; how easily one system changes; understood by other organisations; how quickly the first connection works.\n\n## Trade-offs\n\nA shared model saves translations, but costs agreement. It pays off from about four systems that all send and receive. Below that, it adds work. A published format of the source needs the least agreement, but leaves the translation to each receiver.\n\n## Decision\n\nPending \u2014 per subject, not once for the whole organisation. Orders can have a shared model, while the staff list is published by its source.\n\n## Consequences\n\n- Each format has an owner, a description and a rule for changes; see [[Data Contract]] and [[Select Schema Change Policy]].\n- Translations are kept where people can find them.\n\n## Assumptions\n\n- It is known which system is the source of the data; see [[Each Data Element Has an Authoritative Source]].\n\n## Constraints\n\n- Formats that a law or a partner prescribes.\n- Bought software with a fixed format.\n\n## Related Architecture\n\n- [[Bounded Context]]\n- [[Select Data Integration Style]]: how the data travels, instead of what it looks like.\n- [[Select Reference Data Management Style]]: the same question for lists of codes.\n\n## Open Questions\n\n- Experts disagree about shared models. Hohpe and Woolf recommend one when the number of systems grows. Tilkov (2015) advises against it, unless it stays small and teams are free to use it. This decision takes a middle course: small models per subject. Do reviewers agree?\n"
+  "body_markdown": "# Select Canonical Model or Direct Mappings\n\n## Context\n\nSystems that exchange data rarely use the same format. Somebody has to translate, and the question is where, and into what. Decision archetype.\n\n## Problem\n\nIn which format do systems exchange data, and who decides what it looks like?\n\n## Options\n\n1. [[Direct Mapping]]\n2. [[Published Source Format]]\n3. [[Shared Exchange Model]]\n4. [[Adopted Industry Exchange Model]]\n\nWhen the format of the other side would bring a strange structure into your own system, [[Translation Layer at the Border]] is added.\n\n## Evaluation Criteria\n\nNumber of translations; how much has to be agreed; how easily one system changes; understood by other organisations; how quickly the first connection works.\n\n## Trade-offs\n\nA shared model saves translations, but costs agreement. It pays off from about four systems that all send and receive. Below that, it adds work. Experts disagree about shared models. Hohpe and Woolf recommend one when the number of systems grows, and Tilkov (2015) advises against it unless it stays small and teams are free to use it. This record takes a middle course: small models per subject, which nobody is forced to use. A published format of the source needs the least agreement, but leaves the translation to each receiver.\n\n## Decision\n\nPending \u2014 per subject, not once for the whole organisation. Orders can have a shared model, while the staff list is published by its source.\n\n## Consequences\n\n- Each format has an owner, a description and a rule for changes; see [[Data Contract]] and [[Select Schema Change Policy]].\n- Translations are kept where people can find them.\n- If most teams choose not to use a shared model, it has lost its value. Stop it, and let the source publish its format.\n\n## Assumptions\n\n- It is known which system is the source of the data; see [[Each Data Element Has an Authoritative Source]].\n\n## Constraints\n\n- Formats that a law or a partner prescribes.\n- Bought software with a fixed format.\n\n## Related Architecture\n\n- [[Bounded Context]]\n- [[Select Data Integration Style]]: how the data travels, instead of what it looks like.\n- [[Select Reference Data Management Style]]: the same question for lists of codes.\n\n## Open Questions\n\n- How many teams have to use a shared model before it is worth its work? No source with a number was found.\n"
 }

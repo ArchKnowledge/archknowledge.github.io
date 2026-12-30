@@ -1,0 +1,67 @@
+{
+  "id": "DA-PAT-0125",
+  "type": "pattern",
+  "title": "Synthetic Data",
+  "domain": "Data Security & Privacy",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "summary": "Made-up records that look like real ones, so that software can be tested without data about real people.",
+  "aliases": [
+    "Made-Up Test Data",
+    "Artificial Data"
+  ],
+  "path": "19-architecture-patterns/Synthetic Data.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0031",
+      "title": "Data Protection by Design"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0008",
+      "title": "Personal Data Protection Decision Tree"
+    }
+  ],
+  "sources": [
+    "European Data Protection Supervisor, TechSonar: Synthetic Data, https://www.edps.europa.eu/press-publications/publications/techsonar/synthetic-data_en",
+    "Stadler et al., Synthetic Data - Anonymisation Groundhog Day, arXiv:2011.07018v6, 2022, https://arxiv.org/abs/2011.07018"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "EDPS, TechSonar: Synthetic Data",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: synthetic data can be made from real data, from the knowledge of analysts, or from both; it can be used for software testing; it has to be assessed whether people can still be recognised in it; rare cases may be missing. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Stadler et al., abstract",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: synthetic data that a model makes from real data does not give predictable protection, and what is lost cannot be predicted either. Only the abstract was read. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Synthetic Data\n\n## Problem\n\nTesters copy real customer data to a test system, where more people can see it and the protection is weaker.\n\n## Context\n\nBuilding, testing and showing software that works with personal data.\n\n## Forces\n\n- Test data that looks real vs. no real person in it.\n\n## Solution\n\nMake records from rules: which fields there are, which values are allowed, and how often they occur. Add the difficult cases on purpose, such as a missing birth date, a very long name or two addresses. Do not use real records as a starting point.\n\nA model that learns from real data can make more lifelike records. Such records can still say something about real people, so test them as strictly as in [[Anonymisation]].\n\n## Architecture\n\n```text\nRules for fields and values + difficult cases \u2192 generator \u2192 test system\n```\n\n## Advantages\n\n- Made from rules only, it contains no data about real people.\n- You can make as much as you need, also cases that are rare in reality.\n\n## Disadvantages\n\n- It only contains the cases that somebody thought of.\n- The rules have to change along with the software.\n\n## Risks\n\n- Data made from real data is called synthetic and therefore treated as safe, without a test.\n- A made-up e-mail address or phone number belongs to somebody. Use values that cannot exist, and block sending from the test system.\n\n## When to Use\n\n- Building, testing and showing software.\n\n## When Not to Use\n\n- Conclusions about real people are needed \u2192 [[Anonymisation]] for totals, [[Pseudonymisation]] for records per person.\n\n## Alternatives\n\n[[Pseudonymisation]] of a small part of the real data, when a fault only shows up with real data. It stays personal data.\n\n## Examples\n\n- A municipality tests its new counter software with 5,000 made-up residents, among them people with two addresses and people without a surname.\n\n## Related Decisions\n\n- [[Select Personal Data Protection Technique]]\n"
+}

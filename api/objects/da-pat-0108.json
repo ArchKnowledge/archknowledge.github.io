@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Keep the vectors in a file or in memory, and compare the question with every one of them.",
   "aliases": [
     "Exact Vector Search",
@@ -75,5 +75,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Compare All Vectors\n\n## Problem\n\nYou want to search by meaning in a small collection, and every example starts with a new database.\n\n## Context\n\nSome thousands of passages that do not change every minute.\n\n## Forces\n\n- Almost nothing to build vs. slower with every passage that you add.\n\n## Solution\n\nCalculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes.\n\n## Architecture\n\n```text\npassages \u2192 vectors \u2192 file\nquestion \u2192 vector \u2192 compare with all \u2192 the best ten\n```\n\n## Advantages\n\n- Always finds the real nearest ones.\n- No server, no index to tune.\n\n## Disadvantages\n\n- The time grows with the number of passages.\n- Each program has its own copy in memory.\n\n## Risks\n\n- The collection grows unnoticed until the answers become slow. Measure the time.\n\n## When to Use\n\n- Up to roughly ten thousand passages, and as the reference to test a faster method against.\n\n## When Not to Use\n\n- Many passages, or many people at the same time \u2192 [[Vectors in the Existing Database]].\n\n## Alternatives\n\n[[Vectors in the Existing Database]].\n\n## Examples\n\n- A knowledge base with a few hundred topics compares each question with all of them on the computer of the user.\n\n## Related Decisions\n\n- [[Select Vector Search Placement]]\n"
+  "body_markdown": "# Compare All Vectors\n\n## Problem\n\nYou want to search by meaning in a small collection, and every example starts with a new database.\n\n## Context\n\nUp to roughly a hundred thousand passages that do not change every minute.\n\n## Forces\n\n- Almost nothing to build vs. slower with every passage that you add.\n\n## Solution\n\nCalculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes.\n\n## Architecture\n\n```text\npassages \u2192 vectors \u2192 file\nquestion \u2192 vector \u2192 compare with all \u2192 the best ten\n```\n\n## Advantages\n\n- Always finds the real nearest ones.\n- No server, no index to tune.\n\n## Disadvantages\n\n- The time grows with the number of passages.\n- Each program has its own copy in memory.\n\n## Risks\n\n- The collection grows unnoticed until the answers become slow. Measure the time.\n\n## When to Use\n\n- Up to roughly a hundred thousand passages with few searches at the same time, and as the reference to test a faster method against.\n\n## When Not to Use\n\n- Many passages, or many people at the same time \u2192 [[Vectors in the Existing Database]].\n\n## Alternatives\n\n[[Vectors in the Existing Database]].\n\n## Examples\n\n- A knowledge base with a few hundred topics compares each question with all of them on the computer of the user.\n\n## Related Decisions\n\n- [[Select Vector Search Placement]]\n"
 }

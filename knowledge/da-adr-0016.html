@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Select Data Modeling Paradigm · Architecture Knowledge Graph</title>
-<meta name="description" content="Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.">
+<meta name="description" content="Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, or one wide table, per layer of a platform.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0016.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Select Data Modeling Paradigm">
-<meta property="og:description" content="Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.">
+<meta property="og:description" content="Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, or one wide table, per layer of a platform.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0016.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Select Data Modeling Paradigm</h1>
-  <p class="lead">Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.</p>
+  <p class="lead">Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, or one wide table, per layer of a platform.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0016.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>A logical model is needed for a system or for one layer of a data platform. Decision archetype.</p>
@@ -67,11 +67,12 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0031.html">Data Vault</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0033.html">Property Graph Model</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0129.html">Wide Table</a>, for one report or analysis</li>
 </ol>
 <h2>Evaluation Criteria</h2>
 <p>Main questions; who changes the data; number of sources and how often they change; need to show what a source delivered; skills.</p>
 <h2>Trade-offs</h2>
-<p>Storing each fact once keeps changes safe but makes reading harder. Models for reading repeat data. Data Vault makes adding sources easier and needs a second model for users.</p>
+<p>Storing each fact once keeps changes safe but makes reading harder. Models for reading repeat data. Data Vault makes adding sources easier and needs a second model for users. It also takes people and tools that can maintain it. Without those, keep each delivery as it was received, and put a dimensional model on top: see <a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a>.</p>
 <h2>Decision</h2>
 <p>Pending — per context. Decide per system or per layer, not once for the whole organisation.</p>
 <h2>Consequences</h2>
@@ -118,7 +119,7 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0016</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Modeling%20Paradigm.md">20-architecture-decisions/records/Select Data Modeling Paradigm.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0016</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Modeling%20Paradigm.md">20-architecture-decisions/records/Select Data Modeling Paradigm.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a><span class="muted">Role</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a><span class="muted">Principle</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0010.html">Data Modeling Paradigm Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0010.html">Data Modeling Paradigm Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a><span class="muted">Reference architecture</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -134,7 +135,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

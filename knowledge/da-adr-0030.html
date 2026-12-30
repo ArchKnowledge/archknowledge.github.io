@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/reference-data.html">Reference Data</a></p>
   <h1>Select Reference Data Management Style</h1>
   <p class="lead">Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0030.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Lists of codes, such as countries, currencies, departments and statuses, are in almost every system. When each system has its own version, data no longer fits together. Decision archetype.</p>
@@ -67,7 +67,7 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0083.html">Published Code List</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a></li>
 </ol>
-<p>When a system cannot take over the codes, <a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a> is added.</p>
+<p>When a system cannot take over the codes, <a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a> is added. A standard list can also reach the systems through a hub, when there are too many lists or changes to do by hand.</p>
 <h2>Evaluation Criteria</h2>
 <p>Same codes everywhere; own say in the content; fits with the outside world; how quickly a change arrives; how much work it is.</p>
 <h2>Trade-offs</h2>
@@ -96,11 +96,10 @@
 </ul>
 <h2>Open Questions</h2>
 <ul>
-<li>The <a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a> advises a <a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a> for every shared code list. This decision advises one only when files are too much work. Should that tree refer to this decision instead?</li>
-<li>The options mix two questions: who decides on the content, and how the list is distributed. A standard list can also be distributed through a hub.</li>
+<li>The options mix two questions: who decides on the content, and how the list is distributed. Should these become two decisions?</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0030</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/reference-data.html">Reference Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Reference%20Data%20Management%20Style.md">20-architecture-decisions/records/Select Reference Data Management Style.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0030</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/reference-data.html">Reference Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Reference%20Data%20Management%20Style.md">20-architecture-decisions/records/Select Reference Data Management Style.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0022.html">Reference Data Management Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0022.html">Reference Data Management Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -116,7 +115,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

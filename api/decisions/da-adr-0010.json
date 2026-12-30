@@ -6,15 +6,28 @@
   "tree": {
     "id": "DA-DTR-0005",
     "title": "Semantic Modeling Approach Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Semantic Architect",
-  "start": "q1",
+  "start": "q0",
   "facts": {
+    "semantic.check_data": {
+      "fact": "semantic.check_data",
+      "question": "Must software check whether data follows the rules of the model, such as every order having a customer?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
     "semantic.reasoning_required": {
       "fact": "semantic.reasoning_required",
-      "question": "Must machines infer new facts or check logical consistency from the model?",
+      "question": "Must software draw new conclusions from the definitions in the model?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -53,9 +66,24 @@
     }
   },
   "nodes": {
+    "q0": {
+      "fact": "semantic.check_data",
+      "question": "Must software check whether data follows the rules of the model, such as every order having a customer?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "shapes"
+        },
+        "no": {
+          "label": "no",
+          "next": "q1"
+        }
+      }
+    },
     "q1": {
       "fact": "semantic.reasoning_required",
-      "question": "Must machines infer new facts or check logical consistency from the model?",
+      "question": "Must software draw new conclusions from the definitions in the model?",
       "test": null,
       "answers": {
         "yes": {
@@ -100,6 +128,21 @@
     }
   },
   "outcomes": {
+    "shapes": {
+      "label": "Write rules that software can check, next to the model - in SHACL when the data is in RDF",
+      "next": "q1",
+      "options": [
+        {
+          "id": "DA-STD-0011",
+          "title": "SHACL",
+          "status": "proposed",
+          "href": "knowledge/da-std-0011.html",
+          "summary": "Shapes Constraint Language - a W3C language for checking whether data in RDF follows a set of rules.",
+          "trust": "Standard, medium confidence, not reviewed yet, 2 sources"
+        }
+      ],
+      "avoid": []
+    },
     "ontology": {
       "label": "OWL ontology",
       "next": "q3",

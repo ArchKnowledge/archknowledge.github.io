@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
   "aliases": [
     "Data Archive",
@@ -35,6 +35,12 @@
       "direction": "in",
       "target": "DA-TEC-0040",
       "title": "Archivematica"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0004",
+      "title": "Data Migration Approach Decision Tree"
     },
     {
       "type": "recommended-by",
@@ -76,5 +82,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Separate Archive\n\n## Problem\n\nData must be kept for years, but it makes the system slow and expensive, and hardly anybody asks for it.\n\n## Context\n\nClosed cases, old contracts, and data of systems that are switched off.\n\n## Forces\n\n- Low costs vs. a quick answer.\n- Keeping for long vs. programs and formats that disappear.\n\n## Solution\n\nMove what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too.\n\n## Architecture\n\n```text\nSystem in use \u2192 closed for a year \u2192 copy to archive (open format + meaning + end date) \u2192 check \u2192 delete the original\nRequest \u2192 list of what is in the archive \u2192 fetch the file, sometimes after hours\n```\n\n## Advantages\n\n- Low cost, and the system in use stays small and quick.\n- Few people have access, so less can go wrong.\n\n## Disadvantages\n\n- An answer takes hours or days.\n- Fetching data costs money, and so does removing it early from some kinds of storage.\n\n## Risks\n\n- After ten years nobody can read or understand it. Try each year to read something.\n- The archive is forgotten when a person asks for their data or its deletion.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, but it is rarely looked at.\n\n## When Not to Use\n\n- People need it every week \u2192 [[Old Data Kept in Place]].\n\n## Alternatives\n\nKeep the old system running only for reading. That is easy at first, but it becomes costly and unsafe.\n\n## Examples\n\n- A hospital switches off an old system. The files go to the archive as documents with a list of patient numbers and dates.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+  "body_markdown": "# Separate Archive\n\n## Problem\n\nData must be kept for years, but it makes the system slow and expensive, and hardly anybody asks for it.\n\n## Context\n\nClosed cases, old contracts, and data of systems that are switched off.\n\n## Forces\n\n- Low costs vs. a quick answer.\n- Keeping for long vs. programs and formats that disappear.\n\n## Solution\n\nMove what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too, unless a rule says that the data must be kept for good.\n\n## Architecture\n\n```text\nSystem in use \u2192 closed for a year \u2192 copy to archive (open format + meaning + end date) \u2192 check \u2192 delete the original\nRequest \u2192 list of what is in the archive \u2192 fetch the file, sometimes after hours\n```\n\n## Advantages\n\n- Low cost, and the system in use stays small and quick.\n- Few people have access, so less can go wrong.\n\n## Disadvantages\n\n- An answer takes hours or days.\n- Fetching data costs money, and so does removing it early from some kinds of storage.\n\n## Risks\n\n- After ten years nobody can read or understand it. Try each year to read something.\n- The archive is forgotten when a person asks for their data or its deletion.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, but it is rarely looked at.\n\n## When Not to Use\n\n- People need it every week \u2192 [[Old Data Kept in Place]].\n\n## Alternatives\n\nKeep the old system running only for reading. That is easy at first, but it becomes costly and unsafe.\n\n## Examples\n\n- A hospital switches off an old system. The files go to the archive as documents with a list of patient numbers and dates.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
 }

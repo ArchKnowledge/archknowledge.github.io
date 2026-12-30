@@ -47,7 +47,7 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
@@ -70,23 +70,26 @@
 </li>
 <li><strong><a class="ref t-decision" href="../knowledge/da-adr-0023.html">Select Data Store</a></strong>. Orders, customers and products are records. Nobody has tested whether a normal database is too slow.<ul>
 <li>Is this about large files, such as photos, scans or videos? <strong>No</strong></li>
+<li>Is this about a steady stream of measurements with a time, such as from sensors? <strong>No</strong></li>
 <li>Is the model mainly for reports and analysis? <strong>No</strong></li>
 <li>Is there proof, such as a test with realistic data, that a relational database is not enough for this? <strong>No</strong></li>
 <li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0049.html">Relational Database</a></li>
 </ul>
 </li>
-<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a></strong>. Orders are also made at a market without a connection. Customers see the order number in a web address.<ul>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a></strong>. Orders are also made at a market without a connection. Customers see the order number in a web address, and read it out on the phone.<ul>
 <li>Does a recognised body already give every item a code that never changes and is never reused, such as a country code? <strong>No</strong></li>
 <li>Are records created in several places that cannot ask one database for a number, such as offline apps or several systems? <strong>Yes</strong></li>
 <li>Will people outside the organisation see the identifier, for example in a web address? <strong>Yes</strong></li>
-<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0047.html">Time-Ordered UUID</a></li>
+<li>Do people type the number or read it out, for example on the phone? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0047.html">Time-Ordered UUID</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0048.html">Separate Public Identifier</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0130.html">Check Digit</a></li>
 </ul>
 </li>
-<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a></strong>. After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that.<ul>
+<li><strong><a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a></strong>. After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that. No saved order may be missed.<ul>
 <li>Does the sender need the result before the process can go on? <strong>No</strong></li>
 <li>Is the receiver another organisation, connected over the internet? <strong>No</strong></li>
 <li>Must several systems react to the same message, now or later? <strong>Yes</strong></li>
-<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a></li>
+<li>Does the sender also save something itself, and must that never disagree with the message? <strong>Yes</strong></li>
+<li>Advice: <a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0132.html">Transactional Outbox</a></li>
 </ul>
 </li>
 <li><strong><a class="ref t-decision" href="../knowledge/da-adr-0037.html">Select Vector Search Placement</a></strong>. Customers search for products. The team has not tested how often search on words fails.<ul>
@@ -104,7 +107,7 @@
 <li>Two answers rest on "nobody has tested it". A test can change them later, so write down when to look again.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0002</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Growing%20Web%20Shop%20Example.md">23-examples/Growing Web Shop Example.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0002</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Growing%20Web%20Shop%20Example.md">23-examples/Growing Web Shop Example.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0023.html">Select Data Store</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0038.html">Select One Application or Separate Services</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0037.html">Select Vector Search Placement</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -120,7 +123,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0019",
     "title": "Build or Buy Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -15,6 +15,19 @@
     "sourcing.exists_already": {
       "fact": "sourcing.exists_already",
       "question": "Do you already have software that does most of what is needed, or can you share that of another organisation?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "sourcing.existing_has_future": {
+      "fact": "sourcing.existing_has_future",
+      "question": "Will that software be maintained for years, and can it take the extra users?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -69,6 +82,21 @@
     "q1": {
       "fact": "sourcing.exists_already",
       "question": "Do you already have software that does most of what is needed, or can you share that of another organisation?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q6"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q6": {
+      "fact": "sourcing.existing_has_future",
+      "question": "Will that software be maintained for years, and can it take the extra users?",
       "test": null,
       "answers": {
         "yes": {

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 9 of the 439 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Select Canonical Model or Direct Mappings</h1>
   <p class="lead">Reusable decision record for choosing the format in which systems exchange data — translated directly, published by the source, a shared model or a standard of the industry.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0031.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Systems that exchange data rarely use the same format. Somebody has to translate, and the question is where, and into what. Decision archetype.</p>
@@ -71,13 +71,14 @@
 <h2>Evaluation Criteria</h2>
 <p>Number of translations; how much has to be agreed; how easily one system changes; understood by other organisations; how quickly the first connection works.</p>
 <h2>Trade-offs</h2>
-<p>A shared model saves translations, but costs agreement. It pays off from about four systems that all send and receive. Below that, it adds work. A published format of the source needs the least agreement, but leaves the translation to each receiver.</p>
+<p>A shared model saves translations, but costs agreement. It pays off from about four systems that all send and receive. Below that, it adds work. Experts disagree about shared models. Hohpe and Woolf recommend one when the number of systems grows, and Tilkov (2015) advises against it unless it stays small and teams are free to use it. This record takes a middle course: small models per subject, which nobody is forced to use. A published format of the source needs the least agreement, but leaves the translation to each receiver.</p>
 <h2>Decision</h2>
 <p>Pending — per subject, not once for the whole organisation. Orders can have a shared model, while the staff list is published by its source.</p>
 <h2>Consequences</h2>
 <ul>
 <li>Each format has an owner, a description and a rule for changes; see <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a> and <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>.</li>
 <li>Translations are kept where people can find them.</li>
+<li>If most teams choose not to use a shared model, it has lost its value. Stop it, and let the source publish its format.</li>
 </ul>
 <h2>Assumptions</h2>
 <ul>
@@ -96,10 +97,10 @@
 </ul>
 <h2>Open Questions</h2>
 <ul>
-<li>Experts disagree about shared models. Hohpe and Woolf recommend one when the number of systems grows. Tilkov (2015) advises against it, unless it stays small and teams are free to use it. This decision takes a middle course: small models per subject. Do reviewers agree?</li>
+<li>How many teams have to use a shared model before it is worth its work? No source with a number was found.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0031</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Canonical%20Model%20or%20Direct%20Mappings.md">20-architecture-decisions/records/Select Canonical Model or Direct Mappings.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0031</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Canonical%20Model%20or%20Direct%20Mappings.md">20-architecture-decisions/records/Select Canonical Model or Direct Mappings.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0023.html">Exchange Model Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0023.html">Exchange Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -115,7 +116,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 439 objects, 1103 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

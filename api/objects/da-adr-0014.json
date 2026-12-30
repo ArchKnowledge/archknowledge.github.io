@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-23",
   "updated": "2026-12-30",
-  "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.",
+  "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md",
   "relationships": [
     {
@@ -57,7 +64,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -67,5 +83,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Personal Data Protection Technique\n\n## Context\n\nPersonal data will be used for a new purpose, or by new people. Decision archetype.\n\n## Problem\n\nHow much of the personal data does this purpose need, and how is the rest removed or hidden?\n\n## Options\n\n1. [[Anonymisation]]\n2. [[Pseudonymisation]]\n3. [[Data Masking]]\n4. Identifiable data with strict access rules\n\nFor data that must be stored where records cannot be deleted: add [[Crypto-Shredding]].\n\n## Evaluation Criteria\n\nNeed for records per person; need for the identity; harm after a leak; ways to recognise a person; duties to delete; effort.\n\n## Trade-offs\n\nThe less the data says about a person, the smaller the risk and the less you can do with it. Only anonymous data falls outside the [[GDPR]] for everybody. Pseudonymised data stays personal data for whoever can link it to a person; for a recipient who cannot, this has to be judged per case, see [[Pseudonymisation]].\n\n## Decision\n\nPending \u2014 per context. The [[Data Owner]] decides, with advice from the [[Privacy Specialist]].\n\n## Consequences\n\nFor your own organisation, every option except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.\n\n## Assumptions\n\n- There is a legal basis for the purpose. This decision does not check that.\n\n## Constraints\n\n- The [[GDPR]] asks for data protection by design, and by default for only the data that each purpose needs (article 25).\n- Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n- [[Data Lifecycle]]\n"
+  "body_markdown": "# Select Personal Data Protection Technique\n\n## Context\n\nPersonal data will be used for a new purpose, or by new people. Decision archetype.\n\n## Problem\n\nHow much of the personal data does this purpose need, and how is the rest removed or hidden?\n\n## Options\n\n1. [[Anonymisation]]\n2. [[Pseudonymisation]]\n3. [[Data Masking]]\n4. Identifiable data with strict access rules\n5. [[Synthetic Data]], for testing software\n\nFor data that must be stored where records cannot be deleted: add [[Crypto-Shredding]].\n\n## Evaluation Criteria\n\nNeed for records per person; need for the identity; harm after a leak; ways to recognise a person; duties to delete; effort.\n\n## Trade-offs\n\nThe less the data says about a person, the smaller the risk and the less you can do with it. Only anonymous data falls outside the [[GDPR]] for everybody. Pseudonymised data stays personal data for whoever can link it to a person; for a recipient who cannot, this has to be judged per case, see [[Pseudonymisation]].\n\n## Decision\n\nPending \u2014 per context. The [[Data Owner]] decides, with advice from the [[Privacy Specialist]].\n\n## Consequences\n\nTotals can still point to a person when a group is small: \"3 people in this district use care\" says much about each of them. Leave out or combine small groups, and test the result; see [[Anonymisation]].\n\nFor your own organisation, every option for real data except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.\n\n## Assumptions\n\n- There is a legal basis for the purpose. This decision does not check that.\n\n## Constraints\n\n- The [[GDPR]] asks for data protection by design, and by default for only the data that each purpose needs (article 25).\n- Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel.\n\n## Related Architecture\n\n- [[Governed Analytical Data Platform]]\n- [[Data Lifecycle]]\n"
 }
