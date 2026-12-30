@@ -111,12 +111,14 @@
 <li>The file stays outside this repository. <code>dakb.py conformance</code> reads it on the user's own computer, and stores or sends nothing.</li>
 <li>A word that the checker does not know is refused, so that a typing mistake cannot hide a finding.</li>
 <li>What the file does not say is reported as unknown.</li>
+<li>The MCP server takes the same description from a conversation, with <code>check_architecture</code>. There, an owner that the user did not mention is unknown; in a file it is a mistake.</li>
 <li>An exception needs a reason, a person who decided it, and an end date.</li>
 </ul>
 <h2>Consequences</h2>
 <ul>
 <li>People have to type what a tool may already know.</li>
-<li>The answer is as good as the file. A flow that nobody wrote down is not checked.</li>
+<li>The answer is as good as the description. A flow that nobody wrote down is not checked.</li>
+<li>In a conversation, the description goes to the supplier of the AI assistant. For a confidential architecture, use the file.</li>
 </ul>
 <h2>Assumptions</h2>
 <ul>
@@ -136,7 +138,7 @@
 <li>Which files do organisations have already? This needs people who want to try it with their own architecture.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0041</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Describe%20an%20Architecture%20in%20a%20Small%20YAML%20File.md">20-architecture-decisions/records/Describe an Architecture in a Small YAML File.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0041</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Describe%20an%20Architecture%20in%20a%20Small%20YAML%20File.md">20-architecture-decisions/records/Describe an Architecture in a Small YAML File.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0040.html">Keep a Small Format for Architecture Rules</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>The Open Group, ArchiMate Model Exchange File Format, <a href="https://www.opengroup.org/open-group-archimate-model-exchange-file-format">https://www.opengroup.org/open-group-archimate-model-exchange-file-format</a></li></ul>
