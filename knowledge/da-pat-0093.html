@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Data Clean Room</h1>
   <p class="lead">Bring data of two organisations together in a closed environment, from which only agreed results come out.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Two organisations want to know something that needs data of both, but neither may or wants to show its records to the other.</p>
@@ -83,7 +83,7 @@ Records of B ─┘
 </ul>
 <h2>Risks</h2>
 <ul>
-<li>People call it anonymous, while clever combinations of questions still show one person. The suppliers say this themselves.</li>
+<li>People call it anonymous, while clever combinations of questions still show one person. The suppliers say this themselves. Differential privacy is a method that puts a number on how much privacy is lost, but it is easily applied wrongly. Get help from somebody who knows it.</li>
 <li>Joining personal data is a use of personal data, also when only totals come out. The <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a> still applies.</li>
 </ul>
 <h2>When to Use</h2>
@@ -105,10 +105,10 @@ Records of B ─┘
 <li><a class="ref t-decision" href="../knowledge/da-adr-0032.html">Select Data Sharing Between Organisations</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0093</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Clean%20Room.md">19-architecture-patterns/Data Clean Room.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0093</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Clean%20Room.md">19-architecture-patterns/Data Clean Room.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>governed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0045.html">Data Sharing Agreement</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0024.html">Data Sharing Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0035.html">AWS Clean Rooms</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0024.html">Data Sharing Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>AWS, What is AWS Clean Rooms?, <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html</a></li><li>Google Cloud, Share sensitive data with data clean rooms, <a href="https://cloud.google.com/bigquery/docs/data-clean-rooms">https://cloud.google.com/bigquery/docs/data-clean-rooms</a></li></ul>
+      <h2>Sources</h2><ul><li>AWS, What is AWS Clean Rooms?, <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/what-is.html</a></li><li>Google Cloud, Share sensitive data with data clean rooms, <a href="https://cloud.google.com/bigquery/docs/data-clean-rooms">https://cloud.google.com/bigquery/docs/data-clean-rooms</a></li><li>NIST, SP 800-226 Guidelines for Evaluating Differential Privacy Guarantees, 2025, <a href="https://csrc.nist.gov/pubs/sp/800/226/final">https://csrc.nist.gov/pubs/sp/800/226/final</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0093%20-%20Data%20Clean%20Room">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -121,7 +121,7 @@ Records of B ─┘
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

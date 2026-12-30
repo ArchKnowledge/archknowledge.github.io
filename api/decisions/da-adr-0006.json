@@ -228,7 +228,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0003.html",
           "summary": "In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Typically single time dimension; backdated corrections are awkward.",
             "Dimension growth with volatile attributes."
@@ -236,6 +236,7 @@
           "risks": [
             "Tracking too many attributes explodes dimension size.",
             "Late-arriving facts can bind to the wrong version.",
+            "A corrected typing error looks like a real change, and becomes history. Overwrite corrections, and add a new row only when something really changed. Let the source say which of the two it is.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ]
         }
@@ -252,14 +253,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0001.html",
           "summary": "Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Complex writes (period splitting) and queries.",
             "Higher storage.",
             "Many tools and developers are unfamiliar with it."
           ],
           "risks": [
-            "Incorrect period maintenance creates gaps or overlaps; needs constraints and tests.",
+            "Incorrect period maintenance creates gaps or overlaps; needs constraints and tests. Some databases can block overlapping periods themselves, such as PostgreSQL from version 18. A gap is still found only by a test.",
             "Uniform application to all entities over-engineers the model.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ],
@@ -276,7 +277,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0002.html",
           "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
             "History growth needs retention management.",
@@ -285,6 +286,7 @@
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
             "Schema changes on temporal tables can be constrained by the DBMS.",
+            "An administrator with enough rights can switch the versioning off and then change the history, in SQL Server for example. When an audit relies on it, limit those rights and record who uses them.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ],
           "example_products": [
@@ -307,7 +309,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0002.html",
           "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
             "History growth needs retention management.",
@@ -316,6 +318,7 @@
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
             "Schema changes on temporal tables can be constrained by the DBMS.",
+            "An administrator with enough rights can switch the versioning off and then change the history, in SQL Server for example. When an audit relies on it, limit those rights and record who uses them.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ],
           "example_products": [
@@ -338,7 +341,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0002.html",
           "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
             "History growth needs retention management.",
@@ -347,6 +350,7 @@
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
             "Schema changes on temporal tables can be constrained by the DBMS.",
+            "An administrator with enough rights can switch the versioning off and then change the history, in SQL Server for example. When an audit relies on it, limit those rights and record who uses them.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ],
           "example_products": [
@@ -369,7 +373,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0002.html",
           "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
             "History growth needs retention management.",
@@ -378,6 +382,7 @@
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
             "Schema changes on temporal tables can be constrained by the DBMS.",
+            "An administrator with enough rights can switch the versioning off and then change the history, in SQL Server for example. When an audit relies on it, limit those rights and record who uses them.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ],
           "example_products": [
@@ -400,9 +405,11 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0004.html",
           "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
-            "Querying current state requires projections.",
+            "Querying current state requires projections, and these lag a little behind the events.",
+            "Rebuilding a long history takes time. Save the state now and then (a snapshot), and replay only the events after it.",
+            "Costly to move to, and to move away from.",
             "Event versioning and replay complexity; see Select Schema Change Policy."
           ],
           "risks": [
@@ -429,7 +436,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0002.html",
           "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Captures transaction time only; backdated business corrections are not represented as such.",
             "History growth needs retention management.",
@@ -438,6 +445,7 @@
           "risks": [
             "Mistaking system time for business validity leads to wrong reconstructions.",
             "Schema changes on temporal tables can be constrained by the DBMS.",
+            "An administrator with enough rights can switch the versioning off and then change the history, in SQL Server for example. When an audit relies on it, limit those rights and record who uses them.",
             "Old versions keep personal data. A request for erasure (article 17 of the GDPR) can also concern them, so plan how to delete or change old versions."
           ],
           "example_products": [
@@ -453,14 +461,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0005.html",
           "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Exposes the source's physical schema as an implicit contract.",
             "Row-level changes lack business intent."
           ],
           "risks": [
             "Source schema changes break consumers → mitigate with a Data Contract.",
-            "Log retention and connector outages cause gaps; needs reconciliation."
+            "Log retention and connector outages cause gaps; needs reconciliation.",
+            "After a failure, a change can arrive twice. Receivers have to cope with that; see Idempotent Receiver."
           ],
           "example_products": [
             {

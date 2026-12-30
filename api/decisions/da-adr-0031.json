@@ -166,7 +166,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0088.html",
           "summary": "Exchange data in the format that the industry has already agreed on, and add only what is missing.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "It covers more than you need, and takes time to learn.",
             "You follow the pace of the body that manages it."
@@ -189,14 +189,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0087.html",
           "summary": "Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Each message is translated twice.",
             "A change needs agreement from everybody who uses the model."
           ],
           "risks": [
             "It keeps growing until it is One Model for the Whole Enterprise.",
-            "Everybody adds their own optional fields, and nobody knows which ones are filled.",
+            "Everybody adds their own optional fields, and nobody knows which ones are filled. Write down for each optional field when it is filled in.",
             "The owner leaves, and the model stands still.",
             "Too many teams choose not to use it, and the translations that it should save come back."
           ]
@@ -232,7 +232,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0086.html",
           "summary": "The owner of the data publishes it in one described format, and each receiver translates that to its own.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Each receiver has to understand and translate the words of the source.",
             "Somebody who combines ten sources meets ten formats."
@@ -273,7 +273,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0085.html",
           "summary": "Translate straight from the format of one system to that of the other, with one translation per connection.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Two systems that send to each other need two translations; six need thirty.",
             "A change in one system touches every translation it is part of."
@@ -295,13 +295,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0089.html",
           "summary": "Put one separate part between your system and a system with a strange structure, and translate only there.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Some delay, and one more part to watch."
           ],
           "risks": [
             "Business rules creep into the layer, and nobody knows where they are.",
-            "Several teams each build their own layer around the same system."
+            "Several teams each build their own layer around the same system. Build one layer together then, with one team that looks after it."
           ]
         }
       ],

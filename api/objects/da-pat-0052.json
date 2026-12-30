@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Store connections as data of their own, so that following many of them stays fast.",
   "aliases": [
     "Graph DBMS"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Graph Database.md",
   "relationships": [
     {
@@ -69,6 +76,14 @@
       "ref": "Neo4j, relational and graph compared",
       "date": "2026-12-24",
       "note": "Grade A for Neo4j, grade C in general, a supplier of graph databases. Supports: connections are stored as such, so following them needs no search at query time. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -79,5 +94,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Graph Database\n\n## Problem\n\nQuestions follow connections through other connections, and the number of steps is not known beforehand.\n\n## Context\n\nFraud, networks, and dependencies between systems or suppliers, with more steps or more data than the existing database can follow in time.\n\n## Forces\n\n- Fast at connections vs. one more system with its own language.\n\n## Solution\n\nStore the things and the connections between them in a database made for that. Ask questions as paths. Usually another system stays the source, and the graph gets a copy.\n\n## Architecture\n\n```text\nSource systems \u2192 copy \u2192 graph database \u2192 \"who is connected to X, in any number of steps?\"\n```\n\n## Advantages\n\n- Following many steps stays fast.\n- Questions are short to write.\n\n## Disadvantages\n\n- Slower at totals over all data.\n- Fewer people know it.\n\n## Risks\n\n- The connections turn out to be one or two steps, which a relational database does well.\n\n## When to Use\n\n- Paths of unknown length are the main question, and a test showed that the existing database is too slow.\n\n## When Not to Use\n\n- The data is only drawn as a network, but not asked that way \u2192 [[Relational Database]].\n\n## Alternatives\n\nRecursive queries or a graph extension in a [[Relational Database]].\n\n## Examples\n\n- A bank looks for accounts that are connected to a suspect through any number of payments.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+  "body_markdown": "# Graph Database\n\n## Problem\n\nQuestions follow connections through other connections, and the number of steps is not known beforehand.\n\n## Context\n\nFraud, networks, and dependencies between systems or suppliers, with more steps or more data than the existing database can follow in time.\n\n## Forces\n\n- Fast at connections vs. one more system with its own language.\n\n## Solution\n\nStore the things and the connections between them in a database made for that. Ask questions as paths. Usually another system stays the source, and the graph gets a copy. Make sure that you can rebuild the graph from that source at any time.\n\n## Architecture\n\n```text\nSource systems \u2192 copy \u2192 graph database \u2192 \"who is connected to X, in any number of steps?\"\n```\n\n## Advantages\n\n- Following many steps stays fast.\n- Questions are short to write.\n\n## Disadvantages\n\n- Slower at totals over all data.\n- Fewer people know it.\n\n## Risks\n\n- The connections turn out to be one or two steps, which a relational database does well.\n- Connections can reveal more than separate records do, for example who knows whom. Decide who may see them.\n\n## When to Use\n\n- Paths of unknown length are the main question, and a test showed that the existing database is too slow.\n\n## When Not to Use\n\n- The data is only drawn as a network, but not asked that way \u2192 [[Relational Database]].\n\n## Alternatives\n\nRecursive queries or a graph extension in a [[Relational Database]].\n\n## Examples\n\n- A bank looks for accounts that are connected to a suspect through any number of payments.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
 }

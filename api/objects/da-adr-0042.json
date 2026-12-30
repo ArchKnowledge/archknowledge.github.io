@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.",
   "aliases": [
     "Backup Strategy",
     "Disaster Recovery Decision"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Select Backup and Recovery Approach.md",
   "relationships": [
     {
@@ -48,8 +55,32 @@
       "title": "Recovery Objectives"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Regulation (EU) 2022/2554 (DORA), article 11 Response and recovery, https://www.digital-operational-resilience-act.com/Article_11.html",
+    "CISA, StopRansomware Guide, https://www.cisa.gov/stopransomware/ransomware-guide"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "DORA, article 11(6)",
+      "date": "2026-12-30",
+      "note": "Grade A for financial organisations in the EU, read on a site that copies the law. Supports: test the plans at least once a year, and when systems for critical functions change a lot. Using it as a minimum for others is our own advice. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "CISA, StopRansomware Guide, recovery",
+      "date": "2026-12-30",
+      "note": "Grade B, a government agency. Supports: do not infect clean systems again during recovery. That the backup has to be older than the attack is our own addition. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -59,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Backup and Recovery Approach\n\n## Context\n\nSooner or later, data is lost. Somebody makes a mistake, equipment fails, or an attacker gets in. What do you have on that day? Decision archetype, for one set of data or one system at a time.\n\n## Problem\n\nHow do we get the data back, how much of it, and how fast?\n\n## Options\n\n1. [[Backup Kept Apart]]\n2. [[Recovery to Any Moment]]\n3. [[Standby Copy That Takes Over]], beside 1 or 2\n4. [[Rebuild From the Source]]\n\nNot an option: [[A Second Copy Instead of a Backup]].\n\n## Evaluation Criteria\n\nHelps against mistakes and attackers; loses little; works again quickly; low costs; easy to practise.\n\n## Trade-offs\n\nA backup and a standby copy solve different problems. The backup brings back what was lost by mistake. The standby copy keeps people working when equipment fails. Many systems need the first, and few need both.\n\n## Decision\n\nPending \u2014 per system. First let the [[Data Owner]] set the [[Recovery Objectives]]. Then the [[Solution Architect]] chooses, together with the people who will do the recovery.\n\n## Consequences\n\n- Practise the recovery at fixed times, and write down how long it took.\n- Write down who decides to switch over or restore, also at night.\n\n## Assumptions\n\n- The data is worth recovering. Data that nobody needs can be deleted; see [[Select Retention and Archiving Approach]].\n\n## Constraints\n\n- Contracts and laws can require a certain recovery time, for example for banks and hospitals. This record does not list them.\n- Backups contain personal data too, and need the same protection as the system.\n\n## Related Architecture\n\n- [[Select Encryption Key Management]]: without the key, a backup is worthless.\n- [[Select Cloud or Own Data Centre]]\n\n## Open Questions\n\n- How often is often enough to practise? The sources say \"regularly\", and give no number.\n"
+  "body_markdown": "# Select Backup and Recovery Approach\n\n## Context\n\nSooner or later, data is lost. Somebody makes a mistake, equipment fails, or an attacker gets in. What do you have on that day? Decision archetype, for one set of data or one system at a time.\n\n## Problem\n\nHow do we get the data back, how much of it, and how fast?\n\n## Options\n\n1. [[Backup Kept Apart]]\n2. [[Recovery to Any Moment]]\n3. [[Standby Copy That Takes Over]], beside 1 or 2\n4. [[Rebuild From the Source]]\n\nNot an option: [[A Second Copy Instead of a Backup]].\n\n## Evaluation Criteria\n\nHelps against mistakes and attackers; loses little; works again quickly; low costs; easy to practise.\n\n## Trade-offs\n\nA backup and a standby copy solve different problems. The backup brings back what was lost by mistake. The standby copy keeps people working when equipment fails. Many systems need the first, and few need both.\n\n## Decision\n\nPending \u2014 per system. First let the [[Data Owner]] set the [[Recovery Objectives]]. Then the [[Solution Architect]] chooses, together with the people who will do the recovery.\n\n## Consequences\n\n- Practise the recovery at least once a year and after every big change, and write down how long it took. The EU requires this of the financial sector, and it is a sensible minimum for others. Practise more often when much depends on it.\n- After an attack, do not restore straight away. First make sure that the attacker is out, that the system you restore to is clean, and that the backup was made before the attack.\n- Write down who decides to switch over or restore, also at night.\n\n## Assumptions\n\n- The data is worth recovering. Data that nobody needs can be deleted; see [[Select Retention and Archiving Approach]].\n\n## Constraints\n\n- Contracts and laws can require a certain recovery time, for example for banks and hospitals. This record does not list them.\n- Backups contain personal data too, and need the same protection as the system.\n\n## Related Architecture\n\n- [[Select Encryption Key Management]]: without the key, a backup is worthless.\n- [[Select Cloud or Own Data Centre]]\n\n## Open Questions\n\nNone at the moment.\n"
 }

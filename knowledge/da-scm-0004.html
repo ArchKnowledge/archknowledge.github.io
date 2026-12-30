@@ -47,7 +47,7 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
@@ -94,6 +94,16 @@
 <td>1</td>
 <td>56.7%</td>
 </tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0134.html">Migration with a Running Copy</a></td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>66.7%</td>
+</tr>
 </tbody>
 </table></div>
 <p>Why these scores:</p>
@@ -116,6 +126,15 @@
 <li>Works for data that cannot be split, 1: Needs boundaries that do not cut through shared data.</li>
 </ul>
 </li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0134.html">Migration with a Running Copy</a></strong><ul>
+<li>Short interruption, 5: People wait only a few minutes, during the switch.</li>
+<li>Small impact when something goes wrong, 2: Everybody still switches at once, although the comparison beforehand finds many problems.</li>
+<li>Learning along the way, 3: You can compare with real data for weeks, but nobody works in the new system yet.</li>
+<li>Few temporary interfaces, 2: The stream of changes has to be built, and is thrown away afterwards.</li>
+<li>Short total duration, 3: One switch, after the time that is needed to build and compare the copy.</li>
+<li>Works for data that cannot be split, 5: Everything is copied and switched together, so nothing has to be split.</li>
+</ul>
+</li>
 </ul>
 <p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
 <!-- END GENERATED -->
@@ -129,9 +148,9 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0004</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Migration%20Approach%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0004</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Migration%20Approach%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a><span class="muted">Decision</span></td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0134.html">Migration with a Running Copy</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0004%20-%20Migration%20Approach%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -145,7 +164,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

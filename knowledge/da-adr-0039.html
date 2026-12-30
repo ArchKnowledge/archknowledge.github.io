@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Select Cloud or Own Data Centre</h1>
   <p class="lead">Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0039.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>An application is new, or its equipment or contract ends. Where should it run? Decision archetype, for one application at a time. General advice helps less here than with other decisions: contracts, people and costs of the organisation weigh most.</p>
@@ -85,7 +85,8 @@
 </ul>
 <h2>Constraints</h2>
 <ul>
-<li>Laws and contracts about where data may be, and which countries can demand access.</li>
+<li>Laws and contracts about where data may be, and which countries can demand access. American law, for example, lets the authorities ask a supplier for data that it stores outside the United States too. A data centre in Europe is therefore not enough by itself. This is no legal advice.</li>
+<li>Personal data at a supplier outside the EEA: see the constraint in <a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a>. Encrypting before storing can be enough when only you hold the keys, but not when the supplier has to read the data.</li>
 <li>Policy of your own organisation or government. In some, the public cloud is the rule, and another choice has to be explained.</li>
 </ul>
 <h2>Related Architecture</h2>
@@ -96,13 +97,13 @@
 <h2>Open Questions</h2>
 <ul>
 <li>The sources disagree. The British government advises its organisations to use the public cloud unless that is impossible. One software company left it because of the costs. Both can be right for their own situation; independent research on costs has not been looked up yet.</li>
-<li>Personal data at a supplier from outside the EU is a legal question, which this record does not answer.</li>
+<li>Which European cloud suppliers cannot be forced by a foreign government? This record names none, because that depends on their owners and changes over time.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0039</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Cloud%20or%20Own%20Data%20Centre.md">20-architecture-decisions/records/Select Cloud or Own Data Centre.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0039</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Cloud%20or%20Own%20Data%20Centre.md">20-architecture-decisions/records/Select Cloud or Own Data Centre.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0030.html">Hosting Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0030.html">Hosting Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Sources</h2><ul><li>United States Code, title 18, section 2713, <a href="https://www.law.cornell.edu/uscode/text/18/2713">https://www.law.cornell.edu/uscode/text/18/2713</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0039%20-%20Select%20Cloud%20or%20Own%20Data%20Centre">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -115,7 +116,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

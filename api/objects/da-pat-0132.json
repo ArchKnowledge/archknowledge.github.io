@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
   "updated": "2026-12-30",
   "summary": "Save the message together with the data, and send it afterwards, so that the two never disagree.",
@@ -21,6 +21,13 @@
     "Outbox",
     "Outbox Pattern"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Transactional Outbox.md",
   "relationships": [
     {
@@ -37,7 +44,8 @@
     }
   ],
   "sources": [
-    "Amazon, Transactional outbox pattern, AWS Prescriptive Guidance, https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+    "Amazon, Transactional outbox pattern, AWS Prescriptive Guidance, https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+    "Debezium, Outbox Event Router, https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html"
   ],
   "evidence": [
     {
@@ -45,6 +53,20 @@
       "ref": "Amazon, Transactional outbox pattern, intent and issues",
       "date": "2026-12-30",
       "note": "Grade C. Supports: writing to a database and sending a message are two steps of which one can fail, which leaves systems that disagree; the message may be sent twice. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Debezium, Outbox Event Router",
+      "date": "2026-12-30",
+      "note": "Grade A for Debezium. Supports: it captures the changes in an outbox table and sends them to the channels that consumers read. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -56,5 +78,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Transactional Outbox\n\n## Problem\n\nA system saves an order and then sends a message. It fails in between: the order exists, but the warehouse never hears about it. The other way round, the warehouse packs an order that does not exist.\n\n## Context\n\nA system that changes its own data and has to tell others. The database and the messages are separate systems.\n\n## Forces\n\n- Systems that always agree vs. one more part to run.\n\n## Solution\n\nSave the change and the message in one transaction in the same database, with the message in a table of its own: the outbox. A separate process reads the outbox, sends the messages in order, and marks what is sent. If it fails, it sends again.\n\n## Architecture\n\n```text\nOne transaction: order + message in the outbox\nSeparate process: outbox \u2192 queue, events or webhook \u2192 mark as sent\n```\n\n## Advantages\n\n- No message without a change, and no change without a message.\n- The work goes on while the receiver or the queue is down.\n\n## Disadvantages\n\n- The message goes out a little later.\n- The outbox has to be emptied and watched.\n\n## Risks\n\n- A message is sent twice. The receiver needs an [[Idempotent Receiver]].\n- The sending process stops and nobody notices. Watch the age of the oldest message.\n\n## When to Use\n\n- A change and its message must both happen, or neither.\n\n## When Not to Use\n\n- A lost message does no harm.\n- Nothing is saved when the message is sent.\n\n## Alternatives\n\n[[Change Data Capture]], which reads the changes from the log of the database.\n\n## Examples\n\n- A web shop saves an order and the message for the warehouse in one transaction.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+  "body_markdown": "# Transactional Outbox\n\n## Problem\n\nA system saves an order and then sends a message. It fails in between: the order exists, but the warehouse never hears about it. The other way round, the warehouse packs an order that does not exist.\n\n## Context\n\nA system that changes its own data and has to tell others. The database and the messages are separate systems.\n\n## Forces\n\n- Systems that always agree vs. one more part to run.\n\n## Solution\n\nSave the change and the message in one transaction in the same database, with the message in a table of its own: the outbox. A separate process reads the outbox, sends the messages in order, and marks what is sent. If it fails, it sends again.\n\n## Architecture\n\n```text\nOne transaction: order + message in the outbox\nSeparate process: outbox \u2192 queue, events or webhook \u2192 mark as sent\n```\n\n## Advantages\n\n- No message without a change, and no change without a message.\n- The work goes on while the receiver or the queue is down.\n\n## Disadvantages\n\n- The message goes out a little later.\n- The outbox has to be emptied and watched. Delete sent messages after a while, because they can contain personal data.\n\n## Risks\n\n- A message is sent twice. The receiver needs an [[Idempotent Receiver]].\n- The sending process stops and nobody notices. Watch the age of the oldest message.\n\n## When to Use\n\n- A change and its message must both happen, or neither.\n\n## When Not to Use\n\n- A lost message does no harm.\n- Nothing is saved when the message is sent.\n\n## Alternatives\n\n[[Change Data Capture]] on the tables themselves. It can also be combined with this pattern: it then reads the outbox, so that you do not have to build the sending process.\n\n## Examples\n\n- A web shop saves an order and the message for the warehouse in one transaction.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
 }

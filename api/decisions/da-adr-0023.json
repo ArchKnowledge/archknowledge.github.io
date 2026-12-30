@@ -321,13 +321,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0055.html",
           "summary": "Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "A file is replaced as a whole.",
             "File and database are two places that can start to differ."
           ],
           "risks": [
-            "A folder is open to everyone by mistake.",
+            "A folder is open to everyone by mistake. Block public access for the whole account, and not per folder.",
+            "When older versions are kept, a deleted file is still there as an older version. Set a rule that removes those too.",
             "The file is deleted but the record is not, or the other way round."
           ],
           "example_products": [
@@ -343,14 +344,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0049.html",
           "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Spreading writes over many servers takes extra work.",
             "A question that combines many tables can become slow."
           ],
           "risks": [
-            "It is blamed for being slow, while an index is missing.",
-            "Large reports and daily work slow each other down in one database."
+            "It is blamed for being slow, while an index is missing. First let the database show how it runs the query, for example with `EXPLAIN` in PostgreSQL.",
+            "Large reports and daily work slow each other down in one database. Give the reports their own copy; see Reporting Database."
           ],
           "example_products": [
             {
@@ -372,7 +373,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0131.html",
           "summary": "Use a database that is made for very many measurements with a time, such as from sensors.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "One more product to look after.",
             "Weak at other questions, and at changing single rows."
@@ -394,14 +395,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0049.html",
           "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Spreading writes over many servers takes extra work.",
             "A question that combines many tables can become slow."
           ],
           "risks": [
-            "It is blamed for being slow, while an index is missing.",
-            "Large reports and daily work slow each other down in one database."
+            "It is blamed for being slow, while an index is missing. First let the database show how it runs the query, for example with `EXPLAIN` in PostgreSQL.",
+            "Large reports and daily work slow each other down in one database. Give the reports their own copy; see Reporting Database."
           ],
           "example_products": [
             {
@@ -440,13 +441,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0126.html",
           "summary": "Copy the data for reports to one ordinary database, apart from the systems for daily work.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "The figures are as old as the last run.",
             "It becomes slow when the amount of data grows a lot."
           ],
           "risks": [
-            "It grows into a warehouse without rules, owners or checks. Agree on those from the start, and measure each year whether it is still fast enough."
+            "It grows into a warehouse without rules, owners or checks. Agree on those from the start, and measure each year whether it is still fast enough.",
+            "History keeps personal data too. Agree on how long you keep it; see Deletion on Schedule."
           ]
         }
       ],
@@ -479,10 +481,10 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0053.html",
           "summary": "Store the values of each column together, so that adding up millions of rows reads only the columns it needs.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Slow at changing or reading single records.",
-            "The data is a copy, so it is always somewhat behind."
+            "The data is usually a copy, so it is somewhat behind. Some databases can do daily work and analysis on the same tables. Test then whether daily work becomes slower."
           ],
           "risks": [
             "An application starts to use it for daily work.",
@@ -508,14 +510,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0049.html",
           "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Spreading writes over many servers takes extra work.",
             "A question that combines many tables can become slow."
           ],
           "risks": [
-            "It is blamed for being slow, while an index is missing.",
-            "Large reports and daily work slow each other down in one database."
+            "It is blamed for being slow, while an index is missing. First let the database show how it runs the query, for example with `EXPLAIN` in PostgreSQL.",
+            "Large reports and daily work slow each other down in one database. Give the reports their own copy; see Reporting Database."
           ],
           "example_products": [
             {
@@ -554,13 +556,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0052.html",
           "summary": "Store connections as data of their own, so that following many of them stays fast.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Slower at totals over all data.",
             "Fewer people know it."
           ],
           "risks": [
-            "The connections turn out to be one or two steps, which a relational database does well."
+            "The connections turn out to be one or two steps, which a relational database does well.",
+            "Connections can reveal more than separate records do, for example who knows whom. Decide who may see them."
           ],
           "example_products": [
             {
@@ -582,12 +585,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0051.html",
           "summary": "Keep every value under one key, and get it back very fast with that key.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "\"Which carts contain product X?\" cannot be answered without an extra index."
           ],
           "risks": [
             "New questions come later, and the design has to start again.",
+            "Some stores keep data in memory, and save it to disk only now and then. The last changes are then lost in a power failure. Check this setting when it is the only place where the data is.",
             "A copy is out of date, and nobody decided how old it may be."
           ],
           "example_products": [
@@ -610,14 +614,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0054.html",
           "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "The index runs behind.",
             "One more system to run and secure."
           ],
           "risks": [
             "The index becomes the only place where data is.",
-            "People find things in it that they may not see. Filter on their rights."
+            "People find things in it that they may not see. Filter on their rights.",
+            "Personal data that was deleted in the main database can still be found, until it is deleted here too."
           ],
           "example_products": [
             {
@@ -632,14 +637,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0049.html",
           "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Spreading writes over many servers takes extra work.",
             "A question that combines many tables can become slow."
           ],
           "risks": [
-            "It is blamed for being slow, while an index is missing.",
-            "Large reports and daily work slow each other down in one database."
+            "It is blamed for being slow, while an index is missing. First let the database show how it runs the query, for example with `EXPLAIN` in PostgreSQL.",
+            "Large reports and daily work slow each other down in one database. Give the reports their own copy; see Reporting Database."
           ],
           "example_products": [
             {
@@ -661,7 +666,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0050.html",
           "summary": "Keep each item as one document that may have its own structure, and find it by any of its fields.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Combining documents is more work than combining tables.",
             "Changes across documents cost more."
@@ -690,14 +695,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0049.html",
           "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Spreading writes over many servers takes extra work.",
             "A question that combines many tables can become slow."
           ],
           "risks": [
-            "It is blamed for being slow, while an index is missing.",
-            "Large reports and daily work slow each other down in one database."
+            "It is blamed for being slow, while an index is missing. First let the database show how it runs the query, for example with `EXPLAIN` in PostgreSQL.",
+            "Large reports and daily work slow each other down in one database. Give the reports their own copy; see Reporting Database."
           ],
           "example_products": [
             {

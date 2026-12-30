@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
   "aliases": [
     "RDBMS",
     "SQL Database"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Relational Database.md",
   "relationships": [
     {
@@ -63,7 +70,8 @@
   "sources": [
     "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
     "AWS, Choosing an AWS database service, AWS decision guide, https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
-    "PostgreSQL documentation, JSON Types, https://www.postgresql.org/docs/current/datatype-json.html"
+    "PostgreSQL documentation, JSON Types, https://www.postgresql.org/docs/current/datatype-json.html",
+    "PostgreSQL documentation, Using EXPLAIN, https://www.postgresql.org/docs/current/using-explain.html"
   ],
   "evidence": [
     {
@@ -83,6 +91,20 @@
       "ref": "PostgreSQL, JSON Types, designing JSON documents",
       "date": "2026-12-24",
       "note": "Grade A for PostgreSQL. Supports: documents and tables can be combined in one database, and it is wise to keep the structure of documents fairly fixed. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, Using EXPLAIN",
+      "date": "2026-12-30",
+      "note": "Grade A for PostgreSQL. Supports: the right plan is critical for good performance, and a command shows which plan the database chose. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -93,5 +115,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Relational Database\n\n## Problem\n\nSeveral processes change connected data, and nobody knows yet which questions will come later.\n\n## Context\n\nMost business applications: orders, customers, contracts, payments.\n\n## Forces\n\n- Freedom to ask new questions vs. the highest speed for one question.\n- Rules that the database guards vs. freedom of structure.\n\n## Solution\n\nStore the data in tables that refer to each other. Let the database guard the rules, such as \"every order has a customer\". Changes that belong together succeed or fail together. Use the extra features of the product, such as a JSON column or text search, before adding another product.\n\n## Architecture\n\n```text\nApplication \u2192 SQL \u2192 tables with keys and rules\n                    + JSON column for the part that varies\n```\n\n## Advantages\n\n- New questions need no new design.\n- The database refuses data that breaks the rules.\n- Many people know it, and there are many tools.\n\n## Disadvantages\n\n- Spreading writes over many servers takes extra work.\n- A question that combines many tables can become slow.\n\n## Risks\n\n- It is blamed for being slow, while an index is missing.\n- Large reports and daily work slow each other down in one database.\n\n## When to Use\n\n- Unless there is proof that something else is needed.\n\n## When Not to Use\n\n- Large files \u2192 [[Object Storage]].\n- Reports that add up very many rows \u2192 [[Column-Oriented Database]].\n\n## Alternatives\n\n[[Document Database]], [[Key-Value Store]], [[Graph Database]].\n\n## Examples\n\n- An insurer keeps policies, customers and payments in one relational database, with the answers to a form that differs per product in a JSON column.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+  "body_markdown": "# Relational Database\n\n## Problem\n\nSeveral processes change connected data, and nobody knows yet which questions will come later.\n\n## Context\n\nMost business applications: orders, customers, contracts, payments.\n\n## Forces\n\n- Freedom to ask new questions vs. the highest speed for one question.\n- Rules that the database guards vs. freedom of structure.\n\n## Solution\n\nStore the data in tables that refer to each other. Let the database guard the rules, such as \"every order has a customer\". Changes that belong together succeed or fail together. Use the extra features of the product, such as a JSON column or text search, before adding another product.\n\n## Architecture\n\n```text\nApplication \u2192 SQL \u2192 tables with keys and rules\n                    + JSON column for the part that varies\n```\n\n## Advantages\n\n- New questions need no new design.\n- The database refuses data that breaks the rules.\n- Many people know it, and there are many tools.\n\n## Disadvantages\n\n- Spreading writes over many servers takes extra work.\n- A question that combines many tables can become slow.\n\n## Risks\n\n- It is blamed for being slow, while an index is missing. First let the database show how it runs the query, for example with `EXPLAIN` in [[PostgreSQL]].\n- Large reports and daily work slow each other down in one database. Give the reports their own copy; see [[Reporting Database]].\n\n## When to Use\n\n- Unless there is proof that something else is needed.\n\n## When Not to Use\n\n- Large files \u2192 [[Object Storage]].\n- Reports that add up very many rows \u2192 [[Column-Oriented Database]].\n\n## Alternatives\n\n[[Document Database]], [[Key-Value Store]], [[Graph Database]].\n\n## Examples\n\n- An insurer keeps policies, customers and payments in one relational database, with the answers to a form that differs per product in a JSON column.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
 }

@@ -12,7 +12,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
   "updated": "2026-12-30",
   "summary": "Put everything that one report or analysis needs in one table, with a column for each property.",
@@ -20,6 +20,13 @@
     "One Big Table",
     "Flat Table"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Wide Table.md",
   "relationships": [
     {
@@ -51,6 +58,14 @@
       "ref": "Microsoft, star schema guidance",
       "date": "2026-12-30",
       "note": "Grade A for Power BI. Supports the other side: for models that several reports share, separate fact and dimension tables are advised. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -61,5 +76,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Wide Table\n\n## Problem\n\nOne report or one analysis needs data from many tables, and every question starts with the same joins.\n\n## Context\n\nA single report, a data set for a model, or a file for one analyst.\n\n## Forces\n\n- Easy and quick to read vs. the same data in many rows.\n\n## Solution\n\nJoin everything once, and save the result as one table: one row per sale, visit or customer, and a column for each property. Fill it again from the source tables with every run. Do not change it by hand.\n\n## Architecture\n\n```text\nTables \u2192 join \u2192 one wide table \u2192 one report or analysis\n```\n\n## Advantages\n\n- Anyone can use it without knowing how the tables fit together.\n- Quick in databases that store data by column.\n\n## Disadvantages\n\n- A name that changes has to change in many rows.\n- One table has one level of detail. Totals go wrong when something at another level is added.\n\n## Risks\n\n- Every report gets its own wide table, each with its own calculation \u2192 different figures for the same thing.\n\n## When to Use\n\n- One report or analysis, whose questions are known.\n\n## When Not to Use\n\n- Several reports share the data \u2192 [[Dimensional Model]].\n\n## Alternatives\n\n[[Dimensional Model]], which can also be the source of the wide table.\n\n## Examples\n\n- A data scientist gets one table with a row per customer and eighty properties, to predict who will leave.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
+  "body_markdown": "# Wide Table\n\n## Problem\n\nOne report or one analysis needs data from many tables, and every question starts with the same joins.\n\n## Context\n\nA single report, a data set for a model, or a file for one analyst.\n\n## Forces\n\n- Easy and quick to read vs. the same data in many rows.\n\n## Solution\n\nJoin everything once in a saved query (a view): one row per sale, visit or customer, and a column for each property. Is that too slow, which is likely with very large tables? Then save the result as a table. Fill it again from the source tables with every run. Do not change it by hand.\n\n## Architecture\n\n```text\nTables \u2192 join \u2192 one wide table \u2192 one report or analysis\n```\n\n## Advantages\n\n- Anyone can use it without knowing how the tables fit together.\n- Quick in databases that store data by column.\n\n## Disadvantages\n\n- A name that changes has to change in many rows.\n- One table has one level of detail. Totals go wrong when something at another level is added.\n\n## Risks\n\n- Every report gets its own wide table, each with its own calculation \u2192 different figures for the same thing.\n- Personal data is copied along, to a place where the access rules of the source no longer apply. Leave out what the report does not need, and set the same rules on the wide table.\n\n## When to Use\n\n- One report or analysis, whose questions are known.\n\n## When Not to Use\n\n- Several reports share the data \u2192 [[Dimensional Model]].\n\n## Alternatives\n\n[[Dimensional Model]], which can also be the source of the wide table.\n\n## Examples\n\n- A data scientist gets one table with a row per customer and eighty properties, to predict who will leave.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
 }

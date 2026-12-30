@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Partner Interface</h1>
   <p class="lead">Let the partner ask a question and get just the answer it is allowed to see.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A partner needs one item at a time, such as the status of an order, and needs it now.</p>
@@ -65,7 +65,7 @@
 <li>Little data per question vs. a service that always has to be available.</li>
 </ul>
 <h2>Solution</h2>
-<p>Offer an interface that answers a few clear questions. Every partner signs in with its own identity, and sees only the records that are meant for it. Check that for each question, not only at the door. Limit the number of questions, and keep a record of who asked for what. Describe the interface, and announce changes; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>.</p>
+<p>Offer an interface that answers a few clear questions. Every partner signs in with its own identity, by a standard such as OAuth 2.0 and not with a fixed password, and sees only the records that are meant for it. Check that for each question, not only at the door. Limit the number of questions, and keep a record of who asked for what. Describe the interface, and announce changes; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Partner → question + own identity → interface: may this partner see this record? → answer
 </code></pre>
@@ -104,7 +104,7 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0032.html">Select Data Sharing Between Organisations</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0091</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Partner%20Interface.md">19-architecture-patterns/Partner Interface.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0091</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Partner%20Interface.md">19-architecture-patterns/Partner Interface.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>governed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0045.html">Data Sharing Agreement</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0024.html">Data Sharing Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0024.html">Data Sharing Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>UK Government, API technical and data standards, <a href="https://www.gov.uk/guidance/gds-api-technical-and-data-standards">https://www.gov.uk/guidance/gds-api-technical-and-data-standards</a></li></ul>
@@ -120,7 +120,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

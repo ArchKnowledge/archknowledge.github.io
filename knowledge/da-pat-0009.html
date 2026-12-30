@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Layered Data Refinement</h1>
   <p class="lead">Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Analytical platforms mix raw and curated data, so consumers cannot tell what is trustworthy and pipelines become entangled.</p>
@@ -66,7 +66,7 @@
 <li>Number of layers vs. latency and cost.</li>
 </ul>
 <h2>Solution</h2>
-<p>Define layers with contracts:</p>
+<p>Define layers with contracts. Three is common and not required: leave out a layer that nobody needs.</p>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table: Solution"><table>
 <thead>
 <tr>
@@ -113,6 +113,7 @@
 <ul>
 <li>Layers named but without guarantees ("gold" that nobody owns).</li>
 <li>Semantic integration postponed indefinitely in the conformed layer.</li>
+<li>A raw layer that keeps everything clashes with the right to erasure (article 17 of the <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a>). Plan beforehand how to find and delete one person in it, or let the raw data expire; see <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a>.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -131,9 +132,10 @@
 <h2>Related Decisions</h2>
 <ul>
 <li><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0009</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Layered%20Data%20Refinement.md">19-architecture-patterns/Layered Data Refinement.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0009</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Layered%20Data%20Refinement.md">19-architecture-patterns/Layered Data Refinement.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="muted">Concept</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0003.html">Slowly Changing Dimension Type 2</a><span class="muted">Pattern</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0002.html">Apache Iceberg</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0010.html">Data Modeling Paradigm Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Microsoft, What is the medallion lakehouse architecture?, <a href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion">https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion</a></li></ul>
@@ -149,7 +151,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "summary": "The owner of the data publishes it in one described format, and each receiver translates that to its own.",
   "aliases": [
     "Published Language",
     "Source-Owned Format"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Published Source Format.md",
   "relationships": [
     {
@@ -70,6 +77,20 @@
       "ref": "Tilkov, Why You Should Avoid a Canonical Data Model",
       "date": "2026-12-24",
       "note": "Grade C, a consultant with a strong opinion. Supports: let the team that is responsible for a part of the data say what it looks like, and make the models easy to find. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Harrer & Wider 2026, on testing against the contract",
+      "date": "2026-12-30",
+      "note": "Grade C; one author helps to steer a standard for this. Supports: test the data against the contract before a change is accepted, and stop the change when it fails. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -81,5 +102,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Published Source Format\n\n## Problem\n\nSeveral systems need the same data from one source, and each asks for its own version.\n\n## Context\n\nThe data has one clear owner, and the receivers differ in what they do with it.\n\n## Forces\n\n- One format for all vs. exactly what each receiver would like.\n\n## Solution\n\nThe owner designs one format for the outside world, in the words of its own part of the business. It is not a copy of the tables inside. Describe it in a [[Data Contract]], and say how it may change. Each receiver translates it to its own format, and takes only the fields it needs.\n\n## Architecture\n\n```text\nSource (own tables) \u2192 published format + contract \u2500\u2192 receiver 1 translates\n                                                  \u2514\u2192 receiver 2 translates\n```\n\n## Advantages\n\n- The people who know the data describe it.\n- A new receiver costs the source no work.\n- The source can change its tables without anyone noticing.\n\n## Disadvantages\n\n- Each receiver has to understand and translate the words of the source.\n- Somebody who combines ten sources meets ten formats.\n\n## Risks\n\n- The tables are published as they are, and can never change again.\n- The published words stay vague, and each receiver reads them differently.\n\n## When to Use\n\n- One source with several receivers.\n- The parties do not agree on one meaning; see [[Bounded Context]].\n\n## When Not to Use\n\n- Many systems that all create and change the same kind of data, and agree on what it means \u2192 [[Shared Exchange Model]].\n\n## Alternatives\n\n[[Direct Mapping]] for a single receiver; [[Shared Exchange Model]].\n\n## Examples\n\n- The orders team publishes \"order placed\" once. Finance, storage and reporting each take from it what they need.\n\n## Related Decisions\n\n- [[Select Canonical Model or Direct Mappings]]\n"
+  "body_markdown": "# Published Source Format\n\n## Problem\n\nSeveral systems need the same data from one source, and each asks for its own version.\n\n## Context\n\nThe data has one clear owner, and the receivers differ in what they do with it.\n\n## Forces\n\n- One format for all vs. exactly what each receiver would like.\n\n## Solution\n\nThe owner designs one format for the outside world, in the words of its own part of the business. It is not a copy of the tables inside. Describe it in a [[Data Contract]], and say how it may change. Test automatically, with each change, that the data still matches the contract. Publish only the personal data that a receiver really needs. Each receiver translates it to its own format, and takes only the fields it needs.\n\n## Architecture\n\n```text\nSource (own tables) \u2192 published format + contract \u2500\u2192 receiver 1 translates\n                                                  \u2514\u2192 receiver 2 translates\n```\n\n## Advantages\n\n- The people who know the data describe it.\n- A new receiver costs the source no work.\n- The source can change its tables without anyone noticing.\n\n## Disadvantages\n\n- Each receiver has to understand and translate the words of the source.\n- Somebody who combines ten sources meets ten formats.\n\n## Risks\n\n- The tables are published as they are, and can never change again.\n- The published words stay vague, and each receiver reads them differently.\n\n## When to Use\n\n- One source with several receivers.\n- The parties do not agree on one meaning; see [[Bounded Context]].\n\n## When Not to Use\n\n- Many systems that all create and change the same kind of data, and agree on what it means \u2192 [[Shared Exchange Model]].\n\n## Alternatives\n\n[[Direct Mapping]] for a single receiver; [[Shared Exchange Model]].\n\n## Examples\n\n- The orders team publishes \"order placed\" once. Finance, storage and reporting each take from it what they need.\n\n## Related Decisions\n\n- [[Select Canonical Model or Direct Mappings]]\n"
 }

@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "created": "2026-12-24",
   "updated": "2026-12-30",
   "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
@@ -22,6 +22,13 @@
     "Backward-Compatible Change",
     "Schema Compatibility Check"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Compatible Changes Only.md",
   "relationships": [
     {
@@ -90,6 +97,26 @@
       "ref": "Google, Protocol Buffers language guide",
       "date": "2026-12-24",
       "note": "Grade A for Protocol Buffers. Supports: never use the number of a removed field again. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Google, AIP-180, on new values in a list",
+      "date": "2026-12-30",
+      "note": "Grade C, a company about its own rules. Supports: user code may not handle new values well, so document that they can be added and be careful. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Confluent, Schema evolution, on the order of upgrades",
+      "date": "2026-12-30",
+      "note": "Grade A for Confluent Schema Registry. Supports: the kind of compatibility decides whether consumers or producers have to be upgraded first. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -101,5 +128,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Compatible Changes Only\n\n## Problem\n\nShared data has to change regularly, and nobody wants to ask all users for permission each time.\n\n## Context\n\nTables, files, messages and interfaces that others use.\n\n## Forces\n\n- Changing fast vs. never disturbing the users.\n- A clean structure vs. fields that have to stay.\n\n## Solution\n\nAgree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that.\n\n## Architecture\n\n```text\nNew structure \u2192 compare with earlier ones \u2192 only additions \u2192 publish\n                                          \u2198 something else \u2192 stop, and choose another way\n```\n\n## Advantages\n\n- Users do not have to do anything.\n- No meeting is needed for small changes.\n\n## Disadvantages\n\n- Old fields stay, so the structure gets less clear over the years.\n\n## Risks\n\n- The tool checks only the structure, and a changed meaning slips through. [[Shared Data Change Example]] shows how to put it before a person.\n- Optional fields are never filled in, because nothing asks for them.\n\n## When to Use\n\n- For every change where this is possible. It is the cheapest way.\n\n## When Not to Use\n\n- The structure is wrong, and adding a field does not repair it \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], [[Versions Side by Side]].\n\n## Examples\n\n- A team adds \"delivery window\" to its order messages. Programs that do not know the field ignore it.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+  "body_markdown": "# Compatible Changes Only\n\n## Problem\n\nShared data has to change regularly, and nobody wants to ask all users for permission each time.\n\n## Context\n\nTables, files, messages and interfaces that others use.\n\n## Forces\n\n- Changing fast vs. never disturbing the users.\n- A clean structure vs. fields that have to stay.\n\n## Solution\n\nAgree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that. Also agree who changes first. That depends on what the tool guards: if new readers can read old data, the readers go first; if old readers can read new data, the sender goes first.\n\n## Architecture\n\n```text\nNew structure \u2192 compare with earlier ones \u2192 only additions \u2192 publish\n                                          \u2198 something else \u2192 stop, and choose another way\n```\n\n## Advantages\n\n- Users do not have to do anything.\n- No meeting is needed for small changes.\n\n## Disadvantages\n\n- Old fields stay, so the structure gets less clear over the years.\n\n## Risks\n\n- The tool checks only the structure, and a changed meaning slips through. [[Shared Data Change Example]] shows how to put it before a person.\n- Optional fields are never filled in, because nothing asks for them.\n- A new value in a list, such as a new status, also breaks programs that know only the old values. Tell users beforehand that values can be added; see [[Tolerant Reader]].\n\n## When to Use\n\n- For every change where this is possible. It is the cheapest way.\n\n## When Not to Use\n\n- The structure is wrong, and adding a field does not repair it \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], [[Versions Side by Side]].\n\n## Examples\n\n- A team adds \"delivery window\" to its order messages. Programs that do not know the field ignore it.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
 }

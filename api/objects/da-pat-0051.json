@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Keep every value under one key, and get it back very fast with that key.",
   "aliases": [
     "Key-Value Database",
     "Cache Store"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Key-Value Store.md",
   "relationships": [
     {
@@ -51,7 +58,8 @@
   "sources": [
     "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
     "AWS, Choosing an AWS database service, AWS decision guide, https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html",
-    "AWS, Amazon DynamoDB Developer Guide, NoSQL design, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html"
+    "AWS, Amazon DynamoDB Developer Guide, NoSQL design, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html",
+    "Redis, Persistence, https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
   ],
   "evidence": [
     {
@@ -71,6 +79,20 @@
       "ref": "AWS, NoSQL design for DynamoDB",
       "date": "2026-12-24",
       "note": "Grade A for DynamoDB. Supports: know the questions before you design the data. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Redis, Persistence",
+      "date": "2026-12-30",
+      "note": "Grade A for Redis. Supports: with periodic saving, the changes since the last save can be lost when it stops, and saving can be switched off completely. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -81,5 +103,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Key-Value Store\n\n## Problem\n\nAn application gets single items by their key, very often, and each answer must come within milliseconds.\n\n## Context\n\nSessions, shopping carts, settings, and copies of answers that take long to compute.\n\n## Forces\n\n- Speed at any size vs. only one kind of question.\n\n## Solution\n\nStore each value under a key that the application always knows. The store does not look inside the value. Decide first whether this is a copy that may get lost, or the only place where the data is. That decides how it must be saved and backed up.\n\n## Architecture\n\n```text\nkey \"cart:8841\" \u2192 value { ... }     no other way to find it\n```\n\n## Advantages\n\n- Very fast, also with many users.\n- Easy to spread over many servers.\n\n## Disadvantages\n\n- \"Which carts contain product X?\" cannot be answered without an extra index.\n\n## Risks\n\n- New questions come later, and the design has to start again.\n- A copy is out of date, and nobody decided how old it may be.\n\n## When to Use\n\n- The application always knows the key, and speed or numbers are too much for the existing database.\n\n## When Not to Use\n\n- People search on other fields \u2192 [[Relational Database]] or [[Document Database]].\n\n## Alternatives\n\nA table with one key in a [[Relational Database]].\n\n## Examples\n\n- A web shop keeps shopping carts under the number of the session.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
+  "body_markdown": "# Key-Value Store\n\n## Problem\n\nAn application gets single items by their key, very often, and each answer must come within milliseconds.\n\n## Context\n\nSessions, shopping carts, settings, and copies of answers that take long to compute.\n\n## Forces\n\n- Speed at any size vs. only one kind of question.\n\n## Solution\n\nStore each value under a key that the application always knows. The store does not look inside the value. Decide first whether this is a copy that may get lost, or the only place where the data is. That decides how it must be saved and backed up. Give temporary data an end time, so that old sessions and copies disappear by themselves.\n\n## Architecture\n\n```text\nkey \"cart:8841\" \u2192 value { ... }     no other way to find it\n```\n\n## Advantages\n\n- Very fast, also with many users.\n- Easy to spread over many servers.\n\n## Disadvantages\n\n- \"Which carts contain product X?\" cannot be answered without an extra index.\n\n## Risks\n\n- New questions come later, and the design has to start again.\n- Some stores keep data in memory, and save it to disk only now and then. The last changes are then lost in a power failure. Check this setting when it is the only place where the data is.\n- A copy is out of date, and nobody decided how old it may be.\n\n## When to Use\n\n- The application always knows the key, and speed or numbers are too much for the existing database.\n\n## When Not to Use\n\n- People search on other fields \u2192 [[Relational Database]] or [[Document Database]].\n\n## Alternatives\n\nA table with one key in a [[Relational Database]].\n\n## Examples\n\n- A web shop keeps shopping carts under the number of the session.\n\n## Related Decisions\n\n- [[Select Data Store]]\n"
 }

@@ -222,13 +222,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0007.html",
           "summary": "Provide an integrated, queryable view over multiple sources at query time without physically copying the data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Performance depends on sources; complex joins across sources are slow.",
             "No history unless sources keep it."
           ],
           "risks": [
-            "Operational sources overloaded by analytical queries."
+            "Operational sources overloaded by analytical queries.",
+            "\"The data stays in place\" does not settle privacy. Looking at personal data is also using it. When another company does that from outside the EU, it can count as a transfer under the GDPR. Ask a Privacy Specialist."
           ],
           "example_products": [
             {
@@ -256,13 +257,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0126.html",
           "summary": "Copy the data for reports to one ordinary database, apart from the systems for daily work.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "The figures are as old as the last run.",
             "It becomes slow when the amount of data grows a lot."
           ],
           "risks": [
-            "It grows into a warehouse without rules, owners or checks. Agree on those from the start, and measure each year whether it is still fast enough."
+            "It grows into a warehouse without rules, owners or checks. Agree on those from the start, and measure each year whether it is still fast enough.",
+            "History keeps personal data too. Agree on how long you keep it; see Deletion on Schedule."
           ]
         }
       ],
@@ -278,7 +280,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0017.html",
           "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "New data needs modeling before it can be used.",
             "Documents, images and sensor files fit poorly.",
@@ -286,7 +288,7 @@
           ],
           "risks": [
             "An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.",
-            "Data is stored in the format of one product, which makes a later move expensive."
+            "Data is often stored in the format of one product, which makes a later move expensive. Some warehouses can also work with tables in an open format. Ask which features you then lose."
           ],
           "example_products": [
             {
@@ -308,13 +310,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0019.html",
           "summary": "Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 5 sources",
           "disadvantages": [
             "The platform team has to choose, connect and maintain more parts, such as the table format, the catalog and the engines.",
             "Many small changes per second are slow, because every write also updates files on the storage."
           ],
           "risks": [
-            "A load that changes several tables can be visible half-way: in 2023 the common table formats had transactions within one table only. Check the current state of the format you choose.",
+            "A load that changes several tables can be visible half-way. In 2023, the common table formats had transactions within one table only. Some platforms can now change several tables at once, under conditions, and other tools on the same tables may not. Check this for your platform.",
+            "Deleted personal data stays in older versions of a table until those versions are cleaned up. Plan that cleaning, and count it in the time that a request for erasure takes.",
             "Performance differs much between formats and engines. Test with your own queries."
           ],
           "example_products": [
@@ -330,13 +333,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0009.html",
           "summary": "Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Data duplication; added latency."
           ],
           "risks": [
             "Layers named but without guarantees (\"gold\" that nobody owns).",
-            "Semantic integration postponed indefinitely in the conformed layer."
+            "Semantic integration postponed indefinitely in the conformed layer.",
+            "A raw layer that keeps everything clashes with the right to erasure (article 17 of the GDPR). Plan beforehand how to find and delete one person in it, or let the raw data expire; see Select Personal Data Protection Technique."
           ],
           "example_products": [
             {
@@ -358,14 +362,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0018.html",
           "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Quality and structure become the problem of everyone who reads the data.",
             "Plain files have no transactions, so a reader can see a half-finished load."
           ],
           "risks": [
             "Without metadata and ownership it becomes a Data Swamp.",
-            "Personal data ends up in raw files that nobody checks or deletes."
+            "Personal data ends up in raw files that nobody checks or deletes, when the check on arrival is skipped."
           ],
           "example_products": [
             {
@@ -430,14 +434,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0018.html",
           "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Quality and structure become the problem of everyone who reads the data.",
             "Plain files have no transactions, so a reader can see a half-finished load."
           ],
           "risks": [
             "Without metadata and ownership it becomes a Data Swamp.",
-            "Personal data ends up in raw files that nobody checks or deletes."
+            "Personal data ends up in raw files that nobody checks or deletes, when the check on arrival is skipped."
           ],
           "example_products": [
             {
@@ -452,7 +456,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0017.html",
           "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "New data needs modeling before it can be used.",
             "Documents, images and sensor files fit poorly.",
@@ -460,7 +464,7 @@
           ],
           "risks": [
             "An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.",
-            "Data is stored in the format of one product, which makes a later move expensive."
+            "Data is often stored in the format of one product, which makes a later move expensive. Some warehouses can also work with tables in an open format. Ask which features you then lose."
           ],
           "example_products": [
             {

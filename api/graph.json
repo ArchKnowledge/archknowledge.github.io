@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-4f8b2685f3",
+  "version": "2026-12-30-30b078cc73",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -646,9 +646,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "definition": "A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.",
       "aliases": [
         "Data as a Product"
@@ -2845,14 +2845,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Exchange data in the format that the industry has already agreed on, and add only what is missing.",
       "aliases": [
         "Industry Data Standard",
         "Standard Message Format"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Adopted Industry Exchange Model.md"
     },
     {
@@ -2994,15 +3001,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "The receiver confirms at once that it has the request, and the sender gets the result later.",
       "aliases": [
         "Asynchronous Request-Reply",
         "Long-Running Operation",
         "Polling for the Result"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Asynchronous Request and Reply.md"
     },
     {
@@ -3044,9 +3058,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.",
       "aliases": [
         "Offline Backup",
@@ -3069,15 +3083,22 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).",
       "aliases": [
         "ETL",
         "ELT",
         "Batch Integration"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Batch Extract-Transform-Load.md"
     },
     {
@@ -3119,13 +3140,20 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.",
       "aliases": [
         "Bitemporal Model"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.5.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Bitemporal Data Model.md"
     },
     {
@@ -3193,13 +3221,20 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
       "aliases": [
         "CDC"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.4.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Change Data Capture.md"
     },
     {
@@ -3367,15 +3402,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Store the values of each column together, so that adding up millions of rows reads only the columns it needs.",
       "aliases": [
         "Columnar Database",
         "Analytical Database",
         "OLAP Database"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Column-Oriented Database.md"
     },
     {
@@ -3418,7 +3460,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
@@ -3427,6 +3469,13 @@
         "Backward-Compatible Change",
         "Schema Compatibility Check"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Compatible Changes Only.md"
     },
     {
@@ -3492,14 +3541,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Change the data and everything that uses it together, in one release.",
       "aliases": [
         "Lockstep Change",
         "Big Bang Schema Change"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Coordinated Change.md"
     },
     {
@@ -3618,13 +3674,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Bring data of two organisations together in a closed environment, from which only agreed results come out.",
       "aliases": [
         "Clean Room"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Clean Room.md"
     },
     {
@@ -3642,10 +3705,17 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.5",
+      "version": "1.0.0",
       "created": "2026-09-29",
       "updated": "2026-12-30",
-      "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
+      "summary": "What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and service levels, which tools check automatically.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "1.0.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Contract.md"
     },
     {
@@ -3663,10 +3733,17 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Lake.md"
     },
     {
@@ -3684,13 +3761,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.",
       "aliases": [
         "Lakehouse"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Lakehouse.md"
     },
     {
@@ -3782,14 +3866,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Let a group of organisations share data under common rules, while each keeps its own data and decides who gets it.",
       "aliases": [
         "Dataspace",
         "Data Sharing Network"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Space.md"
     },
     {
@@ -3806,14 +3897,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.",
       "aliases": [
         "Data Vault 2.0",
         "Hubs Links and Satellites"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Vault.md"
     },
     {
@@ -3831,13 +3929,20 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Provide an integrated, queryable view over multiple sources at query time without physically copying the data.",
       "aliases": [
         "Data Federation"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Virtualization.md"
     },
     {
@@ -3855,14 +3960,21 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.",
       "aliases": [
         "Enterprise Data Warehouse",
         "EDW"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Data Warehouse.md"
     },
     {
@@ -3930,14 +4042,21 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Arrange data for reports as measurements surrounded by the things people want to group them by.",
       "aliases": [
         "Star Schema",
         "Kimball Model"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Dimensional Model.md"
     },
     {
@@ -3955,14 +4074,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Translate straight from the format of one system to that of the other, with one translation per connection.",
       "aliases": [
         "Point-to-Point Mapping",
         "Message Translator"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Direct Mapping.md"
     },
     {
@@ -3980,13 +4106,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep each item as one document that may have its own structure, and find it by any of its fields.",
       "aliases": [
         "Document Store"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Document Database.md"
     },
     {
@@ -4003,13 +4136,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Store what belongs together as one document with its own structure, instead of spreading it over tables.",
       "aliases": [
         "Document Database Model"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Document Model.md"
     },
     {
@@ -4078,10 +4218,17 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.4.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Event Sourcing.md"
     },
     {
@@ -4099,15 +4246,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
       "aliases": [
         "Publish-Subscribe",
         "Published Domain Events",
         "Event Backbone"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Event-Driven Integration.md"
     },
     {
@@ -4152,14 +4306,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Hand over a file at agreed moments, in an agreed format, through a protected place.",
       "aliases": [
         "File Transfer",
         "Scheduled File Delivery"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/File Exchange.md"
     },
     {
@@ -4202,13 +4363,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Store connections as data of their own, so that following many of them stays fast.",
       "aliases": [
         "Graph DBMS"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Graph Database.md"
     },
     {
@@ -4252,15 +4420,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
       "aliases": [
         "Idempotency",
         "Idempotency Key",
         "Duplicate Detection"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Idempotent Receiver.md"
     },
     {
@@ -4278,14 +4453,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep every value under one key, and get it back very fast with that key.",
       "aliases": [
         "Key-Value Database",
         "Cache Store"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Key-Value Store.md"
     },
     {
@@ -4353,14 +4535,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Organise an analytical platform in successive layers \u2014 raw, conformed, consumption-ready \u2014 each with explicit quality, modeling and governance guarantees.",
       "aliases": [
         "Medallion Architecture",
         "Bronze-Silver-Gold"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Layered Data Refinement.md"
     },
     {
@@ -4404,14 +4593,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.",
       "aliases": [
         "Data Share",
         "Zero-Copy Sharing"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Live Data Share.md"
     },
     {
@@ -4529,15 +4725,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.",
       "aliases": [
         "Point-to-Point Channel",
         "Work Queue",
         "Queue-Based Load Leveling"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Message Queue.md"
     },
     {
@@ -4648,13 +4851,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.",
       "aliases": [
         "Mini-Batch"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Micro-Batch Processing.md"
     },
     {
@@ -4721,15 +4931,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Store every fact once, in the table where it belongs, so that a change is made in one place.",
       "aliases": [
         "Third Normal Form",
         "3NF",
         "Relational Model"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Normalised Model.md"
     },
     {
@@ -4747,14 +4964,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.",
       "aliases": [
         "Blob Storage",
         "File Store"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Object Storage.md"
     },
     {
@@ -4896,14 +5120,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Offer the old and the new form together for a while, let users move, and then remove the old form.",
       "aliases": [
         "Expand and Contract",
         "Expand Migrate Contract"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Parallel Change.md"
     },
     {
@@ -4921,14 +5152,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-26",
+      "updated": "2026-12-30",
       "summary": "Let the partner ask a question and get just the answer it is allowed to see.",
       "aliases": [
         "Partner API",
         "Data Interface for Partners"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Partner Interface.md"
     },
     {
@@ -4971,7 +5209,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-30",
       "updated": "2026-12-30",
       "summary": "Offer a list of changes, and let each receiver collect what is new when it suits them.",
@@ -4979,6 +5217,13 @@
         "Pull Interface",
         "Change Feed"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Polling for Changes.md"
     },
     {
@@ -4995,14 +5240,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Store things and the connections between them as equals, so that questions can follow a path of any length.",
       "aliases": [
         "Graph Data Model",
         "Labelled Property Graph"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Property Graph Model.md"
     },
     {
@@ -5095,14 +5347,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "The owner of the data publishes it in one described format, and each receiver translates that to its own.",
       "aliases": [
         "Published Language",
         "Source-Owned Format"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Published Source Format.md"
     },
     {
@@ -5241,14 +5500,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep data in tables with rules that the database guards, and ask any question with SQL.",
       "aliases": [
         "RDBMS",
         "SQL Database"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Relational Database.md"
     },
     {
@@ -5316,7 +5582,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-30",
       "updated": "2026-12-30",
       "summary": "Copy the data for reports to one ordinary database, apart from the systems for daily work.",
@@ -5324,6 +5590,13 @@
         "Reporting Copy",
         "Small Reporting Environment"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Reporting Database.md"
     },
     {
@@ -5341,15 +5614,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "The sender calls another system and waits for the answer before it goes on.",
       "aliases": [
         "Synchronous Call",
         "API Call",
         "REST Call"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Request and Response.md"
     },
     {
@@ -5466,14 +5746,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.",
       "aliases": [
         "Search Engine",
         "Full-Text Index"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Search Index.md"
     },
     {
@@ -5617,14 +5904,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Run a database that is made for vectors, beside the database that holds the records.",
       "aliases": [
         "Vector Database",
         "Dedicated Vector Store"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Separate Vector Database.md"
     },
     {
@@ -5693,7 +5987,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.",
@@ -5702,6 +5996,13 @@
         "Canonical Model",
         "Common Data Format"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.3.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Shared Exchange Model.md"
     },
     {
@@ -5743,14 +6044,21 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.",
       "aliases": [
         "SCD2",
         "SCD Type 2"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.5.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Slowly Changing Dimension Type 2.md"
     },
     {
@@ -5818,13 +6126,20 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
+      "updated": "2026-12-30",
       "summary": "Process each record as it arrives, without waiting for a complete set of data.",
       "aliases": [
         "Streaming"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Stream Processing.md"
     },
     {
@@ -5867,14 +6182,21 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.",
       "aliases": [
         "Transaction-Time Table",
         "History Database"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.5.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/System-Versioned History Table.md"
     },
     {
@@ -5918,7 +6240,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-30",
       "updated": "2026-12-30",
       "summary": "Use a database that is made for very many measurements with a time, such as from sensors.",
@@ -5926,6 +6248,13 @@
         "Time Series Store",
         "Sensor Data Store"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Time-Series Database.md"
     },
     {
@@ -5943,14 +6272,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
       "aliases": [
         "Ignore Unknown Fields",
         "Robust Reader"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Tolerant Reader.md"
     },
     {
@@ -5968,7 +6304,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-30",
       "updated": "2026-12-30",
       "summary": "Save the message together with the data, and send it afterwards, so that the two never disagree.",
@@ -5976,6 +6312,13 @@
         "Outbox",
         "Outbox Pattern"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Transactional Outbox.md"
     },
     {
@@ -5993,14 +6336,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Put one separate part between your system and a system with a strange structure, and translate only there.",
       "aliases": [
         "Anti-Corruption Layer",
         "Adapter Layer"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Translation Layer at the Border.md"
     },
     {
@@ -6068,15 +6418,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.",
       "aliases": [
         "API Versioning",
         "Major Version",
         "Dataset Versioning"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Versions Side by Side.md"
     },
     {
@@ -6094,7 +6451,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
@@ -6103,6 +6460,13 @@
         "Callback URL",
         "Reverse API"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Webhook.md"
     },
     {
@@ -6119,7 +6483,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-30",
       "updated": "2026-12-30",
       "summary": "Put everything that one report or analysis needs in one table, with a column for each property.",
@@ -6127,6 +6491,13 @@
         "One Big Table",
         "Flat Table"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Wide Table.md"
     },
     {
@@ -6949,14 +7320,21 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.",
       "aliases": [
         "Backup Strategy",
         "Disaster Recovery Decision"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "20-architecture-decisions/records/Select Backup and Recovery Approach.md"
     },
     {
@@ -7039,14 +7417,21 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.",
       "aliases": [
         "Cloud or On-Premises",
         "Hosting Decision"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "20-architecture-decisions/records/Select Cloud or Own Data Centre.md"
     },
     {
@@ -7455,7 +7840,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.",
@@ -7829,7 +8214,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "Reusable decision record for choosing at which point data is checked, and what happens when a check fails.",
@@ -8820,10 +9205,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Guides the choice between a backup, recovery to any moment, a standby copy and building the data again.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/decision-trees/Backup and Recovery Decision Tree.md"
     },
     {
@@ -9233,10 +9625,17 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Guides the choice between a public cloud, a hosting partner, an own data centre and a combination.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/decision-trees/Hosting Decision Tree.md"
     },
     {
@@ -9695,10 +10094,17 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Comparison of four ways to get data back on protection, loss, speed, costs and practice.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.1.1",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/scoring-models/Backup and Recovery Scoring Model.md"
     },
     {
@@ -9986,10 +10392,17 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Comparison of four places to run an application on growth, work, costs, control and leaving.",
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.1.1",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "25-decision-intelligence/scoring-models/Hosting Scoring Model.md"
     },
     {
@@ -10140,14 +10553,14 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-23",
       "updated": "2026-12-30",
       "summary": "Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.",
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-30",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "next": "2028-12-30",
         "covers_this_version": true
       },
@@ -15751,6 +16164,11 @@
       "source": "DA-SCM-0004",
       "type": "assesses",
       "target": "DA-PAT-0015"
+    },
+    {
+      "source": "DA-SCM-0004",
+      "type": "assesses",
+      "target": "DA-PAT-0134"
     },
     {
       "source": "DA-ADR-0009",

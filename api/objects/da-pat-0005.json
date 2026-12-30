@@ -13,13 +13,20 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
   "aliases": [
     "CDC"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.4.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Change Data Capture.md",
   "relationships": [
     {
@@ -85,7 +92,8 @@
   ],
   "sources": [
     "Microsoft, What is change data capture (CDC)?, SQL Server documentation, page dated 2023-10-19, https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server",
-    "Debezium documentation, https://debezium.io/documentation/reference/stable/index.html"
+    "Debezium documentation, https://debezium.io/documentation/reference/stable/index.html",
+    "Debezium, Frequently asked questions, https://debezium.io/documentation/faq/"
   ],
   "evidence": [
     {
@@ -99,6 +107,20 @@
       "ref": "Debezium documentation, introduction and architecture page",
       "date": "2026-12-23",
       "note": "Grade A for Debezium, C for the pattern. Supports: row-level changes per table are published as an ordered change event stream. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Debezium FAQ, on crashes and duplicate events",
+      "date": "2026-12-30",
+      "note": "Grade A for Debezium, C for the pattern. Supports: after a crash, consumers see every event at least once, so sometimes twice. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.4.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -110,5 +132,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Change Data Capture\n\n## Problem\n\nTargets need source changes with low latency, without heavy load on the source and without modifying the source application.\n\n## Context\n\nReplication to warehouses/lakes, cache invalidation, phased migrations.\n\n## Forces\n\n- Low latency vs. source impact.\n- Technical change events vs. business meaning.\n\n## Solution\n\nRead the database transaction log (or triggers/timestamps as weaker variants), emit ordered change events per row, and apply them to targets.\n\n## Architecture\n\n```text\nSource DB log \u2192 CDC connector \u2192 change stream (topic/queue) \u2192 target appliers / consumers\n```\n\n## Advantages\n\n- Near-real-time; low source impact (log-based).\n- Captures deletes (log-based).\n\n## Disadvantages\n\n- Exposes the source's physical schema as an implicit contract.\n- Row-level changes lack business intent.\n\n## Risks\n\n- Source schema changes break consumers \u2192 mitigate with a [[Data Contract]].\n- Log retention and connector outages cause gaps; needs reconciliation.\n\n## When to Use\n\n- Low-latency replication; [[Phased Data Migration]] synchronization.\n\n## When Not to Use\n\n- Consumers need business events, not changed rows \u2192 [[Event-Driven Integration]].\n- Daily latency suffices \u2192 [[Batch Extract-Transform-Load]].\n\n## Alternatives\n\n[[Batch Extract-Transform-Load]], [[Event-Driven Integration]], [[Data Virtualization]].\n\n## Examples\n\n- Streaming CRM customer changes into a lakehouse bronze layer ([[Layered Data Refinement]]).\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n"
+  "body_markdown": "# Change Data Capture\n\n## Problem\n\nTargets need source changes with low latency, without heavy load on the source and without modifying the source application.\n\n## Context\n\nReplication to warehouses/lakes, cache invalidation, phased migrations.\n\n## Forces\n\n- Low latency vs. source impact.\n- Technical change events vs. business meaning.\n\n## Solution\n\nStart with a full copy of the data, because the log does not go back to the beginning. Then read the database transaction log (or triggers/timestamps as weaker variants), emit ordered change events per row, and apply them to targets.\n\n## Architecture\n\n```text\nSource DB log \u2192 CDC connector \u2192 change stream (topic/queue) \u2192 target appliers / consumers\n```\n\n## Advantages\n\n- Near-real-time; low source impact (log-based).\n- Captures deletes (log-based).\n\n## Disadvantages\n\n- Exposes the source's physical schema as an implicit contract.\n- Row-level changes lack business intent.\n\n## Risks\n\n- Source schema changes break consumers \u2192 mitigate with a [[Data Contract]].\n- Log retention and connector outages cause gaps; needs reconciliation.\n- After a failure, a change can arrive twice. Receivers have to cope with that; see [[Idempotent Receiver]].\n\n## When to Use\n\n- Low-latency replication; [[Phased Data Migration]] synchronization.\n\n## When Not to Use\n\n- Consumers need business events, not changed rows \u2192 [[Event-Driven Integration]].\n- Daily latency suffices \u2192 [[Batch Extract-Transform-Load]].\n\n## Alternatives\n\n[[Batch Extract-Transform-Load]], [[Event-Driven Integration]], [[Data Virtualization]].\n\n## Examples\n\n- Streaming CRM customer changes into a lakehouse bronze layer ([[Layered Data Refinement]]).\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n"
 }

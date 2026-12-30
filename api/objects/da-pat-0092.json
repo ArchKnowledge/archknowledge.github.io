@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.",
   "aliases": [
     "Data Share",
     "Zero-Copy Sharing"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Live Data Share.md",
   "relationships": [
     {
@@ -56,7 +63,8 @@
   ],
   "sources": [
     "Delta Lake project, Delta Sharing Protocol, https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md",
-    "AWS, Data sharing in Amazon Redshift, https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html"
+    "AWS, Data sharing in Amazon Redshift, https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html",
+    "Snowflake, Share data securely across regions and cloud platforms, https://docs.snowflake.com/en/user-guide/secure-data-sharing-across-regions-platforms"
   ],
   "evidence": [
     {
@@ -70,6 +78,20 @@
       "ref": "AWS, Data sharing in Amazon Redshift",
       "date": "2026-12-24",
       "note": "Grade C, a supplier. Supports: others read the present data without a copy, and see changes at once; the owner decides which tables. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Snowflake, Share data securely across regions",
+      "date": "2026-12-30",
+      "note": "Grade A for Snowflake. Supports: sharing with another region or cloud works by replication, and you have to check whether the law allows the data to be there. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/207",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -81,5 +103,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Live Data Share\n\n## Problem\n\nA partner needs large tables for analysis, and copies are always old.\n\n## Context\n\nThe data is on a platform that can share tables, and the partner can read what it offers.\n\n## Forces\n\n- Always up to date vs. dependence on each other's technology.\n\n## Solution\n\nMake a separate set of tables or views for the partner, with only the fields and records it may see. Give this one partner the right to read them. Give the right an end date, and look now and then at what is really used. Treat the shared tables as a product with a fixed form, because the partner builds on them; see [[Data Contract]].\n\n## Architecture\n\n```text\nOwn tables \u2192 view for this partner \u2192 right to read (until a date) \u2192 partner queries it\n```\n\n## Advantages\n\n- The partner sees the present data, without deliveries that can fail.\n- You can end the access at once.\n\n## Disadvantages\n\n- Both sides need technology that supports it.\n- Somebody pays for the queries, and that has to be agreed.\n\n## Risks\n\n- The partner can still save what it has read. Ending the access does not bring that back.\n- A new column in the table becomes visible to the partner without anyone deciding so.\n\n## When to Use\n\n- Large sets for analysis, regularly, between platforms that fit together.\n\n## When Not to Use\n\n- The partner cannot read shared tables \u2192 [[File Exchange]].\n- The partner may not see separate records \u2192 [[Data Clean Room]].\n\n## Alternatives\n\n[[File Exchange]]; [[Data Clean Room]].\n\n## Examples\n\n- A supplier reads yesterday's sales of its own products in the tables of a supermarket.\n\n## Related Decisions\n\n- [[Select Data Sharing Between Organisations]]\n"
+  "body_markdown": "# Live Data Share\n\n## Problem\n\nA partner needs large tables for analysis, and copies are always old.\n\n## Context\n\nThe data is on a platform that can share tables, and the partner can read what it offers.\n\n## Forces\n\n- Always up to date vs. dependence on each other's technology.\n\n## Solution\n\nMake a separate set of tables or views for the partner, with only the fields and records it may see. Give this one partner the right to read them. Give the right an end date, and look now and then at what is really used. Treat the shared tables as a product with a fixed form, because the partner builds on them; see [[Data Contract]].\n\n## Architecture\n\n```text\nOwn tables \u2192 view for this partner \u2192 right to read (until a date) \u2192 partner queries it\n```\n\n## Advantages\n\n- The partner sees the present data, usually without a copy and without deliveries that can fail.\n- You can end the access at once.\n\n## Disadvantages\n\n- Both sides need technology that supports it.\n- Somebody pays for the queries, and that has to be agreed.\n\n## Risks\n\n- The partner can still save what it has read. Ending the access does not bring that back.\n- A new column in the table becomes visible to the partner without anyone deciding so. Name each shared column in the view, and never share \"everything\".\n- A partner in another region or another cloud may get a copy after all, which can run behind. Check whether the data may go there; see [[GDPR]] for personal data.\n\n## When to Use\n\n- Large sets for analysis, regularly, between platforms that fit together.\n\n## When Not to Use\n\n- The partner cannot read shared tables \u2192 [[File Exchange]].\n- The partner may not see separate records \u2192 [[Data Clean Room]].\n\n## Alternatives\n\n[[File Exchange]]; [[Data Clean Room]].\n\n## Examples\n\n- A supplier reads yesterday's sales of its own products in the tables of a supermarket.\n\n## Related Decisions\n\n- [[Select Data Sharing Between Organisations]]\n"
 }

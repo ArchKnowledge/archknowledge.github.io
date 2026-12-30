@@ -13,10 +13,17 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.5",
+  "version": "1.0.0",
   "created": "2026-09-29",
   "updated": "2026-12-30",
-  "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
+  "summary": "What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and service levels, which tools check automatically.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "1.0.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Contract.md",
   "relationships": [
     {
@@ -132,6 +139,20 @@
       "ref": "Open Data Contract Standard v3.2.0, sections Fundamentals, Schema, Data Quality, Team, Service-Level Agreement",
       "date": "2026-12-23",
       "note": "Grade A for the standard, C for the pattern. Supports: a contract has a version, schema, quality rules, team and service levels. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Harrer & Wider 2026, Is a contract not a bilateral agreement? and on access agreements",
+      "date": "2026-12-30",
+      "note": "Grade C; one author helps to steer a standard for this. Supports: the provider publishes the contract one-sidedly for all consumers, and an access agreement covers the relation with one consumer. That consumers should be asked first is our own advice. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "1.0.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked. The reviewer settled what a data contract means here."
     }
   ],
   "governance": {
@@ -143,5 +164,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Contract\n\n## Problem\n\nConsumers depend on data whose structure and meaning the producer changes without notice.\n\n## Context\n\nMultiple teams producing and consuming data (data mesh, microservices, platforms).\n\n## Forces\n\n- Producer autonomy vs. consumer stability.\n- Formality vs. speed.\n\n## Solution\n\nDefine per data interface a contract: schema, semantics (links to [[Business Concept|concepts]]), quality rules, freshness/SLA, owner, version and change policy. Validate it in the producer's pipeline and at ingestion ([[Data Quality Gate]]).\n\n## Architecture\n\n```text\nProducer \u2500publishes\u2192 dataset + contract(vN) \u2500validated by\u2192 CI & ingestion gate \u2500consumed by\u2192 consumers\n```\n\n## Advantages\n\n- Breaking changes become visible and negotiated.\n- Quality ownership sits with the producer.\n\n## Disadvantages\n\n- Governance overhead; contract sprawl.\n\n## Risks\n\n- Contracts that cover schema only, not meaning, give false assurance.\n\n## When to Use\n\n- Cross-team data interfaces with several consumers.\n\n## When Not to Use\n\n- Single-team, single-consumer pipelines.\n\n## Alternatives\n\nSchema registry only (weaker). A [[Shared Exchange Model]] answers another question: what the format looks like, not what the parties promise.\n\n## Examples\n\n- A \"Policy Issued\" dataset contract with fields, definitions, completeness \u2265 99.9% and 1-hour freshness.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]: what the contract says about changes.\n- [[Select Data Integration Style]]\n- [[Select Data Sharing Between Organisations]]: with another organisation, a [[Data Sharing Agreement]] is needed too.\n- [[Select Canonical Model or Direct Mappings]]\n\n## Open Questions\n\n- The definition here calls a contract an agreement between producer and consumers. Harrer & Wider (2026) describe it as published one-sidedly by the provider, and use a separate access agreement for each consumer. Which of the two this knowledge base means is undecided.\n"
+  "body_markdown": "# Data Contract\n\n## Problem\n\nConsumers depend on data whose structure and meaning the producer changes without notice.\n\n## Context\n\nMultiple teams producing and consuming data (data mesh, microservices, platforms).\n\n## Forces\n\n- Producer autonomy vs. consumer stability.\n- Formality vs. speed.\n\n## Solution\n\nThe provider writes and publishes one contract per data interface, for all consumers together. What one consumer may do with the data is not in it. That goes in a separate access agreement for that consumer; with another organisation, that is a [[Data Sharing Agreement]].\n\nPut in the contract: schema, semantics (links to [[Business Concept|concepts]]), quality rules, freshness/SLA, owner, version and change policy. Validate it in the producer's pipeline and at ingestion ([[Data Quality Gate]]).\n\n## Architecture\n\n```text\nProducer \u2500publishes\u2192 dataset + contract(vN) \u2500validated by\u2192 CI & ingestion gate \u2500consumed by\u2192 consumers\n```\n\n## Advantages\n\n- Breaking changes become visible before they happen, and consumers can respond.\n- Quality ownership sits with the producer.\n\n## Disadvantages\n\n- Governance overhead; contract sprawl.\n\n## Risks\n\n- Contracts that cover schema only, not meaning, give false assurance.\n- The provider promises what is easy, and not what consumers need. Ask them before publishing.\n\n## When to Use\n\n- Cross-team data interfaces with several consumers.\n\n## When Not to Use\n\n- Single-team, single-consumer pipelines.\n\n## Alternatives\n\nSchema registry only (weaker). A [[Shared Exchange Model]] answers another question: what the format looks like, not what the parties promise.\n\n## Examples\n\n- A \"Policy Issued\" dataset contract with fields, definitions, completeness \u2265 99.9% and 1-hour freshness.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]: what the contract says about changes.\n- [[Select Data Integration Style]]\n- [[Select Data Sharing Between Organisations]]: with another organisation, a [[Data Sharing Agreement]] is needed too.\n- [[Select Canonical Model or Direct Mappings]]\n"
 }

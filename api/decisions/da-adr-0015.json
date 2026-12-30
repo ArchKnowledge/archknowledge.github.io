@@ -131,10 +131,10 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0006.html",
           "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Latency equals schedule.",
-            "Incremental extraction without CDC may miss deletes."
+            "Incremental extraction without CDC may miss deletes. Compare all keys with the source regularly, for example each week, and handle what is gone."
           ],
           "risks": [
             "Growing batch windows; silent partial loads without reconciliation."
@@ -159,10 +159,10 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0006.html",
           "summary": "Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Latency equals schedule.",
-            "Incremental extraction without CDC may miss deletes."
+            "Incremental extraction without CDC may miss deletes. Compare all keys with the source regularly, for example each week, and handle what is gone."
           ],
           "risks": [
             "Growing batch windows; silent partial loads without reconciliation."
@@ -187,14 +187,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0026.html",
           "summary": "Process new data in small groups every few minutes, with the tools and habits of batch processing.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "The delay is at least the time between two runs.",
             "Starting a job many times a day costs computing time."
           ],
           "risks": [
-            "A run that takes longer than the interval overlaps with the next one.",
-            "Records that arrive late are missed when a run looks only at the time of the event."
+            "Runs take longer than the interval, so that some are skipped and the delay grows. Watch how long a run takes."
           ],
           "example_products": [
             {
@@ -216,14 +215,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0027.html",
           "summary": "Process each record as it arrives, without waiting for a complete set of data.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Harder to build, test and repair than a batch.",
             "Runs day and night, and so does the support for it."
           ],
           "risks": [
             "Late or repeated events give wrong totals when nobody planned for them.",
-            "\"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure."
+            "\"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure. From start to finish it needs a source that can be read again, and a receiver that saves everything in one transaction or can cope with repeats; see Idempotent Receiver."
           ],
           "example_products": [
             {
@@ -245,14 +244,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0028.html",
           "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Systems do not have the same data at the same moment.",
             "It is harder to see what happened when something goes wrong."
           ],
           "risks": [
             "An event can arrive twice, or in another order. Consumers have to cope with both; see Idempotent Receiver.",
-            "Without agreements on content, every change breaks an unknown consumer."
+            "Without agreements on content, every change breaks an unknown consumer.",
+            "Personal data in a log that keeps everything is hard to delete. Send a key instead where you can. The consumer then has to fetch the details, which makes it depend on the publisher again, so choose this per event."
           ],
           "example_products": [
             {
@@ -266,13 +266,14 @@
           "title": "Data Contract",
           "status": "proposed",
           "href": "knowledge/da-pat-0008.html",
-          "summary": "Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "summary": "What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and service levels, which tools check automatically.",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Governance overhead; contract sprawl."
           ],
           "risks": [
-            "Contracts that cover schema only, not meaning, give false assurance."
+            "Contracts that cover schema only, not meaning, give false assurance.",
+            "The provider promises what is easy, and not what consumers need. Ask them before publishing."
           ],
           "example_products": [
             {

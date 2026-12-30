@@ -13,13 +13,20 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Process each record as it arrives, without waiting for a complete set of data.",
   "aliases": [
     "Streaming"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Stream Processing.md",
   "relationships": [
     {
@@ -49,7 +56,8 @@
   ],
   "sources": [
     "Akidau et al., The Dataflow Model, PVLDB 8(12), 2015, https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf",
-    "Carbone et al., Apache Flink: Stream and Batch Processing in a Single Engine, IEEE Data Engineering Bulletin 38(4), 2015, https://asterios.katsifodimos.com/assets/publications/flink-deb.pdf"
+    "Carbone et al., Apache Flink: Stream and Batch Processing in a Single Engine, IEEE Data Engineering Bulletin 38(4), 2015, https://asterios.katsifodimos.com/assets/publications/flink-deb.pdf",
+    "Apache Flink, Fault Tolerance, https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/"
   ],
   "evidence": [
     {
@@ -63,6 +71,20 @@
       "ref": "Carbone et al. 2015",
       "date": "2026-12-23",
       "note": "Grade B. Supports: a batch is a stream with an end, late data is handled with progress marks (watermarks), and an engine can guarantee that each record changes its state exactly once. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Flink, Fault Tolerance",
+      "date": "2026-12-30",
+      "note": "Grade A for Flink. Supports: exactly once from start to finish needs sources that can be read again, and receivers that are transactional or idempotent. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -74,5 +96,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Stream Processing\n\n## Problem\n\nA result is worth much less after a few minutes, but data never stops arriving and often comes late or out of order.\n\n## Context\n\nFraud detection, monitoring of machines, alerts, prices that change all the time.\n\n## Forces\n\n- Correct results vs. short delay vs. cost. You cannot have the best of all three.\n\n## Solution\n\nA program that always runs handles each record when it arrives and keeps intermediate results. It works with the time at which something happened, not the time at which it arrived. It decides how long to wait for late records, and how to correct a result that was already given.\n\n## Architecture\n\n```text\nEvents \u2192 processor that always runs (keeps state, handles late events) \u2192 result or action\n```\n\n## Advantages\n\n- Results within seconds.\n- The same logic can also process old data, because a batch is a stream with an end.\n\n## Disadvantages\n\n- Harder to build, test and repair than a batch.\n- Runs day and night, and so does the support for it.\n\n## Risks\n\n- Late or repeated events give wrong totals when nobody planned for them.\n- \"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure.\n\n## When to Use\n\n- A person or system acts on the result within seconds.\n\n## When Not to Use\n\n- Nobody acts on the result that fast \u2192 [[Micro-Batch Processing]] or [[Batch Extract-Transform-Load]].\n- The team cannot support a system that always runs.\n\n## Alternatives\n\n[[Micro-Batch Processing]], [[Batch Extract-Transform-Load]].\n\n## Examples\n\n- A bank checks each card payment for fraud before it approves it.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n"
+  "body_markdown": "# Stream Processing\n\n## Problem\n\nA result is worth much less after a few minutes, but data never stops arriving and often comes late or out of order.\n\n## Context\n\nFraud detection, monitoring of machines, alerts, prices that change all the time.\n\n## Forces\n\n- Correct results vs. short delay vs. cost. You cannot have the best of all three.\n\n## Solution\n\nA program that always runs handles each record when it arrives and keeps intermediate results. It works with the time at which something happened, not the time at which it arrived. It decides how long to wait for late records, and how to correct a result that was already given.\n\n## Architecture\n\n```text\nEvents \u2192 processor that always runs (keeps state, handles late events) \u2192 result or action\n```\n\n## Advantages\n\n- Results within seconds.\n- The same logic can also process old data, because a batch is a stream with an end.\n\n## Disadvantages\n\n- Harder to build, test and repair than a batch.\n- Runs day and night, and so does the support for it.\n\n## Risks\n\n- Late or repeated events give wrong totals when nobody planned for them.\n- \"Exactly once\" holds inside the engine. A payment or e-mail outside it can still happen twice after a failure. From start to finish it needs a source that can be read again, and a receiver that saves everything in one transaction or can cope with repeats; see [[Idempotent Receiver]].\n\n## When to Use\n\n- A person or system acts on the result within seconds.\n\n## When Not to Use\n\n- Nobody acts on the result that fast \u2192 [[Micro-Batch Processing]] or [[Batch Extract-Transform-Load]].\n- The team cannot support a system that always runs.\n\n## Alternatives\n\n[[Micro-Batch Processing]], [[Batch Extract-Transform-Load]].\n\n## Examples\n\n- A bank checks each card payment for fraud before it approves it.\n\n## Related Decisions\n\n- [[Select Data Processing Style]]\n"
 }

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Document Model</h1>
   <p class="lead">Store what belongs together as one document with its own structure, instead of spreading it over tables.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>An application always reads and saves one whole, such as an order with its lines. Spreading it over tables adds work and gives nothing back.</p>
@@ -82,7 +82,7 @@
 </ul>
 <h2>Risks</h2>
 <ul>
-<li>Without rules for the structure, every version of the application leaves its own variant behind.</li>
+<li>Without rules for the structure, every version of the application leaves its own variant behind. Some databases can check the structure when a document is saved, such as <a class="ref t-tech" href="../knowledge/da-tec-0005.html">MongoDB</a>.</li>
 <li>Documents that keep growing become slow.</li>
 </ul>
 <h2>When to Use</h2>
@@ -94,7 +94,7 @@
 <li>Many processes change parts of the same data → <a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a>.</li>
 </ul>
 <h2>Alternatives</h2>
-<p><a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a>.</p>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0029.html">Normalised Model</a>. A separate database is not always needed: some relational databases, such as <a class="ref t-tech" href="../knowledge/da-tec-0004.html">PostgreSQL</a>, can store documents too.</p>
 <h2>Examples</h2>
 <ul>
 <li>A web shop sells shoes and laptops, which have different properties.</li>
@@ -104,10 +104,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0032</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Document%20Model.md">19-architecture-patterns/Document Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0032</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Document%20Model.md">19-architecture-patterns/Document Model.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0008.html">Logical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0010.html">Data Modeling Paradigm Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a><span class="muted">Pattern</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0005.html">MongoDB</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0010.html">Data Modeling Paradigm Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>MongoDB, Best practices for data modeling, <a href="https://www.mongodb.com/docs/manual/data-modeling/best-practices/">https://www.mongodb.com/docs/manual/data-modeling/best-practices/</a></li><li>Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview</a></li></ul>
+      <h2>Sources</h2><ul><li>MongoDB, Best practices for data modeling, <a href="https://www.mongodb.com/docs/manual/data-modeling/best-practices/">https://www.mongodb.com/docs/manual/data-modeling/best-practices/</a></li><li>Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview">https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview</a></li><li>MongoDB, Schema validation, <a href="https://www.mongodb.com/docs/manual/core/schema-validation/">https://www.mongodb.com/docs/manual/core/schema-validation/</a></li><li>PostgreSQL documentation, JSON types, <a href="https://www.postgresql.org/docs/current/datatype-json.html">https://www.postgresql.org/docs/current/datatype-json.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0032%20-%20Document%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -120,7 +120,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

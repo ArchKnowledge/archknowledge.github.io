@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Live Data Share</h1>
   <p class="lead">Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A partner needs large tables for analysis, and copies are always old.</p>
@@ -71,7 +71,7 @@
 </code></pre>
 <h2>Advantages</h2>
 <ul>
-<li>The partner sees the present data, without deliveries that can fail.</li>
+<li>The partner sees the present data, usually without a copy and without deliveries that can fail.</li>
 <li>You can end the access at once.</li>
 </ul>
 <h2>Disadvantages</h2>
@@ -82,7 +82,8 @@
 <h2>Risks</h2>
 <ul>
 <li>The partner can still save what it has read. Ending the access does not bring that back.</li>
-<li>A new column in the table becomes visible to the partner without anyone deciding so.</li>
+<li>A new column in the table becomes visible to the partner without anyone deciding so. Name each shared column in the view, and never share "everything".</li>
+<li>A partner in another region or another cloud may get a copy after all, which can run behind. Check whether the data may go there; see <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a> for personal data.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -104,10 +105,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0032.html">Select Data Sharing Between Organisations</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0092</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Live%20Data%20Share.md">19-architecture-patterns/Live Data Share.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0092</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Live%20Data%20Share.md">19-architecture-patterns/Live Data Share.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>governed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0045.html">Data Sharing Agreement</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0024.html">Data Sharing Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0025.html">Delta Sharing</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0024.html">Data Sharing Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Delta Lake project, Delta Sharing Protocol, <a href="https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md">https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md</a></li><li>AWS, Data sharing in Amazon Redshift, <a href="https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html">https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Delta Lake project, Delta Sharing Protocol, <a href="https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md">https://github.com/delta-io/delta-sharing/blob/main/PROTOCOL.md</a></li><li>AWS, Data sharing in Amazon Redshift, <a href="https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html">https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html</a></li><li>Snowflake, Share data securely across regions and cloud platforms, <a href="https://docs.snowflake.com/en/user-guide/secure-data-sharing-across-regions-platforms">https://docs.snowflake.com/en/user-guide/secure-data-sharing-across-regions-platforms</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0092%20-%20Live%20Data%20Share">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -120,7 +121,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Shared Exchange Model</h1>
   <p class="lead">Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Many systems send each other the same kind of data. With a translation for each pair, the work grows much faster than the number of systems.</p>
@@ -73,7 +73,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 </code></pre>
 <h2>Advantages</h2>
 <ul>
-<li>A new system needs only its own translation: six systems need twelve instead of thirty.</li>
+<li>A new system needs only its own translation. When all systems both send and receive, it saves work from four systems on: eight translations instead of twelve. Six systems need twelve instead of thirty.</li>
 <li>One place says what the exchanged data means.</li>
 </ul>
 <h2>Disadvantages</h2>
@@ -84,7 +84,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 <h2>Risks</h2>
 <ul>
 <li>It keeps growing until it is <a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a>.</li>
-<li>Everybody adds their own optional fields, and nobody knows which ones are filled.</li>
+<li>Everybody adds their own optional fields, and nobody knows which ones are filled. Write down for each optional field when it is filled in.</li>
 <li>The owner leaves, and the model stands still.</li>
 <li>Too many teams choose not to use it, and the translations that it should save come back.</li>
 </ul>
@@ -94,7 +94,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 </ul>
 <h2>When Not to Use</h2>
 <ul>
-<li>Two or three systems. The model then costs more translations than it saves.</li>
+<li>Two or three systems. With two, the model costs more translations than it saves, and with three it makes no difference.</li>
 <li>A standard of the industry fits → <a class="ref t-pattern" href="../knowledge/da-pat-0088.html">Adopted Industry Exchange Model</a>.</li>
 </ul>
 <h2>Alternatives</h2>
@@ -108,7 +108,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 <li><a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0087</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Shared%20Exchange%20Model.md">19-architecture-patterns/Shared Exchange Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0087</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Shared%20Exchange%20Model.md">19-architecture-patterns/Shared Exchange Model.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0019.html">One Model for the Whole Enterprise</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0023.html">Exchange Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0023.html">Exchange Model Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Hohpe &amp; Woolf, Canonical Data Model, Enterprise Integration Patterns, <a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html">https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html</a></li><li>Fowler, Multiple Canonical Models, 2003, <a href="https://martinfowler.com/bliki/MultipleCanonicalModels.html">https://martinfowler.com/bliki/MultipleCanonicalModels.html</a></li><li>Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, <a href="https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/">https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/</a></li></ul>
@@ -124,7 +124,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

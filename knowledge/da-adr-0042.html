@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
   <h1>Select Backup and Recovery Approach</h1>
   <p class="lead">Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0042.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Sooner or later, data is lost. Somebody makes a mistake, equipment fails, or an attacker gets in. What do you have on that day? Decision archetype, for one set of data or one system at a time.</p>
@@ -76,7 +76,8 @@
 <p>Pending — per system. First let the <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> set the <a class="ref t-concept" href="../knowledge/da-con-0046.html">Recovery Objectives</a>. Then the <a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a> chooses, together with the people who will do the recovery.</p>
 <h2>Consequences</h2>
 <ul>
-<li>Practise the recovery at fixed times, and write down how long it took.</li>
+<li>Practise the recovery at least once a year and after every big change, and write down how long it took. The EU requires this of the financial sector, and it is a sensible minimum for others. Practise more often when much depends on it.</li>
+<li>After an attack, do not restore straight away. First make sure that the attacker is out, that the system you restore to is clean, and that the backup was made before the attack.</li>
 <li>Write down who decides to switch over or restore, also at night.</li>
 </ul>
 <h2>Assumptions</h2>
@@ -94,14 +95,12 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0039.html">Select Cloud or Own Data Centre</a></li>
 </ul>
 <h2>Open Questions</h2>
-<ul>
-<li>How often is often enough to practise? The sources say "regularly", and give no number.</li>
-</ul></div>
+<p>None at the moment.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0042</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Backup%20and%20Recovery%20Approach.md">20-architecture-decisions/records/Select Backup and Recovery Approach.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0042</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Backup%20and%20Recovery%20Approach.md">20-architecture-decisions/records/Select Backup and Recovery Approach.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0031.html">Backup and Recovery Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0031.html">Backup and Recovery Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0046.html">Recovery Objectives</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
+      <h2>Sources</h2><ul><li>Regulation (EU) 2022/2554 (DORA), article 11 Response and recovery, <a href="https://www.digital-operational-resilience-act.com/Article_11.html">https://www.digital-operational-resilience-act.com/Article_11.html</a></li><li>CISA, StopRansomware Guide, <a href="https://www.cisa.gov/stopransomware/ransomware-guide">https://www.cisa.gov/stopransomware/ransomware-guide</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0042%20-%20Select%20Backup%20and%20Recovery%20Approach">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -114,7 +113,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

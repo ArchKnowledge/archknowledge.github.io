@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0031",
     "title": "Backup and Recovery Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -102,7 +102,7 @@
   "outcomes": {
     "rebuild": {
       "label": "Keep the source and the steps, and build the data again",
-      "next": null,
+      "next": "q3",
       "options": [
         {
           "id": "DA-PAT-0123",
@@ -139,7 +139,8 @@
           ],
           "risks": [
             "The copy turns out to be incomplete on the day that you need it. Only a test shows that.",
-            "Deleted personal data comes back with a restore. Delete it again."
+            "Deleted personal data comes back with a restore. Delete it again.",
+            "After an attack, a backup can contain the attacker's software too. Check it in a separate, clean place first."
           ],
           "example_products": [
             {
@@ -213,7 +214,7 @@
       ]
     },
     "standby": {
-      "label": "Add a running copy that takes over, beside the backup",
+      "label": "Add a running copy that takes over. It comes beside the first measure and does not replace it",
       "next": null,
       "options": [
         {

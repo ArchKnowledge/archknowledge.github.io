@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
   "updated": "2026-12-30",
   "summary": "Offer a list of changes, and let each receiver collect what is new when it suits them.",
@@ -21,6 +21,13 @@
     "Pull Interface",
     "Change Feed"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Polling for Changes.md",
   "relationships": [
     {
@@ -38,7 +45,8 @@
   ],
   "sources": [
     "Nottingham, RFC 5005 Feed Paging and Archiving, 2007, https://www.rfc-editor.org/rfc/rfc5005.html",
-    "Stripe, Process undelivered events, https://docs.stripe.com/webhooks/process-undelivered-events"
+    "Stripe, Process undelivered events, https://docs.stripe.com/webhooks/process-undelivered-events",
+    "Microsoft, MIN_ACTIVE_ROWVERSION, https://learn.microsoft.com/en-us/sql/t-sql/functions/min-active-rowversion-transact-sql"
   ],
   "evidence": [
     {
@@ -52,6 +60,20 @@
       "ref": "Stripe, undelivered events",
       "date": "2026-12-30",
       "note": "Grade C. Supports: a list of events next to a webhook lets the receiver get what it missed. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, MIN_ACTIVE_ROWVERSION",
+      "date": "2026-12-30",
+      "note": "Grade A for SQL Server. Supports: when you collect changes by number, you can miss changes that are still being saved, and a function gives the lowest number that is not finished. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -63,5 +85,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Polling for Changes\n\n## Problem\n\nA partner has to know what changed, but has no address that you can call: a small organisation, an old system or a closed network.\n\n## Context\n\nReceivers outside your control, for whom some delay is fine.\n\n## Forces\n\n- Easy for the receiver vs. later news and many empty questions.\n\n## Solution\n\nOffer a list of changes, in a fixed order and each with a number. The receiver asks at fixed times for everything after the last number that it handled. Keep the changes long enough for a receiver that was away for a week. Agree on how often they may ask.\n\n## Architecture\n\n```text\nReceiver \u2192 \"what came after 1041?\" \u2192 changes 1042 to 1057 \u2192 receiver saves 1057\n```\n\n## Advantages\n\n- Nothing gets lost: the receiver asks again after a failure.\n- The receiver only makes calls, so its network can stay closed.\n\n## Disadvantages\n\n- News arrives as late as the time between two questions.\n- Most questions get an empty answer.\n\n## Risks\n\n- The receiver goes by time instead of number, and misses changes that were saved late.\n- Changes are removed before everyone has collected them.\n\n## When to Use\n\n- The receiver cannot be called, or wants to decide itself when it gets the data.\n\n## When Not to Use\n\n- The receiver must hear at once and can be called \u2192 [[Webhook]].\n\n## Alternatives\n\n[[Webhook]]. The two go well together: a call for speed, and the list for what was missed.\n\n## Examples\n\n- A small care provider collects new referrals every fifteen minutes, because its system cannot be reached from outside.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+  "body_markdown": "# Polling for Changes\n\n## Problem\n\nA partner has to know what changed, but has no address that you can call: a small organisation, an old system or a closed network.\n\n## Context\n\nReceivers outside your control, for whom some delay is fine.\n\n## Forces\n\n- Easy for the receiver vs. later news and many empty questions.\n\n## Solution\n\nOffer a list of changes, in a fixed order and each with a number. Put deletions in it as well. Show a number only when all earlier ones are finished. The receiver asks at fixed times for everything after the last number that it handled. Keep the changes long enough for a receiver that was away for a week. Agree on how often they may ask.\n\n## Architecture\n\n```text\nReceiver \u2192 \"what came after 1041?\" \u2192 changes 1042 to 1057 \u2192 receiver saves 1057\n```\n\n## Advantages\n\n- The receiver asks again after a failure, so nothing gets lost, as long as the numbers appear in order.\n- The receiver only makes calls, so its network can stay closed.\n\n## Disadvantages\n\n- News arrives as late as the time between two questions.\n- Most questions get an empty answer.\n\n## Risks\n\n- The receiver goes by time instead of number, and misses changes that were saved late.\n- Change 1042 is saved after 1043, because its transaction took longer. A receiver that already has 1043 then never gets 1042.\n- Changes are removed before everyone has collected them.\n\n## When to Use\n\n- The receiver cannot be called, or wants to decide itself when it gets the data.\n\n## When Not to Use\n\n- The receiver must hear at once and can be called \u2192 [[Webhook]].\n\n## Alternatives\n\n[[Webhook]]. The two go well together: a call for speed, and the list for what was missed.\n\n## Examples\n\n- A small care provider collects new referrals every fifteen minutes, because its system cannot be reached from outside.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
 }

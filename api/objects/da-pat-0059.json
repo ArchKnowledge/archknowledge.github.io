@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "created": "2026-12-24",
   "updated": "2026-12-30",
   "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
@@ -22,6 +22,13 @@
     "Callback URL",
     "Reverse API"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Webhook.md",
   "relationships": [
     {
@@ -65,6 +72,20 @@
       "ref": "GitHub, Best practices for using webhooks",
       "date": "2026-12-24",
       "note": "Grade A for GitHub, grade C in general. Supports: use a secret and HTTPS, answer within ten seconds, do the work afterwards, and use the number of the delivery to recognise repeats. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Standard Webhooks specification, on replay and on server side request forgery",
+      "date": "2026-12-30",
+      "note": "Grade C, a specification by a group of suppliers. Supports: the time of the attempt protects against sending a message again, and calls to internal networks must be blocked. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -76,5 +97,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Webhook\n\n## Problem\n\nAnother organisation wants to know when something happens. It cannot reach your internal queue, and asking every minute is a waste.\n\n## Context\n\nSuppliers, customers and partners that are connected over the internet.\n\n## Forces\n\n- Fast news vs. an open address that anyone can call.\n\n## Solution\n\nThe receiver gives an address. The sender calls it for each event, with a number, a time and a signature. The receiver checks the signature, saves the message, confirms at once and does the work afterwards. Without a confirmation, the sender tries again, with more and more time between the attempts.\n\n## Architecture\n\n```text\nSender \u2500\u2500 event 551, signed \u2500\u2500\u2192 address of the receiver \u2500\u2500\u2192 save, confirm, work later\n       \u2190\u2500\u2500\u2500\u2500 \"received\" \u2500\u2500\u2500\u2500\u2500\u2500\u2500\n```\n\n## Advantages\n\n- News arrives within seconds, without asking all the time.\n- Needs only ordinary web techniques.\n\n## Disadvantages\n\n- The sender must keep a list of addresses, attempts and failures.\n- The receiver must always be reachable.\n\n## Risks\n\n- Somebody sends false messages. Check the signature each time.\n- Messages arrive twice, late or never. Offer a way to ask for what was missed.\n\n## When to Use\n\n- The receiver is another organisation, and must hear quickly that something happened.\n\n## When Not to Use\n\n- Both systems are inside the same organisation \u2192 [[Message Queue]] or [[Event-Driven Integration]].\n\n## Alternatives\n\n[[Polling for Changes]]: let the receiver ask at fixed times for everything that is new. That is slower, but simpler to secure.\n\n## Examples\n\n- A payment provider tells a web shop that a payment has arrived.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+  "body_markdown": "# Webhook\n\n## Problem\n\nAnother organisation wants to know when something happens. It cannot reach your internal queue, and asking every minute is a waste.\n\n## Context\n\nSuppliers, customers and partners that are connected over the internet.\n\n## Forces\n\n- Fast news vs. an open address that anyone can call.\n\n## Solution\n\nThe receiver gives an address. The sender calls it for each event, with a number, a time and a signature. The receiver checks the signature and the time, refuses messages that are too old, saves the message, confirms at once and does the work afterwards. Without a confirmation, the sender tries again, with more and more time between the attempts.\n\n## Architecture\n\n```text\nSender \u2500\u2500 event 551, signed \u2500\u2500\u2192 address of the receiver \u2500\u2500\u2192 save, confirm, work later\n       \u2190\u2500\u2500\u2500\u2500 \"received\" \u2500\u2500\u2500\u2500\u2500\u2500\u2500\n```\n\n## Advantages\n\n- News arrives within seconds, without asking all the time.\n- Needs only ordinary web techniques.\n\n## Disadvantages\n\n- The sender must keep a list of addresses, attempts and failures.\n- The receiver must always be reachable.\n\n## Risks\n\n- Somebody sends false messages, or sends a captured message again. Check the signature and the time each time.\n- A customer enters an address that lies inside the network of the sender, and so reaches internal systems. The sender has to block such addresses.\n- Messages arrive twice, late or never. Offer a way to ask for what was missed.\n\n## When to Use\n\n- The receiver is another organisation, and must hear quickly that something happened.\n\n## When Not to Use\n\n- Both systems are inside the same organisation \u2192 [[Message Queue]] or [[Event-Driven Integration]].\n\n## Alternatives\n\n[[Polling for Changes]]: let the receiver ask at fixed times for everything that is new. That is slower, but simpler to secure.\n\n## Examples\n\n- A payment provider tells a web shop that a payment has arrived.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
 }

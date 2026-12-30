@@ -138,13 +138,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0061.html",
           "summary": "Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Old fields stay, so the structure gets less clear over the years."
           ],
           "risks": [
             "The tool checks only the structure, and a changed meaning slips through. Shared Data Change Example shows how to put it before a person.",
-            "Optional fields are never filled in, because nothing asks for them."
+            "Optional fields are never filled in, because nothing asks for them.",
+            "A new value in a list, such as a new status, also breaks programs that know only the old values. Tell users beforehand that values can be added; see Tolerant Reader."
           ],
           "example_products": [
             {
@@ -159,12 +160,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0065.html",
           "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "You do not notice that something new and useful is available."
           ],
           "risks": [
-            "Being tolerant about fields that you do need. Then errors go in unnoticed."
+            "Being tolerant about fields that you do need. Then errors go in unnoticed.",
+            "Errors that everybody silently accepts pile up, until they are part of the format and new readers must know them all."
           ]
         }
       ],
@@ -180,13 +182,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0064.html",
           "summary": "Change the data and everything that uses it together, in one release.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Everything has to be ready at the same time.",
             "It often needs a moment when the system is down."
           ],
           "risks": [
-            "There is one more user than you thought, such as a report or a spreadsheet.",
+            "There is one more user than you thought, such as a report or a spreadsheet. Let the database record who reads the data for a while, at least over a month end, before you start.",
             "Going back is hard once new data has been saved."
           ]
         }
@@ -221,13 +223,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0062.html",
           "summary": "Offer the old and the new form together for a while, let users move, and then remove the old form.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "For a while, two forms must be filled and kept the same."
           ],
           "risks": [
             "The last step never happens, and both forms stay for years.",
-            "Old and new values differ, and nobody knows which one is right."
+            "Old and new values start to differ. Compare them automatically, for example each day, and repair the one that does not lead."
           ]
         },
         {
@@ -236,12 +238,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0065.html",
           "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "You do not notice that something new and useful is available."
           ],
           "risks": [
-            "Being tolerant about fields that you do need. Then errors go in unnoticed."
+            "Being tolerant about fields that you do need. Then errors go in unnoticed.",
+            "Errors that everybody silently accepts pile up, until they are part of the format and new readers must know them all."
           ]
         }
       ],
@@ -275,7 +278,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0063.html",
           "summary": "Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
+          "trust": "Pattern, medium confidence, reviewed, 5 sources",
           "disadvantages": [
             "Every version needs repairs, tests and security updates."
           ],
@@ -290,12 +293,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0065.html",
           "summary": "The reader uses only the fields that it needs, and ignores everything that it does not know.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "You do not notice that something new and useful is available."
           ],
           "risks": [
-            "Being tolerant about fields that you do need. Then errors go in unnoticed."
+            "Being tolerant about fields that you do need. Then errors go in unnoticed.",
+            "Errors that everybody silently accepts pile up, until they are part of the format and new readers must know them all."
           ]
         }
       ],

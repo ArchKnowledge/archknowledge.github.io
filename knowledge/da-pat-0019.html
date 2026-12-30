@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Data Lakehouse</h1>
   <p class="lead">Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and machine learning use the same data.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Organisations with both a data lake and a warehouse copy data twice. The copies differ, the warehouse lags behind, and each step can fail.</p>
@@ -84,7 +84,8 @@
 </ul>
 <h2>Risks</h2>
 <ul>
-<li>A load that changes several tables can be visible half-way: in 2023 the common table formats had transactions within one table only. Check the current state of the format you choose.</li>
+<li>A load that changes several tables can be visible half-way. In 2023, the common table formats had transactions within one table only. Some platforms can now change several tables at once, under conditions, and other tools on the same tables may not. Check this for your platform.</li>
+<li>Deleted personal data stays in older versions of a table until those versions are cleaned up. Plan that cleaning, and count it in the time that a request for erasure takes.</li>
 <li>Performance differs much between formats and engines. Test with your own queries.</li>
 </ul>
 <h2>When to Use</h2>
@@ -95,7 +96,7 @@
 <h2>When Not to Use</h2>
 <ul>
 <li>Only modest amounts of data in tables, for reports → <a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a> is simpler.</li>
-<li>One update must change several tables at the same moment.</li>
+<li>One update must change several tables at the same moment, and your platform cannot do that.</li>
 </ul>
 <h2>Alternatives</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a>, or both together.</p>
@@ -108,10 +109,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0019</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Lakehouse.md">19-architecture-patterns/Data Lakehouse.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0019</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Lakehouse.md">19-architecture-patterns/Data Lakehouse.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0006.html">Data Platform Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0002.html">Apache Iceberg</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Armbrust, Ghodsi, Xin &amp; Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, <a href="https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf">https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf</a></li><li>Jain et al., Analyzing and Comparing Lakehouse Storage Systems, CIDR 2023, <a href="https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf">https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf</a></li></ul>
+      <h2>Sources</h2><ul><li>Armbrust, Ghodsi, Xin &amp; Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, <a href="https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf">https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf</a></li><li>Jain et al., Analyzing and Comparing Lakehouse Storage Systems, CIDR 2023, <a href="https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf">https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf</a></li><li>Databricks, Transactions, <a href="https://docs.databricks.com/aws/en/transactions/">https://docs.databricks.com/aws/en/transactions/</a></li><li>Apache Iceberg, REST protocol, <a href="https://iceberg.apache.org/docs/nightly/rest-protocol/">https://iceberg.apache.org/docs/nightly/rest-protocol/</a></li><li>Apache Iceberg, Maintenance, <a href="https://iceberg.apache.org/docs/latest/maintenance/">https://iceberg.apache.org/docs/latest/maintenance/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0019%20-%20Data%20Lakehouse">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -124,7 +125,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Change the data and everything that uses it together, in one release.",
   "aliases": [
     "Lockstep Change",
     "Big Bang Schema Change"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Coordinated Change.md",
   "relationships": [
     {
@@ -58,6 +65,14 @@
       "ref": "Microsoft, Web API design, section on versioning",
       "date": "2026-12-24",
       "note": "Grade C, a supplier. Supports: working without versions is the simplest way and can be enough for some internal interfaces. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -69,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Coordinated Change\n\n## Problem\n\nA change breaks the users, but all users are in the hands of the same team.\n\n## Context\n\nOne application with its own database, or a few programs that are always released together.\n\n## Forces\n\n- Simple and clean vs. everything has to go right at once.\n\n## Solution\n\nChange the data and all programs in one release. Test them together, with a copy of the real data. Prepare how to go back. Convert old data that is kept, or make sure that it can still be read.\n\n## Architecture\n\n```text\nrelease 41: [ table + program A + program B ]  \u2192  release 42: [ table + program A + program B ]\n```\n\n## Advantages\n\n- No old forms stay behind.\n- Little to agree on.\n\n## Disadvantages\n\n- Everything has to be ready at the same time.\n- It often needs a moment when the system is down.\n\n## Risks\n\n- There is one more user than you thought, such as a report or a spreadsheet.\n- Going back is hard once new data has been saved.\n\n## When to Use\n\n- One team owns the data and everything that reads it.\n\n## When Not to Use\n\n- Other teams use the data too \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], also inside one team, when the system may not go down.\n\n## Examples\n\n- A team renames a column in the database of its own application, and changes the program in the same release.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
+  "body_markdown": "# Coordinated Change\n\n## Problem\n\nA change breaks the users, but all users are in the hands of the same team.\n\n## Context\n\nOne application with its own database, or a few programs that are always released together.\n\n## Forces\n\n- Simple and clean vs. everything has to go right at once.\n\n## Solution\n\nChange the data and all programs in one release. Test them together, with a copy of the real data. Prepare how to go back. Convert old data that is kept, or make sure that it can still be read.\n\n## Architecture\n\n```text\nrelease 41: [ table + program A + program B ]  \u2192  release 42: [ table + program A + program B ]\n```\n\n## Advantages\n\n- No old forms stay behind.\n- Little to agree on.\n\n## Disadvantages\n\n- Everything has to be ready at the same time.\n- It often needs a moment when the system is down.\n\n## Risks\n\n- There is one more user than you thought, such as a report or a spreadsheet. Let the database record who reads the data for a while, at least over a month end, before you start.\n- Going back is hard once new data has been saved.\n\n## When to Use\n\n- One team owns the data and everything that reads it.\n\n## When Not to Use\n\n- Other teams use the data too \u2192 [[Parallel Change]].\n\n## Alternatives\n\n[[Parallel Change]], also inside one team, when the system may not go down.\n\n## Examples\n\n- A team renames a column in the database of its own application, and changes the program in the same release.\n\n## Related Decisions\n\n- [[Select Schema Change Policy]]\n"
 }

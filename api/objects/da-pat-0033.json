@@ -12,14 +12,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Store things and the connections between them as equals, so that questions can follow a path of any length.",
   "aliases": [
     "Graph Data Model",
     "Labelled Property Graph"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Property Graph Model.md",
   "relationships": [
     {
@@ -55,7 +62,8 @@
   ],
   "sources": [
     "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview",
-    "Neo4j, Comparing relational to graph database, https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/"
+    "Neo4j, Comparing relational to graph database, https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/",
+    "ISO/IEC JTC 1, GQL Database Language, 18 April 2024, https://jtc1info.org/slug/gql-database-language/"
   ],
   "evidence": [
     {
@@ -69,6 +77,20 @@
       "ref": "Neo4j, relational and graph compared",
       "date": "2026-12-23",
       "note": "Grade C, a supplier of graph databases. Supports: relationships are stored as such, so following them needs no joins. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "JTC 1, GQL Database Language",
+      "date": "2026-12-30",
+      "note": "Grade A for the existence of the standard, from the committee that publishes it. The standard itself is paid and was not read. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -79,5 +101,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Property Graph Model\n\n## Problem\n\nThe important questions are about connections through other connections. In tables, each extra step is another join.\n\n## Context\n\nFraud rings, networks, supply chains, dependencies between systems.\n\n## Forces\n\n- Easy to follow connections vs. easy to add up everything.\n\n## Solution\n\nStore things as nodes and connections as relationships with a type and a direction. Both can have properties. Questions describe a path.\n\n## Architecture\n\n```text\n(Person) -[OWNS]-> (Account) -[PAID]-> (Account) <-[OWNS]- (Person)\n```\n\n## Advantages\n\n- Questions over many steps stay short and fast.\n- New kinds of connections can be added easily.\n\n## Disadvantages\n\n- Slower for totals over all data.\n- Fewer people have experience with it.\n\n## Risks\n\n- A graph database is added for data with simple connections, and brings only an extra system to run.\n\n## When to Use\n\n- The number of steps between things is not known in advance.\n\n## When Not to Use\n\n- Connections are one or two steps \u2192 [[Normalised Model]].\n- Meaning must be exchanged between organisations, or conclusions drawn from it \u2192 [[Select Semantic Modeling Formalism]].\n\n## Alternatives\n\n[[Normalised Model]] with recursive queries.\n\n## Examples\n\n- Find all companies that share an owner with a suspect company, through any number of others.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
+  "body_markdown": "# Property Graph Model\n\n## Problem\n\nThe important questions are about connections through other connections. In tables, each extra step is another join.\n\n## Context\n\nFraud rings, networks, supply chains, dependencies between systems.\n\n## Forces\n\n- Easy to follow connections vs. easy to add up everything.\n\n## Solution\n\nStore things as nodes and connections as relationships with a type and a direction. Both can have properties. Questions describe a path.\n\n## Architecture\n\n```text\n(Person) -[OWNS]-> (Account) -[PAID]-> (Account) <-[OWNS]- (Person)\n```\n\n## Advantages\n\n- Questions over many steps stay short and fast.\n- New kinds of connections can be added easily.\n\n## Disadvantages\n\n- Slower for totals over all data.\n- Fewer people have experience with it.\n\n## Risks\n\n- A graph database is added for data with simple connections, and brings only an extra system to run.\n- Queries are written in the language of one product. Since 2024 there is an international standard language, GQL (ISO/IEC 39075). Check whether your product supports it.\n\n## When to Use\n\n- The number of steps between things is not known in advance.\n\n## When Not to Use\n\n- Connections are one or two steps \u2192 [[Normalised Model]].\n- Meaning must be exchanged between organisations, or conclusions drawn from it \u2192 [[Select Semantic Modeling Formalism]].\n\n## Alternatives\n\n[[Normalised Model]] with recursive queries.\n\n## Examples\n\n- Find all companies that share an owner with a suspect company, through any number of others.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
 }

@@ -12,14 +12,21 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "created": "2026-09-29",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "summary": "In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.",
   "aliases": [
     "SCD2",
     "SCD Type 2"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.5.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Slowly Changing Dimension Type 2.md",
   "relationships": [
     {
@@ -68,6 +75,14 @@
       "ref": "Kimball Group, Type 2",
       "date": "2026-12-23",
       "note": "Grade A: the makers of the method. Supports: a new row per change with a new surrogate key, facts that use the key valid at that time, effective and expiration dates and a current-row indicator. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.5.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -78,5 +93,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Slowly Changing Dimension Type 2\n\n## Problem\n\nAnalytical facts must be reported against the dimension attributes that were valid when the fact occurred (e.g. customer segment at sale time).\n\n## Context\n\nData warehouses and marts that use a [[Dimensional Model]].\n\n## Forces\n\n- Reports need both \"as was\" and sometimes \"as is\" views.\n- Fact tables should join simply to dimensions.\n\n## Solution\n\nOn change of a tracked attribute, expire the current dimension row (`effective_to`, `is_current = false`) and insert a new row with a new surrogate key. Facts reference the surrogate key valid at the fact's time.\n\n## Architecture\n\n```text\ndim_customer(sk, customer_bk, segment, effective_from, effective_to, is_current)\nfact_sales(customer_sk \u2192 dim_customer.sk, date_sk, amount)\n```\n\n## Advantages\n\n- Simple, well-known, tool-supported.\n- Fast \"as was\" reporting.\n\n## Disadvantages\n\n- Typically single time dimension; backdated corrections are awkward.\n- Dimension growth with volatile attributes.\n\n## Risks\n\n- Tracking too many attributes explodes dimension size.\n- Late-arriving facts can bind to the wrong version.\n- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.\n\n## When to Use\n\n- Analytical history of descriptive attributes.\n\n## When Not to Use\n\n- Operational reconstruction, or reports that must be reproducible exactly \u2192 [[System-Versioned History Table]], or [[Bitemporal Data Model]] when corrections are backdated.\n\n## Alternatives\n\nSCD Type 1 (overwrite), SCD Type 4 (history table), [[Bitemporal Data Model]].\n\n## Examples\n\n- Sales by customer segment as the segment was at sale time.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
+  "body_markdown": "# Slowly Changing Dimension Type 2\n\n## Problem\n\nAnalytical facts must be reported against the dimension attributes that were valid when the fact occurred (e.g. customer segment at sale time).\n\n## Context\n\nData warehouses and marts that use a [[Dimensional Model]].\n\n## Forces\n\n- Reports need both \"as was\" and sometimes \"as is\" views.\n- Fact tables should join simply to dimensions.\n\n## Solution\n\nOn change of a tracked attribute, expire the current dimension row (`effective_to`, `is_current = false`) and insert a new row with a new surrogate key. Facts reference the surrogate key valid at the fact's time.\n\n## Architecture\n\n```text\ndim_customer(sk, customer_bk, segment, effective_from, effective_to, is_current)\nfact_sales(customer_sk \u2192 dim_customer.sk, date_sk, amount)\n```\n\n## Advantages\n\n- Simple, well-known, tool-supported.\n- Fast \"as was\" reporting.\n\n## Disadvantages\n\n- Typically single time dimension; backdated corrections are awkward.\n- Dimension growth with volatile attributes.\n\n## Risks\n\n- Tracking too many attributes explodes dimension size.\n- Late-arriving facts can bind to the wrong version.\n- A corrected typing error looks like a real change, and becomes history. Overwrite corrections, and add a new row only when something really changed. Let the source say which of the two it is.\n- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.\n\n## When to Use\n\n- Analytical history of descriptive attributes.\n\n## When Not to Use\n\n- Operational reconstruction, or reports that must be reproducible exactly \u2192 [[System-Versioned History Table]], or [[Bitemporal Data Model]] when corrections are backdated.\n\n## Alternatives\n\nSCD Type 1 (overwrite), SCD Type 4 (history table), [[Bitemporal Data Model]].\n\n## Examples\n\n- Sales by customer segment as the segment was at sale time.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
 }

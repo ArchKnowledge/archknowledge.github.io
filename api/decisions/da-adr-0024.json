@@ -194,13 +194,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0056.html",
           "summary": "The sender calls another system and waits for the answer before it goes on.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "If the receiver is down, the sender cannot go on either.",
             "The sender is as slow as the receiver."
           ],
           "risks": [
             "There is no time limit, and waiting calls block the whole sender.",
+            "One system calls the next, and that one calls another. The waiting times add up, and one failure stops them all. Keep such chains short.",
             "After a time limit, nobody knows whether the work was done. See Idempotent Receiver."
           ]
         }
@@ -235,12 +236,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0057.html",
           "summary": "The receiver confirms at once that it has the request, and the sender gets the result later.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "More to build: progress, results, cleaning up and errors."
           ],
           "risks": [
             "Senders ask far too often. Say when they may ask again.",
+            "Somebody asks with the number of another person and sees that result. Check the rights at each question; a number that is hard to guess is not enough.",
             "The same request comes twice and the work is done twice. See Idempotent Receiver."
           ]
         },
@@ -250,9 +252,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0060.html",
           "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
-            "The receiver has to save numbers, and to decide how long."
+            "The receiver has to save numbers, and to decide how long. Keep them longer than a sender can keep trying, and count the messages that were put aside and are sent again later."
           ],
           "risks": [
             "The sender makes a new number for each attempt, and the check does not work.",
@@ -272,13 +274,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0059.html",
           "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "The sender must keep a list of addresses, attempts and failures.",
             "The receiver must always be reachable."
           ],
           "risks": [
-            "Somebody sends false messages. Check the signature each time.",
+            "Somebody sends false messages, or sends a captured message again. Check the signature and the time each time.",
+            "A customer enters an address that lies inside the network of the sender, and so reaches internal systems. The sender has to block such addresses.",
             "Messages arrive twice, late or never. Offer a way to ask for what was missed."
           ]
         },
@@ -288,9 +291,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0060.html",
           "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
-            "The receiver has to save numbers, and to decide how long."
+            "The receiver has to save numbers, and to decide how long. Keep them longer than a sender can keep trying, and count the messages that were put aside and are sent again later."
           ],
           "risks": [
             "The sender makes a new number for each attempt, and the check does not work.",
@@ -310,13 +313,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0133.html",
           "summary": "Offer a list of changes, and let each receiver collect what is new when it suits them.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "News arrives as late as the time between two questions.",
             "Most questions get an empty answer."
           ],
           "risks": [
             "The receiver goes by time instead of number, and misses changes that were saved late.",
+            "Change 1042 is saved after 1043, because its transaction took longer. A receiver that already has 1043 then never gets 1042.",
             "Changes are removed before everyone has collected them."
           ]
         },
@@ -326,9 +330,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0060.html",
           "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
-            "The receiver has to save numbers, and to decide how long."
+            "The receiver has to save numbers, and to decide how long. Keep them longer than a sender can keep trying, and count the messages that were put aside and are sent again later."
           ],
           "risks": [
             "The sender makes a new number for each attempt, and the check does not work.",
@@ -348,10 +352,10 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0132.html",
           "summary": "Save the message together with the data, and send it afterwards, so that the two never disagree.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "The message goes out a little later.",
-            "The outbox has to be emptied and watched."
+            "The outbox has to be emptied and watched. Delete sent messages after a while, because they can contain personal data."
           ],
           "risks": [
             "A message is sent twice. The receiver needs an Idempotent Receiver.",
@@ -377,14 +381,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0028.html",
           "summary": "Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Systems do not have the same data at the same moment.",
             "It is harder to see what happened when something goes wrong."
           ],
           "risks": [
             "An event can arrive twice, or in another order. Consumers have to cope with both; see Idempotent Receiver.",
-            "Without agreements on content, every change breaks an unknown consumer."
+            "Without agreements on content, every change breaks an unknown consumer.",
+            "Personal data in a log that keeps everything is hard to delete. Send a key instead where you can. The consumer then has to fetch the details, which makes it depend on the publisher again, so choose this per event."
           ],
           "example_products": [
             {
@@ -399,9 +404,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0060.html",
           "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
-            "The receiver has to save numbers, and to decide how long."
+            "The receiver has to save numbers, and to decide how long. Keep them longer than a sender can keep trying, and count the messages that were put aside and are sent again later."
           ],
           "risks": [
             "The sender makes a new number for each attempt, and the check does not work.",
@@ -421,7 +426,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0058.html",
           "summary": "The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "The sender does not know when the work is done.",
             "One more system that must always run."
@@ -429,7 +434,8 @@
           "risks": [
             "A message arrives twice. See Idempotent Receiver.",
             "With several receivers, the order changes.",
-            "Nobody looks at the messages that were put aside."
+            "Nobody looks at the messages that were put aside.",
+            "Messages can expire, also the ones that were put aside. Amazon SQS removes them after 4 days unless you change that, and after 14 days at most. Set the time so that a long weekend or a holiday does no harm."
           ],
           "example_products": [
             {
@@ -444,9 +450,9 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0060.html",
           "summary": "The receiver recognises a message that it already handled, so that sending it again does no harm.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
-            "The receiver has to save numbers, and to decide how long."
+            "The receiver has to save numbers, and to decide how long. Keep them longer than a sender can keep trying, and count the messages that were put aside and are sent again later."
           ],
           "risks": [
             "The sender makes a new number for each attempt, and the check does not work.",

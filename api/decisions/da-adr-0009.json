@@ -272,14 +272,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0005.html",
           "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Exposes the source's physical schema as an implicit contract.",
             "Row-level changes lack business intent."
           ],
           "risks": [
             "Source schema changes break consumers → mitigate with a Data Contract.",
-            "Log retention and connector outages cause gaps; needs reconciliation."
+            "Log retention and connector outages cause gaps; needs reconciliation.",
+            "After a failure, a change can arrive twice. Receivers have to cope with that; see Idempotent Receiver."
           ],
           "example_products": [
             {
@@ -378,14 +379,15 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0005.html",
           "summary": "Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Exposes the source's physical schema as an implicit contract.",
             "Row-level changes lack business intent."
           ],
           "risks": [
             "Source schema changes break consumers → mitigate with a Data Contract.",
-            "Log retention and connector outages cause gaps; needs reconciliation."
+            "Log retention and connector outages cause gaps; needs reconciliation.",
+            "After a failure, a change can arrive twice. Receivers have to cope with that; see Idempotent Receiver."
           ],
           "example_products": [
             {

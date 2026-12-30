@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Data Vault</h1>
   <p class="lead">Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A platform combines many sources that keep changing. Each change means rebuilding the central model, and nobody can show what a source delivered last year.</p>
@@ -84,6 +84,7 @@
 <h2>Risks</h2>
 <ul>
 <li>Hubs that follow system keys instead of business keys do not connect the sources.</li>
+<li>The date in a satellite says when the data was loaded, and not from when it was true. Corrections with an earlier start date need extra dates; see <a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a>.</li>
 <li>Personal data is kept in many satellites, which makes erasure harder. See <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a>.</li>
 </ul>
 <h2>When to Use</h2>
@@ -103,17 +104,17 @@
 </ul>
 <h2>Open Questions</h2>
 <ul>
-<li>The sources found are written by people who sell or promote the method. Independent evidence on cost and benefit is missing.</li>
+<li>Independent measurements of cost and benefit are missing. Most sources are written by people who sell or promote the method. A comparison from 2026 finds that no method is best everywhere, but it compares on paper and measured nothing.</li>
 </ul>
 <h2>Related Decisions</h2>
 <ul>
 <li><a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0031</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Vault.md">19-architecture-patterns/Data Vault.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0031</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Vault.md">19-architecture-patterns/Data Vault.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0008.html">Logical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0010.html">Data Modeling Paradigm Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0010.html">Data Modeling Paradigm Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Scalefree, What is Data Vault 2, <a href="https://www.scalefree.com/consulting/what-is-data-vault-2/">https://www.scalefree.com/consulting/what-is-data-vault-2/</a></li><li>Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, <a href="https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493">https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493</a></li></ul>
+      <h2>Sources</h2><ul><li>Scalefree, What is Data Vault 2, <a href="https://www.scalefree.com/consulting/what-is-data-vault-2/">https://www.scalefree.com/consulting/what-is-data-vault-2/</a></li><li>Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, <a href="https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493">https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493</a></li><li>Arab, Enterprise Data Modelling Methodologies: A Comparative Analysis of Inmon, Kimball, and Data Vault, 2026, preprint, <a href="https://arxiv.org/abs/2606.29355">https://arxiv.org/abs/2606.29355</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0031%20-%20Data%20Vault">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -126,7 +127,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

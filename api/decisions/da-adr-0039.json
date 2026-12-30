@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0030",
     "title": "Hosting Decision Tree",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "draft": true,
   "decided_by": "The Platform Architect",
@@ -63,6 +63,19 @@
         true,
         false
       ]
+    },
+    "hosting.only_foreign_access": {
+      "fact": "hosting.only_foreign_access",
+      "question": "Is the only reason that a foreign government could force the supplier to hand over your data?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -73,7 +86,7 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "next": "q2"
+          "next": "q5"
         },
         "no": {
           "label": "no",
@@ -125,9 +138,30 @@
           "outcome": "cloud"
         }
       }
+    },
+    "q5": {
+      "fact": "hosting.only_foreign_access",
+      "question": "Is the only reason that a foreign government could force the supplier to hand over your data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "european"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
     }
   },
   "outcomes": {
+    "european": {
+      "label": "Only consider cloud suppliers that such a government cannot force, and let a lawyer check the exact rule and who owns the supplier",
+      "next": "q3",
+      "options": [],
+      "avoid": []
+    },
     "own": {
       "label": "Run it on your own equipment, with your own people",
       "next": null,

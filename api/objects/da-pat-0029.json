@@ -12,15 +12,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Store every fact once, in the table where it belongs, so that a change is made in one place.",
   "aliases": [
     "Third Normal Form",
     "3NF",
     "Relational Model"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Normalised Model.md",
   "relationships": [
     {
@@ -64,6 +71,14 @@
       "ref": "Microsoft, Database normalization description",
       "date": "2026-12-23",
       "note": "Grade A for Access, grade C in general. Supports: normalisation removes redundancy, and third normal form is enough for most applications. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -74,5 +89,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Normalised Model\n\n## Problem\n\nThe same fact is stored in several places. After a change, the copies no longer agree.\n\n## Context\n\nSystems in which people and processes change data all day: orders, policies, accounts.\n\n## Forces\n\n- Safe changes vs. easy reading.\n\n## Solution\n\nGive each kind of thing its own table with a key. Store each fact only with the key it depends on, and refer to other things by their key. Third normal form is enough for most applications.\n\n## Architecture\n\n```text\nCustomer \u2190 Order \u2190 Order line \u2192 Product\n```\n\n## Advantages\n\n- A change is made in one place, so copies cannot disagree.\n- The database can guard keys and references.\n- New questions can be asked that nobody planned for.\n\n## Disadvantages\n\n- Reports have to join many tables.\n- People outside IT find the model hard to read.\n\n## Risks\n\n- Someone copies data for speed, and nobody keeps the copy in line.\n\n## When to Use\n\n- Data is changed often, by several processes, and must stay correct.\n\n## When Not to Use\n\n- The model is mainly for reports \u2192 [[Dimensional Model]].\n- Data is always read and written as one whole \u2192 [[Document Model]].\n\n## Alternatives\n\n[[Document Model]], [[Property Graph Model]]. [[Data Vault]] to bring many sources together in a warehouse.\n\n## Examples\n\n- A customer's address is stored once. All orders refer to the customer.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
+  "body_markdown": "# Normalised Model\n\n## Problem\n\nThe same fact is stored in several places. After a change, the copies no longer agree.\n\n## Context\n\nSystems in which people and processes change data all day: orders, policies, accounts.\n\n## Forces\n\n- Safe changes vs. easy reading.\n\n## Solution\n\nGive each kind of thing its own table with a key. Store each fact only with the key it depends on, and refer to other things by their key. Third normal form is enough for most applications.\n\n## Architecture\n\n```text\nCustomer \u2190 Order \u2190 Order line \u2192 Product\n```\n\n## Advantages\n\n- A change is made in one place, so copies cannot disagree.\n- The database can guard keys and references.\n- New questions can be asked that nobody planned for.\n\n## Disadvantages\n\n- Reports have to join many tables.\n- People outside IT find the model hard to read.\n\n## Risks\n\n- Someone copies data for speed, and nobody keeps the copy in line.\n- A changed value replaces the old one, and the old one is gone. Decide separately which history you need; see [[Select Historical Data Strategy]].\n\n## When to Use\n\n- Data is changed often, by several processes, and must stay correct.\n\n## When Not to Use\n\n- The model is mainly for reports \u2192 [[Dimensional Model]].\n- Data is always read and written as one whole \u2192 [[Document Model]].\n\n## Alternatives\n\n[[Document Model]], [[Property Graph Model]]. [[Data Vault]] to bring many sources together in a warehouse.\n\n## Examples\n\n- A customer's address is stored once. All orders refer to the customer.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
 }

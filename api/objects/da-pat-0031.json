@@ -12,14 +12,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.",
   "aliases": [
     "Data Vault 2.0",
     "Hubs Links and Satellites"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Vault.md",
   "relationships": [
     {
@@ -43,7 +50,8 @@
   ],
   "sources": [
     "Scalefree, What is Data Vault 2, https://www.scalefree.com/consulting/what-is-data-vault-2/",
-    "Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493"
+    "Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493",
+    "Arab, Enterprise Data Modelling Methodologies: A Comparative Analysis of Inmon, Kimball, and Data Vault, 2026, preprint, https://arxiv.org/abs/2606.29355"
   ],
   "evidence": [
     {
@@ -57,6 +65,20 @@
       "ref": "Data Vault 2.0 on Azure, 2023",
       "date": "2026-12-23",
       "note": "Grade C. Supports: no business rules in the raw vault, rules in a second layer, and star schemas for users on top. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Arab 2026, abstract",
+      "date": "2026-12-30",
+      "note": "Grade C, a preprint by one author; only the abstract was read. Supports: which method fits depends on size, rules, experience and willingness to invest first. It is a comparison on paper and not a measurement. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -67,5 +89,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Vault\n\n## Problem\n\nA platform combines many sources that keep changing. Each change means rebuilding the central model, and nobody can show what a source delivered last year.\n\n## Context\n\nThe integration layer of a large analytical platform, often where auditors ask questions.\n\n## Forces\n\n- Adding sources easily vs. a model that is easy to query.\n- Keeping what was delivered vs. applying business rules.\n\n## Solution\n\nUse three kinds of tables. A hub holds the keys of one business concept, such as customer numbers. A link holds a connection between hubs. A satellite holds descriptions with the date they were loaded, per source. Load the data without changing its meaning. Apply business rules in a next step, and give users a [[Dimensional Model]].\n\n## Architecture\n\n```text\nSources \u2192 raw vault (hubs, links, satellites) \u2192 business rules \u2192 dimensional marts\n```\n\n## Advantages\n\n- A new source adds tables and leaves existing ones alone.\n- All history of what was delivered is kept.\n- Loading always works the same way and can be generated.\n\n## Disadvantages\n\n- Many more tables, and many joins.\n- Users cannot work with it directly, so a second model is always needed.\n\n## Risks\n\n- Hubs that follow system keys instead of business keys do not connect the sources.\n- Personal data is kept in many satellites, which makes erasure harder. See [[Select Personal Data Protection Technique]].\n\n## When to Use\n\n- Many sources that change, and a need to show what each delivered.\n\n## When Not to Use\n\n- A few stable sources. The extra layer then costs more than it brings.\n- The team has no tools to generate the loading.\n\n## Alternatives\n\n[[Normalised Model]] as integration layer, or a [[Dimensional Model]] directly on refined data.\n\n## Examples\n\n- An insurer combines eight policy systems and shows an auditor what each one said on a given day.\n\n## Open Questions\n\n- The sources found are written by people who sell or promote the method. Independent evidence on cost and benefit is missing.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
+  "body_markdown": "# Data Vault\n\n## Problem\n\nA platform combines many sources that keep changing. Each change means rebuilding the central model, and nobody can show what a source delivered last year.\n\n## Context\n\nThe integration layer of a large analytical platform, often where auditors ask questions.\n\n## Forces\n\n- Adding sources easily vs. a model that is easy to query.\n- Keeping what was delivered vs. applying business rules.\n\n## Solution\n\nUse three kinds of tables. A hub holds the keys of one business concept, such as customer numbers. A link holds a connection between hubs. A satellite holds descriptions with the date they were loaded, per source. Load the data without changing its meaning. Apply business rules in a next step, and give users a [[Dimensional Model]].\n\n## Architecture\n\n```text\nSources \u2192 raw vault (hubs, links, satellites) \u2192 business rules \u2192 dimensional marts\n```\n\n## Advantages\n\n- A new source adds tables and leaves existing ones alone.\n- All history of what was delivered is kept.\n- Loading always works the same way and can be generated.\n\n## Disadvantages\n\n- Many more tables, and many joins.\n- Users cannot work with it directly, so a second model is always needed.\n\n## Risks\n\n- Hubs that follow system keys instead of business keys do not connect the sources.\n- The date in a satellite says when the data was loaded, and not from when it was true. Corrections with an earlier start date need extra dates; see [[Bitemporal Data Model]].\n- Personal data is kept in many satellites, which makes erasure harder. See [[Select Personal Data Protection Technique]].\n\n## When to Use\n\n- Many sources that change, and a need to show what each delivered.\n\n## When Not to Use\n\n- A few stable sources. The extra layer then costs more than it brings.\n- The team has no tools to generate the loading.\n\n## Alternatives\n\n[[Normalised Model]] as integration layer, or a [[Dimensional Model]] directly on refined data.\n\n## Examples\n\n- An insurer combines eight policy systems and shows an auditor what each one said on a given day.\n\n## Open Questions\n\n- Independent measurements of cost and benefit are missing. Most sources are written by people who sell or promote the method. A comparison from 2026 finds that no method is best everywhere, but it compares on paper and measured nothing.\n\n## Related Decisions\n\n- [[Select Data Modeling Paradigm]]\n"
 }

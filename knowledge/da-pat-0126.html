@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Reporting Database</h1>
   <p class="lead">Copy the data for reports to one ordinary database, apart from the systems for daily work.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Reports slow down the systems for daily work, or need history that those systems do not keep. A complete data warehouse is more than a small organisation can look after.</p>
@@ -65,7 +65,7 @@
 <li>Little to look after vs. room to grow.</li>
 </ul>
 <h2>Solution</h2>
-<p>Set up one ordinary relational database for reports. Fill it with a scheduled job, often each night. Give the tables a structure that suits the reports, such as a <a class="ref t-pattern" href="../knowledge/da-pat-0030.html">Dimensional Model</a>, and add new rows instead of overwriting, so that history stays. Test beforehand with your own data whether it is fast enough.</p>
+<p>Set up one ordinary relational database for reports. Fill it with a scheduled job, often each night. Give the tables a structure that suits the reports, such as a <a class="ref t-pattern" href="../knowledge/da-pat-0030.html">Dimensional Model</a>, and add new rows instead of overwriting, so that history stays. After each run, compare the numbers of rows and the totals with the source, and show in the reports how old the figures are. Test beforehand with your own data whether it is fast enough.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">System A ─┐
 System B ─┼→ nightly job → reporting database → reports
@@ -84,6 +84,7 @@ System C ─┘
 <h2>Risks</h2>
 <ul>
 <li>It grows into a warehouse without rules, owners or checks. Agree on those from the start, and measure each year whether it is still fast enough.</li>
+<li>History keeps personal data too. Agree on how long you keep it; see <a class="ref t-pattern" href="../knowledge/da-pat-0073.html">Deletion on Schedule</a>.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -105,7 +106,7 @@ System C ─┘
 <li><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0126</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Reporting%20Database.md">19-architecture-patterns/Reporting Database.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0126</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Reporting%20Database.md">19-architecture-patterns/Reporting Database.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0015.html">Data Store Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Fowler, Reporting Database, 2014, <a href="https://martinfowler.com/bliki/ReportingDatabase.html">https://martinfowler.com/bliki/ReportingDatabase.html</a></li></ul>
@@ -121,7 +122,7 @@ System C ─┘
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

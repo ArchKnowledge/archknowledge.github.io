@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 84 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 143 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Versions Side by Side</h1>
   <p class="lead">Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A change breaks existing users, and you do not know them all or cannot make them move.</p>
@@ -65,7 +65,7 @@
 <li>Certainty for users vs. the cost of keeping old versions alive.</li>
 </ul>
 <h2>Solution</h2>
-<p>Give the new form its own version and its own place, such as <code>/v2/</code> or <code>orders_v2</code>. The old version stays exactly as it was. Say from the start how long you support a version. Announce the end on every channel you have, also in the answers to programs. Limit how many versions live at the same time.</p>
+<p>Give the new form its own version and its own place, such as <code>/v2/</code> or <code>orders_v2</code>. The old version stays exactly as it was. Say from the start how long you support a version. Announce the end on every channel you have, also in the answers to programs. Shortly before the end, you can switch the old version off for a few hours, also announced. That shows who missed the news. Do not do this when a stop can cause real damage, such as in care or payments. Limit how many versions live at the same time.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">v1 ─── supported ─── announced: stops on 1 July ───|
 v2          ─── supported ──────────────────────────────
@@ -103,10 +103,10 @@ v2          ─── supported ────────────────
 <li><a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0063</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Versions%20Side%20by%20Side.md">19-architecture-patterns/Versions Side by Side.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0063</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Versions%20Side%20by%20Side.md">19-architecture-patterns/Versions Side by Side.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0013.html">Unannounced Breaking Change</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0039.html">Compatible Change</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0017.html">Schema Change Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0017.html">Schema Change Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Google, AIP-185 API versioning, <a href="https://google.aip.dev/185">https://google.aip.dev/185</a></li><li>Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, <a href="https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design">https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design</a></li><li>IETF, RFC 9745, The Deprecation HTTP Response Header Field, 2025, <a href="https://www.rfc-editor.org/rfc/rfc9745.html">https://www.rfc-editor.org/rfc/rfc9745.html</a></li><li>IETF, RFC 8594, The Sunset HTTP Header Field, 2019, <a href="https://www.rfc-editor.org/rfc/rfc8594.html">https://www.rfc-editor.org/rfc/rfc8594.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Google, AIP-185 API versioning, <a href="https://google.aip.dev/185">https://google.aip.dev/185</a></li><li>Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, <a href="https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design">https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design</a></li><li>IETF, RFC 9745, The Deprecation HTTP Response Header Field, 2025, <a href="https://www.rfc-editor.org/rfc/rfc9745.html">https://www.rfc-editor.org/rfc/rfc9745.html</a></li><li>IETF, RFC 8594, The Sunset HTTP Header Field, 2019, <a href="https://www.rfc-editor.org/rfc/rfc8594.html">https://www.rfc-editor.org/rfc/rfc8594.html</a></li><li>GitHub, Token authentication requirements for Git operations, <a href="https://github.blog/security/application-security/token-authentication-requirements-for-git-operations/">https://github.blog/security/application-security/token-authentication-requirements-for-git-operations/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0063%20-%20Versions%20Side%20by%20Side">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -119,7 +119,7 @@ v2          ─── supported ────────────────
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1128 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-30: 450 objects, 1129 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
