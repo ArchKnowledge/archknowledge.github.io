@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 184 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/analytics-bi.html">Analytics &amp; BI</a></p>
   <h1>Metrics as Prepared Tables</h1>
   <p class="lead">Calculate metrics beforehand and store them in tables that every tool can read.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Several tools need the same metrics, but some can only read tables.</p>
@@ -65,7 +65,7 @@
 <li>Works everywhere vs. fixed groupings.</li>
 </ul>
 <h2>Solution</h2>
-<p>Calculate each metric as part of loading the data, at agreed levels such as per month and region. Store the results in tables with clear names. Keep the parts of a ratio as well, so that it can be added up correctly.</p>
+<p>Calculate each metric as part of loading the data, at agreed levels such as per month and region. Store the results in tables with clear names. Put the version of the definition and the date of the calculation in the table too. Keep the parts of a ratio as well, so that it can be added up correctly.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Tables → calculation during loading → metric tables (per month, per region) → any tool
 </code></pre>
@@ -77,7 +77,7 @@
 <h2>Disadvantages</h2>
 <ul>
 <li>A new grouping needs a new table or a change.</li>
-<li>Ratios and counts of unique customers cannot simply be added up again.</li>
+<li>Ratios and counts of unique customers cannot simply be added up again. For unique customers, some databases can store a compact summary, called a sketch, that can be added up. The result is close, but not exact.</li>
 </ul>
 <h2>Risks</h2>
 <ul>
@@ -102,10 +102,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0018.html">Select Where Metrics Are Defined</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0039</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/analytics-bi.html">Analytics &amp; BI</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Metrics%20as%20Prepared%20Tables.md">19-architecture-patterns/Metrics as Prepared Tables.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0039</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/analytics-bi.html">Analytics &amp; BI</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Metrics%20as%20Prepared%20Tables.md">19-architecture-patterns/Metrics as Prepared Tables.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0033.html">Metric</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0012.html">Metric Placement Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0004.html">PostgreSQL</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0012.html">Metric Placement Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Kimball Group, Additive, Semi-Additive, and Non-Additive Facts, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/</a></li><li>Kimball Group, Kimball Dimensional Modeling Techniques, 2013, <a href="https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf">https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf</a></li></ul>
+      <h2>Sources</h2><ul><li>Kimball Group, Additive, Semi-Additive, and Non-Additive Facts, <a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/">https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/</a></li><li>Kimball Group, Kimball Dimensional Modeling Techniques, 2013, <a href="https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf">https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf</a></li><li>Google, BigQuery documentation, Sketches, <a href="https://docs.cloud.google.com/bigquery/docs/sketches">https://docs.cloud.google.com/bigquery/docs/sketches</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0039%20-%20Metrics%20as%20Prepared%20Tables">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

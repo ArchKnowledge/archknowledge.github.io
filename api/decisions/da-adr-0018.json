@@ -110,7 +110,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0037.html",
           "summary": "Define metrics in the data model of the one reporting tool that everybody uses.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "Other tools, applications and AI assistants cannot use the metrics, or only with difficulty.",
             "Moving to another tool means defining everything again."
@@ -125,7 +125,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0036.html",
           "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Agreeing takes time, and somebody has to decide."
           ],
@@ -147,10 +147,10 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0039.html",
           "summary": "Calculate metrics beforehand and store them in tables that every tool can read.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "A new grouping needs a new table or a change.",
-            "Ratios and counts of unique customers cannot simply be added up again."
+            "Ratios and counts of unique customers cannot simply be added up again. For unique customers, some databases can store a compact summary, called a sketch, that can be added up. The result is close, but not exact."
           ],
           "risks": [
             "Many almost equal tables, of which nobody knows the difference."
@@ -168,7 +168,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0036.html",
           "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Agreeing takes time, and somebody has to decide."
           ],
@@ -190,13 +190,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0038.html",
           "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
-            "One more system, or a dependency on the data platform.",
+            "One more system, or a dependency on the data platform. An open format for the definitions is being developed. It could make switching easier, but it is still young.",
             "Not every tool can connect to every layer."
           ],
           "risks": [
-            "Reports go around the layer when it is slow or lacks a metric."
+            "Reports go around the layer when it is slow or lacks a metric. If it is slow, let the layer prepare common results. Check whether that works together with access rules per user."
           ],
           "example_products": [
             {
@@ -211,7 +211,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0036.html",
           "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Agreeing takes time, and somebody has to decide."
           ],
@@ -233,13 +233,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0038.html",
           "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
-            "One more system, or a dependency on the data platform.",
+            "One more system, or a dependency on the data platform. An open format for the definitions is being developed. It could make switching easier, but it is still young.",
             "Not every tool can connect to every layer."
           ],
           "risks": [
-            "Reports go around the layer when it is slow or lacks a metric."
+            "Reports go around the layer when it is slow or lacks a metric. If it is slow, let the layer prepare common results. Check whether that works together with access rules per user."
           ],
           "example_products": [
             {
@@ -254,10 +254,10 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0039.html",
           "summary": "Calculate metrics beforehand and store them in tables that every tool can read.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
           "disadvantages": [
             "A new grouping needs a new table or a change.",
-            "Ratios and counts of unique customers cannot simply be added up again."
+            "Ratios and counts of unique customers cannot simply be added up again. For unique customers, some databases can store a compact summary, called a sketch, that can be added up. The result is close, but not exact."
           ],
           "risks": [
             "Many almost equal tables, of which nobody knows the difference."
@@ -275,7 +275,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0036.html",
           "summary": "Give every important metric one definition, one owner and a version, and announce changes before they take effect.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
           "disadvantages": [
             "Agreeing takes time, and somebody has to decide."
           ],

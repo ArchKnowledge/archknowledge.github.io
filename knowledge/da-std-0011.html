@@ -47,19 +47,19 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 184 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-standard"></span>Standard · <a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></p>
   <h1>SHACL</h1>
   <p class="lead">Shapes Constraint Language - a W3C language for checking whether data in RDF follows a set of rules.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Scope</h2>
 <p>Checking whether data in RDF is complete and follows the rules, for example that every order has exactly one customer.</p>
 <h2>Requirements</h2>
-<p>Rules are written as shapes (paraphrased): which things a shape is about, which properties they must have, how many, and which values are allowed. A check gives a report with the violations.</p>
+<p>Rules are written as shapes (paraphrased): which things a shape is about, which properties they must have, how many, and which values are allowed. A check gives a report with the violations. Each rule can have a level: information, warning or violation. So you can start with warnings. The level is only a label: data with a warning still does not conform.</p>
 <h2>Applicability</h2>
 <p>Data in RDF, such as a knowledge graph or a published vocabulary. It does not fit data in ordinary tables: use the constraints of the database, or data quality rules.</p>
 <p>SHACL checks what is there. <a class="ref t-standard" href="../knowledge/da-std-0002.html">OWL 2</a> derives new facts, and treats a missing fact as unknown instead of wrong. They can be used together.</p>
@@ -68,7 +68,7 @@
 <h2>Verification Notes</h2>
 <p>The abstract and the date were read in the specification. Version 1.2 was a draft in December 2026.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0011</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SHACL.md">24-standards-regulations/SHACL.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0011</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SHACL.md">24-standards-regulations/SHACL.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0003.html">RDF 1.1</a><span class="muted">Standard</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0005.html">Semantic Modeling Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>W3C, Shapes Constraint Language (SHACL), Recommendation of 20 July 2017, <a href="https://www.w3.org/TR/shacl/">https://www.w3.org/TR/shacl/</a></li><li>W3C, OWL 2 Web Ontology Language Primer (Second Edition), Recommendation of 11 December 2012, <a href="https://www.w3.org/TR/owl2-primer/">https://www.w3.org/TR/owl2-primer/</a></li></ul>

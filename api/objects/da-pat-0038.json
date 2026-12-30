@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "summary": "Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.",
   "aliases": [
     "Universal Semantic Layer"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Metrics in a Shared Semantic Layer.md",
   "relationships": [
     {
@@ -49,7 +56,9 @@
   ],
   "sources": [
     "dbt Labs, dbt Semantic Layer, https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl",
-    "Microsoft, Unity Catalog metric views, https://learn.microsoft.com/en-us/azure/databricks/metric-views/"
+    "Microsoft, Unity Catalog metric views, https://learn.microsoft.com/en-us/azure/databricks/metric-views/",
+    "Microsoft, Materialization for metric views, https://learn.microsoft.com/en-us/azure/databricks/metric-views/materialization",
+    "Apache Ossie (incubating), formerly Open Semantic Interchange, README, https://github.com/open-semantic-interchange/OSI"
   ],
   "evidence": [
     {
@@ -63,6 +72,26 @@
       "ref": "Microsoft, Unity Catalog metric views",
       "date": "2026-12-23",
       "note": "Grade A for Databricks. Supports: a metric is defined once, grouped by any property on request, and used from several reporting tools. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Materialization for metric views",
+      "date": "2026-12-30",
+      "note": "Grade A for Databricks. Supports: common results are calculated beforehand and chosen by the system; not possible when the tables have access rules per row or column. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Ossie, README",
+      "date": "2026-12-30",
+      "note": "Grade C, by the makers. Supports: a format for definitions of metrics that several tools can read and write is being developed; parts of it are still a draft. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/217",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -74,5 +103,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Metrics in a Shared Semantic Layer\n\n## Problem\n\nThe same metric is needed in several reporting tools, in applications and by AI assistants. Each of them calculates it again.\n\n## Context\n\nOrganisations with more than one tool, or with an AI assistant that answers questions about figures.\n\n## Forces\n\n- One definition for all vs. one more system to run.\n\n## Solution\n\nPut the calculations in a [[Semantic Layer]]. Tools ask for a metric by name and say how to group it. The layer calculates the result from the tables.\n\n## Architecture\n\n```text\nTables \u2192 semantic layer (metrics, names, access) \u2190 reporting tools, applications, AI assistants\n```\n\n## Advantages\n\n- One change is visible everywhere.\n- People can group freely, and the calculation stays right.\n\n## Disadvantages\n\n- One more system, or a dependency on the data platform.\n- Not every tool can connect to every layer.\n\n## Risks\n\n- Reports go around the layer when it is slow or lacks a metric.\n\n## When to Use\n\n- Several tools use the same metrics, and people group them in different ways.\n\n## When Not to Use\n\n- One reporting tool \u2192 [[Metrics in the Reporting Tool]].\n- Tools that cannot connect \u2192 [[Metrics as Prepared Tables]].\n\n## Alternatives\n\n[[Metrics as Prepared Tables]], [[Metrics in the Reporting Tool]].\n\n## Examples\n\n- Finance uses one tool, sales another, and an AI assistant answers questions. All three ask the same layer for net revenue.\n\n## Related Decisions\n\n- [[Select Where Metrics Are Defined]]\n"
+  "body_markdown": "# Metrics in a Shared Semantic Layer\n\n## Problem\n\nThe same metric is needed in several reporting tools, in applications and by AI assistants. Each of them calculates it again.\n\n## Context\n\nOrganisations with more than one tool, or with an AI assistant that answers questions about figures.\n\n## Forces\n\n- One definition for all vs. one more system to run.\n\n## Solution\n\nPut the calculations in a [[Semantic Layer]]. Tools ask for a metric by name and say how to group it. The layer calculates the result from the tables.\n\n## Architecture\n\n```text\nTables \u2192 semantic layer (metrics, names, access) \u2190 reporting tools, applications, AI assistants\n```\n\n## Advantages\n\n- One change is visible everywhere.\n- People can group freely, and the calculation stays right.\n\n## Disadvantages\n\n- One more system, or a dependency on the data platform. An open format for the definitions is being developed. It could make switching easier, but it is still young.\n- Not every tool can connect to every layer.\n\n## Risks\n\n- Reports go around the layer when it is slow or lacks a metric. If it is slow, let the layer prepare common results. Check whether that works together with access rules per user.\n\n## When to Use\n\n- Several tools use the same metrics, and people group them in different ways.\n\n## When Not to Use\n\n- One reporting tool \u2192 [[Metrics in the Reporting Tool]].\n- Tools that cannot connect \u2192 [[Metrics as Prepared Tables]].\n\n## Alternatives\n\n[[Metrics as Prepared Tables]], [[Metrics in the Reporting Tool]].\n\n## Examples\n\n- Finance uses one tool, sales another, and an AI assistant answers questions. All three ask the same layer for net revenue.\n\n## Related Decisions\n\n- [[Select Where Metrics Are Defined]]\n"
 }

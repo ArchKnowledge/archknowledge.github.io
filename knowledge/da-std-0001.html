@@ -47,19 +47,20 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 184 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-standard"></span>Standard · <a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></p>
   <h1>SKOS</h1>
   <p class="lead">Simple Knowledge Organization System — a W3C data model for representing thesauri, taxonomies, classification schemes and other controlled vocabularies in RDF.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Scope</h2>
 <p>Representation of knowledge organization systems (thesauri, taxonomies, classification schemes, subject heading lists) as RDF data.</p>
 <h2>Requirements</h2>
 <p>Key constructs (paraphrased): <code>skos:Concept</code>, <code>skos:ConceptScheme</code>, labels (<code>prefLabel</code>, <code>altLabel</code>, <code>hiddenLabel</code>), documentation (<code>definition</code>, <code>scopeNote</code>), semantic relations (<code>broader</code>, <code>narrower</code>, <code>related</code>), and mapping relations across schemes (<code>exactMatch</code>, <code>closeMatch</code>, <code>broadMatch</code>, <code>narrowMatch</code>, <code>relatedMatch</code>). Integrity conditions include at most one <code>prefLabel</code> per language per concept.</p>
+<p><code>exactMatch</code> carries over: if A matches B and B matches C, then A matches C. <code>closeMatch</code> does not, so use that one when in doubt.</p>
 <h2>Applicability</h2>
 <p>Business glossaries, taxonomies, code-list semantics (<a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a>), mapping between vocabularies.</p>
 <h2>Related Architecture Concepts</h2>
@@ -69,7 +70,7 @@
 <h2>Verification Notes</h2>
 <p>The date, the scope and the rule for <code>prefLabel</code> were read in the specification. W3C publishes errata separately; they were not read.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0001</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SKOS.md">24-standards-regulations/SKOS.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0001</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SKOS.md">24-standards-regulations/SKOS.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0003.html">RDF 1.1</a><span class="muted">Standard</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0021.html">Map the Metamodel to Published Vocabularies</a><span class="muted">Decision</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0005.html">Semantic Modeling Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0084.html">Code List Mapping</a><span class="muted">Pattern</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0015.html">Controlled Vocabulary</a><span class="muted">Concept</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0014.html">Taxonomy</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, <a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a></li></ul>

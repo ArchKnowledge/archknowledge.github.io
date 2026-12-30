@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "definition": "A formal, explicit specification of concepts in a domain, their properties and relationships, and logical axioms, expressed so that machines can reason over it.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "04-semantic-architecture/concepts/Ontology.md",
   "relationships": [
     {
@@ -77,6 +84,14 @@
       "ref": "OWL 2 Overview, sections 1 and 2",
       "date": "2026-12-23",
       "note": "Grade A for OWL 2. Supports: ontologies with formally defined meaning that tools can reason over. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/217",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -87,5 +102,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Ontology\n\n## Definition\n\nAn Ontology is a formal, explicit specification of the concepts in a domain, their properties and relationships, and logical axioms (e.g. disjointness, cardinality, equivalence), expressed so that machines can reason over it.\n\n## Explanation\n\nOntologies are the most formal form of [[Semantic Model]]. On the web-standards stack they are typically expressed in [[OWL 2]] serialized as [[RDF 1.1]]. Their value lies in inference (deriving implicit facts), consistency checking and integration of heterogeneous sources through shared meaning.\n\n## Distinctions\n\n- Versus [[Taxonomy]]: a taxonomy only has broader/narrower; an ontology has typed properties and axioms.\n- Versus [[Information Model]]: an ontology describes meaning under an open-world assumption; an information model describes the structure of records, typically under a closed-world assumption. Confusing the two leads to surprising validation behaviour.\n\n## Examples\n\n- A domain ontology stating that every Vehicle Registration relates to exactly one Vehicle and that Natural Person and Legal Person are disjoint.\n\n## Open Questions\n\n- Gruber (2009) uses the word more widely: even a glossary of terms can act as an ontology. The definition here is narrower, because it requires logical axioms and machine reasoning.\n"
+  "body_markdown": "# Ontology\n\n## Definition\n\nAn Ontology is a formal, explicit specification of the concepts in a domain, their properties and relationships, and logical axioms (e.g. disjointness, cardinality, equivalence), expressed so that machines can reason over it.\n\n## Explanation\n\nOntologies are the most formal form of [[Semantic Model]]. On the web-standards stack they are typically expressed in [[OWL 2]] serialized as [[RDF 1.1]]. Their value lies in inference (deriving implicit facts), consistency checking and integration of heterogeneous sources through shared meaning. Start with the questions that the ontology must answer, and stop when it can answer them. Otherwise it keeps growing.\n\n## Distinctions\n\n- Versus [[Taxonomy]]: a taxonomy only has broader/narrower; an ontology has typed properties and axioms.\n- Versus [[Information Model]]: an ontology describes meaning under an open-world assumption; an information model describes the structure of records, typically under a closed-world assumption. Confusing the two leads to surprising validation behaviour.\n\n## Examples\n\n- A domain ontology stating that every Vehicle Registration relates to exactly one Vehicle and that Natural Person and Legal Person are disjoint.\n\n## Open Questions\n\n- Gruber (2009) uses the word more widely: even a glossary of terms can act as an ontology. The definition here is narrower, because it requires logical axioms and machine reasoning.\n"
 }

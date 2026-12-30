@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 173 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 184 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/semantic-architecture.html">Semantic Architecture</a></p>
   <h1>Taxonomy</h1>
   <p class="lead">A hierarchical classification of concepts organised by broader/narrower relationships.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>A Taxonomy is a hierarchical classification of concepts organised by broader/narrower relationships.</p>
@@ -62,7 +62,8 @@
 <p>Taxonomies support classification, navigation and aggregation (e.g. product categories, document types). In <a class="ref t-standard" href="../knowledge/da-std-0001.html">SKOS</a>, a taxonomy is a concept scheme with <code>skos:broader</code>/<code>skos:narrower</code> relations. Many <a class="ref t-concept" href="../knowledge/da-con-0027.html">reference data</a> sets are taxonomies.</p>
 <h2>Distinctions</h2>
 <ul>
-<li>Broader/narrower in a taxonomy is <strong>not necessarily</strong> class specialization ("is-a"): it may mean part-of or topical grouping. Ontologies make that distinction explicit.</li>
+<li>Broader/narrower in a taxonomy is <strong>not necessarily</strong> class specialization ("is-a"): it may mean part-of or topical grouping. Ontologies make that distinction explicit. A test for "is a": all cacti are succulent plants, and some succulent plants are cacti.</li>
+<li>A term can have two broader terms: a piano is both a string and a percussion instrument. Decide beforehand whether you allow that, because totals can then count it twice.</li>
 <li>Versus <a class="ref t-concept" href="../knowledge/da-con-0015.html">Controlled Vocabulary</a>: a taxonomy is a controlled vocabulary with a hierarchy. Other controlled vocabularies, such as a plain list, have none.</li>
 </ul>
 <h2>Examples</h2>
@@ -70,7 +71,7 @@
 <li>Product category hierarchy: Insurance → Non-life → Motor → Motor third-party liability.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0014</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/semantic-architecture.html">Semantic Architecture</a></dd><dt>Layer</dt><dd>semantic</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/04-semantic-architecture/concepts/Taxonomy.md">04-semantic-architecture/concepts/Taxonomy.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0014</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/semantic-architecture.html">Semantic Architecture</a></dd><dt>Layer</dt><dd>semantic</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/04-semantic-architecture/concepts/Taxonomy.md">04-semantic-architecture/concepts/Taxonomy.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0015.html">Controlled Vocabulary</a><span class="muted">Concept</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0002.html">Information Architecture</a><span class="muted">Concept</span></td></tr><tr><td><code>specializes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0012.html">Semantic Model</a><span class="muted">Concept</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0001.html">SKOS</a><span class="muted">Standard</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0005.html">Semantic Formalism Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0005.html">Semantic Modeling Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>ANSI/NISO Z39.19-2005 (R2010), Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies, <a href="https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf">https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf</a></li></ul>
