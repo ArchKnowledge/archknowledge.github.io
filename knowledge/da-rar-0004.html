@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 232 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 236 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/data-migration.html">Data Migration</a></p>
   <h1>Data Migration Reference Architecture</h1>
   <p class="lead">Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Move data to a new system in such a way that you can run the move again and again, prove that everything arrived, and go back if it did not.</p>
@@ -112,7 +112,7 @@ new system
 </tr>
 <tr>
 <td>Run list</td>
-<td>the steps of the real move, with times, names, and the moment after which there is no way back</td>
+<td>the steps of the real move, with times, names, setting the counters that give out new numbers, and the moment after which there is no way back</td>
 </tr>
 </tbody>
 </table></div>
@@ -160,16 +160,17 @@ new system
 <p>Building a repeatable run costs more at the start than a one-time script. It pays off at the second rehearsal, and when the real move has to be stopped halfway.</p>
 <h2>Implementation Considerations</h2>
 <ul>
-<li>Start with the profile and one difficult group of records, and not with the easiest one.</li>
+<li>Start with the profile, and practise with a difficult group of records. When the move goes in parts, go live first with a small and simple part.</li>
+<li>Change as little as possible in both systems shortly before the move. Otherwise the last rehearsal no longer matches the real move.</li>
 <li>Take a backup of the new system just before the real move; see <a class="ref t-decision" href="../knowledge/da-adr-0042.html">Select Backup and Recovery Approach</a>.</li>
 <li>Set a date on which the old system and all temporary parts are switched off.</li>
 </ul>
 <p>A warning from practice: in 2018 a British bank moved nearly everything in one weekend. After going live it could not return to the old platform, and it was not prepared for several incidents at once. The regulators later wrote that planning, testing, risk management and outsourcing had fallen short.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0004</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Data%20Migration%20Reference%20Architecture.md">18-reference-architectures/Data Migration Reference Architecture.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0004</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Data%20Migration%20Reference%20Architecture.md">18-reference-architectures/Data Migration Reference Architecture.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0010.html">Migration Is Reconciled</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, <a href="https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf">https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf</a></li><li>Microsoft, Cloud Adoption Framework, Migration execution, <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration</a></li><li>Ian Cartwright, Rob Horn and James Lewis, Patterns of Legacy Displacement, <a href="https://martinfowler.com/articles/patterns-legacy-displacement/">https://martinfowler.com/articles/patterns-legacy-displacement/</a></li></ul>
+      <h2>Sources</h2><ul><li>Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, <a href="https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf">https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf</a></li><li>Microsoft, Cloud Adoption Framework, Migration execution, <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration">https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration</a></li><li>Ian Cartwright, Rob Horn and James Lewis, Patterns of Legacy Displacement, <a href="https://martinfowler.com/articles/patterns-legacy-displacement/">https://martinfowler.com/articles/patterns-legacy-displacement/</a></li><li>PostgreSQL documentation, Logical Replication, Restrictions, <a href="https://www.postgresql.org/docs/current/logical-replication-restrictions.html">https://www.postgresql.org/docs/current/logical-replication-restrictions.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0004%20-%20Data%20Migration%20Reference%20Architecture">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

@@ -14,10 +14,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "summary": "Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "18-reference-architectures/Governed Analytical Data Platform.md",
   "relationships": [
     {
@@ -124,7 +131,9 @@
     }
   ],
   "sources": [
-    "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+    "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion",
+    "Giebler et al., A Zone Reference Model for Enterprise-Grade Data Lake Management, EDOC 2020, https://doi.org/10.1109/EDOC49727.2020.00017",
+    "Microsoft, Delete records from Delta Lake tables, https://learn.microsoft.com/en-us/azure/databricks/security/privacy/gdpr-delta"
   ],
   "evidence": [
     {
@@ -132,6 +141,26 @@
       "ref": "Microsoft, medallion architecture",
       "date": "2026-12-26",
       "note": "Grade C, a vendor on a subject wider than its product. Supports in part: raw data without checks, then a layer with validation and cleaning, then a layer for business users. Not covered: a gate between layers, the catalogue, contracts and ownership. A second independent source is still missing. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Giebler et al. 2020, sections V and VI, read in the preprint",
+      "date": "2026-12-30",
+      "note": "Grade B, researchers from a university and a company, independent of the first source. Supports: layers in which data is refined, of which any but the raw one can be left out; a protected part for personal data in each layer; deletion from the raw layer where the law asks for it. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Delete records from Delta Lake tables",
+      "date": "2026-12-30",
+      "note": "Grade C, a vendor. Supports: delete in the raw layer first, and then in the later layers. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -143,5 +172,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Governed Analytical Data Platform\n\n## Purpose\n\nProvide a reusable structure for analytical platforms that serve trusted, governed data to BI, analytics and data science.\n\n## Scope\n\nIngestion to consumption for analytical use. Excludes operational (OLTP) systems and ML model serving.\n\n## Context\n\nMultiple sources, multiple consumers, regulatory reporting, need for history.\n\n## Architecture\n\n```text\nSources \u2500(CDC / batch / events)\u2500\u25b6 RAW \u2500[DQ gate]\u2500\u25b6 CONFORMED \u2500[DQ gate]\u2500\u25b6 CONSUMPTION \u2500\u25b6 BI / analytics / APIs\n                                   \u2502                  \u2502                      \u2502\n                                   \u2514\u2500\u2500\u2500\u2500 metadata & lineage harvesting \u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u25b6 Catalog\n                                                  governance: contracts, ownership, classification\n```\n\n## Components\n\n| Component | Responsibility | Pattern |\n|---|---|---|\n| Ingestion | acquire data with lineage | [[Change Data Capture]], [[Batch Extract-Transform-Load]] |\n| Raw layer | immutable landing, replay | [[Layered Data Refinement]] |\n| Conformed layer | cleansed, integrated, historized, concept-linked | [[Bitemporal Data Model]] or [[Slowly Changing Dimension Type 2]], [[Concept-to-Model Traceability]] |\n| Consumption layer | purpose-built models | dimensional marts |\n| Quality | rule evaluation at promotion | [[Data Quality Gate]] |\n| Metadata & catalog | technical, business, lineage metadata | [[Metadata Harvesting]], [[Metadata Management Reference Architecture]] |\n| Security | classification-driven access | [[Security Classification Control]] |\n\n## Interfaces\n\n- Producer interfaces governed by [[Data Contract|data contracts]].\n- Consumer interfaces: SQL, semantic/BI layer, APIs.\n- Metadata API to the catalog.\n\n## Data Flows\n\nSource \u2192 raw (as received) \u2192 conformed (integrated + history) \u2192 consumption (fit for use). Issues flow back to source owners.\n\n## Governance\n\nOwners per data product/layer; contracts at ingestion; quality rules owned by producers ([[Quality Is Managed at the Source]]); decisions recorded as ADRs.\n\n## Security\n\nClassification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access. [[Select Data Access Model]] and [[Select Personal Data Protection Technique]] help to choose.\n\n## Operational Considerations\n\nOrchestration, observability (freshness, volume, quality), cost management, reprocessing from raw.\n\n## Variants\n\n[[Data Warehouse]]; [[Data Lakehouse]] (e.g. [[Apache Iceberg]] tables); [[Data Lake]] in front of a warehouse; virtualized consumption ([[Data Virtualization]]). [[Select Data Platform Architecture]] helps to choose.\n\n## Trade-offs\n\nTrust and replayability vs. latency, duplication and cost.\n\n## Implementation Considerations\n\nStart with one domain end-to-end including metadata and quality, rather than all sources raw-only.\n"
+  "body_markdown": "# Governed Analytical Data Platform\n\n## Purpose\n\nProvide a reusable structure for analytical platforms that serve trusted, governed data to BI, analytics and data science.\n\n## Scope\n\nIngestion to consumption for analytical use. Excludes operational (OLTP) systems and ML model serving.\n\n## Context\n\nMultiple sources, multiple consumers, regulatory reporting, need for history.\n\n## Architecture\n\n```text\nSources \u2500(CDC / batch / events)\u2500\u25b6 RAW \u2500[DQ gate]\u2500\u25b6 CONFORMED \u2500[DQ gate]\u2500\u25b6 CONSUMPTION \u2500\u25b6 BI / analytics / APIs\n                                   \u2502                  \u2502                      \u2502\n                                   \u2514\u2500\u2500\u2500\u2500 metadata & lineage harvesting \u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u25b6 Catalog\n                                                  governance: contracts, ownership, classification\n```\n\n## Components\n\n| Component | Responsibility | Pattern |\n|---|---|---|\n| Ingestion | acquire data with lineage | [[Change Data Capture]], [[Batch Extract-Transform-Load]] |\n| Raw layer | data as received, for replay; nothing changes, except that personal data can be deleted | [[Layered Data Refinement]] |\n| Conformed layer | cleansed, integrated, historized, concept-linked | [[Bitemporal Data Model]] or [[Slowly Changing Dimension Type 2]], [[Concept-to-Model Traceability]] |\n| Consumption layer | purpose-built models | dimensional marts |\n| Quality | rule evaluation at promotion | [[Data Quality Gate]] |\n| Metadata & catalog | technical, business, lineage metadata | [[Metadata Harvesting]], [[Metadata Management Reference Architecture]] |\n| Security | classification-driven access | [[Security Classification Control]] |\n\n## Interfaces\n\n- Producer interfaces governed by [[Data Contract|data contracts]].\n- Consumer interfaces: SQL, semantic/BI layer, APIs.\n- Metadata API to the catalog.\n\n## Data Flows\n\nSource \u2192 raw (as received) \u2192 conformed (integrated + history) \u2192 consumption (fit for use). Issues flow back to source owners.\n\n## Governance\n\nOwners per data product/layer; contracts at ingestion; quality rules owned by producers ([[Quality Is Managed at the Source]]); decisions recorded as ADRs.\n\n## Security\n\nClassification per data set; least-privilege access. Protect personal data from the raw layer on: keep it in a separate, secured part that few people can read, and mask or pseudonymise it before it goes further. When a person's data has to be deleted, delete it in the raw layer first, and then in the later layers. [[Select Data Access Model]] and [[Select Personal Data Protection Technique]] help to choose.\n\n## Operational Considerations\n\nOrchestration, observability (freshness, volume, quality), cost management, reprocessing from raw.\n\n## Variants\nThree layers are not mandatory. Only the raw layer is always needed, and every other layer has to earn its place.\n\n\n[[Data Warehouse]]; [[Data Lakehouse]] (e.g. [[Apache Iceberg]] tables); [[Data Lake]] in front of a warehouse; virtualized consumption ([[Data Virtualization]]). [[Select Data Platform Architecture]] helps to choose.\n\n## Trade-offs\n\nTrust and replayability vs. latency, duplication and cost.\n\n## Implementation Considerations\n\nStart with one domain end-to-end including metadata and quality, rather than all sources raw-only.\n"
 }

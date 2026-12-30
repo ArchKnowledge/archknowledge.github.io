@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-30",
   "summary": "Reference architecture for managing business, technical, operational, semantic, governance, quality, security and lineage metadata in a governed repository with APIs and automation.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "18-reference-architectures/Metadata Management Reference Architecture.md",
   "relationships": [
     {
@@ -64,7 +71,8 @@
   ],
   "sources": [
     "Hellerstein et al., Ground: A Data Context Service, CIDR 2017, https://www.cidrdb.org/cidr2017/papers/p111-hellerstein-cidr17.pdf",
-    "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://doi.org/10.1145/2882903.2903730"
+    "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://doi.org/10.1145/2882903.2903730",
+    "OpenLineage, About OpenLineage, https://openlineage.io/docs/"
   ],
   "evidence": [
     {
@@ -78,6 +86,20 @@
       "ref": "Halevy et al. 2016, sections 1 to 3",
       "date": "2026-12-26",
       "note": "Grade B. Supports: a central catalogue filled by crawling storage systems and logs, with owners, schemas and provenance, which users can add to. Neither covers approval of metadata, mandatory metadata or a vocabulary store. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenLineage, About OpenLineage",
+      "date": "2026-12-30",
+      "note": "Grade A for the standard. Supports: an open standard with which different systems record which job made which data set. The starting advice is our own. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -89,5 +111,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Metadata Management Reference Architecture\n\n## Purpose\n\nReusable structure for metadata repositories, catalogs and metadata automation.\n\n## Scope\n\nAll nine metadata categories listed in [[Metadata]].\n\n## Context\n\nGrowing landscapes where manual documentation cannot keep up.\n\n## Architecture\n\n```text\nHarvesters (DBs, pipelines, BI) \u2500\u25b6 \u2510\nModeling tools (models, concepts) \u2500\u25b6\u251c\u2500\u25b6 Metadata repository (metamodel, versioning, lifecycle) \u2500\u25b6 Catalog UI\nStewardship (definitions, owners) \u2500\u25b6\u2518            \u2502                                               \u2500\u25b6 Metadata API\nSemantic layer (SKOS/OWL vocabularies) \u25c0\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                                                \u2500\u25b6 Automation (validation, generation)\n```\n\n## Components\n\nMetamodel; repository; harvesters ([[Metadata Harvesting]]); curation workflow; semantic vocabulary store ([[SKOS]]); lineage graph; API; policy/quality/security metadata stores.\n\n## Interfaces\n\nHarvest connectors; metadata API (read/write); events for metadata changes.\n\n## Data Flows\n\nHarvested technical metadata linked to curated business metadata and concepts; lineage assembled from design and runtime sources.\n\n## Governance\n\nMetadata has owners and a lifecycle (draft \u2192 approved \u2192 deprecated); mandatory metadata per asset type ([[Mandatory Metadata Control]]).\n\n## Security\n\nMetadata can itself be sensitive (e.g. revealing personal data locations); role-based access.\n\n## Operational Considerations\n\nConnector maintenance; metamodel evolution; metadata quality monitoring.\n\n## Variants\n\nSingle enterprise catalog; federated catalogs with a shared metamodel; knowledge-graph-based metadata (RDF).\n\n## Trade-offs\n\nAutomation breadth vs. curation depth; central vs. federated ownership.\n\n## Implementation Considerations\n\nThis knowledge base is itself a small metadata repository: schemas = metamodel, validator = controls, export = API precursor.\n"
+  "body_markdown": "# Metadata Management Reference Architecture\n\n## Purpose\n\nReusable structure for metadata repositories, catalogs and metadata automation.\n\n## Scope\n\nAll nine metadata categories listed in [[Metadata]].\n\n## Context\n\nGrowing landscapes where manual documentation cannot keep up.\n\n## Architecture\n\n```text\nHarvesters (DBs, pipelines, BI) \u2500\u25b6 \u2510\nModeling tools (models, concepts) \u2500\u25b6\u251c\u2500\u25b6 Metadata repository (metamodel, versioning, lifecycle) \u2500\u25b6 Catalog UI\nStewardship (definitions, owners) \u2500\u25b6\u2518            \u2502                                               \u2500\u25b6 Metadata API\nSemantic layer (SKOS/OWL vocabularies) \u25c0\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                                                \u2500\u25b6 Automation (validation, generation)\n```\n\n## Components\n\nMetamodel; repository; harvesters ([[Metadata Harvesting]]); curation workflow; semantic vocabulary store ([[SKOS]]); lineage graph; API; policy/quality/security metadata stores.\n\n## Interfaces\n\nHarvest connectors; metadata API (read/write); events for metadata changes. Use an open standard for the origin of data, such as [[OpenLineage]], so that you are not tied to one product.\n\n## Data Flows\n\nHarvested technical metadata linked to curated business metadata and concepts; lineage assembled from design and runtime sources.\n\n## Governance\n\nMetadata has owners and a lifecycle (draft \u2192 approved \u2192 deprecated); mandatory metadata per asset type ([[Mandatory Metadata Control]]).\n\n## Security\n\nMetadata can itself be sensitive (e.g. revealing personal data locations); role-based access.\n\n## Operational Considerations\n\nConnector maintenance; metamodel evolution; metadata quality monitoring.\n\n## Variants\n\nSingle enterprise catalog; federated catalogs with a shared metamodel; knowledge-graph-based metadata (RDF).\n\n## Trade-offs\n\nAutomation breadth vs. curation depth; central vs. federated ownership.\n\n## Implementation Considerations\n\nStart with the data that people ask for most, and record its meaning, its owner and its origin. Add the rest when somebody needs it. A simple list is sometimes enough; [[Select Metadata Catalogue Approach]] helps to choose.\n"
 }

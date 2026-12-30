@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 232 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 236 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Governed Analytical Data Platform</h1>
   <p class="lead">Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Provide a reusable structure for analytical platforms that serve trusted, governed data to BI, analytics and data science.</p>
@@ -85,7 +85,7 @@
 </tr>
 <tr>
 <td>Raw layer</td>
-<td>immutable landing, replay</td>
+<td>data as received, for replay; nothing changes, except that personal data can be deleted</td>
 <td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a></td>
 </tr>
 <tr>
@@ -126,20 +126,21 @@
 <h2>Governance</h2>
 <p>Owners per data product/layer; contracts at ingestion; quality rules owned by producers (<a class="ref t-principle" href="../knowledge/da-pri-0005.html">Quality Is Managed at the Source</a>); decisions recorded as ADRs.</p>
 <h2>Security</h2>
-<p>Classification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access. <a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a> and <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a> help to choose.</p>
+<p>Classification per data set; least-privilege access. Protect personal data from the raw layer on: keep it in a separate, secured part that few people can read, and mask or pseudonymise it before it goes further. When a person's data has to be deleted, delete it in the raw layer first, and then in the later layers. <a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a> and <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a> help to choose.</p>
 <h2>Operational Considerations</h2>
 <p>Orchestration, observability (freshness, volume, quality), cost management, reprocessing from raw.</p>
 <h2>Variants</h2>
+<p>Three layers are not mandatory. Only the raw layer is always needed, and every other layer has to earn its place.</p>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0017.html">Data Warehouse</a>; <a class="ref t-pattern" href="../knowledge/da-pat-0019.html">Data Lakehouse</a> (e.g. <a class="ref t-tech" href="../knowledge/da-tec-0002.html">Apache Iceberg</a> tables); <a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a> in front of a warehouse; virtualized consumption (<a class="ref t-pattern" href="../knowledge/da-pat-0007.html">Data Virtualization</a>). <a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a> helps to choose.</p>
 <h2>Trade-offs</h2>
 <p>Trust and replayability vs. latency, duplication and cost.</p>
 <h2>Implementation Considerations</h2>
 <p>Start with one domain end-to-end including metadata and quality, rather than all sources raw-only.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0001</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.2</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Governed%20Analytical%20Data%20Platform.md">18-reference-architectures/Governed Analytical Data Platform.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0001</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Governed%20Analytical%20Data%20Platform.md">18-reference-architectures/Governed Analytical Data Platform.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0012.html">Select Data Platform Architecture</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0015.html">Select Data Processing Style</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0019.html">Select How AI Answers Are Grounded</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0018.html">Select Where Metrics Are Defined</a><span class="muted">Decision</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a><span class="muted">Pattern</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0005.html">Change Data Capture</a><span class="muted">Pattern</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a><span class="muted">Pattern</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0009.html">Layered Data Refinement</a><span class="muted">Pattern</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0011.html">Metadata Harvesting</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Microsoft, What is the medallion lakehouse architecture?, <a href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion">https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion</a></li></ul>
+      <h2>Sources</h2><ul><li>Microsoft, What is the medallion lakehouse architecture?, <a href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion">https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion</a></li><li>Giebler et al., A Zone Reference Model for Enterprise-Grade Data Lake Management, EDOC 2020, <a href="https://doi.org/10.1109/EDOC49727.2020.00017">https://doi.org/10.1109/EDOC49727.2020.00017</a></li><li>Microsoft, Delete records from Delta Lake tables, <a href="https://learn.microsoft.com/en-us/azure/databricks/security/privacy/gdpr-delta">https://learn.microsoft.com/en-us/azure/databricks/security/privacy/gdpr-delta</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0001%20-%20Governed%20Analytical%20Data%20Platform">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
