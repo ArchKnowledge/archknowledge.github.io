@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
   "updated": "2026-12-30",
   "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
@@ -22,6 +22,13 @@
     "Cold Storage",
     "Archive Tier"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Separate Archive.md",
   "relationships": [
     {
@@ -57,7 +64,9 @@
   ],
   "sources": [
     "Microsoft, Access tiers for blob data, https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview",
-    "CCSDS, Reference Model for an Open Archival Information System (OAIS), CCSDS 650.0-M-3, https://public.ccsds.org/Pubs/650x0m3.pdf"
+    "CCSDS, Reference Model for an Open Archival Information System (OAIS), CCSDS 650.0-M-3, https://public.ccsds.org/Pubs/650x0m3.pdf",
+    "Digital Preservation Coalition, Digital Preservation Handbook, Fixity and checksums, https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums",
+    "Library of Congress, Recommended Formats Statement, Datasets, https://www.loc.gov/preservation/resources/rfs/data.html"
   ],
   "evidence": [
     {
@@ -71,6 +80,26 @@
       "ref": "CCSDS 650.0-M-3, chapters 1 and 2",
       "date": "2026-12-24",
       "note": "Grade B. Supports: digital information gets lost when programs and formats age, and has to be moved to new forms; the information needed to understand it is easiest to collect when the data is made. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Digital Preservation Coalition, Fixity and checksums",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: compare files with their checksums regularly, and replace a damaged copy by a good one. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Library of Congress, Recommended Formats Statement",
+      "date": "2026-12-30",
+      "note": "Grade B. Supports: for data sets, text formats that do not depend on one program are preferred, such as CSV. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -82,5 +111,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Separate Archive\n\n## Problem\n\nData must be kept for years, but it makes the system slow and expensive, and hardly anybody asks for it.\n\n## Context\n\nClosed cases, old contracts, and data of systems that are switched off.\n\n## Forces\n\n- Low costs vs. a quick answer.\n- Keeping for long vs. programs and formats that disappear.\n\n## Solution\n\nMove what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too, unless a rule says that the data must be kept for good.\n\n## Architecture\n\n```text\nSystem in use \u2192 closed for a year \u2192 copy to archive (open format + meaning + end date) \u2192 check \u2192 delete the original\nRequest \u2192 list of what is in the archive \u2192 fetch the file, sometimes after hours\n```\n\n## Advantages\n\n- Low cost, and the system in use stays small and quick.\n- Few people have access, so less can go wrong.\n\n## Disadvantages\n\n- An answer takes hours or days.\n- Fetching data costs money, and so does removing it early from some kinds of storage.\n\n## Risks\n\n- After ten years nobody can read or understand it. Try each year to read something.\n- The archive is forgotten when a person asks for their data or its deletion.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, but it is rarely looked at.\n\n## When Not to Use\n\n- People need it every week \u2192 [[Old Data Kept in Place]].\n\n## Alternatives\n\nKeep the old system running only for reading. That is easy at first, but it becomes costly and unsafe.\n\n## Examples\n\n- A hospital switches off an old system. The files go to the archive as documents with a list of patient numbers and dates.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+  "body_markdown": "# Separate Archive\n\n## Problem\n\nData must be kept for years, but it makes the system slow and expensive, and hardly anybody asks for it.\n\n## Context\n\nClosed cases, old contracts, and data of systems that are switched off.\n\n## Forces\n\n- Low costs vs. a quick answer.\n- Keeping for long vs. programs and formats that disappear.\n\n## Solution\n\nMove what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program, such as CSV for tables. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Store a checksum with each file and compare it regularly, so that you notice damage. Give the archive an end date too, unless a rule says that the data must be kept for good.\n\n## Architecture\n\n```text\nSystem in use \u2192 closed for a year \u2192 copy to archive (open format + meaning + end date) \u2192 check \u2192 delete the original\nRequest \u2192 list of what is in the archive \u2192 fetch the file, sometimes after hours\n```\n\n## Advantages\n\n- Low cost, and the system in use stays small and quick.\n- Few people have access, so less can go wrong.\n\n## Disadvantages\n\n- An answer takes hours or days.\n- Fetching data costs money, and so does removing it early from some kinds of storage.\n\n## Risks\n\n- After ten years nobody can read or understand it. Try each year to read something.\n- The archive is forgotten when a person asks for their data or its deletion.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, but it is rarely looked at.\n\n## When Not to Use\n\n- People need it every week \u2192 [[Old Data Kept in Place]].\n\n## Alternatives\n\nKeep the old system running only for reading. That is easy at first, but it becomes costly and unsafe.\n\n## Examples\n\n- A hospital switches off an old system. The files go to the archive as documents with a list of patient numbers and dates.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
 }

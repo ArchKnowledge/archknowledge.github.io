@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 157 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 165 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
   <h1>Standby Copy That Takes Over</h1>
   <p class="lead">Keep a second, running copy up to date in another place, so that it can take over within minutes.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A server or a whole location fails, and people cannot wait until a backup is restored.</p>
@@ -65,7 +65,7 @@
 <li>Continue quickly vs. pay for a second system that mostly waits.</li>
 </ul>
 <h2>Solution</h2>
-<p>Run a second copy that receives every change. Put it in another building or region when a whole location may fail. Decide beforehand who or what switches over, and when. Make sure that never both copies accept changes at the same time. Practise switching over and back. Keep a <a class="ref t-pattern" href="../knowledge/da-pat-0120.html">Backup Kept Apart</a> as well, because a mistake is copied along within a second.</p>
+<p>Run a second copy that receives every change. Put it in another building or region when a whole location may fail. Decide beforehand who or what switches over, and when. Make sure that never both copies accept changes at the same time: check that the old system is really off before the new one starts. Practise switching over and back. Keep a <a class="ref t-pattern" href="../knowledge/da-pat-0120.html">Backup Kept Apart</a> as well, because a mistake is copied along within a second.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">users ──► first copy ──every change──► standby copy
    └───────── after a failure ───────────►
@@ -82,7 +82,7 @@
 </ul>
 <h2>Risks</h2>
 <ul>
-<li>The last changes are missing in the standby copy, unless the first one waits for it.</li>
+<li>The last changes are missing in the standby copy, unless the first one waits for it. Waiting loses almost nothing, but every change takes longer, and work can stop when the standby copy fails. Have more than one if you choose to wait.</li>
 <li>It has never been tested, and does not start.</li>
 </ul>
 <h2>When to Use</h2>
@@ -104,10 +104,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0042.html">Select Backup and Recovery Approach</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0122</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Standby%20Copy%20That%20Takes%20Over.md">19-architecture-patterns/Standby Copy That Takes Over.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0122</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Standby%20Copy%20That%20Takes%20Over.md">19-architecture-patterns/Standby Copy That Takes Over.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0046.html">Recovery Objectives</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0031.html">Backup and Recovery Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0004.html">PostgreSQL</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0031.html">Backup and Recovery Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>PostgreSQL documentation, High availability, load balancing, and replication, <a href="https://www.postgresql.org/docs/current/high-availability.html">https://www.postgresql.org/docs/current/high-availability.html</a></li><li>AWS, Disaster recovery options in the cloud, <a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html</a></li></ul>
+      <h2>Sources</h2><ul><li>PostgreSQL documentation, High availability, load balancing, and replication, <a href="https://www.postgresql.org/docs/current/high-availability.html">https://www.postgresql.org/docs/current/high-availability.html</a></li><li>AWS, Disaster recovery options in the cloud, <a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html</a></li><li>PostgreSQL documentation, Log-shipping standby servers, <a href="https://www.postgresql.org/docs/current/warm-standby.html">https://www.postgresql.org/docs/current/warm-standby.html</a></li><li>PostgreSQL documentation, Failover, <a href="https://www.postgresql.org/docs/current/warm-standby-failover.html">https://www.postgresql.org/docs/current/warm-standby-failover.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0122%20-%20Standby%20Copy%20That%20Takes%20Over">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

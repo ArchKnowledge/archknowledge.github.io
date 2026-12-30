@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.",
   "aliases": [
     "Point-in-Time Recovery",
     "Continuous Archiving"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Recovery to Any Moment.md",
   "relationships": [
     {
@@ -49,7 +56,8 @@
     }
   ],
   "sources": [
-    "PostgreSQL documentation, Continuous archiving and point-in-time recovery, https://www.postgresql.org/docs/current/continuous-archiving.html"
+    "PostgreSQL documentation, Continuous archiving and point-in-time recovery, https://www.postgresql.org/docs/current/continuous-archiving.html",
+    "Amazon Web Services, Backup retention period, Amazon RDS User Guide, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
   ],
   "evidence": [
     {
@@ -57,6 +65,20 @@
       "ref": "PostgreSQL, Continuous archiving and point-in-time recovery",
       "date": "2026-12-24",
       "note": "Grade A for PostgreSQL. Supports: a base copy with the log of all changes makes it possible to restore the database to its state at any time since that copy. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Amazon Web Services, Backup retention period",
+      "date": "2026-12-30",
+      "note": "Grade A for this platform. Supports: automatic backups are kept for 35 days at most. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -68,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Recovery to Any Moment\n\n## Problem\n\nSomebody deletes the wrong orders at 14:05. The backup of last night misses a whole day of work.\n\n## Context\n\nData that changes all day, in a database that writes a log of its changes.\n\n## Forces\n\n- Lose almost nothing vs. store all changes and be able to replay them.\n\n## Solution\n\nMake a full copy regularly, and store the log of changes continuously in another place. After a mistake, restore the copy beside the live system, and replay the log until just before the mistake. Take the missing data from there, or switch over. Set how far back you can go, for example 14 days. Practise it, because the steps are harder than restoring a copy.\n\n## Architecture\n\n```text\nfull copy (Sunday) + log of changes \u2500\u2500\u25ba replay until 14:04 \u2500\u2500\u25ba database as it was before the mistake\n```\n\n## Advantages\n\n- Loses minutes instead of a day.\n- You choose the moment.\n\n## Disadvantages\n\n- More storage, and more steps when it matters.\n- Replaying a long log takes time.\n\n## Risks\n\n- One missing piece of the log stops the replay. Watch that every piece arrives.\n- The log is stored beside the database, and is lost with it.\n\n## When to Use\n\n- Losing the changes of a day is too much.\n\n## When Not to Use\n\n- The data changes once a day \u2192 [[Backup Kept Apart]].\n\n## Alternatives\n\n[[Backup Kept Apart]], made more often.\n\n## Examples\n\n- A web shop returns to one minute before a faulty update, and enters the last orders again.\n\n## Related Decisions\n\n- [[Select Backup and Recovery Approach]]\n"
+  "body_markdown": "# Recovery to Any Moment\n\n## Problem\n\nSomebody deletes the wrong orders at 14:05. The backup of last night misses a whole day of work.\n\n## Context\n\nData that changes all day, in a database that writes a log of its changes.\n\n## Forces\n\n- Lose almost nothing vs. store all changes and be able to replay them.\n\n## Solution\n\nMake a full copy regularly, and store the log of changes continuously in another place. After a mistake, restore the copy beside the live system, and replay the log until just before the mistake. Take the missing data from there, or switch over. Set how far back you can go, for example 14 days. Keep older backups as well, because some mistakes are found later than that. Practise it, because the steps are harder than restoring a copy.\n\n## Architecture\n\n```text\nfull copy (Sunday) + log of changes \u2500\u2500\u25ba replay until 14:04 \u2500\u2500\u25ba database as it was before the mistake\n```\n\n## Advantages\n\n- Loses minutes instead of a day.\n- You choose the moment.\n\n## Disadvantages\n\n- More storage, and more steps when it matters.\n- Replaying a long log takes time.\n\n## Risks\n\n- One missing piece of the log stops the replay. Watch that every piece arrives.\n- The log is stored beside the database, and is lost with it.\n\n## When to Use\n\n- Losing the changes of a day is too much.\n\n## When Not to Use\n\n- The data changes once a day \u2192 [[Backup Kept Apart]].\n\n## Alternatives\n\n[[Backup Kept Apart]], made more often.\n\n## Examples\n\n- A web shop returns to one minute before a faulty update, and enters the last orders again.\n\n## Related Decisions\n\n- [[Select Backup and Recovery Approach]]\n"
 }

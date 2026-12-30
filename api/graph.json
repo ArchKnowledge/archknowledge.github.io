@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30-6c98fa4dcc",
+  "version": "2026-12-30-8213a93ed1",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -3079,7 +3079,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.",
@@ -3087,6 +3087,13 @@
         "Offline Backup",
         "Immutable Backup"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Backup Kept Apart.md"
     },
     {
@@ -4027,15 +4034,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-28",
+      "updated": "2026-12-30",
       "summary": "Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.",
       "aliases": [
         "Automatic Deletion",
         "Data Purging",
         "Time to Live"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Deletion on Schedule.md"
     },
     {
@@ -4630,15 +4644,22 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.",
       "aliases": [
         "Litigation Hold",
         "Preservation Hold",
         "Deletion Stop"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Legal Hold.md"
     },
     {
@@ -5059,14 +5080,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.",
       "aliases": [
         "Time Partitioning",
         "Partitioning by Date"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Old Data Kept in Place.md"
     },
     {
@@ -5507,13 +5535,20 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Do not make backups of derived data, but keep the source and the steps, and build it again.",
       "aliases": [
         "Recompute Derived Data"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Rebuild From the Source.md"
     },
     {
@@ -5531,14 +5566,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.",
       "aliases": [
         "Point-in-Time Recovery",
         "Continuous Archiving"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Recovery to Any Moment.md"
     },
     {
@@ -5869,7 +5911,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
       "updated": "2026-12-30",
       "summary": "Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.",
@@ -5878,6 +5920,13 @@
         "Cold Storage",
         "Archive Tier"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Separate Archive.md"
     },
     {
@@ -6167,14 +6216,21 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-24",
+      "updated": "2026-12-30",
       "summary": "Keep a second, running copy up to date in another place, so that it can take over within minutes.",
       "aliases": [
         "Failover",
         "High Availability Replica"
       ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-30",
+        "version": "0.2.0",
+        "next": "2028-12-30",
+        "covers_this_version": true
+      },
       "path": "19-architecture-patterns/Standby Copy That Takes Over.md"
     },
     {

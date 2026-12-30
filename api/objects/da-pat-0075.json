@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.",
   "aliases": [
     "Time Partitioning",
     "Partitioning by Date"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Old Data Kept in Place.md",
   "relationships": [
     {
@@ -51,6 +58,20 @@
       "ref": "PostgreSQL, Table Partitioning",
       "date": "2026-12-24",
       "note": "Grade A for PostgreSQL. Supports: a table can be divided by time; queries then skip the parts that they do not need, and an old part can be removed or taken apart in one step. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL documentation, Table Partitioning, on skipping parts",
+      "date": "2026-12-30",
+      "note": "Grade A for PostgreSQL. Supports: the database skips a part only when the conditions of the question show that nothing in it can match. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -62,5 +83,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Old Data Kept in Place\n\n## Problem\n\nPeople still look at old data regularly, but daily work gets slower with each year that is added.\n\n## Context\n\nDatabases with orders, measurements or bookings, where most questions are about recent data.\n\n## Forces\n\n- Everything at hand vs. speed for daily work.\n\n## Solution\n\nDivide the table by month or year. The database then opens only the parts that a question is about. Show recent data first, and older data only when somebody asks for it. Give fewer people access to old personal data. At the end of the period, remove a whole part in one step.\n\n## Architecture\n\n```text\nOrders 2026 | Orders 2025 | Orders 2024 | Orders 2019 \u2192 end of the period \u2192 removed in one step\n     \u2191 daily work            \u2191 on request\n```\n\n## Advantages\n\n- Nothing changes for the user, and answers stay quick.\n- Removing a year takes seconds.\n\n## Disadvantages\n\n- Stays on expensive storage.\n- Questions about all years stay slow.\n\n## Risks\n\n- The data is divided by the wrong date. Use the date on which the period starts, or the date that most questions use.\n- Because it is still there, nobody asks whether it may be.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, and people need it regularly or at once.\n\n## When Not to Use\n\n- Hardly anybody looks at it \u2192 [[Separate Archive]].\n- Each record has its own end date. Then a whole part can never go at once.\n\n## Alternatives\n\nCopy old data to the data platform, and delete it from the system in use.\n\n## Examples\n\n- A bank shows customers their payments of the last years at once. Each January, the oldest year is removed.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
+  "body_markdown": "# Old Data Kept in Place\n\n## Problem\n\nPeople still look at old data regularly, but daily work gets slower with each year that is added.\n\n## Context\n\nDatabases with orders, measurements or bookings, where most questions are about recent data.\n\n## Forces\n\n- Everything at hand vs. speed for daily work.\n\n## Solution\n\nDivide the table by month or year. The database then opens only the parts that a question is about. Show recent data first, and older data only when somebody asks for it. Give fewer people access to old personal data. At the end of the period, remove a whole part in one step.\n\n## Architecture\n\n```text\nOrders 2026 | Orders 2025 | Orders 2024 | Orders 2019 \u2192 end of the period \u2192 removed in one step\n     \u2191 daily work            \u2191 on request\n```\n\n## Advantages\n\n- Nothing changes for the user, and answers stay quick.\n- Removing a year takes seconds.\n\n## Disadvantages\n\n- Stays on expensive storage.\n- Questions about all years stay slow, and so do questions that do not say which date they are about. The database then opens every part.\n\n## Risks\n\n- The data is divided by the wrong date. Use the date on which the period starts, or the date that most questions use.\n- Because it is still there, nobody asks whether it may be.\n\n## When to Use\n\n- There is a duty or a purpose to keep data, and people need it regularly or at once.\n\n## When Not to Use\n\n- Hardly anybody looks at it \u2192 [[Separate Archive]].\n- Each record has its own end date. Then a whole part can never go at once.\n\n## Alternatives\n\nCopy old data to the data platform, and delete it from the system in use.\n\n## Examples\n\n- A bank shows customers their payments of the last years at once. Each January, the oldest year is removed.\n\n## Related Decisions\n\n- [[Select Retention and Archiving Approach]]\n"
 }

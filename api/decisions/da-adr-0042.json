@@ -110,7 +110,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0123.html",
           "summary": "Do not make backups of derived data, but keep the source and the steps, and build it again.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "Building again can take long, and costs computing time."
           ],
@@ -132,14 +132,14 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0120.html",
           "summary": "Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Changes since the last copy are lost.",
             "Restoring a large set can take hours or days."
           ],
           "risks": [
             "The copy turns out to be incomplete on the day that you need it. Only a test shows that.",
-            "Deleted personal data comes back with a restore. Delete it again.",
+            "Deleted personal data comes back with a restore. Keep a list of the requests for deletion outside the backup, with as little personal data as possible, and carry them out again after each restore.",
             "After an attack, a backup can contain the attacker's software too. Check it in a separate, clean place first."
           ],
           "example_products": [
@@ -178,7 +178,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0121.html",
           "summary": "Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "trust": "Pattern, medium confidence, reviewed, 2 sources",
           "disadvantages": [
             "More storage, and more steps when it matters.",
             "Replaying a long log takes time."
@@ -223,13 +223,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0122.html",
           "summary": "Keep a second, running copy up to date in another place, so that it can take over within minutes.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Nearly twice the costs.",
             "Switching over is a complicated moment."
           ],
           "risks": [
-            "The last changes are missing in the standby copy, unless the first one waits for it.",
+            "The last changes are missing in the standby copy, unless the first one waits for it. Waiting loses almost nothing, but every change takes longer, and work can stop when the standby copy fails. Have more than one if you choose to wait.",
             "It has never been tested, and does not start."
           ],
           "example_products": [
