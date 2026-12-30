@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 213 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 221 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Separate Services per Domain</h1>
   <p class="lead">Give each part of the business its own service, with its own data, team and release.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Many teams work on the same application. Each release waits for the slowest one.</p>
@@ -65,7 +65,7 @@
 <li>Teams that move on their own vs. a whole that is harder to follow, test and run.</li>
 </ul>
 <h2>Solution</h2>
-<p>Give each service one part of the business, one team and its own data. Other services only use its interface; see <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a>. Keep old and new versions of the interface beside each other for a while; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>. Follow one request through all services with one number. Start with a few large services, and divide them further only when needed.</p>
+<p>Give each service one part of the business, one team and its own data. Other services only use its interface; see <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a>. Keep old and new versions of the interface beside each other for a while; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a>. Follow one request through all services with one number. Agree for each step how to undo it if a later step fails, for example by cancelling the order when the payment is refused. Save a change and the message about it together, so that neither gets lost; see <a class="ref t-pattern" href="../knowledge/da-pat-0132.html">Transactional Outbox</a>. Start with a few large services, and divide them further only when needed.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">team A: [ orders + data ] ──interface / events──► team B: [ invoices + data ]
 </code></pre>
@@ -103,10 +103,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0038.html">Select One Application or Separate Services</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0114</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Separate%20Services%20per%20Domain.md">19-architecture-patterns/Separate Services per Domain.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0114</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Separate%20Services%20per%20Domain.md">19-architecture-patterns/Separate Services per Domain.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0044.html">Bounded Context</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0029.html">Application Division Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0029.html">Application Division Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Microsoft, Microservices architecture style, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices">https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices</a></li><li>Amazon Web Services, Database-per-service pattern, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html</a></li><li>Martin Fowler, Microservice Prerequisites, <a href="https://martinfowler.com/bliki/MicroservicePrerequisites.html">https://martinfowler.com/bliki/MicroservicePrerequisites.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Microsoft, Microservices architecture style, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices">https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices</a></li><li>Amazon Web Services, Database-per-service pattern, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html">https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html</a></li><li>Martin Fowler, Microservice Prerequisites, <a href="https://martinfowler.com/bliki/MicroservicePrerequisites.html">https://martinfowler.com/bliki/MicroservicePrerequisites.html</a></li><li>Microsoft, Saga design pattern, Azure Architecture Center, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">https://learn.microsoft.com/en-us/azure/architecture/patterns/saga</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0114%20-%20Separate%20Services%20per%20Domain">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

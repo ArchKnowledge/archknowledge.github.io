@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 213 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 221 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/metadata-management.html">Metadata Management</a></p>
   <h1>Descriptions Beside the Data</h1>
   <p class="lead">Keep the description of a data set in the same place as the data or its code.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Nobody remembers what a column means, and the document about it is three years old.</p>
@@ -65,7 +65,7 @@
 <li>Always at hand for the makers vs. hard to find for others.</li>
 </ul>
 <h2>Solution</h2>
-<p>Write the meaning of each table and column in the database, or beside the code that makes them. Change the description in the same step as the data. Let a check fail when a new column has no description. Make a readable page from it automatically.</p>
+<p>Write the meaning of each table and column in the database, or beside the code that makes them. Write it once: a tool can copy the text from the code to the database. Describe what the name does not tell you, such as the unit, the allowed values and what an empty field means. Change the description in the same step as the data. Let a check fail when a new column has no description. Make a readable page from it automatically.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">change = new column + its description → check → database → page made from it
 </code></pre>
@@ -102,10 +102,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0034.html">Select Metadata Catalogue Approach</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0100</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Descriptions%20Beside%20the%20Data.md">19-architecture-patterns/Descriptions Beside the Data.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0100</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is an agreement between systems or teams, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Descriptions%20Beside%20the%20Data.md">19-architecture-patterns/Descriptions Beside the Data.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0016.html">Metadata</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0026.html">Metadata Catalogue Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0026.html">Metadata Catalogue Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>PostgreSQL 19 documentation, COMMENT, <a href="https://www.postgresql.org/docs/current/sql-comment.html">https://www.postgresql.org/docs/current/sql-comment.html</a></li><li>UK Government Data Quality Hub, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li></ul>
+      <h2>Sources</h2><ul><li>PostgreSQL 19 documentation, COMMENT, <a href="https://www.postgresql.org/docs/current/sql-comment.html">https://www.postgresql.org/docs/current/sql-comment.html</a></li><li>UK Government Data Quality Hub, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>dbt Labs, persist_docs, <a href="https://docs.getdbt.com/reference/resource-configs/persist_docs">https://docs.getdbt.com/reference/resource-configs/persist_docs</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0100%20-%20Descriptions%20Beside%20the%20Data">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

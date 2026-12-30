@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.3.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Metadata Harvesting.md",
   "relationships": [
     {
@@ -87,7 +94,9 @@
   ],
   "sources": [
     "DataHub, Metadata Ingestion, https://docs.datahub.com/docs/metadata-ingestion",
-    "Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, https://www.openarchives.org/OAI/openarchivesprotocol.html"
+    "Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, https://www.openarchives.org/OAI/openarchivesprotocol.html",
+    "DataHub, Stateful Ingestion, https://docs.datahub.com/docs/metadata-ingestion/docs/dev_guides/stateful",
+    "OpenMetadata documentation, Auto-Classification, https://docs.open-metadata.org/latest/how-to-guides/data-governance/classification/auto-classification"
   ],
   "evidence": [
     {
@@ -101,6 +110,26 @@
       "ref": "OAI-PMH, section 2.1",
       "date": "2026-12-23",
       "note": "Grade A for the term. Supports: a harvester collects metadata from repositories. Made for libraries and archives, not for data platforms. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "DataHub, Stateful Ingestion",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: tables that are gone since the last run are marked as removed, except when more than a set share is missing. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenMetadata documentation, Auto-Classification",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: a catalogue can read sample records and store them. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -111,5 +140,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Metadata Harvesting\n\n## Problem\n\nManually maintained catalogs are incomplete and outdated.\n\n## Context\n\nHeterogeneous landscapes with databases, pipelines and BI tools.\n\n## Forces\n\n- Automation breadth vs. metadata depth (business meaning cannot be harvested).\n\n## Solution\n\nConnectors read schemas, job definitions, query logs and run events; normalise into the repository's metamodel; link harvested technical assets to curated business metadata (concepts, owners).\n\n## Architecture\n\n```text\nDBs / pipelines / BI \u2192 connectors \u2192 normalise (metamodel) \u2192 metadata repository \u2192 catalog UI / API\n                                                          \u2196 curated business metadata\n```\n\n## Advantages\n\n- Current technical metadata and lineage at low marginal cost.\n\n## Disadvantages\n\n- Connector coverage gaps; lineage through custom code is hard.\n\n## Risks\n\n- A catalog full of harvested but unexplained assets (\"metadata swamp\").\n\n## When to Use\n\n- More than a handful of systems; lineage required.\n\n## When Not to Use\n\n- Very small landscapes where curated documentation suffices.\n\n## Alternatives\n\nManual curation; metadata-driven development (generate pipelines from metadata).\n\n## Examples\n\n- Nightly harvest of warehouse schemas plus runtime lineage events from orchestration.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+  "body_markdown": "# Metadata Harvesting\n\n## Problem\n\nManually maintained catalogs are incomplete and outdated.\n\n## Context\n\nHeterogeneous landscapes with databases, pipelines and BI tools.\n\n## Forces\n\n- Automation breadth vs. metadata depth (business meaning cannot be harvested).\n\n## Solution\n\nConnectors read schemas, job definitions, query logs and run events; normalise into the repository's metamodel; link harvested technical assets to curated business metadata (concepts, owners). Mark tables that have disappeared as removed, but stop if very many seem gone at once, because then the connection is probably broken.\n\n## Architecture\n\n```text\nDBs / pipelines / BI \u2192 connectors \u2192 normalise (metamodel) \u2192 metadata repository \u2192 catalog UI / API\n                                                          \u2196 curated business metadata\n```\n\n## Advantages\n\n- Current technical metadata and lineage at low marginal cost.\n\n## Disadvantages\n\n- Connector coverage gaps; lineage through custom code is hard.\n\n## Risks\n\n- A catalog full of harvested but unexplained assets (\"metadata swamp\").\n- The tool also copies sample records, so that personal data ends up in the catalogue. Check this before you connect a system.\n\n## When to Use\n\n- More than a handful of systems; lineage required.\n\n## When Not to Use\n\n- Very small landscapes where curated documentation suffices.\n\n## Alternatives\n\nManual curation; metadata-driven development (generate pipelines from metadata).\n\n## Examples\n\n- Nightly harvest of warehouse schemas plus runtime lineage events from orchestration.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
 }

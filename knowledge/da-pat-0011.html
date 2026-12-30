@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 213 of the 450 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 221 of the 450 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/metadata-management.html">Metadata Management</a></p>
   <h1>Metadata Harvesting</h1>
   <p class="lead">Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>Manually maintained catalogs are incomplete and outdated.</p>
@@ -65,7 +65,7 @@
 <li>Automation breadth vs. metadata depth (business meaning cannot be harvested).</li>
 </ul>
 <h2>Solution</h2>
-<p>Connectors read schemas, job definitions, query logs and run events; normalise into the repository's metamodel; link harvested technical assets to curated business metadata (concepts, owners).</p>
+<p>Connectors read schemas, job definitions, query logs and run events; normalise into the repository's metamodel; link harvested technical assets to curated business metadata (concepts, owners). Mark tables that have disappeared as removed, but stop if very many seem gone at once, because then the connection is probably broken.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">DBs / pipelines / BI → connectors → normalise (metamodel) → metadata repository → catalog UI / API
                                                           ↖ curated business metadata
@@ -81,6 +81,7 @@
 <h2>Risks</h2>
 <ul>
 <li>A catalog full of harvested but unexplained assets ("metadata swamp").</li>
+<li>The tool also copies sample records, so that personal data ends up in the catalogue. Check this before you connect a system.</li>
 </ul>
 <h2>When to Use</h2>
 <ul>
@@ -101,10 +102,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0034.html">Select Metadata Catalogue Approach</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0011</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Metadata%20Harvesting.md">19-architecture-patterns/Metadata Harvesting.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0011</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/metadata-management.html">Metadata Management</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Metadata%20Harvesting.md">19-architecture-patterns/Metadata Harvesting.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0007.html">Data Swamp</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0001.html">Governed Analytical Data Platform</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0003.html">Metadata Management Reference Architecture</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>produces</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0017.html">Data Lineage</a><span class="muted">Concept</span></td></tr><tr><td><code>produces</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0016.html">Metadata</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0006.html">Metadata Is Captured by Design</a><span class="muted">Principle</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0018.html">Data Lake</a><span class="muted">Pattern</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0018.html">DataHub</a><span class="muted">Technology</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0016.html">OpenLineage</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0006.html">Data Platform Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0102.html">Data Catalogue</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>DataHub, Metadata Ingestion, <a href="https://docs.datahub.com/docs/metadata-ingestion">https://docs.datahub.com/docs/metadata-ingestion</a></li><li>Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, <a href="https://www.openarchives.org/OAI/openarchivesprotocol.html">https://www.openarchives.org/OAI/openarchivesprotocol.html</a></li></ul>
+      <h2>Sources</h2><ul><li>DataHub, Metadata Ingestion, <a href="https://docs.datahub.com/docs/metadata-ingestion">https://docs.datahub.com/docs/metadata-ingestion</a></li><li>Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, <a href="https://www.openarchives.org/OAI/openarchivesprotocol.html">https://www.openarchives.org/OAI/openarchivesprotocol.html</a></li><li>DataHub, Stateful Ingestion, <a href="https://docs.datahub.com/docs/metadata-ingestion/docs/dev_guides/stateful">https://docs.datahub.com/docs/metadata-ingestion/docs/dev_guides/stateful</a></li><li>OpenMetadata documentation, Auto-Classification, <a href="https://docs.open-metadata.org/latest/how-to-guides/data-governance/classification/auto-classification">https://docs.open-metadata.org/latest/how-to-guides/data-governance/classification/auto-classification</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0011%20-%20Metadata%20Harvesting">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

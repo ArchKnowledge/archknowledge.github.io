@@ -384,12 +384,13 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0011.html",
           "summary": "Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata repository on a schedule or event basis.",
-          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "trust": "Pattern, medium confidence, reviewed, 4 sources",
           "disadvantages": [
             "Connector coverage gaps; lineage through custom code is hard."
           ],
           "risks": [
-            "A catalog full of harvested but unexplained assets (\"metadata swamp\")."
+            "A catalog full of harvested but unexplained assets (\"metadata swamp\").",
+            "The tool also copies sample records, so that personal data ends up in the catalogue. Check this before you connect a system."
           ],
           "example_products": [
             {

@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Give each part of the business its own service, with its own data, team and release.",
   "aliases": [
     "Microservices",
     "Microservices Architecture"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Separate Services per Domain.md",
   "relationships": [
     {
@@ -45,7 +52,8 @@
   "sources": [
     "Microsoft, Microservices architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
     "Amazon Web Services, Database-per-service pattern, https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html",
-    "Martin Fowler, Microservice Prerequisites, https://martinfowler.com/bliki/MicroservicePrerequisites.html"
+    "Martin Fowler, Microservice Prerequisites, https://martinfowler.com/bliki/MicroservicePrerequisites.html",
+    "Microsoft, Saga design pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
   ],
   "evidence": [
     {
@@ -65,6 +73,20 @@
       "ref": "Martin Fowler, Microservice Prerequisites",
       "date": "2026-12-24",
       "note": "Grade C, an expert's opinion. Supports: do not begin without quick set-up of servers, basic monitoring and quick releases. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Saga design pattern",
+      "date": "2026-12-30",
+      "note": "Grade C, a supplier. Supports: a process over several services is a row of separate steps, and earlier steps are undone when a later one fails. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -76,5 +98,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Separate Services per Domain\n\n## Problem\n\nMany teams work on the same application. Each release waits for the slowest one.\n\n## Context\n\nClear and stable borders between parts of the business, and teams that can run their own software.\n\n## Forces\n\n- Teams that move on their own vs. a whole that is harder to follow, test and run.\n\n## Solution\n\nGive each service one part of the business, one team and its own data. Other services only use its interface; see [[Data Contract]]. Keep old and new versions of the interface beside each other for a while; see [[Select Schema Change Policy]]. Follow one request through all services with one number. Start with a few large services, and divide them further only when needed.\n\n## Architecture\n\n```text\nteam A: [ orders + data ] \u2500\u2500interface / events\u2500\u2500\u25ba team B: [ invoices + data ]\n```\n\n## Advantages\n\n- Each team releases when it is ready.\n- A busy part can grow alone, and a failure can stay within one service.\n\n## Disadvantages\n\n- A process over several services has no single transaction.\n- Much more to set up, watch and secure.\n\n## Risks\n\n- Wrong borders are expensive to move.\n- The services depend on each other so much that you get only the disadvantages; see [[Services That Must Be Released Together]].\n\n## When to Use\n\n- Several teams really wait for each other, the borders are stable, and releases are automatic.\n\n## When Not to Use\n\n- One team, or a new product \u2192 [[One Application with Modules]].\n\n## Alternatives\n\n[[One Application with Modules]]; [[One Part as a Separate Service]].\n\n## Examples\n\n- A bank has separate teams for payments, savings and mortgages, each with its own service and data.\n\n## Related Decisions\n\n- [[Select One Application or Separate Services]]\n"
+  "body_markdown": "# Separate Services per Domain\n\n## Problem\n\nMany teams work on the same application. Each release waits for the slowest one.\n\n## Context\n\nClear and stable borders between parts of the business, and teams that can run their own software.\n\n## Forces\n\n- Teams that move on their own vs. a whole that is harder to follow, test and run.\n\n## Solution\n\nGive each service one part of the business, one team and its own data. Other services only use its interface; see [[Data Contract]]. Keep old and new versions of the interface beside each other for a while; see [[Select Schema Change Policy]]. Follow one request through all services with one number. Agree for each step how to undo it if a later step fails, for example by cancelling the order when the payment is refused. Save a change and the message about it together, so that neither gets lost; see [[Transactional Outbox]]. Start with a few large services, and divide them further only when needed.\n\n## Architecture\n\n```text\nteam A: [ orders + data ] \u2500\u2500interface / events\u2500\u2500\u25ba team B: [ invoices + data ]\n```\n\n## Advantages\n\n- Each team releases when it is ready.\n- A busy part can grow alone, and a failure can stay within one service.\n\n## Disadvantages\n\n- A process over several services has no single transaction.\n- Much more to set up, watch and secure.\n\n## Risks\n\n- Wrong borders are expensive to move.\n- The services depend on each other so much that you get only the disadvantages; see [[Services That Must Be Released Together]].\n\n## When to Use\n\n- Several teams really wait for each other, the borders are stable, and releases are automatic.\n\n## When Not to Use\n\n- One team, or a new product \u2192 [[One Application with Modules]].\n\n## Alternatives\n\n[[One Application with Modules]]; [[One Part as a Separate Service]].\n\n## Examples\n\n- A bank has separate teams for payments, savings and mortgages, each with its own service and data.\n\n## Related Decisions\n\n- [[Select One Application or Separate Services]]\n"
 }

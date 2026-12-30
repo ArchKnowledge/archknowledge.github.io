@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "summary": "Use a product that collects technical facts from all systems by itself, and lets people add the meaning.",
   "aliases": [
     "Data Catalog",
     "Metadata Catalogue"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Catalogue.md",
   "relationships": [
     {
@@ -57,7 +64,8 @@
   "sources": [
     "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://research.google/pubs/goods-organizing-googles-datasets/",
     "OpenMetadata documentation, version 2.1, Data Discovery, https://docs.open-metadata.org/latest/how-to-guides/data-discovery",
-    "Microsoft, Learn about Microsoft Purview Unified Catalog, https://learn.microsoft.com/en-us/purview/unified-catalog"
+    "Microsoft, Learn about Microsoft Purview Unified Catalog, https://learn.microsoft.com/en-us/purview/unified-catalog",
+    "OpenMetadata documentation, Auto-Classification, https://docs.open-metadata.org/latest/how-to-guides/data-governance/classification/auto-classification"
   ],
   "evidence": [
     {
@@ -77,6 +85,20 @@
       "ref": "Microsoft, Purview Unified Catalog",
       "date": "2026-12-24",
       "note": "Grade C, a supplier. Supports: a catalogue product can be stopped. This one is being retired and is in maintenance mode until 12 November 2027. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenMetadata documentation, Auto-Classification",
+      "date": "2026-12-30",
+      "note": "Grade A for this product. Supports: a catalogue can suggest which columns contain personal data, from their names and from sample records. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -88,5 +110,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Catalogue\n\n## Problem\n\nThere are hundreds of tables in many systems. No list by hand can keep up.\n\n## Context\n\nMany teams that make and use data.\n\n## Forces\n\n- Always current for technical facts vs. meaning that only people can add.\n\n## Solution\n\nCollect tables, columns and use automatically; see [[Metadata Harvesting]]. Let the people who know the data add the meaning and the owner, starting with what is used most. Offer search, and show where data comes from. Put it in the way of daily work, for example where people ask for access. Check beforehand that you can take your descriptions with you to another product.\n\n## Architecture\n\n```text\ndatabases, pipelines, reports \u2192 collected every night \u2500\u2510\nowners and experts \u2192 meaning, owner, rules            \u2500\u2534\u2192 catalogue \u2192 search, origin, ask for access\n```\n\n## Advantages\n\n- Technical facts are current without work by hand.\n- Shows what is affected when a table changes.\n\n## Disadvantages\n\n- A product to pay for or maintain, with a connection to each system.\n- Adding the meaning remains work for people.\n\n## Risks\n\n- Thousands of tables without an explanation; see [[Catalogue That Nobody Uses]].\n- The supplier stops the product.\n- The catalogue shows where sensitive data is. Limit who sees that.\n\n## When to Use\n\n- Many systems that change often, and people from many teams who search.\n\n## When Not to Use\n\n- A few dozen data sets that do not change much \u2192 [[Shared List of Data Sets]].\n\n## Alternatives\n\n[[Shared List of Data Sets]]; [[Connected Catalogues]].\n\n## Examples\n\n- An analyst searches for \"turnover\", sees which of nine tables is approved, and asks for access there.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+  "body_markdown": "# Data Catalogue\n\n## Problem\n\nThere are hundreds of tables in many systems. No list by hand can keep up.\n\n## Context\n\nMany teams that make and use data.\n\n## Forces\n\n- Always current for technical facts vs. meaning that only people can add.\n\n## Solution\n\nCollect tables, columns and use automatically; see [[Metadata Harvesting]]. Let the people who know the data add the meaning and the owner, starting with what is used most. Offer search, and show where data comes from. Look regularly at searches that found nothing, because they show what is missing. Put it in the way of daily work, for example where people ask for access. Check beforehand that you can take your descriptions with you to another product.\n\n## Architecture\n\n```text\ndatabases, pipelines, reports \u2192 collected every night \u2500\u2510\nowners and experts \u2192 meaning, owner, rules            \u2500\u2534\u2192 catalogue \u2192 search, origin, ask for access\n```\n\n## Advantages\n\n- Technical facts are current without work by hand.\n- Shows what is affected when a table changes.\n\n## Disadvantages\n\n- A product to pay for or maintain, with a connection to each system.\n- Adding the meaning remains work for people.\n\n## Risks\n\n- Thousands of tables without an explanation; see [[Catalogue That Nobody Uses]].\n- The supplier stops the product.\n- The catalogue shows where sensitive data is. Limit who sees that.\n- The product suggests which columns contain personal data, and people trust it blindly. Let a person confirm each suggestion. No suggestion does not mean that there is no personal data.\n\n## When to Use\n\n- Many systems that change often, and people from many teams who search.\n\n## When Not to Use\n\n- A few dozen data sets that do not change much \u2192 [[Shared List of Data Sets]].\n\n## Alternatives\n\n[[Shared List of Data Sets]]; [[Connected Catalogues]].\n\n## Examples\n\n- An analyst searches for \"turnover\", sees which of nine tables is approved, and asks for access there.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
 }

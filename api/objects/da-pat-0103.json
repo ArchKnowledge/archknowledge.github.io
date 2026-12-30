@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "summary": "Let each organisation or part keep its own catalogue, and make them searchable together with one common description.",
   "aliases": [
     "Federated Catalogues",
     "Catalogue of Catalogues"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-30",
+    "version": "0.2.0",
+    "next": "2028-12-30",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Connected Catalogues.md",
   "relationships": [
     {
@@ -49,7 +56,8 @@
     }
   ],
   "sources": [
-    "W3C, Data Catalog Vocabulary (DCAT) Version 3, https://www.w3.org/TR/vocab-dcat-3/"
+    "W3C, Data Catalog Vocabulary (DCAT) Version 3, https://www.w3.org/TR/vocab-dcat-3/",
+    "SEMIC, DCAT-AP 3.0.0, https://semiceu.github.io/DCAT-AP/releases/3.0.0/"
   ],
   "evidence": [
     {
@@ -57,6 +65,20 @@
       "ref": "W3C, DCAT 3, abstract and overview",
       "date": "2026-12-24",
       "note": "Grade A. Supports: a common way to describe data sets, so that separate catalogues can be searched and combined together, while each publishes its own. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "SEMIC, DCAT-AP 3.0.0",
+      "date": "2026-12-30",
+      "note": "Grade A for data portals in Europe. Supports: whoever provides metadata has to give a set of mandatory facts. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-30",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -68,5 +90,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Connected Catalogues\n\n## Problem\n\nSeveral parts already have a catalogue, and none of them wants to give it up. People still have to search everywhere.\n\n## Context\n\nA group of companies, a government, or departments with their own platform.\n\n## Forces\n\n- Everybody keeps their own tool vs. agreements about what an entry contains.\n\n## Solution\n\nAgree on a small set of facts that every entry has, and on the words for it. Use a standard, such as DCAT. Each catalogue publishes its entries in that form. One search page collects them, and sends people on to the catalogue where the data belongs. Give each data set one fixed number, so that it does not appear twice.\n\n## Architecture\n\n```text\ncatalogue A \u2500\u2510\ncatalogue B \u2500\u253c\u2192 common form (such as DCAT) \u2192 one search page \u2192 back to A, B or C\ncatalogue C \u2500\u2518\n```\n\n## Advantages\n\n- No large move to one product.\n- Descriptions are maintained by the people who know the data.\n\n## Disadvantages\n\n- Only the common facts can be searched together.\n- Somebody has to maintain the agreements.\n\n## Risks\n\n- One catalogue is well filled and another is empty, so the search gives a wrong picture.\n\n## When to Use\n\n- Several catalogues that will remain.\n\n## When Not to Use\n\n- One organisation that still has to begin \u2192 [[Shared List of Data Sets]] or [[Data Catalogue]].\n\n## Alternatives\n\nMove everything to one [[Data Catalogue]].\n\n## Examples\n\n- A country shows the open data of all its cities on one page.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
+  "body_markdown": "# Connected Catalogues\n\n## Problem\n\nSeveral parts already have a catalogue, and none of them wants to give it up. People still have to search everywhere.\n\n## Context\n\nA group of companies, a government, or departments with their own platform.\n\n## Forces\n\n- Everybody keeps their own tool vs. agreements about what an entry contains.\n\n## Solution\n\nAgree on a small set of facts that every entry has, and on the words for it. Use a standard, such as DCAT. Each catalogue publishes its entries in that form. Make a few facts mandatory, and report entries that lack them to the catalogue they came from. One search page collects them, and sends people on to the catalogue where the data belongs. Give each data set one fixed number, so that it does not appear twice.\n\n## Architecture\n\n```text\ncatalogue A \u2500\u2510\ncatalogue B \u2500\u253c\u2192 common form (such as DCAT) \u2192 one search page \u2192 back to A, B or C\ncatalogue C \u2500\u2518\n```\n\n## Advantages\n\n- No large move to one product.\n- Descriptions are maintained by the people who know the data.\n\n## Disadvantages\n\n- Only the common facts can be searched together.\n- Somebody has to maintain the agreements.\n\n## Risks\n\n- One catalogue is well filled and another is empty, so the search gives a wrong picture.\n\n## When to Use\n\n- Several catalogues that will remain.\n\n## When Not to Use\n\n- One organisation that still has to begin \u2192 [[Shared List of Data Sets]] or [[Data Catalogue]].\n\n## Alternatives\n\nMove everything to one [[Data Catalogue]].\n\n## Examples\n\n- A country shows the open data of all its cities on one page.\n\n## Related Decisions\n\n- [[Select Metadata Catalogue Approach]]\n"
 }
