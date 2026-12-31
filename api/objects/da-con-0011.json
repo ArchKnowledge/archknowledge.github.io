@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "definition": "A unit of business meaning \u2014 a thing, event, role or idea the organisation talks and decides about \u2014 identified by a preferred term and a governed definition.",
   "aliases": [
     "Governed Concept"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.2",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "04-semantic-architecture/concepts/Business Concept.md",
   "relationships": [
     {
@@ -105,6 +112,14 @@
       "ref": "SKOS Reference, sections on concepts and labels",
       "date": "2026-12-26",
       "note": "Grade A for SKOS. Supports: a concept can have one preferred term per language and other terms besides. Neither source is about business concepts in particular, or asks for a governed definition with an owner. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.2",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -115,5 +130,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Business Concept\n\n## Definition\n\nA Business Concept is a unit of business meaning \u2014 a thing, event, role or idea the organisation talks and decides about \u2014 identified by a preferred term and a governed definition.\n\n## Explanation\n\nBusiness concepts are the anchor of the chain *Business Meaning \u2192 Governed Concept \u2192 Semantic Model \u2192 Information Model \u2192 Logical \u2192 Physical*. A business concept becomes a **governed concept** once its definition has an owner, a status and approval (see [[Terminology Governance]] and [[Governance Lifecycle]]).\n\nA well-formed concept has: preferred term, definition, identity criterion (\"when are two X the same X?\"), synonyms, forbidden terms, broader/narrower concepts and an owner.\n\n## Distinctions\n\n- A concept is not a term: one concept can have several terms (synonyms), and one term can denote several concepts (homonyms). Governance manages the mapping.\n- A concept is not an entity: an entity in a [[Data Model]] *represents* one or more concepts.\n\n## Examples\n\n- \"Customer\", \"Policy\", \"Claim\", \"Registration\" in an insurance or public-sector context.\n"
+  "body_markdown": "# Business Concept\n\n## Definition\n\nA Business Concept is a unit of business meaning \u2014 a thing, event, role or idea the organisation talks and decides about \u2014 identified by a preferred term and a governed definition.\n\n## Explanation\n\nBusiness concepts are the anchor of the chain *Business Meaning \u2192 Governed Concept \u2192 Semantic Model \u2192 Information Model \u2192 Logical \u2192 Physical*. A business concept becomes a **governed concept** once its definition has an owner, a status and approval (see [[Terminology Governance]] and [[Governance Lifecycle]]).\n\nA well-formed concept has: preferred term, definition, identity criterion (\"when are two X the same X?\"), synonyms, forbidden terms, broader/narrower concepts and an owner. A [[Business Glossary]] is the place to write these down.\n\n## Distinctions\n\n- A concept is not a term: one concept can have several terms (synonyms), and one term can denote several concepts (homonyms). Governance manages the mapping.\n- A concept is not an entity: an entity in a [[Data Model]] *represents* one or more concepts.\n\n## Examples\n\n- \"Customer\", \"Policy\", \"Claim\", \"Registration\" in an insurance or public-sector context.\n"
 }

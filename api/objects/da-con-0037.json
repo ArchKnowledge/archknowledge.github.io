@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "definition": "A system that keeps data and gives it back on request, built for certain ways of storing and asking.",
   "aliases": [
     "Database Type",
     "Storage Technology"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "08-data-platforms/Data Store.md",
   "relationships": [
     {
@@ -115,7 +122,8 @@
     }
   ],
   "sources": [
-    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
+    "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+    "Amazon Web Services, DynamoDB Developer Guide, Scanning tables, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
   ],
   "evidence": [
     {
@@ -123,6 +131,20 @@
       "ref": "Microsoft, Understand data models",
       "date": "2026-12-24",
       "note": "Grade A for Azure services, grade C in general. Supports: there are several kinds of stores, such as relational, document, key-value and graph, each made for another way of using data. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "AWS, DynamoDB, Scanning tables",
+      "date": "2026-12-31",
+      "note": "Grade A for this product. Supports: without a key, a scan reads every item in the table. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -133,5 +155,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Store\n\n## Definition\n\nA Data Store is a system that keeps data and gives it back on request, built for certain ways of storing and asking.\n\n## Explanation\n\nEvery kind of store makes some questions easy and others hard. A key-value store finds one item very fast, but cannot tell how many items have a certain property. So the question comes first: what will people and systems ask, and how do they change the data?\n\nOne product often covers several kinds. Many relational databases can also store documents and search in text.\n\n## Distinctions\n\n- A data store \u2260 a [[Data Model]]. The model says how data is structured; the store keeps it. A [[Normalised Model]] usually goes in a [[Relational Database]], but the two are separate choices.\n- A data store \u2260 a [[Data Platform]]. A platform combines stores with processing, integration and management.\n\n## Examples\n\n- A relational database for orders, with a search index beside it for the product search.\n"
+  "body_markdown": "# Data Store\n\n## Definition\n\nA Data Store is a system that keeps data and gives it back on request, built for certain ways of storing and asking.\n\n## Explanation\n\nEvery kind of store makes some questions easy and others hard. A key-value store finds one item very fast, but may have to read all of them to tell how many have a certain property. So the question comes first: what will people and systems ask, and how do they change the data?\n\nOne product often covers several kinds. Many relational databases can also store documents and search in text.\n\n## Distinctions\n\n- A data store \u2260 a [[Data Model]]. The model says how data is structured; the store keeps it. A [[Normalised Model]] usually goes in a [[Relational Database]], but the two are separate choices.\n- A data store \u2260 a [[Data Platform]]. A platform combines stores with processing, integration and management.\n\n## Examples\n\n- A relational database for orders, with a search index beside it for the product search.\n"
 }

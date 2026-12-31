@@ -12,13 +12,20 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "The degree to which data is fit for its intended uses, assessed against explicit requirements along defined quality dimensions.",
   "aliases": [
     "DQ"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "07-data-quality/Data Quality.md",
   "relationships": [
     {
@@ -101,7 +108,8 @@
     }
   ],
   "sources": [
-    "Wang & Strong, Beyond Accuracy: What Data Quality Means to Data Consumers, Journal of Management Information Systems 12(4), 1996, pp. 5-33, https://doi.org/10.1080/07421222.1996.11518099"
+    "Wang & Strong, Beyond Accuracy: What Data Quality Means to Data Consumers, Journal of Management Information Systems 12(4), 1996, pp. 5-33, https://doi.org/10.1080/07421222.1996.11518099",
+    "UK Government, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
   ],
   "evidence": [
     {
@@ -109,6 +117,20 @@
       "ref": "Wang & Strong 1996, section Related Research, read in the copy at web.mit.edu/tdqm",
       "date": "2026-12-23",
       "note": "Grade B. Supports: data quality as fitness for use by data consumers, divided into dimensions, and judged in the context of the task. Not covered: assessment against explicit requirements. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "UK Government 2020, principles 2 and 3",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: data has to be fit for its purpose, that depends on what users need, and requirements for quality are made clear. It does not use the word degree. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -119,5 +141,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Quality\n\n## Definition\n\nData Quality is the degree to which data is fit for its intended uses, assessed against explicit requirements along defined [[Data Quality Dimension|quality dimensions]].\n\n## Explanation\n\nQuality is **relative to use**: the same data can be adequate for trend reporting and inadequate for invoicing. Therefore quality requirements must be explicit, owned and measurable. Architecture contributes by: placing controls near the source ([[Quality Is Managed at the Source]]), building [[Data Quality Gate|quality gates]] into flows, providing lineage for root-cause analysis, and designing models that prevent invalid states.\n\nRelevant standards include [[ISO IEC 25012 Data Quality Model]] (a quality model for data) and [[ISO 8000 Data Quality]] (a series on data quality and master data exchange).\n\n## Distinctions\n\n- Data quality vs **data validation**: validation is one mechanism to check quality rules.\n- Data quality vs **metadata quality**: metadata has quality too (completeness of definitions, accuracy of lineage).\n\n## Examples\n\n- \"99.5% of active policies have a valid postal code\" as a measurable requirement.\n"
+  "body_markdown": "# Data Quality\n\n## Definition\n\nData Quality is the degree to which data is fit for its intended uses, assessed against explicit requirements along defined [[Data Quality Dimension|quality dimensions]].\n\n## Explanation\n\nQuality is **relative to use**: the same data can be adequate for trend reporting and inadequate for invoicing. Therefore quality requirements must be explicit, owned and measurable. Architecture contributes by: placing controls near the source ([[Quality Is Managed at the Source]]), building [[Data Quality Gate|quality gates]] into flows, providing lineage for root-cause analysis, and designing models that prevent invalid states.\n\nRelevant standards include [[ISO IEC 25012 Data Quality Model]] (a quality model for data) and [[ISO 8000 Data Quality]] (a series on data quality and master data exchange).\n\n## Distinctions\n\n- Data quality vs **data validation**: validation is one mechanism to check quality rules.\n- Data quality vs **metadata quality**: metadata has quality too (completeness of definitions, accuracy of lineage).\n\n## Examples\n\n- \"99.5% of active policies have a valid postal code, so that letters arrive\": a use, and a requirement that you can measure. For a count per country, the same data would be good enough with far fewer postal codes.\n"
 }

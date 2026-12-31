@@ -14,10 +14,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "definition": "The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "09-data-integration/Data Integration.md",
   "relationships": [
     {
@@ -235,6 +242,14 @@
       "ref": "AWS, What is data integration?",
       "date": "2026-12-24",
       "note": "Grade C, a vendor on a wide subject. Supports: data can be moved to one place, or combined virtually without moving it. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -246,5 +261,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Integration\n\n## Definition\n\nData Integration is the combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.\n\n## Explanation\n\nIntegration styles differ in latency, coupling, and where transformation happens:\n\n| Style | Latency | Coupling | Pattern |\n|---|---|---|---|\n| Batch | hours\u2013days | low runtime coupling | [[Batch Extract-Transform-Load]] |\n| Small batches | minutes | low runtime coupling | [[Micro-Batch Processing]] |\n| Change-based | seconds\u2013minutes | medium | [[Change Data Capture]] |\n| Event-based | seconds | domain events as contract | [[Event-Driven Integration]] |\n| Virtual | query-time | high runtime coupling | [[Data Virtualization]] |\n\nThe semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].\n\n## Distinctions\n\n- Integration vs [[Interaction Style]]: bringing data together, or one system that needs something from another.\n- Integration vs [[Data Migration]]: permanent vs transitional.\n\n## Examples\n\n- Replicating customer changes from CRM to the data warehouse via CDC every minute.\n"
+  "body_markdown": "# Data Integration\n\n## Definition\n\nData Integration is the combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.\n\n## Explanation\n\nIntegration styles differ in latency, coupling, and where transformation happens:\n\n| Style | Latency | Coupling | Pattern |\n|---|---|---|---|\n| Batch | hours\u2013days | low runtime coupling | [[Batch Extract-Transform-Load]] |\n| Small batches | minutes | low runtime coupling | [[Micro-Batch Processing]] |\n| Change-based | seconds\u2013minutes | medium | [[Change Data Capture]] |\n| Event-based | seconds | domain events as contract | [[Event-Driven Integration]] |\n| Virtual | query-time | high runtime coupling | [[Data Virtualization]] |\n| By hand | as old as the last time somebody did it | none | [[Small Job by Hand]], for a few figures a few times a year |\n\nThe semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].\n\n## Distinctions\n\n- Integration vs [[Interaction Style]]: bringing data together, or one system that needs something from another.\n- Integration vs [[Data Migration]]: permanent vs transitional.\n\n## Examples\n\n- Replicating customer changes from CRM to the data warehouse via CDC every minute.\n"
 }

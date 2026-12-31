@@ -14,14 +14,21 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "The capture, storage and querying of how data and knowledge about data change over time, including valid time (when a fact is true in reality) and transaction time (when the fact was recorded).",
   "aliases": [
     "Data History",
     "Historization"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "03-data-modeling/Temporal Data Management.md",
   "relationships": [
     {
@@ -100,6 +107,14 @@
       "ref": "Kulkarni & Michels 2012, section 2",
       "date": "2026-12-23",
       "note": "Grade B. Supports the definitions of valid time and transaction time, and their other names in SQL:2011 (application time, system time). Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -112,5 +127,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Temporal Data Management\n\n## Definition\n\nTemporal Data Management is the capture, storage and querying of how data \u2014 and knowledge about data \u2014 changes over time.\n\n## Explanation\n\nTwo time dimensions are commonly distinguished:\n\n- **Valid time** (application time, business time): when a fact is true in the modeled reality.\n- **Transaction time** (system time): when the fact was recorded in, and removed from, the database.\n\nA model supporting both is *bitemporal*. The concept is technology-neutral; it is realized by patterns such as [[Bitemporal Data Model]], [[System-Versioned History Table]], [[Slowly Changing Dimension Type 2]] and [[Event Sourcing]], and implemented by technologies such as [[SQL Server Temporal Tables]].\n\nThe requirement must be stated before the mechanism is chosen ([[Historical Requirements Are Explicit]]). The choice is supported by [[Database History Pattern Decision Tree]].\n\n## Distinctions\n\n- History versus **audit**: an audit trail records who changed what and when for accountability; history supports reconstruction and temporal querying. They overlap but are not identical.\n- History versus **backup**: backups restore a whole state; they are not a queryable history.\n\n## Examples\n\n- \"What was the customer's address on 1 March, as we knew it on 15 March?\" requires both valid and transaction time.\n"
+  "body_markdown": "# Temporal Data Management\n\n## Definition\n\nTemporal Data Management is the capture, storage and querying of how data \u2014 and knowledge about data \u2014 changes over time.\n\n## Explanation\n\nTwo time dimensions are commonly distinguished:\n\n- **Valid time** (application time, business time): when a fact is true in the modeled reality.\n- **Transaction time** (system time): when the fact was recorded in, and removed from, the database.\n\nA model supporting both is *bitemporal*. The concept is technology-neutral; it is realized by patterns such as [[Bitemporal Data Model]], [[System-Versioned History Table]], [[Slowly Changing Dimension Type 2]] and [[Event Sourcing]], or simply a [[Dated Copy]] at a few fixed moments, and implemented by technologies such as [[SQL Server Temporal Tables]].\n\nThe requirement must be stated before the mechanism is chosen ([[Historical Requirements Are Explicit]]). The choice is supported by [[Database History Pattern Decision Tree]].\n\n## Distinctions\n\n- History versus **audit**: an audit trail records who changed what and when for accountability; history supports reconstruction and temporal querying. They overlap but are not identical.\n- History versus **backup**: backups restore a whole state; they are not a queryable history.\n\n## Examples\n\n- \"What was the customer's address on 1 March, as we knew it on 15 March?\" requires both valid and transaction time.\n"
 }

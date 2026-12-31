@@ -47,7 +47,7 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 286 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
@@ -78,7 +78,7 @@
 - <code>status</code>: <code>draft → proposed → under-review → validated → approved → published → (implemented) → deprecated → retired</code>, plus <code>rejected</code>. Both <code>draft</code> and <code>proposed</code> are initial states; the LLM may set at most <code>proposed</code>.
 - <code>quality</code>: <code>draft | reviewed | validated | authoritative | deprecated | superseded</code>, with constraints on the compatible <code>status</code>.
 - <code>approval_status</code> is <strong>not stored</strong>; it is derived (<code>approved: true</code> for approved/published/implemented/deprecated in <code>00-system/governance/lifecycle.yaml</code>).</p>
-<p><strong>Flagged deviation from spec §16</strong> (which lists <code>approval_status</code> as a field) — requires human approval.</p>
+<p><strong>Flagged deviation from the first design</strong> (which lists <code>approval_status</code> as a field) — requires human approval.</p>
 <h2>Consequences</h2>
 <ul>
 <li>Validator enforces status–quality compatibility and allowed transitions (with <code>--base</code>).</li>
@@ -97,7 +97,7 @@
 <li><a class="ref t-gov" href="../knowledge/da-gov-0006.html">Knowledge Quality Model</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0004</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Separate%20Lifecycle%20Status%20from%20Knowledge%20Quality.md">20-architecture-decisions/records/Separate Lifecycle Status from Knowledge Quality.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0004</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Separate%20Lifecycle%20Status%20from%20Knowledge%20Quality.md">20-architecture-decisions/records/Separate Lifecycle Status from Knowledge Quality.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decides</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0004.html">Governance Lifecycle</a><span class="muted">Governance model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0006.html">Knowledge Quality Model</a><span class="muted">Governance model</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 286 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/foundations.html">Foundations</a></p>
   <h1>Architecture Layer</h1>
   <p class="lead">A level of abstraction in the architecture stack (business, conceptual, semantic, information, logical, physical, technical) with its own questions, artifacts and decision rights.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>An Architecture Layer is a level of abstraction in the architecture stack with its own questions, artifacts and decision rights. This knowledge base distinguishes seven layers (machine-readable in <code>00-system/taxonomy/layers.yaml</code>):</p>
@@ -118,6 +118,7 @@
 <pre tabindex="0" role="group" aria-label="Text block: Explanation"><code class="language-text">Business Meaning → Governed Concept → Semantic Model → Information Model → Logical Data Model → Physical Data Model → Technical Implementation
 </code></pre>
 <p>Each step <code>realizes</code> the step above and is governed by the corresponding level of the <a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>.</p>
+<p>You do not need seven documents. In a small project, one person can answer the questions of several layers in one model or on one page. What counts is that each question gets an answer, and that the choice of a product does not decide what something means.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>A layer is not a system tier (presentation / application / data). System tiers are a technical decomposition that lives entirely within the technical layer.</li>
@@ -135,7 +136,7 @@
 <li>The source for levels of architecture has five, one of which is for information systems. It has no separate conceptual or semantic level.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0003</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/01-foundations/concepts/Architecture%20Layer.md">01-foundations/concepts/Architecture Layer.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0003</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/01-foundations/concepts/Architecture%20Layer.md">01-foundations/concepts/Architecture Layer.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0003.html">Decisions Belong to Their Layer</a><span class="muted">Principle</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0003.html">Architecture Layers Are Separated</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0006.html">Conceptual Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0007.html">Information Model</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0008.html">Logical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0012.html">Semantic Model</a><span class="muted">Concept</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0009.html">ArchiMate</a><span class="muted">Standard</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Fong &amp; Goldfine (eds.), Information Management Directions: The Integration Challenge, NIST Special Publication 500-167, 1989, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-167.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-167.pdf</a></li></ul>

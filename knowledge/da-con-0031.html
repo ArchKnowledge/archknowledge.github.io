@@ -47,20 +47,21 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 286 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Data Protection by Design</h1>
   <p class="lead">Building the protection of personal data into a system from the start, so that by default only the data needed for each purpose is used.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>Data Protection by Design is building the protection of personal data into a system from the start, so that by default only the data needed for each purpose is used.</p>
 <h2>Explanation</h2>
 <p>Article 25 of the <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a> asks for this when the design is made and while the system runs. "By default" covers four things: how much data is collected, what is done with it, how long it is kept, and who can reach it.</p>
 <p>For architecture this means asking early whether a purpose needs to know who people are, and how data will be deleted. <a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a> helps with both questions.</p>
+<p>The duty also holds for small organisations. What they have to do depends on the risks for people, and on the costs and the state of the technology.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>Data protection by design vs <strong>security</strong>: security keeps data away from people who may not see it. Data protection by design also asks whether you need the data at all.</li>
@@ -70,10 +71,10 @@
 <li>A report on care use gets totals per district, so personal data never reaches the reporting platform.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0031</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/15-security-privacy/Data%20Protection%20by%20Design.md">15-security-privacy/Data Protection by Design.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0031</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/15-security-privacy/Data%20Protection%20by%20Design.md">15-security-privacy/Data Protection by Design.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a><span class="muted">Standard</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a><span class="muted">Decision</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0023.html">Anonymisation</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0025.html">Crypto-Shredding</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0024.html">Data Masking</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0107.html">Encryption Before Storing</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0106.html">Keys Kept Outside the Platform</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0104.html">Keys Managed by the Platform</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0105.html">Own Keys in the Key Service</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0125.html">Synthetic Data</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></li></ul>
+      <h2>Sources</h2><ul><li>Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">https://eur-lex.europa.eu/eli/reg/2016/679/oj</a></li><li>European Data Protection Board, Guidelines 4/2019 on Article 25, version 2.0, 2020, <a href="https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_en.pdf">https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_en.pdf</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0031%20-%20Data%20Protection%20by%20Design">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
