@@ -136,7 +136,73 @@
     }).filter(Boolean);
   }
 
-  if (typeof module !== 'undefined') { module.exports = { explore: explore, combine: combine, turningPoints: turningPoints, compare: compare, disagreements: disagreements }; return; }
+  // ------------------------------------------------------------------ words
+  function names(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  function sayValue(logic, fact, value) {
+    var spec = logic.facts[fact];
+    if (value === UNKNOWN) return 'I don’t know';
+    if (spec.type === 'number') return value + ' ' + spec.unit;
+    return spec.type === 'choice' ? spec.values[value] : value ? 'Yes' : 'No';
+  }
+  // 'no', or for a limit in the tree: 'less than 2 minutes'
+  function sayOther(logic, point) {
+    var test = logic.nodes[point.node].test, spec = logic.facts[point.fact], yes = point.other_answer === 'yes';
+    if (!test) return point.other_answer;
+    if ('at_least' in test) return (yes ? 'at least ' : 'less than ') + test.at_least + ' ' + spec.unit;
+    if ('at_most' in test) return (yes ? 'at most ' : 'more than ') + test.at_most + ' ' + spec.unit;
+    var op = Object.keys(test)[0], values = [].concat(test[op]).map(function (v) { return sayValue(logic, point.fact, v); }).join(' or ');
+    return (yes === (op !== 'not_equals') ? '' : 'not ') + values;
+  }
+  function sayThen(logic, point) {
+    return point.outcomes.map(function (o) { return logic.outcomes[o].label; })
+      .concat(point.stops.map(function (n) { return 'one more question, “' + logic.facts[logic.nodes[n].fact].question + '”'; })).join(point.together ? '; and ' : '; or ');
+  }
+
+  // A draft decision record as Markdown. The decision stays open. `chosen`: {criterion: 0, 1 or 2}; `page`: {date, address, root}
+  function record(logic, given, chosen, page) {
+    var facts = Object.fromEntries(given), outcomes = combine(explore(logic, facts)).outcomes, model = logic.comparison, lines = [];
+    function add() { lines.push.apply(lines, arguments); }
+    function ref(o) { return o.href ? '[' + o.title + '](' + new URL(o.href, page.root).href + ')' : o.title; }
+    add('# ' + logic.decision.title, '', '**Status:** open. This is a draft from ' + page.date + '; nobody has decided yet.', '', '## Situation', '', '_To fill in: the system, the data and the reason to decide now._', '');
+    given.forEach(function (p) { add('- ' + logic.facts[p[0]].question + ' **' + sayValue(logic, p[0], p[1]) + '**'); });
+    add('', '## Advice', '');
+    outcomes.forEach(function (found) {
+      var o = logic.outcomes[found.id];
+      add('### ' + o.label, '');
+      found.only_if.forEach(function (needs, i) { add((i ? 'Or if: ' : 'Only if: ') + needs.map(function (s) { return s.question + ' **' + s.answer + '**'; }).join('; ') + '.', ''); });
+      o.options.forEach(function (x, i) {
+        add((i + 1) + '. **' + ref(x) + '**' + (x.summary ? ': ' + x.summary : ''));
+        (x.disadvantages || []).forEach(function (t) { add('   - Downside: ' + t); });
+        (x.risks || []).forEach(function (t) { add('   - Risk: ' + t); });
+      });
+      if (o.options.length) add('');
+      o.avoid.forEach(function (x) { add('Avoid: ' + ref(x) + '.', ''); });
+    });
+    var points = turningPoints(logic, facts);
+    if (points.length) {
+      add('## Look at this again if', '');
+      points.forEach(function (p) { add('- the answer to “' + logic.facts[p.fact].question + '” becomes ' + sayOther(logic, p) + '. The advice is then: ' + sayThen(logic, p) + '.'); });
+      add('');
+    }
+    var weights = {};
+    if (model) model.criteria.forEach(function (c) { weights[c.id] = c.weight * chosen[c.id]; });
+    if (model && model.criteria.some(function (c) { return weights[c.id]; })) {
+      var r = compare(model, facts, weights), rank = 0;
+      add('## Comparison', '', 'What counts: ' + model.criteria.map(function (c) { return c.name + ' (' + ['not', 'normally', 'double'][chosen[c.id]] + ')'; }).join('; ') + '.', '');
+      r.ranking.forEach(function (x, i) {
+        if (!i || x.score !== r.ranking[i - 1].score) rank = i + 1;
+        add('- Place ' + rank + ': ' + ref({ title: x.option.label, href: x.option.href }));
+      });
+      add('', 'The scores behind this order are general judgements. They do not look at the situation, so they do not change the advice.', '');
+    }
+    add('## Decision', '', '**Open.** ' + logic.decided_by + ' takes the decision.', '', '_To fill in: the chosen option, the reason (also when it differs from the advice), who decided and when._', '',
+      '## Consequences', '', '_To fill in: what the chosen option means here. The downsides and risks above are a start._', '',
+      '## Where the advice comes from', '', '- ' + logic.tree.title + ' ' + logic.tree.id + ', version ' + logic.tree.version + (model ? '; ' + model.model.title + ' ' + model.model.id + ', version ' + model.model.version : ''),
+      '- ' + (logic.draft ? 'It is draft knowledge that no architect has approved.' : 'It is approved knowledge.'), '- The same answers again: <' + page.address + '>', '');
+    return lines.join('\n');
+  }
+
+  if (typeof module !== 'undefined') { module.exports = { explore: explore, combine: combine, turningPoints: turningPoints, compare: compare, disagreements: disagreements, record: record }; return; }
 
   // ------------------------------------------------------------------ page
   function el(tag, attrs, children) {
@@ -153,6 +219,7 @@
     var logic = JSON.parse(document.getElementById('decision-data').textContent);
     var root = document.querySelector('meta[name="akg-root"]').content;
     var moved = false;   // move the focus only after the visitor did something
+    var onWeights;       // what to do when the visitor changes what matters
     var WEIGHT = 'weight.';   // in the address: weight.<criterion>=0 or 2
 
     function read(fact, text) {
@@ -180,30 +247,15 @@
       });
       return found;
     }
+    function say(fact, value) { return sayValue(logic, fact, value); }
     function go(list, startAgain) {
       moved = true;
       var next = write(list, startAgain ? {} : chosenWeights());
       if (next === location.hash.slice(1)) render(); else location.hash = next;
     }
-    function say(fact, value) {
-      var spec = logic.facts[fact];
-      if (value === UNKNOWN) return 'I don’t know';
-      if (spec.type === 'number') return value + ' ' + spec.unit;
-      return spec.type === 'choice' ? spec.values[value] : value ? 'Yes' : 'No';
-    }
-    // 'no', or for a limit in the tree: 'less than 2 minutes'
-    function otherAnswer(point) {
-      var test = logic.nodes[point.node].test, spec = logic.facts[point.fact], yes = point.other_answer === 'yes';
-      if (!test) return point.other_answer;
-      if ('at_least' in test) return (yes ? 'at least ' : 'less than ') + test.at_least + ' ' + spec.unit;
-      if ('at_most' in test) return (yes ? 'at most ' : 'more than ') + test.at_most + ' ' + spec.unit;
-      var op = Object.keys(test)[0], names = [].concat(test[op]).map(function (v) { return say(point.fact, v); }).join(' or ');
-      return (yes === (op !== 'not_equals') ? '' : 'not ') + names;
-    }
     function turns(points) {
       return points.length ? el('ul', { 'class': 'turns muted' }, points.map(function (p) {
-        return el('li', {}, ['If ' + otherAnswer(p) + ': ', p.outcomes.map(function (o) { return logic.outcomes[o].label; })
-          .concat(p.stops.map(function (n) { return 'one more question, “' + logic.facts[logic.nodes[n].fact].question + '”'; })).join(p.together ? '; and ' : '; or ')]);
+        return el('li', {}, 'If ' + sayOther(logic, p) + ': ' + sayThen(logic, p));
       })) : null;
     }
     function link(o) { return o.href ? el('a', { href: root + o.href }, o.title) : document.createTextNode(o.title); }
@@ -251,8 +303,6 @@
       return el('section', { 'class': 'outcome' }, parts);
     }
 
-    function names(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
-
     // What matters to the visitor, and how the options compare then. The tree keeps the last word.
     function comparison(given, outcomes) {
       var model = logic.comparison, facts = Object.fromEntries(given), results = el('div', {});
@@ -299,6 +349,7 @@
           next[c.id] = Number(pick.value);
           history.replaceState(null, '', '#' + write(given, next));   // no jump and no new step in the history
           show();
+          onWeights();
         });
         return el('div', {}, [el('label', { 'for': WEIGHT + c.id }, c.name), pick]);
       }));
@@ -308,7 +359,34 @@
         el('p', { 'class': 'muted' }, ['The scores, from ' + model.scale.min + ' (worst) to ' + model.scale.max + ' (best), are our own judgement and not measurements. From ', link(model.model), ', version ' + model.model.version + '.'])]);
     }
 
+    // The advice as a text that the visitor can keep. It is made here, in the browser.
+    function takeAway(given) {
+      var text = el('pre', { tabindex: '0', 'aria-label': 'The draft as text' }), said = el('p', { role: 'status', 'class': 'muted' });
+      function make() {
+        return record(logic, given, chosenWeights(), { date: new Date().toLocaleDateString('en-CA'), address: location.href, root: new URL(root || './', location.href).href });
+      }
+      var shown = el('details', {}, [el('summary', {}, 'Show the text'), text]);
+      shown.addEventListener('toggle', function () { if (shown.open) text.textContent = make(); });
+      onWeights = function () { said.textContent = ''; if (shown.open) text.textContent = make(); };
+      function copy() {
+        Promise.resolve().then(function () { return navigator.clipboard.writeText(make()); })
+          .then(function () { said.textContent = 'Copied.'; }, function () { shown.open = true; said.textContent = 'Your browser does not allow copying. Select the text below.'; });
+      }
+      function save() {
+        var a = el('a', { href: URL.createObjectURL(new Blob([make()], { type: 'text/markdown' })), download: logic.decision.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md' });
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+      }
+      return el('section', { 'class': 'take-away', 'aria-labelledby': 'take-away' }, [el('h2', { id: 'take-away' }, 'Take it with you'),
+        el('p', {}, 'A draft for your own decision record: your answers, the advice with its downsides, and what would change it. The decision itself stays open, for you to fill in.'),
+        el('div', { 'class': 'answers' }, [el('button', { type: 'button', 'class': 'btn btn-secondary', onclick: copy }, 'Copy the text'),
+          el('button', { type: 'button', 'class': 'btn btn-secondary', onclick: save }, 'Download as a file')]), said, shown]);
+    }
+
     function render() {
+      onWeights = function () {};
       var given = answers(), result = combine(explore(logic, Object.fromEntries(given)));
       var parts = [];
       if (result.stops.length) parts.push(askFor(logic.nodes[result.stops[0]].fact, given));
@@ -319,6 +397,7 @@
           el('h2', { id: 'advice', tabindex: '-1' }, depends ? 'It depends on what you do not know yet' : 'What fits your situation')]
           .concat(result.outcomes.map(advice), el('p', { 'class': 'muted' }, (logic.draft ? 'This is advice from draft knowledge that no architect has approved. ' : 'This is advice. ') + logic.decided_by + ' takes the decision.'))));
         if (logic.comparison) parts.push(comparison(given, result.outcomes));
+        parts.push(takeAway(given));
       }
       if (given.length) {
         var points_ = turningPoints(logic, Object.fromEntries(given));
