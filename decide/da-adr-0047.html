@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Governance Model — advice · Architecture Knowledge Graph</title>
+<meta name="description" content="Answer a few questions and get advice: Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.">
+<link rel="canonical" href="https://archknowledge.github.io/decide/da-adr-0047.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Governance Model — advice">
+<meta property="og:description" content="Answer a few questions and get advice: Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.">
+<meta property="og:url" content="https://archknowledge.github.io/decide/da-adr-0047.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/decide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 475 of the 481 topics, and approved 0.</p>
+
+<div class="page-narrow">
+  <p class="eyebrow"><a href="../decide.html">Decide</a></p>
+  <h1>Select Data Governance Model</h1>
+  <p class="lead">Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> No architect has approved this advice yet. Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  <ul>
+<li><strong>q1. Do many domains need each other's data, or must figures add up across the organisation?</strong> <code>governance.many_share</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q2. Must all domains follow the same rules in detail, because a law or supervisor demands it or because they do nearly the same work?</strong> <code>governance.same_rules_needed</code><ul>
+<li><strong>YES</strong> → Central rules that every domain must follow: <a class="ref t-pattern" href="../knowledge/da-pat-0145.html">Central Data Governance</a></li>
+<li><strong>NO</strong> →<ul>
+<li><strong>q3. Does each domain have somebody with the time and the right to decide about its data?</strong> <code>governance.domains_have_people</code><ul>
+<li><strong>YES</strong> →<ul>
+<li><strong>q4. Is there somebody who can decide for all domains when they do not agree on a shared rule?</strong> <code>governance.can_settle</code><ul>
+<li><strong>YES</strong> → Rules by the domains, with a short list that holds for all: <a class="ref t-pattern" href="../knowledge/da-pat-0146.html">Federated Data Governance</a></li>
+<li><strong>NO</strong> → Make agreements per exchange for now, and first arrange who can decide for all domains: <a class="ref t-pattern" href="../knowledge/da-pat-0147.html">Local Data Governance</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Start with a short central list, and find somebody in each domain who can decide: <a class="ref t-pattern" href="../knowledge/da-pat-0145.html">Central Data Governance</a>; <strong>avoid</strong> <a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>NO</strong> → Rules per domain, and agreements only where data is exchanged: <a class="ref t-pattern" href="../knowledge/da-pat-0147.html">Local Data Governance</a></li>
+</ul>
+</li>
+</ul>
+  </details>
+  <p>Do you know this subject well? <a href="../review/da-adr-0047.html">Review this advice</a>.</p>
+  <p class="muted">Based on <a class="ref t-decision" href="../knowledge/da-dtr-0034.html">Data Governance Model Decision Tree</a>, version 0.1.0, and <a class="ref t-decision" href="../knowledge/da-adr-0047.html">Select Data Governance Model</a>.</p>
+</div>
+<script type="application/json" id="decision-data">{"decision": {"id": "DA-ADR-0047", "title": "Select Data Governance Model"}, "tree": {"id": "DA-DTR-0034", "title": "Data Governance Model Decision Tree", "version": "0.1.0"}, "draft": true, "decided_by": "The Enterprise Architect", "start": "q1", "facts": {"governance.many_share": {"fact": "governance.many_share", "question": "Do many domains need each other's data, or must figures add up across the organisation?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "governance.same_rules_needed": {"fact": "governance.same_rules_needed", "question": "Must all domains follow the same rules in detail, because a law or supervisor demands it or because they do nearly the same work?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "governance.domains_have_people": {"fact": "governance.domains_have_people", "question": "Does each domain have somebody with the time and the right to decide about its data?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}, "governance.can_settle": {"fact": "governance.can_settle", "question": "Is there somebody who can decide for all domains when they do not agree on a shared rule?", "type": "boolean", "answers": ["yes", "no"], "candidates": [true, false]}}, "nodes": {"q1": {"fact": "governance.many_share", "question": "Do many domains need each other's data, or must figures add up across the organisation?", "test": null, "answers": {"yes": {"label": "yes", "next": "q2"}, "no": {"label": "no", "outcome": "local"}}}, "q2": {"fact": "governance.same_rules_needed", "question": "Must all domains follow the same rules in detail, because a law or supervisor demands it or because they do nearly the same work?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "central"}, "no": {"label": "no", "next": "q3"}}}, "q3": {"fact": "governance.domains_have_people", "question": "Does each domain have somebody with the time and the right to decide about its data?", "test": null, "answers": {"yes": {"label": "yes", "next": "q4"}, "no": {"label": "no", "outcome": "short_list"}}}, "q4": {"fact": "governance.can_settle", "question": "Is there somebody who can decide for all domains when they do not agree on a shared rule?", "test": null, "answers": {"yes": {"label": "yes", "outcome": "federated"}, "no": {"label": "no", "outcome": "mandate_first"}}}}, "outcomes": {"local": {"label": "Rules per domain, and agreements only where data is exchanged", "next": null, "options": [{"id": "DA-PAT-0147", "title": "Local Data Governance", "status": "proposed", "href": "knowledge/da-pat-0147.html", "summary": "Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Figures for the whole organisation have to be repaired by hand.", "Every new exchange needs new agreements and translations."], "risks": ["Two exchanges use the same word with a different meaning.", "Agreements between pairs grow into a web → Point-to-Point Integration Sprawl.", "\"Only where necessary\" becomes \"never\" → Data Silos by Design."]}], "avoid": []}, "central": {"label": "Central rules that every domain must follow", "next": null, "options": [{"id": "DA-PAT-0145", "title": "Central Data Governance", "status": "proposed", "href": "knowledge/da-pat-0145.html", "summary": "One central group makes the rules for definitions, names and quality, and every domain must follow them.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["The domains lose freedom, and wait for decisions.", "The central group cannot know all data well."], "risks": ["Domains work around rules that do not fit their work, and nobody sees it.", "The group tries to describe everything → One Model for the Whole Enterprise.", "The rules are checked only afterwards → Governance as Afterthought."]}], "avoid": []}, "short_list": {"label": "Start with a short central list, and find somebody in each domain who can decide", "next": null, "options": [{"id": "DA-PAT-0145", "title": "Central Data Governance", "status": "proposed", "href": "knowledge/da-pat-0145.html", "summary": "One central group makes the rules for definitions, names and quality, and every domain must follow them.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["The domains lose freedom, and wait for decisions.", "The central group cannot know all data well."], "risks": ["Domains work around rules that do not fit their work, and nobody sees it.", "The group tries to describe everything → One Model for the Whole Enterprise.", "The rules are checked only afterwards → Governance as Afterthought."]}], "avoid": [{"id": "DA-APT-0008", "title": "Ownership in Name Only", "status": "proposed", "href": "knowledge/da-apt-0008.html", "summary": "Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 1 source", "consequences": ["Quality gets worse, because the central team has stopped and nobody has taken over.", "People lose faith in the idea."]}]}, "federated": {"label": "Rules by the domains, with a short list that holds for all", "next": null, "options": [{"id": "DA-PAT-0146", "title": "Federated Data Governance", "status": "proposed", "href": "knowledge/da-pat-0146.html", "summary": "The domains decide about their own data, and together they set a short list of rules that all must follow.", "trust": "Pattern, medium confidence, not reviewed yet, 3 sources", "disadvantages": ["It costs time in every domain, and in the shared group.", "It is harder to introduce than either a central group or no shared rules."], "risks": ["The domains get tasks without people or time → Ownership in Name Only.", "Nobody can decide when domains disagree, so the rules stay a wish → Data Silos by Design.", "The short list grows until it is central governance with more meetings.", "Domains do not know which privacy rules hold. Keep that knowledge in one place."]}], "avoid": []}, "mandate_first": {"label": "Make agreements per exchange for now, and first arrange who can decide for all domains", "next": null, "options": [{"id": "DA-PAT-0147", "title": "Local Data Governance", "status": "proposed", "href": "knowledge/da-pat-0147.html", "summary": "Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.", "trust": "Pattern, medium confidence, not reviewed yet, 1 source", "disadvantages": ["Figures for the whole organisation have to be repaired by hand.", "Every new exchange needs new agreements and translations."], "risks": ["Two exchanges use the same word with a different meaning.", "Agreements between pairs grow into a web → Point-to-Point Integration Sprawl.", "\"Only where necessary\" becomes \"never\" → Data Silos by Design."]}], "avoid": [{"id": "DA-APT-0009", "title": "Data Silos by Design", "status": "proposed", "href": "knowledge/da-apt-0009.html", "summary": "Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.", "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources", "consequences": ["Reports for the whole organisation contradict each other.", "The organisation goes back to one central team, and the bottleneck returns."]}]}}}</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 481 objects, 1229 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

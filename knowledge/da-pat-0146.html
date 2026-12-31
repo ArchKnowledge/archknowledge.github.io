@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federated Data Governance · Architecture Knowledge Graph</title>
+<meta name="description" content="The domains decide about their own data, and together they set a short list of rules that all must follow.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0146.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Federated Data Governance">
+<meta property="og:description" content="The domains decide about their own data, and together they set a short list of rules that all must follow.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0146.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 475 of the 481 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Federated Data Governance</h1>
+  <p class="lead">The domains decide about their own data, and together they set a short list of rules that all must follow.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Domains use different definitions, names and quality rules. The data must fit together, but one set of rules for everything would not suit anybody.</p>
+<h2>Context</h2>
+<p>Organisations with several independent domains that need each other's data.</p>
+<h2>Forces</h2>
+<ul>
+<li>Data that fits together vs. freedom for the domains.</li>
+</ul>
+<h2>Solution</h2>
+<p>Agree which rules are the same for all domains, and which a domain can decide itself. A domain decides, unless a subject is on the short list for all.</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Solution"><table>
+<thead>
+<tr>
+<th>Subject</th>
+<th>Decided for all</th>
+<th>Decided by the domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definitions</td>
+<td>Words that cross domains, such as customer</td>
+<td>All other words. A different meaning gets its own name; see <a class="ref t-concept" href="../knowledge/da-con-0044.html">Bounded Context</a></td>
+</tr>
+<tr>
+<td>Names</td>
+<td>How shared data and its fields are named</td>
+<td>Names inside its own systems</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>The minimum for shared data, and how it is measured</td>
+<td>Rules for its own work, and stricter rules</td>
+</tr>
+<tr>
+<td>Identifiers</td>
+<td>Numbers for things that cross domains</td>
+<td>Numbers for its own things</td>
+</tr>
+<tr>
+<td>Access and privacy</td>
+<td>The rules and classes</td>
+<td>Who gets access, within those rules</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>What must be known about shared data</td>
+<td>How the domain works that out</td>
+</tr>
+</tbody>
+</table></div>
+<p>The domains decide on the short list together, in a group with one representative for each domain. Somebody with a mandate, such as a board member, decides when they do not agree.</p>
+<p><strong>Start small:</strong></p>
+<ol>
+<li>Choose one question that crosses domains and goes wrong today.</li>
+<li>Agree on the few definitions, numbers and quality rules that this question needs. Put them in a <a class="ref t-pattern" href="../knowledge/da-pat-0135.html">Business Glossary</a> and a <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a>.</li>
+<li>Name an owner for each shared data set, with time for it.</li>
+<li>Check the rules automatically where possible.</li>
+<li>Make a new rule only when a real problem asks for it. Look once a year which rules can go.</li>
+</ol>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Group with one representative per domain → short list of rules for all
+        ↓ mandatory for shared data
+Domain A         Domain B         Domain C
+own rules        own rules        own rules
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>The people who know the data decide about it.</li>
+<li>Shared data fits together, without one model for everything.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>It costs time in every domain, and in the shared group.</li>
+<li>It is harder to introduce than either a central group or no shared rules.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>The domains get tasks without people or time → <a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a>.</li>
+<li>Nobody can decide when domains disagree, so the rules stay a wish → <a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a>.</li>
+<li>The short list grows until it is central governance with more meetings.</li>
+<li>Domains do not know which privacy rules hold. Keep that knowledge in one place.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>Several domains need each other's data, and their work really differs.</li>
+<li>Each domain has somebody with time to decide about its data.</li>
+<li>Somebody can settle a disagreement.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>The domains have nobody for this task → start with a short list from <a class="ref t-pattern" href="../knowledge/da-pat-0145.html">Central Data Governance</a>.</li>
+<li>Domains hardly need each other's data → <a class="ref t-pattern" href="../knowledge/da-pat-0147.html">Local Data Governance</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0145.html">Central Data Governance</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0147.html">Local Data Governance</a>. Who builds and maintains the data is another question: <a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a> goes further, and also gives the domains that work. You can have federated rules and a <a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>In a hospital group, each hospital decides how it plans its rooms. Together they agree on how a patient is identified and when an address counts as correct.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>We found no study that measures which form of governance gives better data. The studies are interviews and cases.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0047.html">Select Data Governance Model</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0146</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, semantic, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It divides decisions between people. No product does that.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Federated%20Data%20Governance.md">19-architecture-patterns/Federated Data Governance.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0034.html">Data Governance Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0034.html">Data Governance Model Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Dehghani, Data Mesh Principles and Logical Architecture, 2020, <a href="https://martinfowler.com/articles/data-mesh-principles.html">https://martinfowler.com/articles/data-mesh-principles.html</a></li><li>Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, <a href="https://arxiv.org/abs/2302.01713">https://arxiv.org/abs/2302.01713</a></li><li>Kernstock et al., Data Mesh - A Case Study Perspective on Building Industrial Data Platforms, ECIS 2024, <a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content">https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0146%20-%20Federated%20Data%20Governance">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 481 objects, 1229 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

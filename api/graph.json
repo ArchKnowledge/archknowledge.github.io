@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-15105f5725",
+  "version": "2026-12-31-cc69ea9dfb",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -94,7 +94,7 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "definition": "A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently of the architecture documentation it shapes.",
@@ -1098,7 +1098,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "definition": "The exercise of authority, control and shared decision-making over the management of data assets \u2014 who may decide what about data, on which basis, and how compliance is ensured.",
@@ -4522,6 +4522,33 @@
       "path": "19-architecture-patterns/Business Glossary.md"
     },
     {
+      "id": "DA-PAT-0145",
+      "type": "pattern",
+      "title": "Central Data Governance",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "semantic",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "One central group makes the rules for definitions, names and quality, and every domain must follow them.",
+      "aliases": [
+        "Centralised Data Governance",
+        "Centralized Data Governance",
+        "Mandatory Data Standards"
+      ],
+      "path": "19-architecture-patterns/Central Data Governance.md"
+    },
+    {
       "id": "DA-PAT-0034",
       "type": "pattern",
       "title": "Central Data Team",
@@ -5882,6 +5909,34 @@
       "path": "19-architecture-patterns/Existing Software Improved.md"
     },
     {
+      "id": "DA-PAT-0146",
+      "type": "pattern",
+      "title": "Federated Data Governance",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "semantic",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "The domains decide about their own data, and together they set a short list of rules that all must follow.",
+      "aliases": [
+        "Federated Governance",
+        "Hybrid Data Governance",
+        "Central Guardrails with Domain Ownership",
+        "Federated Computational Governance"
+      ],
+      "path": "19-architecture-patterns/Federated Data Governance.md"
+    },
+    {
       "id": "DA-PAT-0035",
       "type": "pattern",
       "title": "Federated Data Ownership",
@@ -5896,9 +5951,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.",
       "aliases": [
         "Data Mesh",
@@ -6268,6 +6323,33 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/Live Data Share.md"
+    },
+    {
+      "id": "DA-PAT-0147",
+      "type": "pattern",
+      "title": "Local Data Governance",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "semantic",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.",
+      "aliases": [
+        "Decentralised Data Governance",
+        "Decentralized Data Governance",
+        "Standards Only Where Necessary"
+      ],
+      "path": "19-architecture-patterns/Local Data Governance.md"
     },
     {
       "id": "DA-PAT-0012",
@@ -8923,9 +9005,9 @@
       "confidence": "medium",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.",
       "last_review": {
         "by": "DaLuSt",
@@ -9873,6 +9955,34 @@
       "path": "20-architecture-decisions/records/Select Data Access Model.md"
     },
     {
+      "id": "DA-ADR-0047",
+      "type": "decision",
+      "title": "Select Data Governance Model",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "semantic",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.",
+      "aliases": [
+        "Centralised or Federated or Decentralised Data Governance",
+        "Data Governance Operating Model",
+        "Who Makes the Rules for Data",
+        "Domains with Different Definitions and Quality Rules"
+      ],
+      "path": "20-architecture-decisions/records/Select Data Governance Model.md"
+    },
+    {
       "id": "DA-ADR-0007",
       "type": "decision",
       "title": "Select Data Integration Style",
@@ -10007,7 +10117,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "created": "2026-12-23",
       "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams that own their data products.",
@@ -12097,6 +12207,31 @@
       "path": "25-decision-intelligence/decision-trees/Data Access Model Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0034",
+      "type": "decision-tree",
+      "title": "Data Governance Model Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "business",
+        "semantic",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Guides the choice between central, federated and local rules for data, and warns when the conditions for federated rules are not there yet.",
+      "aliases": [
+        "Which Data Governance Model Tree"
+      ],
+      "path": "25-decision-intelligence/decision-trees/Data Governance Model Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0002",
       "type": "decision-tree",
       "title": "Data Integration Pattern Decision Tree",
@@ -13050,6 +13185,23 @@
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/scoring-models/Data Access Model Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0034",
+      "type": "scoring-model",
+      "title": "Data Governance Model Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Comparison of central, federated and local rules for data on freedom, data that fits together, introduction, governance work, growth and compliance.",
+      "path": "25-decision-intelligence/scoring-models/Data Governance Model Scoring Model.md"
     },
     {
       "id": "DA-SCM-0033",
@@ -15371,6 +15523,11 @@
       "target": "DA-CON-0011"
     },
     {
+      "source": "DA-PAT-0145",
+      "type": "realizes",
+      "target": "DA-CON-0018"
+    },
+    {
       "source": "DA-PAT-0034",
       "type": "realizes",
       "target": "DA-CON-0019"
@@ -15726,6 +15883,11 @@
       "target": "DA-CON-0040"
     },
     {
+      "source": "DA-PAT-0146",
+      "type": "realizes",
+      "target": "DA-CON-0018"
+    },
+    {
       "source": "DA-PAT-0035",
       "type": "realizes",
       "target": "DA-CON-0019"
@@ -15849,6 +16011,11 @@
       "source": "DA-PAT-0092",
       "type": "governed-by",
       "target": "DA-CON-0045"
+    },
+    {
+      "source": "DA-PAT-0147",
+      "type": "realizes",
+      "target": "DA-CON-0018"
     },
     {
       "source": "DA-PAT-0012",
@@ -16719,6 +16886,26 @@
       "source": "DA-RAR-0001",
       "type": "decided-by",
       "target": "DA-ADR-0013"
+    },
+    {
+      "source": "DA-ADR-0047",
+      "type": "decided-by",
+      "target": "DA-ROL-0010"
+    },
+    {
+      "source": "DA-ADR-0047",
+      "type": "supported-by",
+      "target": "DA-DTR-0034"
+    },
+    {
+      "source": "DA-ADR-0047",
+      "type": "depends-on",
+      "target": "DA-PRI-0001"
+    },
+    {
+      "source": "DA-CON-0018",
+      "type": "decided-by",
+      "target": "DA-ADR-0047"
     },
     {
       "source": "DA-ADR-0007",
@@ -17826,6 +18013,31 @@
       "target": "DA-PAT-0128"
     },
     {
+      "source": "DA-DTR-0034",
+      "type": "recommends",
+      "target": "DA-PAT-0145"
+    },
+    {
+      "source": "DA-DTR-0034",
+      "type": "recommends",
+      "target": "DA-PAT-0146"
+    },
+    {
+      "source": "DA-DTR-0034",
+      "type": "recommends",
+      "target": "DA-PAT-0147"
+    },
+    {
+      "source": "DA-DTR-0034",
+      "type": "warns-against",
+      "target": "DA-APT-0008"
+    },
+    {
+      "source": "DA-DTR-0034",
+      "type": "warns-against",
+      "target": "DA-APT-0009"
+    },
+    {
       "source": "DA-DTR-0002",
       "type": "recommends",
       "target": "DA-PAT-0006"
@@ -18897,6 +19109,31 @@
     },
     {
       "source": "DA-SCM-0007",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0034",
+      "type": "assesses",
+      "target": "DA-PAT-0145"
+    },
+    {
+      "source": "DA-SCM-0034",
+      "type": "assesses",
+      "target": "DA-PAT-0146"
+    },
+    {
+      "source": "DA-SCM-0034",
+      "type": "assesses",
+      "target": "DA-PAT-0147"
+    },
+    {
+      "source": "DA-ADR-0047",
+      "type": "supported-by",
+      "target": "DA-SCM-0034"
+    },
+    {
+      "source": "DA-SCM-0034",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

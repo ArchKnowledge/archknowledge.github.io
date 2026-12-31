@@ -13,7 +13,7 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "created": "2026-09-29",
   "updated": "2026-12-31",
   "definition": "The exercise of authority, control and shared decision-making over the management of data assets \u2014 who may decide what about data, on which basis, and how compliance is ensured.",
@@ -37,6 +37,12 @@
       "direction": "out",
       "target": "DA-STD-0008",
       "title": "DAMA-DMBOK"
+    },
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ADR-0047",
+      "title": "Select Data Governance Model"
     },
     {
       "type": "governs",
@@ -97,6 +103,24 @@
       "direction": "in",
       "target": "DA-GOV-0001",
       "title": "Architecture Governance Model"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0145",
+      "title": "Central Data Governance"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0146",
+      "title": "Federated Data Governance"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0147",
+      "title": "Local Data Governance"
     }
   ],
   "sources": [
@@ -127,5 +151,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Governance\n\n## Definition\n\nData Governance is the exercise of authority, control and shared decision-making over the management of data assets: who may decide what about data, on which basis, and how compliance is ensured.\n\n## Explanation\n\nData governance answers these questions:\n\n- Who can decide? What can they decide? At which [[Architecture Layer|layer]]?\n- Based on which standards? What evidence is required?\n- Who approves? What is generated after approval?\n- How is the decision recorded and how can it be changed?\n\nThese questions are answered structurally in [[Decision Rights Model]], [[Governance Roles]], [[Governance Lifecycle]] and the [[Architecture Governance Model]]. Governance is not an [[Architecture Layer]] of its own. It is part of the work on every layer from the start, and not a document that is written at the end ([[Governance Is Embedded in Delivery]]; anti-pattern: [[Governance as Afterthought]]).\n\n## Distinctions\n\n- Governance vs **management**: governance decides and oversees; data management executes.\n- Data governance vs **architecture governance**: data governance is about data assets; architecture governance is about architecture decisions and artifacts. They share roles and decision rights and are modeled together in [[Architecture Governance Model]].\n\n## Examples\n\n- A data owner approves the definition of \"Active Customer\"; a steward maintains the related quality rules.\n"
+  "body_markdown": "# Data Governance\n\n## Definition\n\nData Governance is the exercise of authority, control and shared decision-making over the management of data assets: who may decide what about data, on which basis, and how compliance is ensured.\n\n## Explanation\n\nData governance answers these questions:\n\n- Who can decide? What can they decide? At which [[Architecture Layer|layer]]?\n- Based on which standards? What evidence is required?\n- Who approves? What is generated after approval?\n- How is the decision recorded and how can it be changed?\n\nThese questions are answered structurally in [[Decision Rights Model]], [[Governance Roles]], [[Governance Lifecycle]] and the [[Architecture Governance Model]]. Governance is not an [[Architecture Layer]] of its own. It is part of the work on every layer from the start, and not a document that is written at the end ([[Governance Is Embedded in Delivery]]; anti-pattern: [[Governance as Afterthought]]).\n\n## Distinctions\n\n- Governance vs **management**: governance decides and oversees; data management executes.\n- Who makes the rules can be arranged in different ways: [[Select Data Governance Model]].\n- Data governance vs **architecture governance**: data governance is about data assets; architecture governance is about architecture decisions and artifacts. They share roles and decision rights and are modeled together in [[Architecture Governance Model]].\n\n## Examples\n\n- A data owner approves the definition of \"Active Customer\"; a steward maintains the related quality rules.\n"
 }

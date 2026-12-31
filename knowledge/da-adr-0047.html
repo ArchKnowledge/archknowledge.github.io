@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Governance Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0047.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Governance Model">
+<meta property="og:description" content="Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0047.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 475 of the 481 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Select Data Governance Model</h1>
+  <p class="lead">Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0047.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>Several domains manage their own data, with their own definitions, names and quality rules. The organisation wants data that fits together, and the domains want to keep their freedom. Decision archetype.</p>
+<p>This is about <strong>who makes the rules</strong>. Who builds and maintains the data is another choice: <a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a>.</p>
+<h2>Problem</h2>
+<p>Which rules for data hold for everybody, and which does each domain make itself?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0145.html">Central Data Governance</a>, with mandatory standards</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0146.html">Federated Data Governance</a>, with a short list of rules for all</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0147.html">Local Data Governance</a>, with standards only where data is exchanged</li>
+</ol>
+<h2>Evaluation Criteria</h2>
+<p>Freedom for the domains; data that fits together; ease of introduction; amount of governance work; growth to more domains; showing that you comply with rules.</p>
+<h2>Trade-offs</h2>
+<p>Central rules give the most agreement on paper, and the least freedom. Local rules are the easiest to start with, and every exchange has to be repaired separately. Federated rules lie between them, but are the hardest to introduce: they need people in every domain and somebody who can decide.</p>
+<h2>Decision</h2>
+<p>Pending — per context. <strong>The choice is made per subject, not once for everything.</strong> Rules for privacy can be central while each domain names its own fields. So first settle for each subject who decides, and only then give the whole a name.</p>
+<p>What points in which direction:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Decision"><table>
+<thead>
+<tr>
+<th>Points to central rules</th>
+<th>Points to rules by the domains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong regulation</td>
+<td>Little regulation</td>
+</tr>
+<tr>
+<td>Domains do similar work</td>
+<td>Domains differ much</td>
+</tr>
+<tr>
+<td>Processes are the same everywhere</td>
+<td>Processes are local</td>
+</tr>
+<tr>
+<td>Small organisation</td>
+<td>Large organisation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Federated governance only works under two conditions: each domain has somebody with time to decide, and somebody can settle a disagreement. Without those, arrange them first.</p>
+<h2>Consequences</h2>
+<ul>
+<li>Each shared data set gets one owner; see <a class="ref t-principle" href="../knowledge/da-pri-0001.html">Data Has an Accountable Owner</a>.</li>
+<li>Keep the split in a <a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>.</li>
+<li>Look at the split again after a year. Rules that nobody missed can go.</li>
+</ul>
+<h2>Assumptions</h2>
+<ul>
+<li>The domains are known, and it is clear which data belongs to which domain.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Laws and supervisors, and who has the mandate to decide for all domains.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a>: who does the work.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0026.html">Select Where Data Quality Is Checked</a>: how the rules for quality are kept.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0045.html">Select Glossary, Dictionary or Catalogue</a>: where the shared words are kept.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a>: how systems translate between domains.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0047</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, semantic, information</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Governance%20Model.md">20-architecture-decisions/records/Select Data Governance Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0010.html">Enterprise Architect</a><span class="muted">Role</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0001.html">Data Has an Accountable Owner</a><span class="muted">Principle</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0034.html">Data Governance Model Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0034.html">Data Governance Model Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Weber, Data Governance-Referenzmodell, dissertation, Universität St. Gallen, 2009, <a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/bb40bcd8-357f-492c-9499-58bf56ff2ffd/content">https://www.alexandria.unisg.ch/server/api/core/bitstreams/bb40bcd8-357f-492c-9499-58bf56ff2ffd/content</a></li><li>Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, <a href="https://arxiv.org/abs/2302.01713">https://arxiv.org/abs/2302.01713</a></li><li>Kernstock et al., Data Mesh - A Case Study Perspective on Building Industrial Data Platforms, ECIS 2024, <a href="https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content">https://www.alexandria.unisg.ch/server/api/core/bitstreams/87edaae9-7dcd-4c9b-9574-188853d9f848/content</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0047%20-%20Select%20Data%20Governance%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 481 objects, 1229 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

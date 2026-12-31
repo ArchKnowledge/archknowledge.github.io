@@ -1,0 +1,68 @@
+{
+  "id": "DA-PAT-0147",
+  "type": "pattern",
+  "title": "Local Data Governance",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "semantic",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.",
+  "aliases": [
+    "Decentralised Data Governance",
+    "Decentralized Data Governance",
+    "Standards Only Where Necessary"
+  ],
+  "path": "19-architecture-patterns/Local Data Governance.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0018",
+      "title": "Data Governance"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0034",
+      "title": "Data Governance Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0034",
+      "title": "Data Governance Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Weber, Data Governance-Referenzmodell, dissertation, Universit\u00e4t St. Gallen, 2009, https://www.alexandria.unisg.ch/server/api/core/bitstreams/bb40bcd8-357f-492c-9499-58bf56ff2ffd/content"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Weber 2009, table 3-1",
+      "date": "2026-12-31",
+      "note": "Grade B, a dissertation in German with case studies. Supports: strong regulation, similar products, harmonised processes and a small organisation point to central decisions; a large organisation with different products and local processes points the other way. Most conditions come from research on the management of IT. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Local Data Governance\n\n## Problem\n\nRules for the whole organisation would cost more than they bring, because the domains hardly need each other's data.\n\n## Context\n\nOrganisations whose parts work separately, such as a group of different companies.\n\n## Forces\n\n- Full freedom vs. work for each exchange of data.\n\n## Solution\n\nEach domain decides about its own definitions, names and quality rules. When data is exchanged, the two sides agree on that data only, in a [[Data Contract]]. When a third domain needs the same data, make it a shared standard.\n\nWhat the law asks holds for everybody, also here: somebody has to watch over privacy and security for the whole organisation.\n\nKeep a list of all exchanges, and count them once a year. A growing list is the sign to go to [[Federated Data Governance]].\n\n## Architecture\n\n```text\nDomain A \u2500\u2500 agreement \u2500\u2500 Domain B        Domain C\nown rules                own rules       own rules\n```\n\n## Advantages\n\n- Every domain can work in the way that suits it, and start today.\n- Little shared work.\n\n## Disadvantages\n\n- Figures for the whole organisation have to be repaired by hand.\n- Every new exchange needs new agreements and translations.\n\n## Risks\n\n- Two exchanges use the same word with a different meaning.\n- Agreements between pairs grow into a web \u2192 [[Point-to-Point Integration Sprawl]].\n- \"Only where necessary\" becomes \"never\" \u2192 [[Data Silos by Design]].\n\n## When to Use\n\n- Few domains need each other's data, and no figures have to add up across them.\n- For now, while nobody has the mandate to set rules for all.\n\n## When Not to Use\n\n- Reports or processes cross many domains \u2192 [[Federated Data Governance]].\n\n## Alternatives\n\n[[Federated Data Governance]], [[Central Data Governance]].\n\n## Examples\n\n- A holding owns a hotel, a printing firm and a farm. They only agree on how results are sent to the head office.\n\n## Related Decisions\n\n- [[Select Data Governance Model]]\n"
+}

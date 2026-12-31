@@ -1,0 +1,68 @@
+{
+  "id": "DA-PAT-0145",
+  "type": "pattern",
+  "title": "Central Data Governance",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "semantic",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "One central group makes the rules for definitions, names and quality, and every domain must follow them.",
+  "aliases": [
+    "Centralised Data Governance",
+    "Centralized Data Governance",
+    "Mandatory Data Standards"
+  ],
+  "path": "19-architecture-patterns/Central Data Governance.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0018",
+      "title": "Data Governance"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0034",
+      "title": "Data Governance Model Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0034",
+      "title": "Data Governance Model Scoring Model"
+    }
+  ],
+  "sources": [
+    "Weber, Data Governance-Referenzmodell, dissertation, Universit\u00e4t St. Gallen, 2009, https://www.alexandria.unisg.ch/server/api/core/bitstreams/bb40bcd8-357f-492c-9499-58bf56ff2ffd/content"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Weber 2009, table 3-1",
+      "date": "2026-12-31",
+      "note": "Grade B, a dissertation in German with case studies. Supports: strong regulation, similar products, harmonised processes and a small organisation point to central decisions; a large organisation with different products and local processes points the other way. Most conditions come from research on the management of IT. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Central Data Governance\n\n## Problem\n\nEvery domain makes its own rules, while the organisation must show one answer and one way of working.\n\n## Context\n\nOrganisations in which the domains do similar work, or in which a law or supervisor demands the same rules everywhere.\n\n## Forces\n\n- The same rules everywhere vs. knowledge that sits in the domains.\n\n## Solution\n\nOne group decides about definitions, names and quality rules, with a mandate from the board. The domains apply the rules and can propose changes.\n\n- Ask the domains before a rule is made. They know when it cannot work.\n- Give each rule a reason and an owner, and remove rules that nobody needs.\n- Offer a quick way to ask for an exception, with an end date.\n- Check rules automatically where possible; see [[Governance Is Embedded in Delivery]].\n\n## Architecture\n\n```text\nCentral group \u2192 rules for definitions, names and quality\n                      \u2193 mandatory\n        Domain A    Domain B    Domain C\n```\n\n## Advantages\n\n- One place that decides, and one answer to a supervisor.\n- Data from different domains fits together, if the rules are kept.\n\n## Disadvantages\n\n- The domains lose freedom, and wait for decisions.\n- The central group cannot know all data well.\n\n## Risks\n\n- Domains work around rules that do not fit their work, and nobody sees it.\n- The group tries to describe everything \u2192 [[One Model for the Whole Enterprise]].\n- The rules are checked only afterwards \u2192 [[Governance as Afterthought]].\n\n## When to Use\n\n- A law or supervisor demands the same rules in detail for all domains.\n- The domains do nearly the same work.\n- The domains have nobody who can decide about data. Begin with a short list then.\n\n## When Not to Use\n\n- The domains really differ, and need their own meanings \u2192 [[Federated Data Governance]].\n\n## Alternatives\n\n[[Federated Data Governance]], [[Local Data Governance]].\n\n## Examples\n\n- All branches of a pharmacy chain record medicines in the same way. Head office decides how.\n\n## Related Decisions\n\n- [[Select Data Governance Model]]\n"
+}
