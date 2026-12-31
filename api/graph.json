@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-95fd32e38d",
+  "version": "2026-12-31-1d37e77de9",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -185,10 +185,10 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
       "updated": "2026-12-31",
-      "definition": "The way in which an organisation gets the software for a task \u2014 use what is there, take a ready-made product, have it made, or combine these.",
+      "definition": "The way in which an organisation gets the software for a task \u2014 use what is there, improve it, take a ready-made product, have it made, or combine these.",
       "aliases": [
         "Make or Buy",
         "Software Acquisition"
@@ -198,7 +198,7 @@
         "date": "2026-12-31",
         "version": "0.2.0",
         "next": "2028-12-31",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "02-architecture/concepts/Software Sourcing.md"
     },
@@ -5546,6 +5546,32 @@
       "path": "19-architecture-patterns/Event-Driven Integration.md"
     },
     {
+      "id": "DA-PAT-0143",
+      "type": "pattern",
+      "title": "Existing Software Improved",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.",
+      "aliases": [
+        "Improve What You Have",
+        "Keep and Improve",
+        "Incremental Modernisation"
+      ],
+      "path": "19-architecture-patterns/Existing Software Improved.md"
+    },
+    {
       "id": "DA-PAT-0035",
       "type": "pattern",
       "title": "Federated Data Ownership",
@@ -7170,6 +7196,33 @@
       "path": "19-architecture-patterns/Repeatable Load Step.md"
     },
     {
+      "id": "DA-PAT-0144",
+      "type": "pattern",
+      "title": "Replacement in Steps",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Loosen the other systems from the old software first, and then replace it part by part while it keeps running.",
+      "aliases": [
+        "Strangler Fig",
+        "Strangler Pattern",
+        "Gradual Replacement",
+        "Legacy Displacement"
+      ],
+      "path": "19-architecture-patterns/Replacement in Steps.md"
+    },
+    {
       "id": "DA-PAT-0126",
       "type": "pattern",
       "title": "Reporting Database",
@@ -7313,9 +7366,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Look first at software that the organisation already has or can share, and use that.",
       "aliases": [
         "Shared Solution",
@@ -9390,21 +9443,23 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-12-24",
       "updated": "2026-12-31",
-      "summary": "Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.",
+      "summary": "Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.",
       "aliases": [
         "Make or Buy Decision",
         "Software Sourcing Strategy",
-        "Buy Versus Build"
+        "Buy Versus Build",
+        "Replace or Improve",
+        "Buying a New Platform"
       ],
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-31",
         "version": "0.3.0",
         "next": "2028-12-31",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "20-architecture-decisions/records/Select Build or Buy.md"
     },
@@ -11649,16 +11704,16 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-12-24",
       "updated": "2026-12-31",
-      "summary": "Guides the choice between reusing software, a ready-made product, your own software, and a custom part beside a product.",
+      "summary": "Guides the choice between reusing or improving software, a ready-made product, your own software, and a custom part beside a product.",
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-31",
         "version": "0.3.0",
         "next": "2028-12-31",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "25-decision-intelligence/decision-trees/Build or Buy Decision Tree.md"
     },
@@ -12576,16 +12631,16 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "created": "2026-12-24",
       "updated": "2026-12-31",
-      "summary": "Comparison of ways to get software on speed, fit, freedom to change, own work and leaving.",
+      "summary": "Comparison of ways to get software on speed, fit, freedom to change, own work, leaving and risk.",
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-31",
         "version": "0.2.0",
         "next": "2028-12-31",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "25-decision-intelligence/scoring-models/Build or Buy Scoring Model.md"
     },
@@ -15199,6 +15254,11 @@
       "target": "DA-PAT-0008"
     },
     {
+      "source": "DA-PAT-0143",
+      "type": "realizes",
+      "target": "DA-CON-0040"
+    },
+    {
       "source": "DA-PAT-0035",
       "type": "realizes",
       "target": "DA-CON-0019"
@@ -15642,6 +15702,11 @@
       "source": "DA-PAT-0099",
       "type": "realizes",
       "target": "DA-CON-0029"
+    },
+    {
+      "source": "DA-PAT-0144",
+      "type": "realizes",
+      "target": "DA-CON-0040"
     },
     {
       "source": "DA-PAT-0126",
@@ -17216,6 +17281,16 @@
     {
       "source": "DA-DTR-0019",
       "type": "recommends",
+      "target": "DA-PAT-0143"
+    },
+    {
+      "source": "DA-DTR-0019",
+      "type": "recommends",
+      "target": "DA-PAT-0144"
+    },
+    {
+      "source": "DA-DTR-0019",
+      "type": "recommends",
       "target": "DA-PAT-0072"
     },
     {
@@ -18242,6 +18317,11 @@
       "source": "DA-SCM-0019",
       "type": "assesses",
       "target": "DA-PAT-0069"
+    },
+    {
+      "source": "DA-SCM-0019",
+      "type": "assesses",
+      "target": "DA-PAT-0143"
     },
     {
       "source": "DA-SCM-0019",

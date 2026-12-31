@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Select Build or Buy · Architecture Knowledge Graph</title>
-<meta name="description" content="Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.">
+<meta name="description" content="Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0027.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Select Build or Buy">
-<meta property="og:description" content="Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.">
+<meta property="og:description" content="Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0027.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,39 +47,58 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 457 of the 463 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Select Build or Buy</h1>
-  <p class="lead">Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.</p>
+  <p class="lead">Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0027.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
-<p>A task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.</p>
+<p>A task needs software: a small program or a whole platform. Or there is one already, and people think of buying a new one. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.</p>
 <h2>Problem</h2>
-<p>Do we use what is there, take a product, have our own software made, or combine these?</p>
+<p>Do we use what is there, improve it, take a product, have our own software made, or combine these?</p>
 <h2>Options</h2>
 <ol>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0069.html">Reuse of Existing Software</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0143.html">Existing Software Improved</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0070.html">Ready-Made Software</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0072.html">Custom Part Beside a Product</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0071.html">Custom Software</a></li>
 <li>Nothing new: the office programs that you have, for example with <a class="ref t-pattern" href="../knowledge/da-pat-0140.html">One Shared Spreadsheet</a></li>
 </ol>
 <h2>Evaluation Criteria</h2>
-<p>How soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.</p>
+<p>How soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave; how badly it can go wrong.</p>
 <h2>Trade-offs</h2>
-<p>A shared list and a form cost nothing extra and show what you really need, but they guard almost no rules. A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.</p>
+<p>Improving what you have is a small step, but what is wrong at the core stays wrong. A shared list and a form cost nothing extra and show what you really need, but they guard almost no rules. A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.</p>
 <h2>Decision</h2>
 <p>Pending — per context. Decide for each part, and write down why the special parts are special.</p>
+<p><strong>When there is software already, improve it first.</strong> Buying new has to earn its place, because a replacement also means moving data, connections and people. In a study of 1,355 projects of governments, 18 percent went more than a quarter over budget, and with standard software 24 percent. One of these is a good reason to replace:</p>
+<ul>
+<li>it is no longer maintained, or cannot be kept secure;</li>
+<li>a trial showed that a small change does not solve what hurts;</li>
+<li>keeping it costs more than replacing it, with the work by hand included;</li>
+<li>hardly anybody is left who understands it.</li>
+</ul>
+<p>"It is old" and "others have something newer" are no reasons by themselves.</p>
+<p><strong>Keep the comparison honest.</strong> People also hold on to what they know, and to what they spent much money on. So:</p>
+<ol>
+<li>Write down what hurts, and what would make you replace it, before you look at products.</li>
+<li>Give each option the same trial: one difficult, real case.</li>
+<li>Compare the costs over the same years. Count the work by hand of the old software, and the move to the new one.</li>
+<li>Let somebody judge who has not chosen the old software and does not sell the new one.</li>
+<li>Set a date to look again.</li>
+</ol>
 <h2>Consequences</h2>
 <ul>
 <li>With software that is already there, its owner agrees to the extra users and keeps maintaining it.</li>
+<li>When you improve what you have, somebody keeps a list of the changes and what they cost.</li>
+<li>When other systems or releases depend on the old software, loosen them first; see <a class="ref t-pattern" href="../knowledge/da-pat-0144.html">Replacement in Steps</a>.</li>
 <li>With a product, somebody follows its versions, its price and its supplier.</li>
 <li>With your own software, there is a team and a budget for every year that it is used.</li>
-<li>In both cases, it is arranged how you get your data out.</li>
+<li>In all cases, it is arranged how you get your data out.</li>
 </ul>
 <h2>Assumptions</h2>
 <ul>
@@ -99,14 +118,16 @@
 </ul>
 <h2>Open Questions</h2>
 <ul>
+<li>How often is improving enough? Experience says: usually. We found no study that compares improving with replacing, so this record gives no number.</li>
+<li>The five steps for an honest comparison are our own advice.</li>
 <li>Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.</li>
 <li>The strongest sources are written for governments. Do the same rules hold for a company that is starting up?</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0027</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Build%20or%20Buy.md">20-architecture-decisions/records/Select Build or Buy.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0027</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.4.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Build%20or%20Buy.md">20-architecture-decisions/records/Select Build or Buy.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0019.html">Build or Buy Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0019.html">Build or Buy Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0040.html">Software Sourcing</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, <a href="https://www.eu-data-act.com/Data_Act_Article_25.html">https://www.eu-data-act.com/Data_Act_Article_25.html</a></li></ul>
+      <h2>Sources</h2><ul><li>Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, <a href="https://www.eu-data-act.com/Data_Act_Article_25.html">https://www.eu-data-act.com/Data_Act_Article_25.html</a></li><li>UK Government, Managing legacy technology, page updated 2026-10-15, <a href="https://www.gov.uk/guidance/managing-legacy-technology">https://www.gov.uk/guidance/managing-legacy-technology</a></li><li>Budzier and Flyvbjerg, Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector, 2013, <a href="https://arxiv.org/abs/1304.4525">https://arxiv.org/abs/1304.4525</a></li><li>Polites and Karahanna, Shackled to the Status Quo, MIS Quarterly 36(1), 2012, <a href="https://aisel.aisnet.org/misq/vol36/iss1/5">https://aisel.aisnet.org/misq/vol36/iss1/5</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0027%20-%20Select%20Build%20or%20Buy">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -119,7 +140,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 461 objects, 1173 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 463 objects, 1178 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

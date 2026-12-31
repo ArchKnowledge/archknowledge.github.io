@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0019",
     "title": "Build or Buy Decision Tree",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -27,7 +27,46 @@
     },
     "sourcing.existing_has_future": {
       "fact": "sourcing.existing_has_future",
-      "question": "Will that software be maintained for years, and can it take the extra users?",
+      "question": "Will that software be maintained and kept secure for years, and can it take the use that you expect?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "sourcing.existing_falls_short": {
+      "fact": "sourcing.existing_falls_short",
+      "question": "Does it fall short on something that really matters, such as much work by hand or a missing connection?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "sourcing.small_change_solves": {
+      "fact": "sourcing.small_change_solves",
+      "question": "Did a trial show that settings, a small change or a small part beside it solve that well enough for the coming years?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "sourcing.others_depend": {
+      "fact": "sourcing.others_depend",
+      "question": "Do other systems, teams or releases depend on old software that this replaces?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -109,16 +148,61 @@
     },
     "q6": {
       "fact": "sourcing.existing_has_future",
-      "question": "Will that software be maintained for years, and can it take the extra users?",
+      "question": "Will that software be maintained and kept secure for years, and can it take the use that you expect?",
       "test": null,
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "reuse"
+          "next": "q8"
         },
         "no": {
           "label": "no",
           "next": "q7"
+        }
+      }
+    },
+    "q8": {
+      "fact": "sourcing.existing_falls_short",
+      "question": "Does it fall short on something that really matters, such as much work by hand or a missing connection?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q9"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "reuse"
+        }
+      }
+    },
+    "q9": {
+      "fact": "sourcing.small_change_solves",
+      "question": "Did a trial show that settings, a small change or a small part beside it solve that well enough for the coming years?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "improve"
+        },
+        "no": {
+          "label": "no",
+          "next": "q7"
+        }
+      }
+    },
+    "q10": {
+      "fact": "sourcing.others_depend",
+      "question": "Do other systems, teams or releases depend on old software that this replaces?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "steps"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "at_once"
         }
       }
     },
@@ -209,7 +293,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0140.html",
           "summary": "Keep one simple list in one shared spreadsheet, instead of a database with an application around it.",
-          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
           "disadvantages": [
             "It hardly guards any rules, such as a member number that may exist only once.",
             "You cannot easily see who changed what, or give somebody the right to see only some lines."
@@ -234,7 +318,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0069.html",
           "summary": "Look first at software that the organisation already has or can share, and use that.",
-          "trust": "Pattern, medium confidence, reviewed, 2 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
           "disadvantages": [
             "You wait your turn for changes.",
             "The owner gets more work."
@@ -247,9 +331,63 @@
       ],
       "avoid": []
     },
+    "improve": {
+      "label": "Keep the software that you have, and improve it with small changes. Look again each year",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0143",
+          "title": "Existing Software Improved",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0143.html",
+          "summary": "Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "What is wrong at the core stays wrong.",
+            "You stay with the same supplier, or with your own old program."
+          ],
+          "risks": [
+            "Patch upon patch: each change is small, but together they cost more than a new system. Add up what they cost.",
+            "You keep it out of habit, or because so much was spent on it. Money that is gone is no reason to stay.",
+            "The work by hand is not counted, because nobody sends a bill for it."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "steps": {
+      "label": "Loosen the others from the old software first, and then replace it part by part",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0144",
+          "title": "Replacement in Steps",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0144.html",
+          "summary": "Loosen the other systems from the old software first, and then replace it part by part while it keeps running.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
+          "disadvantages": [
+            "For a while you run and pay for two systems.",
+            "The layer in between has to be built, watched and later removed or kept."
+          ],
+          "risks": [
+            "You stop halfway, and keep both for good. Plan the end of each old part, and the money for it.",
+            "Something still uses the old software directly, and nobody knew. Look at its logs before you switch it off.",
+            "The contract of the old software ends before you are finished."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "at_once": {
+      "label": "Nothing depends on old software, so you can start or switch in one go",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "beside": {
       "label": "Buy the common part, and build only the special part beside it",
-      "next": null,
+      "next": "q10",
       "options": [
         {
           "id": "DA-PAT-0072",
@@ -257,7 +395,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0072.html",
           "summary": "Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.",
-          "trust": "Pattern, medium confidence, reviewed, 4 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
           "disadvantages": [
             "The connection has to be built, watched and tested.",
             "Users may see two screens."
@@ -276,7 +414,7 @@
           "status": "proposed",
           "href": "knowledge/da-apt-0015.html",
           "summary": "A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.",
-          "trust": "Anti-pattern, medium confidence, reviewed, 3 sources",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
           "consequences": [
             "You pay for the product and for custom software, and have the certainty of neither.",
             "Security updates come late or not at all.",
@@ -294,7 +432,7 @@
     },
     "buy": {
       "label": "Take a product, and use it as it was meant",
-      "next": null,
+      "next": "q10",
       "options": [
         {
           "id": "DA-PAT-0070",
@@ -302,7 +440,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0070.html",
           "summary": "Take a product that many others use, adjust only its settings, and adapt your way of working to it.",
-          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
           "disadvantages": [
             "Costs every year, and the supplier sets the price.",
             "You follow the versions and the plans of the supplier.",
@@ -322,7 +460,7 @@
           "status": "proposed",
           "href": "knowledge/da-apt-0015.html",
           "summary": "A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.",
-          "trust": "Anti-pattern, medium confidence, reviewed, 3 sources",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
           "consequences": [
             "You pay for the product and for custom software, and have the certainty of neither.",
             "Security updates come late or not at all.",
@@ -340,7 +478,7 @@
     },
     "adapt": {
       "label": "Look again at what is really needed, and adapt your way of working to a product",
-      "next": null,
+      "next": "q10",
       "options": [
         {
           "id": "DA-PAT-0070",
@@ -348,7 +486,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0070.html",
           "summary": "Take a product that many others use, adjust only its settings, and adapt your way of working to it.",
-          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 3 sources",
           "disadvantages": [
             "Costs every year, and the supplier sets the price.",
             "You follow the versions and the plans of the supplier.",
@@ -368,7 +506,7 @@
           "status": "proposed",
           "href": "knowledge/da-apt-0015.html",
           "summary": "A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.",
-          "trust": "Anti-pattern, medium confidence, reviewed, 3 sources",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 3 sources",
           "consequences": [
             "You pay for the product and for custom software, and have the certainty of neither.",
             "Security updates come late or not at all.",
@@ -386,7 +524,7 @@
     },
     "build": {
       "label": "Have it made, and keep a team for it",
-      "next": null,
+      "next": "q10",
       "options": [
         {
           "id": "DA-PAT-0071",
@@ -394,7 +532,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0071.html",
           "summary": "Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.",
-          "trust": "Pattern, medium confidence, reviewed, 4 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
           "disadvantages": [
             "It takes longer before it can be used.",
             "You need people who know it, for as long as it is used.",
@@ -411,7 +549,7 @@
     },
     "partner": {
       "label": "Have a supplier build and maintain it, and keep the program and the data in your own hands. If that cannot be arranged, make the need smaller first",
-      "next": null,
+      "next": "q10",
       "options": [
         {
           "id": "DA-PAT-0071",
@@ -419,7 +557,7 @@
           "status": "proposed",
           "href": "knowledge/da-pat-0071.html",
           "summary": "Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.",
-          "trust": "Pattern, medium confidence, reviewed, 4 sources",
+          "trust": "Pattern, medium confidence, not reviewed yet, 4 sources",
           "disadvantages": [
             "It takes longer before it can be used.",
             "You need people who know it, for as long as it is used.",

@@ -330,14 +330,36 @@
     {
       "id": "DA-ADR-0027",
       "title": "Select Build or Buy",
-      "version": "0.3.0",
-      "state": "done",
-      "next_review": "2028-12-31",
+      "version": "0.4.0",
+      "state": "changed",
+      "next_review": null,
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-31"
       },
-      "changed": [],
+      "changed": [
+        {
+          "id": "DA-ADR-0027",
+          "title": "Select Build or Buy",
+          "type": "decision",
+          "reviewed_version": "0.3.0",
+          "version": "0.4.0"
+        },
+        {
+          "id": "DA-DTR-0019",
+          "title": "Build or Buy Decision Tree",
+          "type": "decision-tree",
+          "reviewed_version": "0.3.0",
+          "version": "0.4.0"
+        },
+        {
+          "id": "DA-SCM-0019",
+          "title": "Build or Buy Scoring Model",
+          "type": "scoring-model",
+          "reviewed_version": "0.2.0",
+          "version": "0.3.0"
+        }
+      ],
       "page": "review/da-adr-0027.html"
     },
     {
@@ -2397,7 +2419,7 @@
       "id": "DA-PAT-0069",
       "title": "Reuse of Existing Software",
       "type": "pattern",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "state": "done",
       "next_review": "2028-12-30",
       "last_review": {
@@ -2408,6 +2430,32 @@
         "DA-ADR-0027"
       ],
       "page": "knowledge/da-pat-0069.html"
+    },
+    {
+      "id": "DA-PAT-0143",
+      "title": "Existing Software Improved",
+      "type": "pattern",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "recommended_by": [
+        "DA-ADR-0027"
+      ],
+      "page": "knowledge/da-pat-0143.html"
+    },
+    {
+      "id": "DA-PAT-0144",
+      "title": "Replacement in Steps",
+      "type": "pattern",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "recommended_by": [
+        "DA-ADR-0027"
+      ],
+      "page": "knowledge/da-pat-0144.html"
     },
     {
       "id": "DA-PAT-0072",

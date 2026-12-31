@@ -1,0 +1,81 @@
+{
+  "id": "DA-PAT-0143",
+  "type": "pattern",
+  "title": "Existing Software Improved",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.",
+  "aliases": [
+    "Improve What You Have",
+    "Keep and Improve",
+    "Incremental Modernisation"
+  ],
+  "path": "19-architecture-patterns/Existing Software Improved.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0040",
+      "title": "Software Sourcing"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0019",
+      "title": "Build or Buy Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0019",
+      "title": "Build or Buy Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, Managing legacy technology, page updated 2026-10-15, https://www.gov.uk/guidance/managing-legacy-technology",
+    "Budzier and Flyvbjerg, Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector, 2013, https://arxiv.org/abs/1304.4525",
+    "Polites and Karahanna, Shackled to the Status Quo, MIS Quarterly 36(1), 2012, https://aisel.aisnet.org/misq/vol36/iss1/5"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government 2026, Managing legacy technology",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: improving all the time and retiring technology gradually is generally cheaper and simpler than one large project; and the reasons to move away, such as costs, support that ends and risk. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Budzier and Flyvbjerg 2013, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, 1,355 projects of governments, on average large ones. Supports: most projects stay within budget, but 18 percent go far over it, and with standard software 24 percent. It does not compare replacing with improving. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Polites and Karahanna 2012, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: habit and what was already spent make people hold on to the system they have. It is about users, and not about the decision to buy. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Existing Software Improved\n\n## Problem\n\nSoftware that you have works, but something about it hurts. Replacing everything looks like the clean answer, and is often far more work than the problem deserves.\n\n## Context\n\nSoftware that is still maintained and secure, and that does most of the work.\n\n## Forces\n\n- A small step now vs. a fresh start.\n- What you know, with its faults, vs. what the brochure promises.\n\n## Solution\n\nWrite down what really hurts, and how often. Then look for the smallest change that solves it, in this order: another way of working, a setting, a newer version, a connection, a small part beside it. Try the change on one real case. Write down beforehand what would make you replace the software after all, and look again after each change and at least once a year.\n\n## Architecture\n\n```text\nwhat hurts \u2192 smallest change \u2192 try on a real case \u2192 good enough?  yes \u2192 keep, look again each year\n                                                                  no  \u2192 compare with replacing\n```\n\n## Advantages\n\n- Soon in use, and easy to undo.\n- No data to move, and nobody has to learn a new system.\n- You find out what you really need. That also helps if you buy later.\n\n## Disadvantages\n\n- What is wrong at the core stays wrong.\n- You stay with the same supplier, or with your own old program.\n\n## Risks\n\n- Patch upon patch: each change is small, but together they cost more than a new system. Add up what they cost.\n- You keep it out of habit, or because so much was spent on it. Money that is gone is no reason to stay.\n- The work by hand is not counted, because nobody sends a bill for it.\n\n## When to Use\n\n- The software has a future, and a trial shows that a small change is enough for the coming years.\n\n## When Not to Use\n\n- Its support has ended, or it cannot be kept secure \u2192 choose something else; see [[Select Build or Buy]].\n- Keeping it costs more than replacing it, or it stops changes that you need.\n- Hardly anybody is left who understands it, and nobody can be trained.\n\n## Alternatives\n\n[[Ready-Made Software]] or [[Custom Part Beside a Product]]; when others depend on the old software, by [[Replacement in Steps]].\n\n## Examples\n\n- A library lends books with a good program, but types the new members over from a web form. A small connection does that now. Replacing the program would have taken a year.\n\n## Related Decisions\n\n- [[Select Build or Buy]]\n"
+}

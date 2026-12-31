@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacement in Steps · Architecture Knowledge Graph</title>
+<meta name="description" content="Loosen the other systems from the old software first, and then replace it part by part while it keeps running.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0144.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Replacement in Steps">
+<meta property="og:description" content="Loosen the other systems from the old software first, and then replace it part by part while it keeps running.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0144.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 457 of the 463 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/architecture.html">Architecture</a></p>
+  <h1>Replacement in Steps</h1>
+  <p class="lead">Loosen the other systems from the old software first, and then replace it part by part while it keeps running.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Other systems, teams or releases need the old software every day. If you replace it in one go and something goes wrong, everything stops.</p>
+<h2>Context</h2>
+<p>Software with more than one task, or with many connections, that has to be replaced.</p>
+<h2>Forces</h2>
+<ul>
+<li>Keep working all the time vs. be finished soon.</li>
+</ul>
+<h2>Solution</h2>
+<ol>
+<li><strong>Make a list</strong> of everything that depends on the old software. Ask for each point whether it is a rule or a technical connection. A rule needs a decision, and a connection has to be rebuilt.</li>
+<li><strong>Loosen the others.</strong> Put one interface or one check in between, that belongs to you and not to the product. The others use only that.</li>
+<li><strong>Replace part by part</strong> behind it. Start with a part that is small but real. Agree for each kind of data which system leads.</li>
+<li><strong>Switch the old part off</strong> before you begin with the next one or two.</li>
+</ol>
+<p>Do not copy the old software. Ask for each function who still needs it.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">other systems, releases → your own interface or check ─┬→ old software (gets smaller)
+                                                       └→ new software (grows)
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>A mistake touches one part, and you can go back.</li>
+<li>Step 2 is useful by itself, also when you keep the old software in the end.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>For a while you run and pay for two systems.</li>
+<li>The layer in between has to be built, watched and later removed or kept.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>You stop halfway, and keep both for good. Plan the end of each old part, and the money for it.</li>
+<li>Something still uses the old software directly, and nobody knew. Look at its logs before you switch it off.</li>
+<li>The contract of the old software ends before you are finished.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>Others depend on the software, and it can go on for as long as the move takes.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>It is small and nothing depends on it → switch in one go.</li>
+<li>The old software has to stop very soon.</li>
+</ul>
+<h2>Alternatives</h2>
+<p>Replace it all at once. For moving the data, see <a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>A hospital wants a new planning program, but five other programs read the old one. They first get one shared interface. After that, the departments move one at a time.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0027.html">Select Build or Buy</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a> moves the data in parts. This pattern is about the software and what depends on it.</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0089.html">Translation Layer at the Border</a> translates between the old and the new words.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0144</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It is a way to plan the work, with the tools that you already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Replacement%20in%20Steps.md">19-architecture-patterns/Replacement in Steps.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0040.html">Software Sourcing</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0019.html">Build or Buy Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, Service Manual, Moving away from legacy systems, <a href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems</a></li><li>Microsoft, Strangler Fig pattern, Azure Architecture Center, <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig">https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig</a></li><li>Cartwright, Horn and Lewis, Patterns of Legacy Displacement, <a href="https://martinfowler.com/articles/patterns-legacy-displacement/">https://martinfowler.com/articles/patterns-legacy-displacement/</a></li><li>Cartwright, Horn and Lewis, Feature Parity, 2021, <a href="https://martinfowler.com/articles/patterns-legacy-displacement/feature-parity.html">https://martinfowler.com/articles/patterns-legacy-displacement/feature-parity.html</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0144%20-%20Replacement%20in%20Steps">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 463 objects, 1178 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
