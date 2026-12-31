@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 482 of the 482 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 481 of the 482 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/foundations.html">Foundations</a></p>
   <h1>Search by Keyword Before Adding Embeddings</h1>
   <p class="lead">Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>An AI assistant searches the graph through the MCP server. People ask questions in other words than the graph uses, so a search on words alone misses some of them.</p>
@@ -273,6 +273,39 @@
 </tbody>
 </table></div>
 <p>Searching by meaning helps most when somebody wants an explanation. For questions about a decision, keyword search does better.</p>
+<p>Later that day, with 482 topics, option 2 got two changes. A topic is also found by the common questions that it answers (<code>common-questions.yaml</code>), and at most two decisions stand among the first five results when nobody asked for a decision. Before the change, 40 new questions in everyday language were written and set aside:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
+<thead>
+<tr>
+<th>Questions</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known: to explain something</td>
+<td>169 of 227</td>
+<td>174 of 227</td>
+</tr>
+<tr>
+<td>Known: to decide something</td>
+<td>74 of 87</td>
+<td>78 of 87</td>
+</tr>
+<tr>
+<td>New, in everyday language</td>
+<td>23 of 40</td>
+<td>27 of 40</td>
+</tr>
+<tr>
+<td>Asked by people on Stack Exchange</td>
+<td>38 of 60</td>
+<td>39 of 60</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the gain is in everyday language, and hardly in technical questions. The new questions show that search does worse on words it has not seen than the known questions suggest. The same assistant wrote the common questions and the new questions, so part of the gain may not hold for other people. For a new question that several topics could answer, one of them was enough. Of the new questions, 39 are now in the question set, where each names one topic.</p>
 <p>Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.</p>
 <h2>Decision</h2>
 <p>Proposed: option 2 for everyone, and option 3 as an optional extra for people who run the MCP server.</p>
@@ -307,7 +340,7 @@
 <li>Measure again when there are real questions from users, or when the graph has grown to several hundred objects.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.6.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.7.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a><span class="muted">Decision</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a><span class="muted">Governance model</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

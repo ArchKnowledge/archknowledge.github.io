@@ -11,6 +11,12 @@
     var end = endings.find(function (s) { return word.length - s.length >= 3 && word.slice(-s.length) === s; });
     return end ? word.slice(0, -end.length) : word;
   }
+  // Not more than a few decisions among the first results, so that other topics are seen too.
+  function roomy(found, table) {
+    var late = found.filter(function (f) { return f.e.k === table.decision && f.p < Number.MAX_VALUE; }).slice(table.most_decisions);
+    var rest = found.filter(function (f) { return late.indexOf(f) < 0; }), first = rest.slice(0, table.first);
+    return first.concat(found.filter(function (f) { return first.indexOf(f) < 0; }));
+  }
   // The entries that fit, the best first, and the words that no topic has. The last word may be unfinished.
   function find(query, entries, table) {
     var has = Object.prototype.hasOwnProperty, get = function (o, k) { return has.call(o, k) ? o[k] : undefined; };
@@ -43,6 +49,7 @@
       if (p) found.push({ e: e, p: p });
     });
     found.sort(function (a, b) { return a.p === b.p ? (a.e.t < b.e.t ? -1 : 1) : b.p - a.p; });
+    if (table.most_decisions) found = roomy(found, table);
     return { found: found.map(function (f) { return f.e; }), unknown: found.length && found[0].p >= Number.MAX_VALUE ? [] : unknown, stems: stems };
   }
 

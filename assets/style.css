@@ -183,6 +183,16 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .card h3 a:hover { text-decoration: underline; }
 .card p { font-size: 0.93rem; color: var(--ink-2); }
 .card-meta { font-size: 0.8rem !important; color: var(--muted) !important; margin: 0.6rem 0 0; }
+.page-narrow:has(+ .asked-groups) { padding-bottom: 0; }
+.asked-groups { columns: 2 380px; column-gap: 1rem; margin-top: 1.2rem; }
+.asked-groups .asked { break-inside: avoid; margin-bottom: 1rem; }
+.asked h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.asked ul, .asked-list { list-style: none; padding: 0; margin: 0; }
+.asked li, .asked-list li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.asked li a, .asked-list li a { display: block; font-weight: 600; }
+.asked li .muted, .asked-list li .muted { font-size: 0.85rem; }
+.asked-list { display: grid; gap: 0 2rem; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+.asked-as { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.6rem; }
 .samples { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
 .samples li { padding: 0.15rem 0; }
 .questions { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); counter-reset: q; list-style: none; padding: 0; margin: 0; }
