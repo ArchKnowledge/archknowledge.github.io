@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Job by Hand · Architecture Knowledge Graph</title>
+<meta name="description" content="Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0139.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Small Job by Hand">
+<meta property="og:description" content="Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0139.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 284 of the 459 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Small Job by Hand</h1>
+  <p class="lead">Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Some data has to be moved, copied or compared. Building something for it would take longer than the work itself.</p>
+<h2>Context</h2>
+<p>It is needed once, or a few times a year. One or two people can finish it in hours or a few days.</p>
+<h2>Forces</h2>
+<ul>
+<li>Ready this week vs. mistakes that people make.</li>
+</ul>
+<h2>Solution</h2>
+<p>Write down the steps, so that somebody else can do it next time. Keep a copy of the data as it was. Let one person do the work and another check it. For figures and codes that matter, let the second person type them again without looking, and compare the two. Count the records and add up an amount before and after. Write down who did it, when, and what was strange.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">copy of the old data → person 1 does the steps → person 2 checks → counts and totals agree → done
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Nothing to build or to maintain.</li>
+<li>People notice strange records that a program would pass on.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>It takes the same time again each time.</li>
+<li>It depends on people who know the data.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>A small mistake slips in and nobody sees it. That is why the counts and the second person are part of the job.</li>
+<li>It is needed more and more often. When it comes back each month, build something.</li>
+<li>Loose files with personal data stay behind. Use a protected place, and delete them afterwards.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>Two hundred members go to another program.</li>
+<li>A figure is needed twice a year for a report.</li>
+<li>Two short lists have to become one.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>It comes back every week or month → <a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a>.</li>
+<li>Another organisation needs it regularly → <a class="ref t-pattern" href="../knowledge/da-pat-0090.html">File Exchange</a>.</li>
+<li>There are more records than two people can check in a few days.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0006.html">Batch Extract-Transform-Load</a> for copying; <a class="ref t-pattern" href="../knowledge/da-pat-0078.html">Matching with Fixed Rules</a> for comparing; <a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a> for moving.</p>
+<h2>Examples</h2>
+<ul>
+<li>Two choirs merge. The secretaries go through both lists of members together in one evening, and mark who is on both.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0139</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It is work for people, with the programs that they already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Small%20Job%20by%20Hand.md">19-architecture-patterns/Small Job by Hand.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0024.html">Data Migration</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0042.html">Record Matching</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0002.html">Data Integration Pattern Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0004.html">Data Migration Approach Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0021.html">Record Matching Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Google, Site Reliability Engineering, chapter 5, Eliminating Toil, <a href="https://sre.google/sre-book/eliminating-toil/">https://sre.google/sre-book/eliminating-toil/</a></li><li>Paulsen, Overgaard and Lauritsen, Quality of Data Entry Using Single Entry, Double Entry and Automated Forms Processing, 2012, <a href="https://doi.org/10.1371/journal.pone.0035087">https://doi.org/10.1371/journal.pone.0035087</a></li><li>Gibson et al., Is double data entry necessary? The CHART trials, 1994, <a href="https://doi.org/10.1016/0197-2456(94)90005-1">https://doi.org/10.1016/0197-2456(94)90005-1</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0139%20-%20Small%20Job%20by%20Hand">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 459 objects, 1160 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

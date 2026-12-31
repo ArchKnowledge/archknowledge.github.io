@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-7c161882cd",
+  "version": "2026-12-31-d22558f360",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -5655,6 +5655,38 @@
       "path": "19-architecture-patterns/One Script for All Steps.md"
     },
     {
+      "id": "DA-PAT-0140",
+      "type": "pattern",
+      "title": "One Shared Spreadsheet",
+      "domain": "Data Platforms",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Keep one simple list in one shared spreadsheet, instead of a database with an application around it.",
+      "aliases": [
+        "Spreadsheet as Data Store",
+        "Simple List"
+      ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-31",
+        "version": "0.1.0",
+        "next": "2028-12-31",
+        "covers_this_version": true
+      },
+      "path": "19-architecture-patterns/One Shared Spreadsheet.md"
+    },
+    {
       "id": "DA-PAT-0117",
       "type": "pattern",
       "title": "Own Data Centre",
@@ -6836,6 +6868,39 @@
       "path": "19-architecture-patterns/Slowly Changing Dimension Type 2.md"
     },
     {
+      "id": "DA-PAT-0139",
+      "type": "pattern",
+      "title": "Small Job by Hand",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.",
+      "aliases": [
+        "Manual Export",
+        "Type It Over",
+        "One-Time Job"
+      ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-31",
+        "version": "0.1.0",
+        "next": "2028-12-31",
+        "covers_this_version": true
+      },
+      "path": "19-architecture-patterns/Small Job by Hand.md"
+    },
+    {
       "id": "DA-PAT-0122",
       "type": "pattern",
       "title": "Standby Copy That Takes Over",
@@ -7267,10 +7332,10 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
-      "summary": "A system calls an address that the receiver gave it, as soon as something happens.",
+      "updated": "2026-12-31",
+      "summary": "Tell a partner over the internet that something has happened, by calling an address that the partner gave you.",
       "aliases": [
         "HTTP Callback",
         "Callback URL",
@@ -8489,15 +8554,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between batch ETL/ELT, small batches, change data capture, event-based integration and data virtualization for a data flow.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.2.0",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Data Integration Style.md"
@@ -8517,15 +8582,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Data Migration Approach.md"
@@ -8695,9 +8760,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.",
       "aliases": [
         "Database Selection",
@@ -8706,9 +8771,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Data Store.md"
@@ -8821,9 +8886,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.",
       "aliases": [
         "RAG or Knowledge Graph",
@@ -8831,9 +8896,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select How AI Answers Are Grounded.md"
@@ -9072,9 +9137,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing how to find out which records are about the same person, organisation or thing \u2014 by a shared number, with rules, with a score, and with or without people who check.",
       "aliases": [
         "Entity Resolution Strategy",
@@ -9083,9 +9148,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Record Matching Approach.md"
@@ -9546,10 +9611,13 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-09-29",
-      "updated": "2026-09-29",
-      "summary": "Can the origin and transformations of key reported figures be traced to their sources?",
+      "updated": "2026-12-31",
+      "summary": "Can the figures in important reports be followed back to their source, with every step in between?",
+      "aliases": [
+        "Figures Can Be Followed Back"
+      ],
       "path": "21-assessments/criteria/Data Lineage Is Available.md"
     },
     {
@@ -9733,9 +9801,9 @@
       "confidence": "medium",
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Fictitious worked example of a web shop with one team that keeps its architecture simple while it grows, in five decisions.",
       "path": "23-examples/Growing Web Shop Example.md"
     },
@@ -9767,7 +9835,7 @@
       "confidence": "medium",
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "created": "2026-12-24",
       "updated": "2026-12-31",
       "summary": "Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.",
@@ -10221,15 +10289,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between documents, a knowledge graph, queries and all sources in the prompt as the basis for AI answers.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/AI Grounding Decision Tree.md"
@@ -10361,15 +10429,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "summary": "Guides the choice of an integration style based on copy permission, the need for business events and how old the data may be.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.4.0",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.5.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Data Integration Pattern Decision Tree.md"
@@ -10389,15 +10457,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between big-bang and phased migration and the history scope to migrate.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.5.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.6.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Data Migration Approach Decision Tree.md"
@@ -10585,15 +10653,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between a relational database and more specialised stores, and asks for proof before adding one.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.3.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.4.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Data Store Decision Tree.md"
@@ -10949,15 +11017,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between matching on a shared number, with fixed rules or by score, and whether people check the doubtful pairs.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Record Matching Decision Tree.md"
@@ -14116,6 +14184,11 @@
       "target": "DA-CON-0029"
     },
     {
+      "source": "DA-PAT-0140",
+      "type": "realizes",
+      "target": "DA-CON-0037"
+    },
+    {
       "source": "DA-PAT-0117",
       "type": "realizes",
       "target": "DA-CON-0028"
@@ -14379,6 +14452,21 @@
       "source": "DA-PAT-0003",
       "type": "part-of",
       "target": "DA-PAT-0009"
+    },
+    {
+      "source": "DA-PAT-0139",
+      "type": "realizes",
+      "target": "DA-CON-0029"
+    },
+    {
+      "source": "DA-PAT-0139",
+      "type": "realizes",
+      "target": "DA-CON-0024"
+    },
+    {
+      "source": "DA-PAT-0139",
+      "type": "realizes",
+      "target": "DA-CON-0042"
     },
     {
       "source": "DA-PAT-0122",
@@ -15901,6 +15989,11 @@
       "target": "DA-PAT-0008"
     },
     {
+      "source": "DA-DTR-0002",
+      "type": "recommends",
+      "target": "DA-PAT-0139"
+    },
+    {
       "source": "DA-DTR-0004",
       "type": "recommends",
       "target": "DA-PAT-0016"
@@ -15929,6 +16022,11 @@
       "source": "DA-DTR-0004",
       "type": "recommends",
       "target": "DA-PAT-0010"
+    },
+    {
+      "source": "DA-DTR-0004",
+      "type": "recommends",
+      "target": "DA-PAT-0139"
     },
     {
       "source": "DA-DTR-0004",
@@ -16169,6 +16267,11 @@
       "source": "DA-DTR-0015",
       "type": "recommends",
       "target": "DA-PAT-0126"
+    },
+    {
+      "source": "DA-DTR-0015",
+      "type": "recommends",
+      "target": "DA-PAT-0140"
     },
     {
       "source": "DA-DTR-0015",
@@ -16524,6 +16627,11 @@
       "source": "DA-DTR-0021",
       "type": "recommends",
       "target": "DA-PAT-0079"
+    },
+    {
+      "source": "DA-DTR-0021",
+      "type": "recommends",
+      "target": "DA-PAT-0139"
     },
     {
       "source": "DA-DTR-0021",

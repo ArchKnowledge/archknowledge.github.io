@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0015",
     "title": "Data Store Decision Tree",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -54,6 +54,19 @@
     "modeling.for_analysis": {
       "fact": "modeling.for_analysis",
       "question": "Is the model mainly for reports and analysis?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "datastore.one_simple_list": {
+      "fact": "datastore.one_simple_list",
+      "question": "Is it one simple list of at most a few thousand lines, which a few people change and no other system needs?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -212,6 +225,21 @@
         "yes": {
           "label": "yes",
           "next": "q4"
+        },
+        "no": {
+          "label": "no",
+          "next": "q10"
+        }
+      }
+    },
+    "q10": {
+      "fact": "datastore.one_simple_list",
+      "question": "Is it one simple list of at most a few thousand lines, which a few people change and no other system needs?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "spreadsheet"
         },
         "no": {
           "label": "no",
@@ -495,6 +523,31 @@
               "title": "ClickHouse",
               "href": "knowledge/da-tec-0009.html"
             }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "spreadsheet": {
+      "label": "No database yet - one shared spreadsheet is enough",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0140",
+          "title": "One Shared Spreadsheet",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0140.html",
+          "summary": "Keep one simple list in one shared spreadsheet, instead of a database with an application around it.",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "disadvantages": [
+            "It hardly guards any rules, such as a member number that may exist only once.",
+            "You cannot easily see who changed what, or give somebody the right to see only some lines."
+          ],
+          "risks": [
+            "Somebody sorts one column, and every line is wrong from then on.",
+            "Mistakes in formulas are common. Let a second person look at the ones that matter.",
+            "Codes lose their leading zeros. Store codes as text.",
+            "The file with personal data is shared with too many people, or copied."
           ]
         }
       ],

@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0002",
     "title": "Data Integration Pattern Decision Tree",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -51,6 +51,19 @@
         31.0,
         60,
         61
+      ]
+    },
+    "integration.rare_and_small": {
+      "fact": "integration.rare_and_small",
+      "question": "Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
       ]
     },
     "integration.cross_team": {
@@ -107,7 +120,7 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "batch"
+          "next": "q6"
         },
         "no": {
           "label": "no",
@@ -129,6 +142,21 @@
         "no": {
           "label": "no",
           "outcome": "cdc"
+        }
+      }
+    },
+    "q6": {
+      "fact": "integration.rare_and_small",
+      "question": "Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "byhand"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "batch"
         }
       }
     },
@@ -173,6 +201,30 @@
               "title": "Trino",
               "href": "knowledge/da-tec-0014.html"
             }
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "byhand": {
+      "label": "Build nothing - let somebody copy it, with a list of steps and a check",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0139",
+          "title": "Small Job by Hand",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0139.html",
+          "summary": "Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "disadvantages": [
+            "It takes the same time again each time.",
+            "It depends on people who know the data."
+          ],
+          "risks": [
+            "A small mistake slips in and nobody sees it. That is why the counts and the second person are part of the job.",
+            "It is needed more and more often. When it comes back each month, build something.",
+            "Loose files with personal data stay behind. Use a protected place, and delete them afterwards."
           ]
         }
       ],

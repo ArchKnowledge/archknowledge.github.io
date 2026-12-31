@@ -6,12 +6,25 @@
   "tree": {
     "id": "DA-DTR-0013",
     "title": "AI Grounding Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
-  "start": "q0",
+  "start": "q4",
   "facts": {
+    "ai.page_or_report_enough": {
+      "fact": "ai.page_or_report_enough",
+      "question": "Do people mostly want to find a text or see a known figure, so that a good search page or a fixed report is enough?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
     "ai.figures_and_texts": {
       "fact": "ai.figures_and_texts",
       "question": "Will people ask the AI assistant both for figures or records and for things that are written in texts, such as rules or explanations?",
@@ -66,6 +79,21 @@
     }
   },
   "nodes": {
+    "q4": {
+      "fact": "ai.page_or_report_enough",
+      "question": "Do people mostly want to find a text or see a known figure, so that a good search page or a fixed report is enough?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "no-assistant"
+        },
+        "no": {
+          "label": "no",
+          "next": "q0"
+        }
+      }
+    },
     "q0": {
       "fact": "ai.figures_and_texts",
       "question": "Will people ask the AI assistant both for figures or records and for things that are written in texts, such as rules or explanations?",
@@ -128,6 +156,12 @@
     }
   },
   "outcomes": {
+    "no-assistant": {
+      "label": "No AI assistant needed - make a good search page or a fixed report",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "both": {
       "label": "Combine two ways - queries for the figures, and for the texts the way below",
       "next": "q2",

@@ -1,0 +1,114 @@
+{
+  "id": "DA-PAT-0139",
+  "type": "pattern",
+  "title": "Small Job by Hand",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.",
+  "aliases": [
+    "Manual Export",
+    "Type It Over",
+    "One-Time Job"
+  ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
+  "path": "19-architecture-patterns/Small Job by Hand.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0024",
+      "title": "Data Migration"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0042",
+      "title": "Record Matching"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0002",
+      "title": "Data Integration Pattern Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0004",
+      "title": "Data Migration Approach Decision Tree"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0021",
+      "title": "Record Matching Decision Tree"
+    }
+  ],
+  "sources": [
+    "Google, Site Reliability Engineering, chapter 5, Eliminating Toil, https://sre.google/sre-book/eliminating-toil/",
+    "Paulsen, Overgaard and Lauritsen, Quality of Data Entry Using Single Entry, Double Entry and Automated Forms Processing, 2012, https://doi.org/10.1371/journal.pone.0035087",
+    "Gibson et al., Is double data entry necessary? The CHART trials, 1994, https://doi.org/10.1016/0197-2456(94)90005-1"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Google, Site Reliability Engineering, chapter 5, definition of toil",
+      "date": "2026-12-31",
+      "note": "Grade C, the experience of one large company. Supports: work that you do for the first or second time is not the repeated work that is worth automating. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Paulsen et al. 2012, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B; only the abstract was read. Supports: single entry gave 0.37 wrong fields per 1,000, and entry by two people 0.046. About forms of patients. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Gibson et al. 1994, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B; only the abstract was read. Contradicts in part: a second entry found hardly more mistakes, 15 against 14 per 10,000 fields. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247",
+      "note": "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Small Job by Hand\n\n## Problem\n\nSome data has to be moved, copied or compared. Building something for it would take longer than the work itself.\n\n## Context\n\nIt is needed once, or a few times a year. One or two people can finish it in hours or a few days.\n\n## Forces\n\n- Ready this week vs. mistakes that people make.\n\n## Solution\n\nWrite down the steps, so that somebody else can do it next time. Keep a copy of the data as it was. Let one person do the work and another check it. For figures and codes that matter, let the second person type them again without looking, and compare the two. Count the records and add up an amount before and after. Write down who did it, when, and what was strange.\n\n## Architecture\n\n```text\ncopy of the old data \u2192 person 1 does the steps \u2192 person 2 checks \u2192 counts and totals agree \u2192 done\n```\n\n## Advantages\n\n- Nothing to build or to maintain.\n- People notice strange records that a program would pass on.\n\n## Disadvantages\n\n- It takes the same time again each time.\n- It depends on people who know the data.\n\n## Risks\n\n- A small mistake slips in and nobody sees it. That is why the counts and the second person are part of the job.\n- It is needed more and more often. When it comes back each month, build something.\n- Loose files with personal data stay behind. Use a protected place, and delete them afterwards.\n\n## When to Use\n\n- Two hundred members go to another program.\n- A figure is needed twice a year for a report.\n- Two short lists have to become one.\n\n## When Not to Use\n\n- It comes back every week or month \u2192 [[Batch Extract-Transform-Load]].\n- Another organisation needs it regularly \u2192 [[File Exchange]].\n- There are more records than two people can check in a few days.\n\n## Alternatives\n\n[[Batch Extract-Transform-Load]] for copying; [[Matching with Fixed Rules]] for comparing; [[Big Bang Data Migration]] for moving.\n\n## Examples\n\n- Two choirs merge. The secretaries go through both lists of members together in one evening, and mark who is on both.\n\n## Related Decisions\n\n- [[Select Data Integration Style]]\n- [[Select Data Migration Approach]]\n- [[Select Record Matching Approach]]\n"
+}

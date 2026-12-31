@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0021",
     "title": "Record Matching Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Data Owner",
@@ -15,6 +15,19 @@
     "matching.shared_identifier": {
       "fact": "matching.shared_identifier",
       "question": "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "matching.few_records": {
+      "fact": "matching.few_records",
+      "question": "Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -77,6 +90,21 @@
         },
         "no": {
           "label": "no",
+          "next": "q6"
+        }
+      }
+    },
+    "q6": {
+      "fact": "matching.few_records",
+      "question": "Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "byhand"
+        },
+        "no": {
+          "label": "no",
           "next": "q2"
         }
       }
@@ -133,7 +161,7 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "next": "q2"
+          "next": "q6"
         },
         "no": {
           "label": "no",
@@ -161,6 +189,49 @@
             "People fill in a made-up number, such as 999999999, because the field is mandatory. All those records then become one customer. Count beforehand how often each number occurs: one that occurs hundreds of times was probably made up.",
             "The number belongs to something else than you think, such as a whole company instead of one branch.",
             "For people, the law may forbid you to use a national number."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0017",
+          "title": "Merging Without a Way Back",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0017.html",
+          "summary": "Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.",
+          "trust": "Anti-pattern, medium confidence, reviewed, 3 sources",
+          "consequences": [
+            "Data of one person is shown to another, which may be a data breach.",
+            "Wrong data cannot be put right, while the GDPR requires that for personal data.",
+            "One wrong link can pull many other records along."
+          ],
+          "remediation": [
+            "Keep the original records, and save the link next to them: which records, which rule or score, when, and by whom.",
+            "Make \"split again\" a normal function, and pass a split on to all systems that received the merge.",
+            "Remember which records are *not* the same, so that they are not merged again tomorrow."
+          ]
+        }
+      ]
+    },
+    "byhand": {
+      "label": "Let people compare them, without a program",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0139",
+          "title": "Small Job by Hand",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0139.html",
+          "summary": "Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "disadvantages": [
+            "It takes the same time again each time.",
+            "It depends on people who know the data."
+          ],
+          "risks": [
+            "A small mistake slips in and nobody sees it. That is why the counts and the second person are part of the job.",
+            "It is needed more and more often. When it comes back each month, build something.",
+            "Loose files with personal data stay behind. Use a protected place, and delete them afterwards."
           ]
         }
       ],
