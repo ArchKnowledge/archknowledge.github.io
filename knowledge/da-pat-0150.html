@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modernisation Alongside New Features · Architecture Knowledge Graph</title>
+<meta name="description" content="Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0150.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Modernisation Alongside New Features">
+<meta property="og:description" content="Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0150.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 482 of the 491 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/architecture.html">Architecture</a></p>
+  <h1>Modernisation Alongside New Features</h1>
+  <p class="lead">Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>The old systems slow everything down, but the business cannot wait until all of them are replaced.</p>
+<h2>Context</h2>
+<p>A landscape that is needed for years, with parts that can be loosened from each other.</p>
+<h2>Forces</h2>
+<ul>
+<li>New features now vs. new features quickly next year too.</li>
+</ul>
+<h2>Solution</h2>
+<ol>
+<li><strong>Sort the parts</strong>, not the whole landscape at once:</li>
+</ol>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Solution"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cannot be kept secure or running</td>
+<td>Solve it now, before anything else</td>
+</tr>
+<tr>
+<td>Changes often, and every change hurts</td>
+<td>Renew first</td>
+</tr>
+<tr>
+<td>Changes often, and that goes well</td>
+<td>Keep building on it</td>
+</tr>
+<tr>
+<td>Hardly changes, and is safe</td>
+<td>Leave it alone</td>
+</tr>
+<tr>
+<td>Hardly used</td>
+<td>Switch it off</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="2">
+<li><strong>Loosen before you replace.</strong> Put an interface of your own between tightly connected parts; see <a class="ref t-pattern" href="../knowledge/da-pat-0144.html">Replacement in Steps</a>.</li>
+<li><strong>Let new features lead.</strong> Begin with the parts that the next features need. A plan for AI, for example, starts with the systems that hold the data for it.</li>
+<li><strong>Set apart a fixed part of the time and money</strong>, and name somebody who guards it. Otherwise every urgent feature eats it.</li>
+<li><strong>Finish each part.</strong> Switch the old part off before you begin with the next one or two.</li>
+<li><strong>Measure every quarter</strong>: how long a change takes, how much time goes to repairs, and what was switched off. No progress in two quarters is a reason to choose again.</li>
+</ol>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">                 ┌ new features ───────────→ used by the business
+time and money ──┤        ↓ which parts do they need?
+                 └ renewal: loosen → renew → switch off the old part → next part
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>The business sees results all the time.</li>
+<li>A mistake touches one part, and you can change the plan as you learn.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>For years, old and new live side by side. That costs money and attention.</li>
+<li>It asks for clear rules about how parts connect, and for somebody who can say no.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>It stops halfway → <a class="ref t-anti" href="../knowledge/da-apt-0028.html">Modernisation That Stops Halfway</a>.</li>
+<li>Each team renews in its own way, and the new landscape becomes a new mess. Agree on a few principles for all.</li>
+<li>Only the easy parts are renewed, and the one that hurts stays.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>The landscape is needed for years, and its state slows down new work.</li>
+<li>Parts can be replaced one by one, or can be loosened first.</li>
+<li>A fixed part of the time and money is safe.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>The landscape stops within a few years → <a class="ref t-pattern" href="../knowledge/da-pat-0148.html">New Features on the Existing Landscape</a>.</li>
+<li>Everything has to stop at the same moment → <a class="ref t-pattern" href="../knowledge/da-pat-0149.html">Modernisation Before New Features</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0148.html">New Features on the Existing Landscape</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0149.html">Modernisation Before New Features</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>An insurer wants customers to report damage by app. For that, it loosens and renews the part that registers claims. The system for old pensions, which works and never changes, stays as it is.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>How large must the fixed part be? We found no source with a proven number.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0048.html">Select Modernisation Strategy</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0150</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It is a way to divide time and money. No product does that.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Modernisation%20Alongside%20New%20Features.md">19-architecture-patterns/Modernisation Alongside New Features.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0028.html">Modernisation That Stops Halfway</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0048.html">Modernisation</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0035.html">Modernisation Strategy Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0035.html">Modernisation Strategy Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, Managing legacy technology, page updated 2026-10-15, <a href="https://www.gov.uk/guidance/managing-legacy-technology">https://www.gov.uk/guidance/managing-legacy-technology</a></li><li>Fowler, Strangler Fig, <a href="https://martinfowler.com/bliki/StranglerFigApplication.html">https://martinfowler.com/bliki/StranglerFigApplication.html</a></li><li>DORA, Loosely coupled teams, <a href="https://dora.dev/capabilities/loosely-coupled-teams/">https://dora.dev/capabilities/loosely-coupled-teams/</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0150%20-%20Modernisation%20Alongside%20New%20Features">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 491 objects, 1248 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

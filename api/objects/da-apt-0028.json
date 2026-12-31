@@ -1,0 +1,66 @@
+{
+  "id": "DA-APT-0028",
+  "type": "anti-pattern",
+  "title": "Modernisation That Stops Halfway",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Renewal starts with energy and then loses its people and money, so that old and new both stay for good.",
+  "aliases": [
+    "Half-Finished Modernisation"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Modernisation That Stops Halfway.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0150",
+      "title": "Modernisation Alongside New Features"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0035",
+      "title": "Modernisation Strategy Decision Tree"
+    }
+  ],
+  "sources": [
+    "Cartwright, Horn and Lewis, Patterns of Legacy Displacement, https://martinfowler.com/articles/patterns-legacy-displacement/",
+    "Fowler, Strangler Fig, https://martinfowler.com/bliki/StranglerFigApplication.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Cartwright, Horn and Lewis, Patterns of Legacy Displacement",
+      "date": "2026-12-31",
+      "note": "Grade C, experience of a consultancy. Supports: replacements often stay half done, and it helps to decide what you want to reach, split the work and deliver part by part. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Fowler, Strangler Fig",
+      "date": "2026-12-31",
+      "note": "Grade C, experience of a consultancy. Supports: gradual work gives value earlier and lowers the risk, old systems seldom have clean places to split them, and without a change in the way of working the new systems end up in the same state. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Modernisation That Stops Halfway\n\n## Problem\n\nThe new system runs for some of the work, and the old one for the rest. The team has moved on to something urgent. Now there are two systems to maintain instead of one.\n\n## Symptoms\n\n- Nobody knows a date on which the old system stops.\n- People type the same data into both.\n- \"Temporary\" connections are older than two years.\n\n## Root Causes\n\n- Time for renewal was not set apart, so each urgent feature took a little.\n- The easy parts were done first, and success was celebrated there.\n- Switching off the old part was not in the plan, or in anybody's task.\n\n## Consequences\n\n- Higher costs than before the renewal began.\n- The next proposal to renew something is not believed.\n\n## Detection\n\n- Count the old parts that were switched off in the past year. Zero is the sign.\n\n## Remediation\n\n- Stop with new parts. Finish the one that is furthest, and switch its old part off.\n- Give the renewal its own time and money, and somebody who guards them.\n- Or decide openly to stop, and remove what was half built.\n\n## Alternative Patterns\n\n[[Modernisation Alongside New Features]]; [[Replacement in Steps]].\n\n## When It May Be Acceptable\n\nWhen the part that is left is safe, hardly changes and has an owner. Then call it finished, and write that down.\n"
+}

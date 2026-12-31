@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Modernisation Strategy · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0048.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Modernisation Strategy">
+<meta property="og:description" content="Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0048.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 482 of the 491 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/architecture.html">Architecture</a></p>
+  <h1>Select Modernisation Strategy</h1>
+  <p class="lead">Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0048.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>An organisation depends on systems that have grown over many years. They get more expensive to change, and at the same time the business asks for new features. Time and money are limited. Decision archetype.</p>
+<p>This is about <strong>the landscape as a whole</strong>. For one piece of software, use <a class="ref t-decision" href="../knowledge/da-adr-0027.html">Select Build or Buy</a>.</p>
+<h2>Problem</h2>
+<p>Which part of the time and money goes to renewing what is there, and which to new features?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0148.html">New Features on the Existing Landscape</a>: maintain and extend</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0149.html">Modernisation Before New Features</a>: renew everything first</li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0150.html">Modernisation Alongside New Features</a>: renew part by part while new features continue</li>
+</ol>
+<h2>Evaluation Criteria</h2>
+<p>Value for the business; costs over the whole life; whether the systems can be kept and changed for years; risk of the change; how soon new features arrive; growth; how little it asks of the organisation.</p>
+<h2>Trade-offs</h2>
+<p>These criteria pull against each other:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
+<thead>
+<tr>
+<th>More of this</th>
+<th>Costs you this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New features soon</td>
+<td>Systems that can be changed for years</td>
+</tr>
+<tr>
+<td>Everything new and consistent</td>
+<td>Low risk, and value along the way</td>
+</tr>
+<tr>
+<td>Low costs this year</td>
+<td>Low costs over ten years</td>
+</tr>
+<tr>
+<td>Steady renewal and new features together</td>
+<td>A simple organisation: it needs rules, a guard and patience</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Decision</h2>
+<p>Pending — per context. <strong>Choose per part, and not only once for everything.</strong> Nearly every landscape needs a mix: leave alone what is safe and hardly changes, renew what changes often and hurts, and switch off what nobody uses.</p>
+<p>A part that can no longer be kept secure or running does not wait for this choice.</p>
+<p><strong>What makes another strategy better:</strong></p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Decision"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Is the better choice when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extend</td>
+<td>the landscape stops within a few years, or the old systems hardly slow down new work</td>
+</tr>
+<tr>
+<td>Renew first</td>
+<td>parts cannot be loosened, it can be finished soon, the money is certain and the business can wait</td>
+</tr>
+<tr>
+<td>Side by side</td>
+<td>the landscape is needed for years, it slows down new work, parts can be loosened, and time for renewal is guarded</td>
+</tr>
+</tbody>
+</table></div>
+<p>Side by side is no safe middle road by itself. Without guarded time and somebody who can say no, it becomes <a class="ref t-anti" href="../knowledge/da-apt-0028.html">Modernisation That Stops Halfway</a>, which costs more than either of the others.</p>
+<h2>Consequences</h2>
+<ul>
+<li>Somebody guards the time for renewal, and may refuse a feature that would eat it.</li>
+<li>How long a change takes, and how much time goes to repairs, is measured from the start.</li>
+<li>A few principles hold for all new parts, for example about how they connect.</li>
+<li>The choice is looked at again every year, and when a figure passes its limit.</li>
+</ul>
+<h2>Assumptions</h2>
+<p>Check these first, because the outcome turns on them:</p>
+<ul>
+<li>The landscape is still needed in five years.</li>
+<li>The delays really come from the state of the systems, and not from too many wishes, slow approval or too few people.</li>
+<li>Parts can be loosened from each other. Try it with one, before you plan the rest.</li>
+<li>The people who know the old systems stay long enough.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>Ends of support and contracts, and what a supervisor demands.</li>
+<li>The few people who know the old systems. New features need them as well.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0038.html">Select One Application or Separate Services</a>: how large the new parts should be.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a>: how the data moves.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0007.html">Select Data Integration Style</a>: how old and new parts share data.</li>
+</ul>
+<h2>Open Questions</h2>
+<ul>
+<li>We found no study that measures which of the three gives the best result. A review of the literature also says that such studies are missing. The advice rests on experience, and on studies of code quality and of large projects.</li>
+<li>Which debt to repay first? Research on this is at an early stage. The table in <a class="ref t-pattern" href="../knowledge/da-pat-0150.html">Modernisation Alongside New Features</a> is our own rule of thumb.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0048</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>business, logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Modernisation%20Strategy.md">20-architecture-decisions/records/Select Modernisation Strategy.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0010.html">Enterprise Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0035.html">Modernisation Strategy Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0035.html">Modernisation Strategy Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0048.html">Modernisation</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, Managing legacy technology, page updated 2026-10-15, <a href="https://www.gov.uk/guidance/managing-legacy-technology">https://www.gov.uk/guidance/managing-legacy-technology</a></li><li>Tornhill and Borg, Code Red: The Business Impact of Code Quality, 2022, <a href="https://arxiv.org/abs/2203.04374">https://arxiv.org/abs/2203.04374</a></li><li>Agilar, Almeida and Canedo, A Systematic Mapping Study on Legacy System Modernization, SEKE 2016, <a href="https://doi.org/10.18293/seke2016-059">https://doi.org/10.18293/seke2016-059</a></li><li>Budzier and Flyvbjerg, Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector, 2013, <a href="https://arxiv.org/abs/1304.4525">https://arxiv.org/abs/1304.4525</a></li><li>Lenarduzzi et al., Technical Debt Prioritization: State of the Art, 2020, <a href="https://arxiv.org/abs/1904.12538">https://arxiv.org/abs/1904.12538</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0048%20-%20Select%20Modernisation%20Strategy">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 491 objects, 1248 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

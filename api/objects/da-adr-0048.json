@@ -1,0 +1,103 @@
+{
+  "id": "DA-ADR-0048",
+  "type": "decision",
+  "title": "Select Modernisation Strategy",
+  "domain": "Architecture",
+  "layer": [
+    "business",
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.",
+  "aliases": [
+    "Technical Debt Versus Innovation",
+    "Modernise or Innovate",
+    "Legacy Modernisation Strategy"
+  ],
+  "path": "20-architecture-decisions/records/Select Modernisation Strategy.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0010",
+      "title": "Enterprise Architect"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0035",
+      "title": "Modernisation Strategy Decision Tree"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0035",
+      "title": "Modernisation Strategy Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0048",
+      "title": "Modernisation"
+    }
+  ],
+  "sources": [
+    "UK Government, Managing legacy technology, page updated 2026-10-15, https://www.gov.uk/guidance/managing-legacy-technology",
+    "Tornhill and Borg, Code Red: The Business Impact of Code Quality, 2022, https://arxiv.org/abs/2203.04374",
+    "Agilar, Almeida and Canedo, A Systematic Mapping Study on Legacy System Modernization, SEKE 2016, https://doi.org/10.18293/seke2016-059",
+    "Budzier and Flyvbjerg, Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector, 2013, https://arxiv.org/abs/1304.4525",
+    "Lenarduzzi et al., Technical Debt Prioritization: State of the Art, 2020, https://arxiv.org/abs/1904.12538"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government 2026, principle 1",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: retiring technology gradually is generally cheaper and simpler than one large project, and needs extra time and budget with each change. It gives no figures. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Tornhill and Borg 2022, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, 39 codebases, measured with a tool that one of the authors helped to make. Supports: solving an issue in code of low quality takes 124 percent more time on average, and such code has 15 times more defects. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Agilar et al. 2016, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, a review of the literature, now ten years old. Supports: there is a lack of studies that measure what modernisation brings. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Budzier and Flyvbjerg 2013, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, 1,355 projects of governments. Supports: 18 percent go more than a quarter over budget, and a longer project adds risk. It does not compare ways to modernise. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Lenarduzzi et al. 2020, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, a review of 44 studies. Supports: research on what to repay first is at an early stage, and there are no proven tools. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Modernisation Strategy\n\n## Context\n\nAn organisation depends on systems that have grown over many years. They get more expensive to change, and at the same time the business asks for new features. Time and money are limited. Decision archetype.\n\nThis is about **the landscape as a whole**. For one piece of software, use [[Select Build or Buy]].\n\n## Problem\n\nWhich part of the time and money goes to renewing what is there, and which to new features?\n\n## Options\n\n1. [[New Features on the Existing Landscape]]: maintain and extend\n2. [[Modernisation Before New Features]]: renew everything first\n3. [[Modernisation Alongside New Features]]: renew part by part while new features continue\n\n## Evaluation Criteria\n\nValue for the business; costs over the whole life; whether the systems can be kept and changed for years; risk of the change; how soon new features arrive; growth; how little it asks of the organisation.\n\n## Trade-offs\n\nThese criteria pull against each other:\n\n| More of this | Costs you this |\n|---|---|\n| New features soon | Systems that can be changed for years |\n| Everything new and consistent | Low risk, and value along the way |\n| Low costs this year | Low costs over ten years |\n| Steady renewal and new features together | A simple organisation: it needs rules, a guard and patience |\n\n## Decision\n\nPending \u2014 per context. **Choose per part, and not only once for everything.** Nearly every landscape needs a mix: leave alone what is safe and hardly changes, renew what changes often and hurts, and switch off what nobody uses.\n\nA part that can no longer be kept secure or running does not wait for this choice.\n\n**What makes another strategy better:**\n\n| Strategy | Is the better choice when |\n|---|---|\n| Extend | the landscape stops within a few years, or the old systems hardly slow down new work |\n| Renew first | parts cannot be loosened, it can be finished soon, the money is certain and the business can wait |\n| Side by side | the landscape is needed for years, it slows down new work, parts can be loosened, and time for renewal is guarded |\n\nSide by side is no safe middle road by itself. Without guarded time and somebody who can say no, it becomes [[Modernisation That Stops Halfway]], which costs more than either of the others.\n\n## Consequences\n\n- Somebody guards the time for renewal, and may refuse a feature that would eat it.\n- How long a change takes, and how much time goes to repairs, is measured from the start.\n- A few principles hold for all new parts, for example about how they connect.\n- The choice is looked at again every year, and when a figure passes its limit.\n\n## Assumptions\n\nCheck these first, because the outcome turns on them:\n\n- The landscape is still needed in five years.\n- The delays really come from the state of the systems, and not from too many wishes, slow approval or too few people.\n- Parts can be loosened from each other. Try it with one, before you plan the rest.\n- The people who know the old systems stay long enough.\n\n## Constraints\n\n- Ends of support and contracts, and what a supervisor demands.\n- The few people who know the old systems. New features need them as well.\n\n## Related Architecture\n\n- [[Select One Application or Separate Services]]: how large the new parts should be.\n- [[Select Data Migration Approach]]: how the data moves.\n- [[Select Data Integration Style]]: how old and new parts share data.\n\n## Open Questions\n\n- We found no study that measures which of the three gives the best result. A review of the literature also says that such studies are missing. The advice rests on experience, and on studies of code quality and of large projects.\n- Which debt to repay first? Research on this is at an early stage. The table in [[Modernisation Alongside New Features]] is our own rule of thumb.\n"
+}

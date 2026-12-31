@@ -1,0 +1,74 @@
+{
+  "id": "DA-PAT-0149",
+  "type": "pattern",
+  "title": "Modernisation Before New Features",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Replace the whole landscape first, and hold back new features until that is finished.",
+  "aliases": [
+    "Full Modernisation",
+    "Big Bang Modernisation",
+    "Rewrite From Scratch"
+  ],
+  "path": "19-architecture-patterns/Modernisation Before New Features.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0048",
+      "title": "Modernisation"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0035",
+      "title": "Modernisation Strategy Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0035",
+      "title": "Modernisation Strategy Scoring Model"
+    }
+  ],
+  "sources": [
+    "Spolsky, Things You Should Never Do, Part I, 2000, https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/",
+    "Budzier and Flyvbjerg, Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector, 2013, https://arxiv.org/abs/1304.4525"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Spolsky 2000",
+      "date": "2026-12-31",
+      "note": "Grade C, the opinion of one author with examples of companies. Supports: rewriting everything from scratch can stop new releases for years, and throws away knowledge that is in the old code. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Budzier and Flyvbjerg 2013, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, 1,355 projects of governments. Supports: 18 percent go more than a quarter over budget, and a longer project adds risk. It does not compare ways to modernise. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Modernisation Before New Features\n\n## Problem\n\nThe old systems hang together so much that no part can be renewed separately, and everything new that is added has to be made twice.\n\n## Context\n\nA landscape that is small enough to replace soon, or that has to stop as a whole.\n\n## Forces\n\n- One clean new whole vs. a long time without anything new.\n\n## Solution\n\nStop adding to the old systems, apart from what is needed to keep them safe and legal. Build the new landscape, move everything and switch the old one off.\n\n- Ask for each function who still needs it. Do not copy everything.\n- Fix the scope, and make the new landscape work for one real group of users as early as possible.\n- Test the move and the way back with real data.\n- Agree beforehand who may stop the project, and at which sign.\n\n## Architecture\n\n```text\nold landscape (frozen) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 move\nnew landscape: build \u2192 test \u2192 try out \u2534\u2192 in use \u2192 new features\n```\n\n## Advantages\n\n- One design, without a time in which old and new live side by side.\n- Nothing is built twice.\n\n## Disadvantages\n\n- The business waits a long time for new features, and gets value only at the end.\n- A lot of money before anybody knows whether it works.\n\n## Risks\n\n- The project takes longer than planned. In a study of 1,355 projects of governments, 18 percent went more than a quarter over budget, and longer projects had more risk.\n- Knowledge hidden in the old systems is lost.\n- The business cannot wait and adds to the old systems after all. Then you chase a moving target.\n\n## When to Use\n\n- No part can be loosened from the rest at a reasonable cost, or the supplier stops with the platform under everything.\n- It is small enough to be finished within months rather than years.\n- The money for the whole is certain, and the business really agrees to wait.\n\n## When Not to Use\n\n- Parts can be replaced one by one \u2192 [[Modernisation Alongside New Features]].\n- The reason is only that the technology is old.\n\n## Alternatives\n\n[[Modernisation Alongside New Features]]; for one system on which others depend, [[Replacement in Steps]].\n\n## Examples\n\n- A small foundation runs three connected programs on a platform that stops next year. It replaces all three in four months, and builds nothing new in that time.\n\n## Related Decisions\n\n- [[Select Modernisation Strategy]]\n- [[Select Data Migration Approach]]: how the data moves.\n"
+}

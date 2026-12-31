@@ -1,0 +1,168 @@
+{
+  "id": "DA-SCM-0035",
+  "type": "scoring-model",
+  "title": "Modernisation Strategy Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Comparison of extending old systems, renewing them first, and doing both side by side, on value, costs, durability, risk, speed, growth and what it asks of the organisation.",
+  "path": "25-decision-intelligence/scoring-models/Modernisation Strategy Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0148",
+      "title": "New Features on the Existing Landscape"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0149",
+      "title": "Modernisation Before New Features"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0150",
+      "title": "Modernisation Alongside New Features"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0048",
+      "title": "Select Modernisation Strategy"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Modernisation Strategy Scoring Model\n\n## Purpose\n\nMake the trade-offs between modernisation strategies explicit. The [[Modernisation Strategy Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Value for the business (w1) | Low costs over the whole life (w1) | Can be kept and changed for years (w1) | Low risk of the change (w1) | New features soon (w1) | Can grow (w1) | Asks little of the organisation (w1) | Weighted |\n|---|---|---|---|---|---|---|---|---|\n| [[New Features on the Existing Landscape]] | 3 | 2 | 1 | 4 | 4 | 2 | 5 | 60.0% |\n| [[Modernisation Before New Features]] | 2 | 2 | 5 | 1 | 1 | 5 | 3 | 54.3% |\n| [[Modernisation Alongside New Features]] | 4 | 3 | 4 | 3 | 3 | 4 | 2 | 65.7% |\n\nWhy these scores:\n\n- **[[New Features on the Existing Landscape]]**\n    - Value for the business, 3: Quick results at first, fewer each year.\n    - Low costs over the whole life, 2: Little to pay now, but every change and repair gets more expensive.\n    - Can be kept and changed for years, 1: What makes change slow stays, and grows.\n    - Low risk of the change, 4: No large move. The old systems themselves do become less safe with the years.\n    - New features soon, 4: Nothing to wait for, although each feature is slower than the last.\n    - Can grow, 2: The limits of the old systems stay.\n    - Asks little of the organisation, 5: Everybody keeps working as now.\n- **[[Modernisation Before New Features]]**\n    - Value for the business, 2: Nothing new for a long time, and then everything at once.\n    - Low costs over the whole life, 2: A large sum at the start, and a real chance of going over it.\n    - Can be kept and changed for years, 5: Everything is new and made to one design, if it is finished.\n    - Low risk of the change, 1: One large move, and value only at the end.\n    - New features soon, 1: New features wait until it is done.\n    - Can grow, 5: The new landscape is made for it.\n    - Asks little of the organisation, 3: A large project, but with one plan and one goal.\n- **[[Modernisation Alongside New Features]]**\n    - Value for the business, 4: Results all the time, on the parts that matter.\n    - Low costs over the whole life, 3: Two landscapes for years, but only the parts that pay off are renewed.\n    - Can be kept and changed for years, 4: The parts that change most are renewed. Quiet old parts stay.\n    - Low risk of the change, 3: Many small moves, each with a way back.\n    - New features soon, 3: Part of the time goes to renewal, so the first features come later.\n    - Can grow, 4: The parts that must grow are renewed first.\n    - Asks little of the organisation, 2: Needs shared principles, guarded time and somebody who can say no.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Modernisation Strategy Scoring Model\" --weight speed=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## What Changes the Order\n\n| Weights | Order |\n|---|---|\n| All 1 | side by side, extend, renew first |\n| New features soon 3, asks little of the organisation 3, the rest 1 | extend, side by side, renew first |\n| Kept and changed for years 5, can grow 5, the rest 1 | renew first, side by side, extend |\n\nTwo things follow. Extending wins when the coming year and rest in the organisation count most. Renewing first wins only when the long term counts much more than everything else, and even then only if it is finished.\n\n## Limitations\n\nThe scores for side by side assume that its conditions are met: parts can be loosened, and time for renewal is guarded. The scores for renewing first assume that it is finished. If not, both score lower on almost everything.\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "value",
+        "name": "Value for the business",
+        "weight": 1
+      },
+      {
+        "id": "cost",
+        "name": "Low costs over the whole life",
+        "weight": 1
+      },
+      {
+        "id": "sustainable",
+        "name": "Can be kept and changed for years",
+        "weight": 1
+      },
+      {
+        "id": "safety",
+        "name": "Low risk of the change",
+        "weight": 1
+      },
+      {
+        "id": "speed",
+        "name": "New features soon",
+        "weight": 1
+      },
+      {
+        "id": "scale",
+        "name": "Can grow",
+        "weight": 1
+      },
+      {
+        "id": "simplicity",
+        "name": "Asks little of the organisation",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[New Features on the Existing Landscape]]",
+        "scores": {
+          "value": 3,
+          "cost": 2,
+          "sustainable": 1,
+          "safety": 4,
+          "speed": 4,
+          "scale": 2,
+          "simplicity": 5
+        },
+        "because": {
+          "value": "Quick results at first, fewer each year.",
+          "cost": "Little to pay now, but every change and repair gets more expensive.",
+          "sustainable": "What makes change slow stays, and grows.",
+          "safety": "No large move. The old systems themselves do become less safe with the years.",
+          "speed": "Nothing to wait for, although each feature is slower than the last.",
+          "scale": "The limits of the old systems stay.",
+          "simplicity": "Everybody keeps working as now."
+        }
+      },
+      {
+        "option": "[[Modernisation Before New Features]]",
+        "scores": {
+          "value": 2,
+          "cost": 2,
+          "sustainable": 5,
+          "safety": 1,
+          "speed": 1,
+          "scale": 5,
+          "simplicity": 3
+        },
+        "because": {
+          "value": "Nothing new for a long time, and then everything at once.",
+          "cost": "A large sum at the start, and a real chance of going over it.",
+          "sustainable": "Everything is new and made to one design, if it is finished.",
+          "safety": "One large move, and value only at the end.",
+          "speed": "New features wait until it is done.",
+          "scale": "The new landscape is made for it.",
+          "simplicity": "A large project, but with one plan and one goal."
+        }
+      },
+      {
+        "option": "[[Modernisation Alongside New Features]]",
+        "scores": {
+          "value": 4,
+          "cost": 3,
+          "sustainable": 4,
+          "safety": 3,
+          "speed": 3,
+          "scale": 4,
+          "simplicity": 2
+        },
+        "because": {
+          "value": "Results all the time, on the parts that matter.",
+          "cost": "Two landscapes for years, but only the parts that pay off are renewed.",
+          "sustainable": "The parts that change most are renewed. Quiet old parts stay.",
+          "safety": "Many small moves, each with a way back.",
+          "speed": "Part of the time goes to renewal, so the first features come later.",
+          "scale": "The parts that must grow are renewed first.",
+          "simplicity": "Needs shared principles, guarded time and somebody who can say no."
+        }
+      }
+    ]
+  }
+}

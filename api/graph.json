@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-7bb112da05",
+  "version": "2026-12-31-5144fbaae2",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -171,6 +171,32 @@
       "path": "02-architecture/concepts/Information Architecture.md"
     },
     {
+      "id": "DA-CON-0048",
+      "type": "concept",
+      "title": "Modernisation",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "The renewal of software that an organisation already has, so that it can be kept safe and changed again.",
+      "aliases": [
+        "Modernization",
+        "Legacy Modernisation",
+        "Application Modernisation"
+      ],
+      "path": "02-architecture/concepts/Modernisation.md"
+    },
+    {
       "id": "DA-CON-0040",
       "type": "concept",
       "title": "Software Sourcing",
@@ -201,6 +227,32 @@
         "covers_this_version": true
       },
       "path": "02-architecture/concepts/Software Sourcing.md"
+    },
+    {
+      "id": "DA-CON-0047",
+      "type": "concept",
+      "title": "Technical Debt",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "The state of software that makes every later change take more work than needed.",
+      "aliases": [
+        "Tech Debt",
+        "Legacy Debt",
+        "Architectural Debt"
+      ],
+      "path": "02-architecture/concepts/Technical Debt.md"
     },
     {
       "id": "DA-MTH-0001",
@@ -5930,14 +5982,13 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-31",
       "updated": "2026-12-31",
       "summary": "Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.",
       "aliases": [
         "Improve What You Have",
-        "Keep and Improve",
-        "Incremental Modernisation"
+        "Keep and Improve"
       ],
       "last_review": {
         "by": "DaLuSt",
@@ -6751,6 +6802,58 @@
       "path": "19-architecture-patterns/Migration with a Running Copy.md"
     },
     {
+      "id": "DA-PAT-0150",
+      "type": "pattern",
+      "title": "Modernisation Alongside New Features",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.",
+      "aliases": [
+        "Incremental Modernisation",
+        "Selective Modernisation",
+        "Gradual Modernisation"
+      ],
+      "path": "19-architecture-patterns/Modernisation Alongside New Features.md"
+    },
+    {
+      "id": "DA-PAT-0149",
+      "type": "pattern",
+      "title": "Modernisation Before New Features",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Replace the whole landscape first, and hold back new features until that is finished.",
+      "aliases": [
+        "Full Modernisation",
+        "Big Bang Modernisation",
+        "Rewrite From Scratch"
+      ],
+      "path": "19-architecture-patterns/Modernisation Before New Features.md"
+    },
+    {
       "id": "DA-PAT-0045",
       "type": "pattern",
       "title": "Natural Identifier",
@@ -6781,6 +6884,31 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/Natural Identifier.md"
+    },
+    {
+      "id": "DA-PAT-0148",
+      "type": "pattern",
+      "title": "New Features on the Existing Landscape",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Keep the systems that you have, and spend nearly all time and money on new features.",
+      "aliases": [
+        "Maintain and Extend",
+        "Keep and Extend the Landscape"
+      ],
+      "path": "19-architecture-patterns/New Features on the Existing Landscape.md"
     },
     {
       "id": "DA-PAT-0029",
@@ -7656,7 +7784,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-31",
       "updated": "2026-12-31",
       "summary": "Loosen the other systems from the old software first, and then replace it part by part while it keeps running.",
@@ -9256,6 +9384,30 @@
       "path": "19-architecture-patterns/anti-patterns/Migration Without Data Profiling.md"
     },
     {
+      "id": "DA-APT-0028",
+      "type": "anti-pattern",
+      "title": "Modernisation That Stops Halfway",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Renewal starts with energy and then loses its people and money, so that old and new both stay for good.",
+      "aliases": [
+        "Half-Finished Modernisation"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Modernisation That Stops Halfway.md"
+    },
+    {
       "id": "DA-APT-0026",
       "type": "anti-pattern",
       "title": "Moved to the Cloud Unchanged",
@@ -9896,7 +10048,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "created": "2026-12-24",
       "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.",
@@ -10567,6 +10719,33 @@
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Metadata Catalogue Approach.md"
+    },
+    {
+      "id": "DA-ADR-0048",
+      "type": "decision",
+      "title": "Select Modernisation Strategy",
+      "domain": "Architecture",
+      "layer": [
+        "business",
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.",
+      "aliases": [
+        "Technical Debt Versus Innovation",
+        "Modernise or Innovate",
+        "Legacy Modernisation Strategy"
+      ],
+      "path": "20-architecture-decisions/records/Select Modernisation Strategy.md"
     },
     {
       "id": "DA-ADR-0038",
@@ -12864,6 +13043,31 @@
       "path": "25-decision-intelligence/decision-trees/Metric Placement Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0035",
+      "type": "decision-tree",
+      "title": "Modernisation Strategy Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "business",
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Guides the choice between extending old systems, renewing them first, and doing both side by side, and warns when the conditions for side by side are missing.",
+      "aliases": [
+        "Which Modernisation Strategy Tree"
+      ],
+      "path": "25-decision-intelligence/decision-trees/Modernisation Strategy Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0008",
       "type": "decision-tree",
       "title": "Personal Data Protection Decision Tree",
@@ -13759,6 +13963,23 @@
       "path": "25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md"
     },
     {
+      "id": "DA-SCM-0035",
+      "type": "scoring-model",
+      "title": "Modernisation Strategy Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Comparison of extending old systems, renewing them first, and doing both side by side, on value, costs, durability, risk, speed, growth and what it asks of the organisation.",
+      "path": "25-decision-intelligence/scoring-models/Modernisation Strategy Scoring Model.md"
+    },
+    {
       "id": "DA-SCM-0008",
       "type": "scoring-model",
       "title": "Personal Data Protection Scoring Model",
@@ -14083,7 +14304,17 @@
       "target": "DA-CON-0012"
     },
     {
+      "source": "DA-CON-0048",
+      "type": "related-to",
+      "target": "DA-CON-0047"
+    },
+    {
       "source": "DA-CON-0040",
+      "type": "related-to",
+      "target": "DA-CON-0004"
+    },
+    {
+      "source": "DA-CON-0047",
       "type": "related-to",
       "target": "DA-CON-0004"
     },
@@ -16203,9 +16434,24 @@
       "target": "DA-PAT-0005"
     },
     {
+      "source": "DA-PAT-0150",
+      "type": "realizes",
+      "target": "DA-CON-0048"
+    },
+    {
+      "source": "DA-PAT-0149",
+      "type": "realizes",
+      "target": "DA-CON-0048"
+    },
+    {
       "source": "DA-PAT-0045",
       "type": "realizes",
       "target": "DA-CON-0036"
+    },
+    {
+      "source": "DA-PAT-0148",
+      "type": "realizes",
+      "target": "DA-CON-0048"
     },
     {
       "source": "DA-PAT-0029",
@@ -16748,6 +16994,11 @@
       "target": "DA-APT-0005"
     },
     {
+      "source": "DA-PAT-0150",
+      "type": "mitigates",
+      "target": "DA-APT-0028"
+    },
+    {
       "source": "DA-PAT-0115",
       "type": "mitigates",
       "target": "DA-APT-0026"
@@ -17266,6 +17517,21 @@
       "source": "DA-CON-0016",
       "type": "decided-by",
       "target": "DA-ADR-0034"
+    },
+    {
+      "source": "DA-ADR-0048",
+      "type": "decided-by",
+      "target": "DA-ROL-0010"
+    },
+    {
+      "source": "DA-ADR-0048",
+      "type": "supported-by",
+      "target": "DA-DTR-0035"
+    },
+    {
+      "source": "DA-CON-0048",
+      "type": "decided-by",
+      "target": "DA-ADR-0048"
     },
     {
       "source": "DA-ADR-0038",
@@ -18758,6 +19024,26 @@
       "target": "DA-PAT-0038"
     },
     {
+      "source": "DA-DTR-0035",
+      "type": "recommends",
+      "target": "DA-PAT-0148"
+    },
+    {
+      "source": "DA-DTR-0035",
+      "type": "recommends",
+      "target": "DA-PAT-0149"
+    },
+    {
+      "source": "DA-DTR-0035",
+      "type": "recommends",
+      "target": "DA-PAT-0150"
+    },
+    {
+      "source": "DA-DTR-0035",
+      "type": "warns-against",
+      "target": "DA-APT-0028"
+    },
+    {
       "source": "DA-DTR-0008",
       "type": "recommends",
       "target": "DA-PAT-0125"
@@ -19864,6 +20150,31 @@
     },
     {
       "source": "DA-SCM-0004",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0035",
+      "type": "assesses",
+      "target": "DA-PAT-0148"
+    },
+    {
+      "source": "DA-SCM-0035",
+      "type": "assesses",
+      "target": "DA-PAT-0149"
+    },
+    {
+      "source": "DA-SCM-0035",
+      "type": "assesses",
+      "target": "DA-PAT-0150"
+    },
+    {
+      "source": "DA-ADR-0048",
+      "type": "supported-by",
+      "target": "DA-SCM-0035"
+    },
+    {
+      "source": "DA-SCM-0035",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },
