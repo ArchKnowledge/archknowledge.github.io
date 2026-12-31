@@ -47,19 +47,19 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 384 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 403 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-standard"></span>Standard · <a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></p>
   <h1>SQL Standard Temporal Support</h1>
   <p class="lead">Temporal features of the SQL standard (ISO/IEC 9075), introduced in SQL:2011 — application-time period tables and system-versioned tables.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Scope</h2>
 <p>Period definitions on tables; application-time period tables (valid time); system-versioned tables (transaction time); temporal predicates and query syntax such as <code>FOR SYSTEM_TIME AS OF</code>.</p>
 <h2>Requirements</h2>
-<p>DBMS conformance varies per product and feature; check each product.</p>
+<p>DBMS conformance varies per product and feature; check each product. For example, PostgreSQL can refuse periods of the same item that overlap (<code>WITHOUT OVERLAPS</code>), while <a class="ref t-tech" href="../knowledge/da-tec-0001.html">SQL Server Temporal Tables</a> only keep when a row changed in the database.</p>
 <h2>Applicability</h2>
 <p>Physical realization of <a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a> and <a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a>.</p>
 <h2>Related Architecture Concepts</h2>
@@ -69,10 +69,10 @@
 <h2>Verification Notes</h2>
 <p>The features were read in an article by two people from IBM who describe the standard, not in the standard itself. Later editions of SQL were not checked.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0010</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SQL%20Standard%20Temporal%20Support.md">24-standards-regulations/SQL Standard Temporal Support.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-STD-0010</code></dd><dt>Type</dt><dd>Standard</dd><dt>Domain</dt><dd><a href="../explore/standards-regulations.html">Standards &amp; Regulations</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>external-standard</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/24-standards-regulations/SQL%20Standard%20Temporal%20Support.md">24-standards-regulations/SQL Standard Temporal Support.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a><span class="muted">Pattern</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0001.html">SQL Server Temporal Tables</a><span class="muted">Technology</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a><span class="muted">Pattern</span></td></tr><tr><td><code>constrains</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Kulkarni &amp; Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, <a href="https://sigmodrecord.org/publications/sigmodRecord/1209/pdfs/07.industry.kulkarni.pdf">https://sigmodrecord.org/publications/sigmodRecord/1209/pdfs/07.industry.kulkarni.pdf</a></li></ul>
+      <h2>Sources</h2><ul><li>Kulkarni &amp; Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, <a href="https://sigmodrecord.org/publications/sigmodRecord/1209/pdfs/07.industry.kulkarni.pdf">https://sigmodrecord.org/publications/sigmodRecord/1209/pdfs/07.industry.kulkarni.pdf</a></li><li>PostgreSQL documentation, CREATE TABLE, <a href="https://www.postgresql.org/docs/current/sql-createtable.html">https://www.postgresql.org/docs/current/sql-createtable.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-STD-0010%20-%20SQL%20Standard%20Temporal%20Support">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

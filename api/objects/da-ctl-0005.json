@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Architecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/controls/Decision Approval Control.md",
   "relationships": [
     {
@@ -50,7 +57,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -59,5 +75,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Decision Approval Control\n\n## Control\n\nArchitecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.\n\n## Purpose\n\nEnsure legitimacy and traceability of decisions.\n\n## Scope\n\nADRs and governance decisions.\n\n## Owner\n\n[[Enterprise Architect]] (defines thresholds).\n\n## Trigger\n\nDecision status changes to accepted; object status to approved.\n\n## Evidence\n\nApprover identity and date recorded (PR approval, governance decision object).\n\n## Validation\n\nValidator: approved objects must have owner and reviewer (E060). Manual: approver matches [[Decision Rights Model]].\n\n## Exception Process\n\nNone \u2014 an unapproved decision is a proposal.\n\n## Consequences\n\nBlocking: implementation without approval is non-compliant.\n"
+  "body_markdown": "# Decision Approval Control\n\n## Control\n\nArchitecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.\n\n## Purpose\n\nEnsure legitimacy and traceability of decisions.\n\n## Scope\n\nADRs and governance decisions.\n\n## Owner\n\n[[Enterprise Architect]] (defines thresholds).\n\n## Trigger\n\nDecision status changes to accepted; object status to approved.\n\n## Evidence\n\nApprover identity and date recorded (PR approval, governance decision object).\n\n## Validation\n\nAutomated for this knowledge graph: an approved object needs a governance record (E092) with a decision for each level (E095). Whoever decides has the role for that level (E097), and did not propose the change or own the object (E096). The object has an owner and a reviewer (E060). For other architecture decisions, a person compares the approver with the [[Decision Rights Model]].\n\n## Exception Process\n\nNone \u2014 an unapproved decision is a proposal.\n\n## Consequences\n\nBlocking: implementation without approval is non-compliant.\n"
 }

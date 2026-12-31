@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
-  "summary": "Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.",
+  "updated": "2026-12-31",
+  "summary": "Every governed artifact carries the mandatory metadata defined by its schema before it may be published. In this repository, that already counts for a draft.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/controls/Mandatory Metadata Control.md",
   "relationships": [
     {
@@ -62,7 +69,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -71,5 +87,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Mandatory Metadata Control\n\n## Control\n\nEvery governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.\n\n## Purpose\n\nGuarantee findability, accountability and traceability.\n\n## Scope\n\nKnowledge objects; governed data sets and data elements.\n\n## Owner\n\nMaintainer (repository); [[Data Steward]] (data assets).\n\n## Trigger\n\nEvery commit / pull request; catalog registration of a data asset.\n\n## Evidence\n\nValidator report (no E024/E025 errors); catalog completeness report.\n\n## Validation\n\nAutomated: `dakb.py validate` rules E020\u2013E032. For data assets: catalog completeness checks.\n\n## Exception Process\n\nTemporary exception approved by domain owner, recorded with expiry.\n\n## Consequences\n\nBlocking: object cannot be merged / asset cannot be published.\n"
+  "body_markdown": "# Mandatory Metadata Control\n\n## Control\n\nEvery governed artifact carries the mandatory metadata defined by its schema before it may be published. In this repository, that already counts for a draft.\n\n## Purpose\n\nGuarantee findability, accountability and traceability.\n\n## Scope\n\nKnowledge objects; governed data sets and data elements.\n\n## Owner\n\nMaintainer (repository); [[Data Steward]] (data assets).\n\n## Trigger\n\nEvery commit / pull request; catalog registration of a data asset.\n\n## Evidence\n\nValidator report (no E024/E025 errors); catalog completeness report.\n\n## Validation\n\nAutomated: `dakb.py validate` rules E020\u2013E032. For data assets: catalog completeness checks.\n\n## Exception Process\n\nTemporary exception approved by domain owner, recorded with expiry.\n\n## Consequences\n\nBlocking: object cannot be merged / asset cannot be published.\n"
 }

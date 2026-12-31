@@ -9,14 +9,21 @@
   "confidence": "high",
   "epistemic_status": "external-standard",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "created": "2026-09-29",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "General Data Protection Regulation (Regulation (EU) 2016/679) \u2014 EU regulation on the protection of natural persons with regard to the processing of personal data.",
   "aliases": [
     "General Data Protection Regulation",
     "AVG"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.4.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "24-standards-regulations/GDPR.md",
   "relationships": [
     {
@@ -144,6 +151,20 @@
       "ref": "Regulation (EU) 2016/679, articles 13(1)(e) and 14(1)(e)",
       "date": "2026-12-30",
       "note": "Grade A. Supports: people are told the recipients of their data, or the categories of recipients. Read in the text of the EU Publications Office. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Regulation (EU) 2016/679, articles 3, 33, 35 and 99, read at gdpr-info.eu",
+      "date": "2026-12-31",
+      "note": "Grade A for the text of the law, on a site that is not of the EU. Supports: who has to follow the law, the duties to report a leak and to assess high risks beforehand, and the date from which it applies. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.4.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -154,5 +175,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# GDPR\n\n## Scope\n\nProcessing of personal data in the EU/EEA and of EU data subjects; applicable since 25 May 2018.\n\n## Requirements\n\nArchitecture-relevant principles (paraphrased): lawfulness, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, accountability; data subject rights (access, rectification, erasure, portability); data protection by design and by default.\n\nProvisions that shape a design (paraphrased):\n\n- **Article 4(5), pseudonymisation:** data that can be linked to a person only with additional information that is kept separately and protected. Recital 26: such data still counts as information on a person who can be identified; anonymous information falls outside the regulation. The Court of Justice made this more precise in 2025: it stays personal data for whoever can link it to a person, but it need not be personal data for a recipient who cannot.\n- **Articles 13 and 14, information:** people must be told who receives their data, or which kinds of recipients. According to the same judgment this is judged from the side of the sender, also when the recipient cannot recognise anybody.\n- **Article 17, erasure:** a person can ask for deletion of their data in the cases listed there. There are exceptions, for example when a law requires processing.\n- **Article 25, by design and by default:** build protection into the design, and by default process only the data needed for each purpose. This covers the amount, the period of storage and who can reach it.\n\n## Applicability\n\nAny data architecture processing personal data; strongly affects history, retention, immutable logs and copies.\n\n## Related Architecture Concepts\n\n[[Data Lifecycle]], [[Temporal Data Management]], [[Event Sourcing]], [[Pseudonymisation]], [[Anonymisation]], [[Crypto-Shredding]]. [[Select Personal Data Protection Technique]] helps to choose.\n\n## Related Controls\n\n[[Security Classification Control]].\n\n## Verification Notes\n\nOnly the articles and the judgment named above were checked. The judgment is about the similar rules for EU institutions. Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel, not to this knowledge base.\n"
+  "body_markdown": "# GDPR\n\n## Scope\n\nIt has applied since 25 May 2018, to the processing of personal data by (article 3):\n\n- organisations with an establishment in the EU/EEA, wherever they process the data;\n- organisations elsewhere, when they offer goods or services to people in the EU/EEA, or follow their behaviour there.\n\n## Requirements\n\nArchitecture-relevant principles (paraphrased): lawfulness, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality, accountability; data subject rights (access, rectification, erasure, portability); data protection by design and by default.\n\nProvisions that shape a design (paraphrased):\n\n- **Article 4(5), pseudonymisation:** data that can be linked to a person only with additional information that is kept separately and protected. Recital 26: such data still counts as information on a person who can be identified; anonymous information falls outside the regulation. The Court of Justice made this more precise in 2025: it stays personal data for whoever can link it to a person, but it need not be personal data for a recipient who cannot.\n- **Articles 13 and 14, information:** people must be told who receives their data, or which kinds of recipients. According to the same judgment this is judged from the side of the sender, also when the recipient cannot recognise anybody.\n- **Article 17, erasure:** a person can ask for deletion of their data in the cases listed there. There are exceptions, for example when a law requires processing.\n- **Article 25, by design and by default:** build protection into the design, and by default process only the data needed for each purpose. This covers the amount, the period of storage and who can reach it.\n- **Article 33, reporting a leak:** the organisation that is responsible reports a leak of personal data to the supervisory authority without undue delay, and where possible within 72 hours after it found out. This is not needed when a risk to people is unlikely.\n- **Article 35, assessment beforehand:** when a kind of processing is likely to be a high risk to people, assess the effects before it starts.\n\n## Applicability\n\nAny data architecture processing personal data; strongly affects history, retention, immutable logs and copies.\n\n## Related Architecture Concepts\n\n[[Data Lifecycle]], [[Temporal Data Management]], [[Event Sourcing]], [[Pseudonymisation]], [[Anonymisation]], [[Crypto-Shredding]]. [[Select Personal Data Protection Technique]] helps to choose.\n\n## Related Controls\n\n[[Security Classification Control]].\n\n## Verification Notes\n\nOnly the articles and the judgment named above were checked. The judgment is about the similar rules for EU institutions. Legal interpretation belongs to the [[Privacy Specialist]] and legal counsel, not to this knowledge base.\n"
 }

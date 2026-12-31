@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "hypothesis",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Fictitious example requirement: the policy administration must reproduce any policy as it was valid on a date and as it was recorded at another date.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.1",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "23-examples/Policy State Is Reproducible As Known At Any Past Date.md",
   "relationships": [
     {
@@ -35,7 +42,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -44,5 +60,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Policy State Is Reproducible As Known At Any Past Date\n\n## Requirement\n\n**Fictitious, for illustration.** For every policy, the system shall reproduce its state as valid on any date V as it was known on any date T (T \u2265 V or T < V), for at least seven years.\n\n## Rationale\n\nBackdated premium corrections are frequent; regulators may ask how an invoice was computed at the time.\n\n## Acceptance Criteria\n\n- A query \"policy P, valid on V, as known at T\" returns the recorded values.\n- Correcting a past value does not change the result of queries with T before the correction.\n"
+  "body_markdown": "# Policy State Is Reproducible As Known At Any Past Date\n\n## Requirement\n\n**Fictitious, for illustration.** For every policy, the system shall reproduce its state as valid on any date V as it was known on any date T (any combination of the two dates, also when T is before V), for at least seven years.\n\n## Rationale\n\nBackdated premium corrections are frequent; regulators may ask how an invoice was computed at the time.\n\n## Acceptance Criteria\n\n- A query \"policy P, valid on V, as known at T\" returns the recorded values.\n- Correcting a past value does not change the result of queries with T before the correction.\n"
 }

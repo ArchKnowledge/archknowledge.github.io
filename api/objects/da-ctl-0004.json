@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Changes above the agreed threshold are reviewed for architectural validity against principles, layers and patterns.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/controls/Architecture Review Control.md",
   "relationships": [
     {
@@ -44,7 +51,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -53,5 +69,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Architecture Review Control\n\n## Control\n\nChanges above the agreed threshold are reviewed for architectural validity against principles, layers and patterns.\n\n## Purpose\n\nEstablish 'architecturally valid' as distinct from 'technically valid'.\n\n## Scope\n\nArchitecture changes; ADRs; new patterns and reference architectures.\n\n## Owner\n\n[[Data Architect]]; [[Architecture Board]] above threshold.\n\n## Trigger\n\nStep 3 of the [[Architecture Change Process]].\n\n## Evidence\n\nReview record referencing principles checked.\n\n## Validation\n\nManual review with checklist derived from principles; pull request review in this repository.\n\n## Exception Process\n\nPrinciple exception decided by [[Architecture Board]].\n\n## Consequences\n\nBlocking for governance approval.\n"
+  "body_markdown": "# Architecture Review Control\n\n## Control\n\nChanges above the agreed threshold are reviewed for architectural validity against principles, layers and patterns.\n\n## Purpose\n\nEstablish 'architecturally valid' as distinct from 'technically valid'.\n\n## Scope\n\nArchitecture changes; ADRs; new patterns and reference architectures.\n\n## Owner\n\n[[Data Architect]]; [[Architecture Board]] above threshold. A small organisation can do without a board: whoever decides first asks the people who are affected and the people who know the subject.\n\n## Trigger\n\nStep 3 of the [[Architecture Change Process]].\n\n## Evidence\n\nReview record referencing principles checked.\n\n## Validation\n\nManual review with checklist derived from principles; pull request review in this repository.\n\n## Exception Process\n\nPrinciple exception decided by [[Architecture Board]]. Without a board, whoever decides writes down the exception and the reason.\n\n## Consequences\n\nBlocking for governance approval.\n"
 }
