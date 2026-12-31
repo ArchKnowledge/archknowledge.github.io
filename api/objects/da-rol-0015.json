@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Governance body that approves architecture decisions above the agreed threshold and decides on exceptions and cross-domain conflicts.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Architecture Board.md",
   "relationships": [
     {
@@ -31,8 +38,25 @@
       "title": "Architecture Decision"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Harmel-Law, Scaling the Practice of Architecture, Conversationally, https://martinfowler.com/articles/scaling-architecture-conversationally.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Harmel-Law, Scaling the Practice of Architecture, Conversationally",
+      "date": "2026-12-31",
+      "note": "Grade C, a recognised author. Supports the way of working without a board: anyone may decide after asking those affected and experts, and records the advice. It does not describe the tasks of a board. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -41,5 +65,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Architecture Board\n\n## Purpose\n\nProvide a legitimate, cross-domain decision forum.\n\n## Responsibilities\n\n- Approve significant ADRs.\n- Grant or refuse exceptions to principles.\n- Resolve cross-domain conflicts.\n- Monitor architecture compliance.\n\n## Decision Rights\n\nData architecture level above threshold; exceptions to principles.\n\n## Inputs\n\nADRs; impact analyses; review reports.\n\n## Outputs\n\nGovernance decisions (recorded with the Governance Decision Template).\n\n## Required Competencies\n\nComposite: enterprise, data, security architects and business representatives.\n\n## Escalation Paths\n\nStrategic issues \u2192 executive management.\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Architecture Board\n\n## Purpose\n\nProvide a legitimate, cross-domain decision forum.\n\nA small organisation can do without a board. Then one person chooses, after asking the people who are affected and the people who know the subject, and keeps their advice.\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Approve significant ADRs.\n- Grant or refuse exceptions to principles.\n- Resolve cross-domain conflicts.\n- Monitor architecture compliance.\n\n## Decision Rights\n\nData architecture level above threshold; exceptions to principles.\n\n## Inputs\n\nADRs; impact analyses; review reports.\n\n## Outputs\n\nGovernance decisions (recorded with the Governance Decision Template).\n\n## Required Competencies\n\nComposite: enterprise, data, security architects and business representatives.\n\n## Escalation Paths\n\nStrategic issues \u2192 executive management.\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }

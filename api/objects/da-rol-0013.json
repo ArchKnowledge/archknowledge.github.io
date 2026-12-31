@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Architect responsible for security architecture, classification schemes and security controls for data.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Security Architect.md",
   "relationships": [
     {
@@ -43,8 +50,25 @@
       "title": "Select Encryption Key Management"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Government Digital and Data Profession Capability Framework, Security architect, https://ddat-capability-framework.service.gov.uk/role/security-architect"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Capability Framework, security architect",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: designs security for a system, recommends controls and advises owners of risks. It describes a job in the UK government, and does not say who may decide what. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -53,5 +77,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Security Architect\n\n## Purpose\n\nProtect data according to its classification and risk.\n\n## Responsibilities\n\n- Define classification scheme and security controls.\n- Review designs for security.\n- Advise on access models.\n\n## Decision Rights\n\nSecurity controls and classification rules; veto on security grounds via escalation.\n\n## Inputs\n\nRisk assessments; regulations; designs.\n\n## Outputs\n\nSecurity requirements; review outcomes.\n\n## Required Competencies\n\nSecurity architecture; IAM; cryptography.\n\n## Escalation Paths\n\nRisk acceptance \u2192 risk owner / [[Data Owner]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Security Architect\n\n## Purpose\n\nProtect data according to its classification and risk.\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Define classification scheme and security controls.\n- Review designs for security.\n- Advise on access models.\n\n## Decision Rights\n\nSecurity controls and classification rules; veto on security grounds via escalation.\n\n## Inputs\n\nRisk assessments; regulations; designs.\n\n## Outputs\n\nSecurity requirements; review outcomes.\n\n## Required Competencies\n\nSecurity architecture; IAM; cryptography.\n\n## Escalation Paths\n\nRisk acceptance \u2192 risk owner / [[Data Owner]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }

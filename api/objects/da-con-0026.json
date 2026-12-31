@@ -13,13 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "definition": "The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.",
   "aliases": [
     "Best Version of the Truth"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "12-master-data/Golden Record.md",
   "relationships": [
     {
@@ -50,6 +57,14 @@
       "ref": "IBM, What is master data management",
       "date": "2026-12-23",
       "note": "Grade B. Supports: one record that integrates data from various sources. Calls it a single source of truth, where this object says best-known version, and does not mention survivorship rules. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -61,5 +76,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Golden Record\n\n## Definition\n\nA Golden Record is the consolidated, best-known version of a master data entity, assembled from one or more source records according to matching and survivorship rules.\n\n## Explanation\n\nCreating a golden record requires: identity resolution (see [[Record Matching]]), linking source records (cross-reference), survivorship rules per attribute (which source wins, recency, completeness), and lineage back to contributing records. It is *best-known*, not *true*: its quality depends on sources and rules.\n\n## Distinctions\n\n- A golden record is not necessarily physically stored: in a registry-style hub it can be virtual.\n\n## Examples\n\n- One customer record combining the address from the CRM (most recent) and the birth date from the policy system (most trusted).\n"
+  "body_markdown": "# Golden Record\n\n## Definition\n\nA Golden Record is the consolidated, best-known version of a master data entity, assembled from one or more source records according to matching and survivorship rules.\n\n## Explanation\n\nCreating a golden record requires: identity resolution (see [[Record Matching]]), linking source records (cross-reference), survivorship rules per attribute (which source wins, recency, completeness), and lineage back to contributing records. It is *best-known*, not *true*: its quality depends on sources and rules.\n\nYou do not need one when one system already holds the best data, and the others follow it; see [[One Existing System Leads]].\n\n## Distinctions\n\n- A golden record is not necessarily physically stored: in a registry-style hub it can be virtual.\n\n## Examples\n\n- One customer record combining the address from the CRM (most recent) and the birth date from the policy system (most trusted).\n"
 }

@@ -13,15 +13,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "A number that is calculated in an agreed way from data to show how something is going, such as net revenue or average delivery time.",
   "aliases": [
-    "Key Performance Indicator",
-    "KPI",
     "Measure"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "14-analytics-bi/Metric.md",
   "relationships": [
     {
@@ -71,6 +76,14 @@
       "ref": "Microsoft, Unity Catalog metric views",
       "date": "2026-12-23",
       "note": "Grade A for Databricks, grade C in general. Supports: the calculation is defined separately from the properties that people group it by. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -82,5 +95,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Metric\n\n## Definition\n\nA Metric is a number that is calculated in an agreed way from data to show how something is going, such as net revenue or average delivery time.\n\n## Explanation\n\nA metric has a meaning, a calculation, a unit, and rules for what counts and what does not. It rests on a [[Business Concept]]: \"active customers\" cannot be calculated before it is agreed what an active customer is.\n\nThe calculation is separate from the grouping. \"Net revenue\" is one metric, whether it is shown per month or per region.\n\n## Distinctions\n\n- A metric \u2260 a target. \"95% on time\" is a target for the metric \"deliveries on time\".\n- A metric \u2260 a column. The same column can feed several metrics.\n- An average of averages is usually wrong. The metric has to say how it is added up.\n\n## Examples\n\n- Net revenue: gross revenue after discounts, in euros, without cancelled orders.\n"
+  "body_markdown": "# Metric\n\n## Definition\n\nA Metric is a number that is calculated in an agreed way from data to show how something is going, such as net revenue or average delivery time.\n\n## Explanation\n\nA metric has a meaning, a calculation, a unit, and rules for what counts and what does not. It rests on a [[Business Concept]]: \"active customers\" cannot be calculated before it is agreed what an active customer is.\n\nThe calculation is separate from the grouping. \"Net revenue\" is one metric, whether it is shown per month or per region.\n\n## Distinctions\n\n- A metric \u2260 a KPI (key performance indicator). A KPI is a metric that you steer by. Every KPI is a metric, but most metrics are not a KPI.\n- A metric \u2260 a target. \"95% on time\" is a target for the metric \"deliveries on time\".\n- A metric \u2260 a column. The same column can feed several metrics.\n- An average of averages is usually wrong. The metric has to say how it is added up.\n\n## Examples\n\n- Net revenue: gross revenue after discounts, in euros, without cancelled orders.\n"
 }

@@ -12,14 +12,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "A value that points to exactly one thing in a set and keeps pointing to it, whatever else changes.",
   "aliases": [
     "Unique Identifier",
     "Primary Key"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.1",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "03-data-modeling/logical/Identifier.md",
   "relationships": [
     {
@@ -68,6 +75,14 @@
       "ref": "Kimball Group, natural and durable keys",
       "date": "2026-12-23",
       "note": "Grade B. Supports: a key from a source system can change, for example when an employee leaves and returns, so a key of your own must stay the same. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -78,5 +93,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Identifier\n\n## Definition\n\nAn Identifier is a value that points to exactly one thing in a set and keeps pointing to it, whatever else changes.\n\n## Explanation\n\nOther records and systems refer to an identifier. That makes it hard to change later, and it is the reason to choose with care at the start.\n\nA good identifier has no meaning that can change. If a customer number contains the region, a customer who moves has the wrong number.\n\n## Distinctions\n\n- An identifier \u2260 a name. Two customers can have the same name, and a name can change.\n- An identifier \u2260 permission. Knowing the number of an invoice must not be enough to see it.\n\n## Examples\n\n- An order number, a country code, or a random value for each patient.\n"
+  "body_markdown": "# Identifier\n\n## Definition\n\nAn Identifier is a value that points to exactly one thing in a set and keeps pointing to it, whatever else changes.\n\n## Explanation\n\nOther records and systems refer to an identifier. That makes it hard to change later, and it is the reason to choose with care at the start.\n\nA good identifier has no meaning that can change. If a customer number contains the region, a customer who moves has the wrong number.\n\n[[Select Identifier Strategy]] helps to choose one.\n\n## Distinctions\n\n- An identifier \u2260 a name. Two customers can have the same name, and a name can change.\n- An identifier \u2260 permission. Knowing the number of an invoice must not be enough to see it.\n\n## Examples\n\n- An order number, a country code, or a random value for each patient.\n"
 }

@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Technical role operating the storage, security and availability of data according to owner decisions.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Data Custodian.md",
   "relationships": [
     {
@@ -32,8 +39,25 @@
       "title": "Governance Roles"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "UK Government, Data ownership model, https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, Data ownership model, data custodians",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: a technical expert on a system, who stores and disposes of data as the owner requires, and carries out decisions in that system. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -42,5 +66,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Custodian\n\n## Purpose\n\nSafeguard data technically without deciding on its meaning or use.\n\n## Responsibilities\n\n- Operate databases and platforms.\n- Implement access controls as decided.\n- Run backup, recovery and retention jobs.\n- Provide technical metadata.\n\n## Decision Rights\n\nTechnical/formal level: operational configuration within standards. No rights on meaning or access policy.\n\n## Inputs\n\nAccess decisions; retention rules; platform standards.\n\n## Outputs\n\nOperated environments; technical metadata; incident reports.\n\n## Required Competencies\n\nDatabase/platform operations; security operations.\n\n## Escalation Paths\n\nPolicy conflicts \u2192 [[Data Owner]]; technical conflicts \u2192 [[Platform Architect]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Data Custodian\n\n## Purpose\n\nSafeguard data technically without deciding on its meaning or use.\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Operate databases and platforms.\n- Implement access controls as decided.\n- Run backup, recovery and retention jobs.\n- Provide technical metadata.\n\n## Decision Rights\n\nTechnical/formal level: operational configuration within standards. No rights on meaning or access policy.\n\n## Inputs\n\nAccess decisions; retention rules; platform standards.\n\n## Outputs\n\nOperated environments; technical metadata; incident reports.\n\n## Required Competencies\n\nDatabase/platform operations; security operations.\n\n## Escalation Paths\n\nPolicy conflicts \u2192 [[Data Owner]]; technical conflicts \u2192 [[Platform Architect]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }

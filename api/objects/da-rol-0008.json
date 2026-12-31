@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Architect responsible for the realization of information in data structures, flows, history mechanisms and authoritative sources.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Data Architect.md",
   "relationships": [
     {
@@ -110,8 +117,25 @@
       "title": "Select Where Metrics Are Defined"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Government Digital and Data Profession Capability Framework, Data architect, https://ddat-capability-framework.service.gov.uk/role/data-architect"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Capability Framework, data architect",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: designs data models, and looks after metadata, integration and rules for data. It describes a job in the UK government, and does not say who may decide what. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -120,5 +144,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Architect\n\n## Purpose\n\nDesign data architecture that realizes information models within principles and standards.\n\n## Responsibilities\n\n- Design logical models and data flows.\n- Decide history, integration and MDM approaches (with ADRs).\n- Designate authoritative sources.\n- Perform impact analysis.\n\n## Decision Rights\n\nData architecture level: logical structures, integration style, history mechanism; above threshold via [[Architecture Board]].\n\n## Inputs\n\nInformation models; principles; platform capabilities.\n\n## Outputs\n\nLogical models; ADRs; data flow designs.\n\n## Required Competencies\n\nData modeling; integration; temporal data; governance.\n\n## Escalation Paths\n\nCross-domain or principle exceptions \u2192 [[Architecture Board]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Data Architect\n\n## Purpose\n\nDesign data architecture that realizes information models within principles and standards.\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Design logical models and data flows.\n- Decide history, integration and MDM approaches (with ADRs).\n- Designate authoritative sources.\n- Perform impact analysis.\n\n## Decision Rights\n\nData architecture level: logical structures, integration style, history mechanism; above threshold via [[Architecture Board]].\n\n## Inputs\n\nInformation models; principles; platform capabilities.\n\n## Outputs\n\nLogical models; ADRs; data flow designs.\n\n## Required Competencies\n\nData modeling; integration; temporal data; governance.\n\n## Escalation Paths\n\nCross-domain or principle exceptions \u2192 [[Architecture Board]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }

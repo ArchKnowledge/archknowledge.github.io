@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "A layer between stored data and the tools that use it, in which metrics and business names are defined once and calculated on request.",
   "aliases": [
     "Metrics Layer",
     "Headless BI"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "14-analytics-bi/Semantic Layer.md",
   "relationships": [
     {
@@ -52,6 +59,14 @@
       "ref": "Snowflake, Overview of semantic views",
       "date": "2026-12-23",
       "note": "Grade A for Snowflake, grade C in general. Supports: business terms and metrics are defined between users and the tables, and without them reports calculate differently. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -63,5 +78,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Semantic Layer\n\n## Definition\n\nA Semantic Layer is a layer between stored data and the tools that use it, in which metrics and business names are defined once and calculated on request.\n\n## Explanation\n\nA report asks for \"net revenue per region\". The layer knows the calculation, the tables and how to combine them, and returns the answer. All tools that ask get the same number.\n\nIt applies definitions. It does not decide what they should be. That is agreed for each [[Business Concept]] and [[Metric]].\n\n## Distinctions\n\n- A semantic layer \u2260 a [[Semantic Model]] in this knowledge base. The model says what things mean. The layer calculates with it.\n- Microsoft calls the data models of Power BI \"semantic models\". In the terms used here, those are a semantic layer inside one reporting product.\n\n## Examples\n\n- A dashboard, a spreadsheet and an AI assistant all ask the layer for \"net revenue\". Each groups it in its own way, and the totals agree.\n"
+  "body_markdown": "# Semantic Layer\n\n## Definition\n\nA Semantic Layer is a layer between stored data and the tools that use it, in which metrics and business names are defined once and calculated on request.\n\n## Explanation\n\nA report asks for \"net revenue per region\". The layer knows the calculation, the tables and how to combine them, and returns the answer. All tools that ask get the same number.\n\nIt applies definitions. It does not decide what they should be. That is agreed for each [[Business Concept]] and [[Metric]].\n\nWith a single reporting tool, you do not need a separate layer: define the metrics in that tool; see [[Metrics in the Reporting Tool]].\n\n## Distinctions\n\n- A semantic layer \u2260 a [[Semantic Model]] in this knowledge base. The model says what things mean. The layer calculates with it.\n- Microsoft calls the data models of Power BI \"semantic models\". In the terms used here, those are a semantic layer inside one reporting product.\n\n## Examples\n\n- A dashboard, a spreadsheet and an AI assistant all ask the layer for \"net revenue\". Each groups it in its own way, and the totals agree.\n"
 }

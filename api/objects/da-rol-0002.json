@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Operational role caring for data on behalf of the owner: definitions, metadata, quality rules and issue resolution.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Data Steward.md",
   "relationships": [
     {
@@ -50,8 +57,25 @@
       "title": "Human Review of Doubtful Matches"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "UK Government, Data ownership model, https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, Data ownership model, data stewards",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: daily work for the owner, on quality, access requests, standards and a glossary, together with custodians. It does not mention reference data. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -61,5 +85,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Steward\n\n## Purpose\n\nTurn owner decisions into maintained definitions, metadata and quality rules ([[Data Stewardship]]).\n\n## Responsibilities\n\n- Draft and maintain definitions and synonyms.\n- Define and monitor quality rules; triage issues.\n- Maintain business metadata and reference data.\n- Coordinate with custodians on fixes.\n\n## Decision Rights\n\nProposes at the semantic level; decides on routine metadata maintenance within approved definitions.\n\n## Inputs\n\nOwner decisions; quality measurements; user questions.\n\n## Outputs\n\nDefinitions (proposed); rules; issue resolutions; metadata.\n\n## Required Competencies\n\nDomain knowledge; data quality methods; facilitation.\n\n## Escalation Paths\n\nUnresolved issues \u2192 [[Data Owner]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Data Steward\n\n## Purpose\n\nTurn owner decisions into maintained definitions, metadata and quality rules ([[Data Stewardship]]).\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Draft and maintain definitions and synonyms.\n- Define and monitor quality rules; triage issues.\n- Maintain business metadata and reference data.\n- Coordinate with custodians on fixes.\n\n## Decision Rights\n\nProposes at the semantic level; decides on routine metadata maintenance within approved definitions.\n\n## Inputs\n\nOwner decisions; quality measurements; user questions.\n\n## Outputs\n\nDefinitions (proposed); rules; issue resolutions; metadata.\n\n## Required Competencies\n\nDomain knowledge; data quality methods; facilitation.\n\n## Escalation Paths\n\nUnresolved issues \u2192 [[Data Owner]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }

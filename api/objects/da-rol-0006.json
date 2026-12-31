@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Specialist who formalises semantic models as ontologies and ensures their logical consistency.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Ontology Engineer.md",
   "relationships": [
     {
@@ -32,7 +39,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown. No source supports the division of tasks."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -41,5 +57,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Ontology Engineer\n\n## Purpose\n\nProvide formal rigor where machine reasoning is required.\n\n## Responsibilities\n\n- Formalise concepts as OWL classes, properties and axioms.\n- Run reasoners and consistency checks.\n- Manage IRIs, namespaces and versioning of ontologies.\n\n## Decision Rights\n\nFormal semantic level: axioms and formal consistency, within approved meaning.\n\n## Inputs\n\nApproved definitions; semantic model.\n\n## Outputs\n\nOntologies; consistency reports.\n\n## Required Competencies\n\nDescription logics; OWL; RDF tooling.\n\n## Escalation Paths\n\nMeaning ambiguities \u2192 [[Semantic Architect]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Ontology Engineer\n\n## Purpose\n\nProvide formal rigor where machine reasoning is required.\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Formalise concepts as OWL classes, properties and axioms.\n- Run reasoners and consistency checks.\n- Manage IRIs, namespaces and versioning of ontologies.\n\n## Decision Rights\n\nFormal semantic level: axioms and formal consistency, within approved meaning.\n\n## Inputs\n\nApproved definitions; semantic model.\n\n## Outputs\n\nOntologies; consistency reports.\n\n## Required Competencies\n\nDescription logics; OWL; RDF tooling.\n\n## Escalation Paths\n\nMeaning ambiguities \u2192 [[Semantic Architect]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }

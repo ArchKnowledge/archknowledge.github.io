@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Architect responsible for the design of a specific solution within enterprise and data architecture constraints.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "06-data-governance/roles/Solution Architect.md",
   "relationships": [
     {
@@ -86,8 +93,25 @@
       "title": "Select Vector Search Placement"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Government Digital and Data Profession Capability Framework, Solution architect, https://ddat-capability-framework.service.gov.uk/role/solution-architect"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Capability Framework, solution architect",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: designs a solution for one problem, within its scope and the goals of the organisation. It describes a job in the UK government, and does not say who may decide what. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -96,5 +120,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Solution Architect\n\n## Purpose\n\nDeliver solution designs that honour higher-layer decisions.\n\n## Responsibilities\n\n- Design solution components and interfaces.\n- Select integration style per flow ([[Select Data Integration Style]]).\n- Escalate when higher-layer decisions cannot be honoured.\n\n## Decision Rights\n\nTechnical level within standards; data architecture choices for the solution below threshold.\n\n## Inputs\n\nRequirements; data architecture; platform standards.\n\n## Outputs\n\nSolution designs; solution ADRs.\n\n## Required Competencies\n\nSolution design; integration; delivery.\n\n## Escalation Paths\n\nConflicts with data architecture \u2192 [[Data Architect]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
+  "body_markdown": "# Solution Architect\n\n## Purpose\n\nDeliver solution designs that honour higher-layer decisions.\n\nThis is a role, not a job. One person can have several; see [[Governance Roles]].\n\n## Responsibilities\n\n- Design solution components and interfaces.\n- Select integration style per flow ([[Select Data Integration Style]]).\n- Escalate when higher-layer decisions cannot be honoured.\n\n## Decision Rights\n\nTechnical level within standards; data architecture choices for the solution below threshold.\n\n## Inputs\n\nRequirements; data architecture; platform standards.\n\n## Outputs\n\nSolution designs; solution ADRs.\n\n## Required Competencies\n\nSolution design; integration; delivery.\n\n## Escalation Paths\n\nConflicts with data architecture \u2192 [[Data Architect]].\n\n## Related Governance Processes\n\n- [[Decision Rights Model]]\n- [[Architecture Change Process]]\n- [[Governance Lifecycle]]\n"
 }
