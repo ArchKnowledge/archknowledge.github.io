@@ -47,26 +47,22 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 507 of the 507 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 504 of the 507 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-gov"></span>Governance model · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
   <h1>Governance Lifecycle</h1>
   <p class="lead">The lifecycle states of governed artifacts and knowledge objects, the allowed and invalid transitions, and who may perform each transition.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Define the states a governed artifact (knowledge object, definition, model, decision) moves through, and which transitions are allowed. Machine-readable in <code>00-system/governance/lifecycle.yaml</code>; enforced by <code>dakb.py validate --base &lt;ref&gt;</code>.</p>
 <h2>Scope</h2>
 <p>All objects in this repository; reusable for data definitions and models.</p>
 <h2>States</h2>
-<pre tabindex="0" role="group" aria-label="Text block: States"><code class="language-text">draft ─▶ proposed ─▶ under-review ─▶ validated ─▶ approved ─▶ published ─▶ implemented*
-  ▲          │            │  │            │                     │   │           │
-  └──────────┘            │  └▶ rejected ◀┘                     │   ▼           ▼
-  ▲  (withdraw/rework)    │        │                            │ deprecated ─▶ retired
-  └───────────────────────┘◀───────┘            (revision) under-review ◀┘
-* implemented: decision-type objects only
+<p>The usual route has five steps:</p>
+<pre tabindex="0" role="group" aria-label="Text block: States"><code class="language-text">draft ─▶ proposed ─▶ validated ─▶ approved ─▶ published
 </code></pre>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table: States"><table>
 <thead>
@@ -79,37 +75,54 @@
 <tbody>
 <tr>
 <td>draft</td>
-<td>being authored</td>
+<td>being written</td>
 <td>author</td>
 </tr>
 <tr>
 <td>proposed</td>
-<td>submitted for governance; <strong>maximum state an LLM may set</strong></td>
-<td>author / LLM</td>
-</tr>
-<tr>
-<td>under-review</td>
-<td>reviewer assigned and reviewing</td>
-<td>domain owner</td>
+<td>ready for others; <strong>the furthest that AI may go</strong></td>
+<td>author / AI</td>
 </tr>
 <tr>
 <td>validated</td>
-<td>review and automated validation passed</td>
+<td>a person has reviewed this version, and the checks pass</td>
 <td>reviewer</td>
 </tr>
 <tr>
 <td>approved</td>
-<td>approved by role with decision rights</td>
+<td>a second person with the right role has decided</td>
 <td>approver (<a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>)</td>
 </tr>
 <tr>
 <td>published</td>
-<td>released in a knowledge release</td>
+<td>part of a release</td>
 <td>publisher</td>
+</tr>
+</tbody>
+</table></div>
+<p>The other states are for special cases:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: States"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+<th>Who sets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>under-review</td>
+<td>a reviewer is looking at it; optional</td>
+<td>reviewer</td>
+</tr>
+<tr>
+<td>rejected</td>
+<td>not accepted; can be reworked</td>
+<td>reviewer / approver</td>
 </tr>
 <tr>
 <td>implemented</td>
-<td>decision realized in architecture</td>
+<td>carried out in a real architecture; decisions only</td>
 <td>owner, with evidence</td>
 </tr>
 <tr>
@@ -119,18 +132,13 @@
 </tr>
 <tr>
 <td>retired</td>
-<td>withdrawn, kept for traceability</td>
+<td>withdrawn, kept so that old links still work</td>
 <td>approver</td>
-</tr>
-<tr>
-<td>rejected</td>
-<td>not accepted</td>
-<td>reviewer / approver</td>
 </tr>
 </tbody>
 </table></div>
 <h2>Allowed Transitions</h2>
-<p><code>draft→proposed</code>, <code>proposed→draft</code>, <code>proposed→under-review</code>, <code>under-review→proposed</code>, <code>under-review→validated</code>, <code>under-review→draft</code>, <code>under-review→rejected</code>, <code>validated→approved</code>, <code>validated→under-review</code>, <code>validated→rejected</code>, <code>approved→published</code>, <code>approved→deprecated</code>, <code>published→implemented</code>, <code>published→under-review</code> (revision, requires explicit approval), <code>published→deprecated</code>, <code>implemented→deprecated</code>, <code>deprecated→retired</code>, <code>rejected→draft</code>.</p>
+<p><code>draft→proposed</code>, <code>proposed→draft</code>, <code>proposed→validated</code>, <code>proposed→under-review</code>, <code>under-review→proposed</code>, <code>under-review→validated</code>, <code>under-review→draft</code>, <code>under-review→rejected</code>, <code>validated→approved</code>, <code>validated→under-review</code>, <code>validated→rejected</code>, <code>approved→published</code>, <code>approved→deprecated</code>, <code>published→implemented</code>, <code>published→under-review</code> (revision, requires explicit approval), <code>published→deprecated</code>, <code>implemented→deprecated</code>, <code>deprecated→retired</code>, <code>rejected→draft</code>.</p>
 <h2>Invalid Transitions (examples)</h2>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table: Invalid Transitions (examples)"><table>
 <thead>
@@ -166,12 +174,14 @@
 </tr>
 </tbody>
 </table></div>
+<h2>Validated Requires a Review</h2>
+<p>From <code>validated</code> on, <code>evidence</code> holds a review by a person of the version as it is now. A source that somebody checked is not enough. The validator refuses the status without it.</p>
 <h2>Approval Requires a Governance Record</h2>
 <p>A transition into <code>approved</code>, <code>published</code>, <code>implemented</code>, <code>deprecated</code> or <code>retired</code> is valid only together with a governance record for the object's current version (<a class="ref t-gov" href="../knowledge/da-grl-0001.html">Status Change Requires Governance Record</a>). Editing the status field alone is rejected by validation.</p>
 <h2>Change Statuses Are Not the Same</h2>
 <p>For changes, the <a class="ref t-gov" href="../knowledge/da-gov-0005.html">Architecture Change Process</a> distinguishes: change proposed ≠ technically valid ≠ architecturally valid ≠ governance approved ≠ implemented.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0004</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/Governance%20Lifecycle.md">16-architecture-governance/Governance Lifecycle.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0004</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/Governance%20Lifecycle.md">16-architecture-governance/Governance Lifecycle.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0004.html">Separate Lifecycle Status from Knowledge Quality</a><span class="muted">Decision</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0001.html">Status Change Requires Governance Record</a><span class="muted">Governance rule</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
