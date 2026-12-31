@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 316 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Compatible Change</h1>
   <p class="lead">A change to shared data after which everyone who already uses the data can go on without changing anything.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>A Compatible Change is a change to shared data after which everyone who already uses the data can go on without changing anything. Any other change is a breaking change.</p>
@@ -94,6 +94,7 @@
 </tbody>
 </table></div>
 <p>There are two directions. New programs must be able to read old data, for example messages that were kept. And old programs must be able to read new data, as long as they are not updated.</p>
+<p>Does a change break something after all? <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a> helps to choose how to bring it in.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>Compatible ≠ harmless. A new optional field with personal data breaks no program, but may break a privacy rule.</li>
@@ -104,7 +105,7 @@
 <li>Adding "preferred language" to a customer record is compatible. Splitting "name" into two fields is not.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0039</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/09-data-integration/Compatible%20Change.md">09-data-integration/Compatible Change.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0039</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/09-data-integration/Compatible%20Change.md">09-data-integration/Compatible Change.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a><span class="muted">Decision</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a><span class="muted">Pattern</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0006.html">Shared Data Change Example</a><span class="muted">Example</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0061.html">Compatible Changes Only</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0064.html">Coordinated Change</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0062.html">Parallel Change</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0065.html">Tolerant Reader</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0063.html">Versions Side by Side</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Google, AIP-180 Backwards compatibility, <a href="https://google.aip.dev/180">https://google.aip.dev/180</a></li><li>Confluent, Schema evolution and compatibility, <a href="https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html">https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html</a></li></ul>

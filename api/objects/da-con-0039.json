@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "definition": "A change to shared data after which everyone who already uses the data can go on without changing anything.",
   "aliases": [
     "Backward Compatibility",
     "Non-Breaking Change",
     "Schema Evolution"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.1",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "09-data-integration/Compatible Change.md",
   "relationships": [
     {
@@ -89,6 +96,14 @@
       "ref": "Confluent, Schema evolution and compatibility",
       "date": "2026-12-24",
       "note": "Grade A for Confluent Schema Registry, grade C in general. Supports: the difference between new readers of old data and old readers of new data. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -100,5 +115,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Compatible Change\n\n## Definition\n\nA Compatible Change is a change to shared data after which everyone who already uses the data can go on without changing anything. Any other change is a breaking change.\n\n## Explanation\n\n| Change | Usually |\n|---|---|\n| Add an optional field | compatible |\n| Add a required field to what others send you | breaking |\n| Remove or rename a field | breaking |\n| Change a type or a format | breaking |\n| Add a value to a fixed list | depends on how users handle an unknown value |\n| Keep the field, but change what it means | breaking, and no tool notices |\n\nThere are two directions. New programs must be able to read old data, for example messages that were kept. And old programs must be able to read new data, as long as they are not updated.\n\n## Distinctions\n\n- Compatible \u2260 harmless. A new optional field with personal data breaks no program, but may break a privacy rule.\n- Same structure \u2260 compatible. If \"amount\" changes from without tax to with tax, every total is wrong and nothing fails.\n\n## Examples\n\n- Adding \"preferred language\" to a customer record is compatible. Splitting \"name\" into two fields is not.\n"
+  "body_markdown": "# Compatible Change\n\n## Definition\n\nA Compatible Change is a change to shared data after which everyone who already uses the data can go on without changing anything. Any other change is a breaking change.\n\n## Explanation\n\n| Change | Usually |\n|---|---|\n| Add an optional field | compatible |\n| Add a required field to what others send you | breaking |\n| Remove or rename a field | breaking |\n| Change a type or a format | breaking |\n| Add a value to a fixed list | depends on how users handle an unknown value |\n| Keep the field, but change what it means | breaking, and no tool notices |\n\nThere are two directions. New programs must be able to read old data, for example messages that were kept. And old programs must be able to read new data, as long as they are not updated.\n\nDoes a change break something after all? [[Select Schema Change Policy]] helps to choose how to bring it in.\n\n## Distinctions\n\n- Compatible \u2260 harmless. A new optional field with personal data breaks no program, but may break a privacy rule.\n- Same structure \u2260 compatible. If \"amount\" changes from without tax to with tax, every total is wrong and nothing fails.\n\n## Examples\n\n- Adding \"preferred language\" to a customer record is compatible. Splitting \"name\" into two fields is not.\n"
 }

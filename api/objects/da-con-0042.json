@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "definition": "Deciding whether two or more records are about the same person, organisation or thing.",
   "aliases": [
     "Entity Resolution",
@@ -23,6 +23,13 @@
     "Identity Resolution",
     "Deduplication"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "12-master-data/Record Matching.md",
   "relationships": [
     {
@@ -90,6 +97,14 @@
       "ref": "Winkler 2006",
       "date": "2026-12-24",
       "note": "Grade B. Supports: matching finds duplicates when there is no unique identifier, mainly with names, addresses and other fields; names for the same work differ per field. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -101,5 +116,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Record Matching\n\n## Definition\n\nRecord Matching is deciding whether two or more records are about the same person, organisation or thing.\n\n## Explanation\n\n\"J. Smith, Mill Lane 4\" and \"Jane Smith, 4 Mill Ln\" may be one customer or two. No method is always right. There are two kinds of mistakes, and fewer of one usually means more of the other:\n\n| Mistake | What happens | Example of harm |\n|---|---|---|\n| False match | Two people become one | A patient gets the medicine of another |\n| Missed match | One person stays two | A customer gets the same letter twice |\n\nWhich mistake is worse depends on the use, not on the technique. Decide that first.\n\nMost matching has the same steps: write the fields in the same way, choose which pairs are worth comparing, compare them, decide, and keep the result as a link between the records.\n\n## Distinctions\n\n- Record Matching \u2260 [[Golden Record]]. Matching decides *that* records belong together. The rules for a golden record then decide *which value* wins.\n- Matching \u2260 merging. You can link records and leave them as they are; see [[Merging Without a Way Back]].\n\n## Examples\n\n- A web shop and its call centre each have a list of customers. Matching shows which ones are on both.\n\n## Open Questions\n\n- The names differ per field: record linkage in statistics, entity resolution in computer science and deduplication within one list. This knowledge base treats them as one concept.\n"
+  "body_markdown": "# Record Matching\n\n## Definition\n\nRecord Matching is deciding whether two or more records are about the same person, organisation or thing.\n\n## Explanation\n\n\"J. Smith, Mill Lane 4\" and \"Jane Smith, 4 Mill Ln\" may be one customer or two. No method is always right. There are two kinds of mistakes, and fewer of one usually means more of the other:\n\n| Mistake | What happens | Example of harm |\n|---|---|---|\n| False match | Two people become one | A patient gets the medicine of another |\n| Missed match | One person stays two | A customer gets the same letter twice |\n\nWhich mistake is worse depends on the use, not on the technique. Decide that first.\n\nMost matching has the same steps: write the fields in the same way, choose which pairs are worth comparing, compare them, decide, and keep the result as a link between the records.\n\nFor a few hundred records, once, you need no program: people can compare them; see [[Small Job by Hand]]. [[Select Record Matching Approach]] helps to choose.\n\n## Distinctions\n\n- Record Matching \u2260 [[Golden Record]]. Matching decides *that* records belong together. The rules for a golden record then decide *which value* wins.\n- Matching \u2260 merging. You can link records and leave them as they are; see [[Merging Without a Way Back]].\n\n## Examples\n\n- A web shop and its call centre each have a list of customers. Matching shows which ones are on both.\n\n## Open Questions\n\n- The names differ per field: record linkage in statistics, entity resolution in computer science and deduplication within one list. This knowledge base treats them as one concept.\n"
 }

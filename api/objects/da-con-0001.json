@@ -12,13 +12,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "The discipline and resulting structures that define how an organisation's data is described, organised, integrated, governed and realized across systems, from business meaning to technical implementation.",
   "aliases": [
     "DA"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "02-architecture/concepts/Data Architecture.md",
   "relationships": [
     {
@@ -101,7 +108,8 @@
     }
   ],
   "sources": [
-    "Society of American Archivists, Dictionary of Archives Terminology, data architecture (quotes US GAO 2002), https://dictionary.archivists.org/entry/data-architecture.html"
+    "Society of American Archivists, Dictionary of Archives Terminology, data architecture (quotes US GAO 2002), https://dictionary.archivists.org/entry/data-architecture.html",
+    "IBM, What is data architecture?, https://www.ibm.com/think/topics/data-architecture"
   ],
   "evidence": [
     {
@@ -109,6 +117,20 @@
       "ref": "SAA Dictionary, data architecture",
       "date": "2026-12-23",
       "note": "Grade C: no evidence found of review by others. Supports in part: the description of data and its relationships in support of the organisation's goals, and as a basis for system design. Not covered: integration, governance and realization. The GAO publication was not opened. No archived copy saved yet. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "IBM, What is data architecture?",
+      "date": "2026-12-31",
+      "note": "Grade C, a vendor on a wide subject. Supports: how data is collected, transformed, moved, stored, used and governed across an organisation. It says little about the meaning of data. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -119,5 +141,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Architecture\n\n## Definition\n\nData Architecture is the discipline and the resulting set of structures that define how an organisation's data is described, organised, integrated, governed and realized across systems \u2014 from business meaning down to technical implementation.\n\n## Explanation\n\nData Architecture spans the whole [[Architecture Layer]] stack. It is not a single model or a single platform; it is the coherent set of decisions that determine:\n\n- which data exists and what it means (in cooperation with [[Semantic Model|semantic]] and [[Information Architecture|information architecture]]);\n- how data is structured ([[Data Model|data models]] at conceptual, logical and physical level);\n- where data is authoritative and how it moves ([[Data Integration]], [[Each Data Element Has an Authoritative Source]]);\n- how data is stored and processed ([[Data Platform]]);\n- how data changes over time ([[Data Lifecycle]], [[Temporal Data Management]]);\n- how all of this is governed ([[Data Governance]], [[Architecture Governance Model]]).\n\nIts outputs are models, principles, standards, patterns, [[Architecture Decision|architecture decisions]] and reference architectures.\n\n## Distinctions\n\n- **Not the same as [[Information Architecture]]**: information architecture focuses on the structure and meaning of information as used by people and processes; data architecture additionally covers realization, integration, platforms and operations. The boundary is contested (see Open Questions).\n- **Not the same as a [[Data Platform]]**: a platform is one realization component of the architecture.\n- **Not the same as data modeling** ([[Data Model]]): modeling is one of the core activities within data architecture.\n\n## Examples\n\n- Defining that customer data is authoritative in one system and replicated elsewhere via [[Change Data Capture]].\n- Deciding that historical data must be reconstructable for seven years, and choosing a [[Bitemporal Data Model]] to realize that.\n\n## Open Questions\n\n- The boundary between data architecture and information architecture differs between frameworks. This knowledge base treats them as overlapping disciplines with different emphasis; the interpretation is `expert-interpretation` and awaits review.\n"
+  "body_markdown": "# Data Architecture\n\n## Definition\n\nData Architecture is the discipline and the resulting set of structures that define how an organisation's data is described, organised, integrated, governed and realized across systems \u2014 from business meaning down to technical implementation.\n\n## Explanation\n\nData Architecture spans the whole [[Architecture Layer]] stack. It is not a single model or a single platform; it is the coherent set of decisions that determine:\n\n- which data exists and what it means (in cooperation with [[Semantic Model|semantic]] and [[Information Architecture|information architecture]]);\n- how data is structured ([[Data Model|data models]] at conceptual, logical and physical level);\n- where data is authoritative and how it moves ([[Data Integration]], [[Each Data Element Has an Authoritative Source]]);\n- how data is stored and processed ([[Data Platform]]);\n- how data changes over time ([[Data Lifecycle]], [[Temporal Data Management]]);\n- how all of this is governed ([[Data Governance]], [[Architecture Governance Model]]).\n\nIts outputs are models, principles, standards, patterns, [[Architecture Decision|architecture decisions]] and reference architectures.\n\n## Distinctions\n\n- **Not the same as [[Information Architecture]]**: information architecture focuses on the structure and meaning of information as used by people and processes; data architecture additionally covers realization, integration, platforms and operations. The boundary is contested (see Open Questions).\n- **Not the same as a [[Data Platform]]**: a platform is one realization component of the architecture.\n- **Not the same as data modeling** ([[Data Model]]): modeling is one of the core activities within data architecture.\n\n## Examples\n\n- Defining that customer data is authoritative in one system and replicated elsewhere via [[Change Data Capture]].\n- Deciding that a claim from years ago must be explained with what was known then, although policies are corrected with a date in the past, and choosing a [[Bitemporal Data Model]] to realize that.\n\n## Open Questions\n\n- The boundary between data architecture and information architecture differs between frameworks. This knowledge base treats them as overlapping disciplines with different emphasis; the interpretation is `expert-interpretation` and awaits review.\n"
 }

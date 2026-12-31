@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 316 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-migration.html">Data Migration</a></p>
   <h1>Data Migration</h1>
   <p class="lead">The controlled, one-time or phased transfer of data from source systems to target systems, including mapping, transformation, cleansing, validation and reconciliation, with preserved meaning and traceability.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>Data Migration is the controlled, one-time or phased transfer of data from source systems to target systems — including mapping, transformation, cleansing, validation and reconciliation — with preserved meaning and traceability.</p>
@@ -67,7 +67,8 @@
 <li><strong>Quality treatment</strong>: cleanse at source, in transit, or accept and flag.</li>
 <li><strong>Reconciliation</strong>: prove completeness and correctness (counts, sums, samples, business checks).</li>
 <li><strong>History</strong>: decide whether history migrates, and in which temporal form.</li>
-<li><strong>Cut-over approach</strong>: <a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a> or <a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a>.</li>
+<li><strong>Cut-over approach</strong>: <a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a> or <a class="ref t-pattern" href="../knowledge/da-pat-0134.html">Migration with a Running Copy</a>. For very little data, a <a class="ref t-pattern" href="../knowledge/da-pat-0139.html">Small Job by Hand</a> is enough. <a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a> helps to choose.</li>
+<li><strong>Rehearsal</strong>: go through the whole move beforehand, with real amounts of data, and time it.</li>
 </ol>
 <h2>Distinctions</h2>
 <ul>
@@ -79,7 +80,7 @@
 <li>Moving policy administration from a legacy mainframe to a package system in three product-line waves.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0024</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.2</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/11-data-migration/Data%20Migration.md">11-data-migration/Data Migration.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0024</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-migration.html">Data Migration</a></dd><dt>Layer</dt><dd>logical, physical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/11-data-migration/Data%20Migration.md">11-data-migration/Data Migration.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0009.html">Select Data Migration Approach</a><span class="muted">Decision</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0017.html">Data Lineage</a><span class="muted">Concept</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0010.html">Migration Is Reconciled</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0016.html">Big Bang Data Migration</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0004.html">Data Migration Reference Architecture</a><span class="muted">Reference architecture</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0134.html">Migration with a Running Copy</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0015.html">Phased Data Migration</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0139.html">Small Job by Hand</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, <a href="https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf">https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf</a></li></ul>

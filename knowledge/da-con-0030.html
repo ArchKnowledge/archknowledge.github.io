@@ -47,20 +47,21 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 316 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Data Access Control</h1>
   <p class="lead">The process of granting or denying requests to read, change or use data, based on agreed rules.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>Data Access Control is the process of granting or denying requests to read, change or use data, based on agreed rules.</p>
 <h2>Explanation</h2>
 <p>Three questions belong together: who is asking, what may they do, and which data is it about? The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> decides on the rules, and the <a class="ref t-gov" href="../knowledge/da-rol-0013.html">Security Architect</a> on how they are enforced. The <a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a> tells how sensitive the data is.</p>
 <p><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a> helps to choose between rules by role and rules by attributes.</p>
+<p>Give people no more rights than they need for their work. Take rights away when their work changes or when they leave, and look now and then whether the list still fits.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>Access control vs <strong>authentication</strong>: authentication checks who someone is. Access control decides what this person may do.</li>
@@ -71,10 +72,10 @@
 <li>A claims handler may read claims, but may not change the bank account of a customer.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0030</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/15-security-privacy/Data%20Access%20Control.md">15-security-privacy/Data Access Control.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0030</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/15-security-privacy/Data%20Access%20Control.md">15-security-privacy/Data Access Control.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0044.html">Answers Within User Rights</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0021.html">Attribute-Based Access Control</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0128.html">Emergency Access</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0127.html">Relationship-Based Access Control</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0020.html">Role-Based Access Control</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>NIST, Computer Security Resource Center Glossary, Access Control (from CNSSI 4009), <a href="https://csrc.nist.gov/glossary/term/access_control">https://csrc.nist.gov/glossary/term/access_control</a></li></ul>
+      <h2>Sources</h2><ul><li>NIST, Computer Security Resource Center Glossary, Access Control (from CNSSI 4009), <a href="https://csrc.nist.gov/glossary/term/access_control">https://csrc.nist.gov/glossary/term/access_control</a></li><li>NIST, Computer Security Resource Center Glossary, Least Privilege, <a href="https://csrc.nist.gov/glossary/term/least_privilege">https://csrc.nist.gov/glossary/term/least_privilege</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0030%20-%20Data%20Access%20Control">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

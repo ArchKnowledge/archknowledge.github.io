@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 316 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Architecture Decision</h1>
   <p class="lead">A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently of the architecture documentation it shapes.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>An Architecture Decision is a justified choice between alternatives that affects the structure, qualities or constraints of an architecture. It is recorded as a separate object (an Architecture Decision Record, ADR) so it can be traced, reviewed and superseded independently of the documentation it shapes.</p>
@@ -62,6 +62,7 @@
 <p>A decision record captures: context, problem, options, evaluation criteria, trade-offs, decision, consequences, assumptions and constraints. Recording decisions separately supports <a class="ref t-principle" href="../knowledge/da-pri-0007.html">traceability</a> from knowledge to implementation.</p>
 <p>Decisions belong to a <a class="ref t-concept" href="../knowledge/da-con-0003.html">layer</a>: semantic decisions (meaning) are taken by different roles than physical design decisions (see <a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>).</p>
 <p>In this knowledge base, reusable decisions are captured as decision records (e.g. <a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a>) and their logic as decision trees (e.g. <a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a>).</p>
+<p>A small decision does not need all of these. One page with the context, the decision and its consequences is enough, as long as a reader understands why.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>A <strong>decision</strong> is not a <strong>principle</strong>: a principle guides many decisions; a decision applies in a context.</li>
@@ -74,10 +75,10 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a>.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0004</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/concepts/Architecture%20Decision.md">02-architecture/concepts/Architecture Decision.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0004</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/concepts/Architecture%20Decision.md">02-architecture/concepts/Architecture Decision.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0007.html">Architecture Decisions Are Traceable</a><span class="muted">Principle</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0015.html">Architecture Board</a><span class="muted">Role</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0005.html">Decision Approval Control</a><span class="muted">Control</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0006.html">Traceability Control</a><span class="muted">Control</span></td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0003.html">Decisions Belong to Their Layer</a><span class="muted">Principle</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0004.html">Architecture Decisions Are Recorded</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0040.html">Software Sourcing</a><span class="muted">Concept</span></td></tr><tr><td><code>required-by</code></td><td><a class="ref t-concept" href="../knowledge/da-cap-0002.html">Architecture Decision Management Capability</a><span class="muted">Capability</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Harrison, Avgeriou &amp; Zdun, Using Patterns to Capture Architectural Decisions, IEEE Software 24(4), 2007, <a href="https://doi.org/10.1109/MS.2007.124">https://doi.org/10.1109/MS.2007.124</a></li></ul>
+      <h2>Sources</h2><ul><li>Harrison, Avgeriou &amp; Zdun, Using Patterns to Capture Architectural Decisions, IEEE Software 24(4), 2007, <a href="https://doi.org/10.1109/MS.2007.124">https://doi.org/10.1109/MS.2007.124</a></li><li>Nygard, Documenting Architecture Decisions, 2011, <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0004%20-%20Architecture%20Decision">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

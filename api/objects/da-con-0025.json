@@ -13,10 +13,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "definition": "The data about core business entities \u2014 such as parties, products, locations and assets \u2014 that is shared across processes and systems and provides context to transactions.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "12-master-data/Master Data.md",
   "relationships": [
     {
@@ -89,6 +96,14 @@
       "ref": "IBM, What is master data management",
       "date": "2026-12-23",
       "note": "Grade B. Supports: core data that describes key business entities such as customers, products and locations, shared by several systems. Does not mention the context for transactions. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -99,5 +114,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Master Data\n\n## Definition\n\nMaster Data is the data about core business entities \u2014 parties, products, locations, assets \u2014 that is shared across processes and systems and provides context to transactions.\n\n## Explanation\n\nMaster data is characterised by: sharing across many processes, relatively slow change, high impact of errors, and identity problems (the same customer in five systems). Master data management (MDM) addresses identity resolution, consolidation into a [[Golden Record]], distribution, and governance.\n\nThe architecture style (registry, consolidation, coexistence, centralized) is selected with [[Master Data Architecture Decision Tree]] and realized by a [[Master Data Hub]].\n\n## Distinctions\n\n- Master data vs [[Reference Data]]: reference data classifies (code lists: country, currency, status); master data describes business entities. Reference data is usually smaller, more stable, and often externally defined. The two are frequently confused; they are linked with `distinct-from`.\n- Master data vs **transactional data**: transactions (orders, claims) reference master data.\n\n## Examples\n\n- Customer, supplier, product, employee, site.\n"
+  "body_markdown": "# Master Data\n\n## Definition\n\nMaster Data is the data about core business entities \u2014 parties, products, locations, assets \u2014 that is shared across processes and systems and provides context to transactions.\n\n## Explanation\n\nMaster data is characterised by: sharing across many processes, relatively slow change, high impact of errors, and identity problems (the same customer in five systems). Master data management (MDM) addresses identity resolution, consolidation into a [[Golden Record]], distribution, and governance.\n\nThe architecture style (registry, consolidation, coexistence, centralized) is selected with [[Master Data Architecture Decision Tree]] and realized by a [[Master Data Hub]].\n\nYou do not always need a hub. When one of the systems can hold all the data, let it lead and give the others a copy; see [[One Existing System Leads]].\n\n## Distinctions\n\n- Master data vs [[Reference Data]]: reference data classifies (code lists: country, currency, status); master data describes business entities. Reference data is usually smaller, more stable, and often externally defined. The two are often confused.\n- Master data vs **transactional data**: transactions (orders, claims) reference master data.\n\n## Examples\n\n- Customer, supplier, product, employee, site.\n"
 }

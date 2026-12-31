@@ -47,20 +47,21 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 316 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-governance.html">Data Governance</a></p>
   <h1>Data Ownership</h1>
   <p class="lead">The assignment of accountability for a defined set of data — its meaning, quality, access and lifecycle — to a business role with the authority to make decisions about it.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>Data Ownership is the assignment of accountability for a defined set of data — its meaning, quality, access and lifecycle — to a business role with the authority to make decisions about it.</p>
 <h2>Explanation</h2>
 <p>Ownership is <strong>accountability</strong>, not possession or technical administration. The owning role (<a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a>) decides; <a class="ref t-concept" href="../knowledge/da-con-0020.html">stewardship</a> executes day-to-day care; the <a class="ref t-gov" href="../knowledge/da-rol-0003.html">Data Custodian</a> operates the technical environment.</p>
 <p>Ownership must be scoped: a data domain, a data set, a <a class="ref t-concept" href="../knowledge/da-con-0011.html">concept</a> or a <a class="ref t-concept" href="../knowledge/da-con-0032.html">Data Product</a>. Whether the owning team also does the work is a separate choice: <a class="ref t-decision" href="../knowledge/da-adr-0017.html">Select Data Ownership Model</a>.</p>
+<p>Write down the name of a person, not only of a department, and who takes over when this person is away or leaves. In a small team, one person can be owner, steward and custodian. The questions stay the same.</p>
 <h2>Distinctions</h2>
 <ul>
 <li>Ownership ≠ custody: IT operating a database does not own the data.</li>
@@ -71,7 +72,7 @@
 <li>The head of Claims owns claims data, including approval of the definition of "Open Claim".</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0019</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/06-data-governance/Data%20Ownership.md">06-data-governance/Data Ownership.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0019</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/06-data-governance/Data%20Ownership.md">06-data-governance/Data Ownership.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0001.html">Data Has an Accountable Owner</a><span class="muted">Principle</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>validated-by</code></td><td><a class="ref t-gov" href="../knowledge/da-ctl-0007.html">Ownership Control</a><span class="muted">Control</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0001.html">Data Ownership Is Assigned</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0032.html">Data Product</a><span class="muted">Concept</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0020.html">Data Stewardship</a><span class="muted">Concept</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0036.html">Governed Metric Definition</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0034.html">Central Data Team</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0124.html">Central Team with Embedded Specialists</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a><span class="muted">Role</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>UK Government, Data ownership model, <a href="https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model">https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model</a></li></ul>

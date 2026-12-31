@@ -13,14 +13,21 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "definition": "The way in which an organisation gets the software for a task \u2014 use what is there, take a ready-made product, have it made, or combine these.",
   "aliases": [
     "Make or Buy",
     "Software Acquisition"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "02-architecture/concepts/Software Sourcing.md",
   "relationships": [
     {
@@ -76,6 +83,14 @@
       "ref": "18F, Understanding and choosing a software solution",
       "date": "2026-12-24",
       "note": "Grade B, a guide that is no longer maintained. Supports: a system is almost always a mix of bought and custom parts, so the question is asked for each part. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -87,5 +102,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Software Sourcing\n\n## Definition\n\nSoftware Sourcing is the way in which an organisation gets the software for a task: use what is there, take a ready-made product, have it made, or combine these.\n\n## Explanation\n\nThe choice is made for each part of a system, not once for the whole. A web shop can have its own search page, a bought payment service and a customer database that another department already runs.\n\nBuying is not the end of the work, and building is not either. Both have costs for as long as the software is used:\n\n| | Buying | Building |\n|---|---|---|\n| Before the start | compare, contract, set up, connect | design, make, test |\n| Each year | fees, new versions, checking the connections | repairs, security updates, people who know the software |\n| At the end | get your data out, move away | move away |\n\n## Distinctions\n\n- Settings \u2260 changes. Settings stay when the supplier brings out a new version. Changes in the program have to be made again, or stop you from updating.\n- Open source \u2260 free of costs. Anyone may use and change it, but somebody has to run and update it.\n- Who builds \u2260 who owns. Another company can build software that is yours.\n\n## Examples\n\n- E-mail is bought by nearly everyone. A calculation that only one insurer uses is often custom.\n"
+  "body_markdown": "# Software Sourcing\n\n## Definition\n\nSoftware Sourcing is the way in which an organisation gets the software for a task: use what is there, take a ready-made product, have it made, or combine these.\n\n## Explanation\n\nAsk first whether you need new software at all. For a short list or a simple form, the office programs that you have can be enough; see [[One Shared Spreadsheet]]. [[Select Build or Buy]] begins with this question.\n\nThe choice is made for each part of a system, not once for the whole. A web shop can have its own search page, a bought payment service and a customer database that another department already runs.\n\nBuying is not the end of the work, and building is not either. Both have costs for as long as the software is used:\n\n| | Buying | Building |\n|---|---|---|\n| Before the start | compare, contract, set up, connect | design, make, test |\n| Each year | fees, new versions, checking the connections | repairs, security updates, people who know the software |\n| At the end | get your data out, move away | move away |\n\n## Distinctions\n\n- Settings \u2260 changes. Settings stay when the supplier brings out a new version. Changes in the program have to be made again, or stop you from updating.\n- Open source \u2260 free of costs. Anyone may use and change it, but somebody has to run and update it.\n- Who builds \u2260 who owns. Another company can build software that is yours.\n\n## Examples\n\n- E-mail is bought by nearly everyone. A calculation that only one insurer uses is often custom.\n"
 }

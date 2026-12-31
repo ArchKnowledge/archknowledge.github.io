@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 301 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 316 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-lifecycle.html">Data Lifecycle</a></p>
   <h1>Data Lifecycle</h1>
   <p class="lead">The sequence of stages data passes through — creation or acquisition, storage, use, change, sharing, archiving and disposal — together with the rules governing each transition.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
 <p>The Data Lifecycle is the sequence of stages data passes through — creation or acquisition, storage, use, change, sharing, archiving and disposal — together with the rules governing each transition.</p>
@@ -64,7 +64,7 @@
 <li><strong>Change</strong>: is history kept, and which kind? → <a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a>.</li>
 <li><strong>Retention</strong>: how long must data be kept (legal, business), and how long may it be kept (privacy: storage limitation under <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a>)?</li>
 <li><strong>Archiving</strong>: when does data move to cheaper, less accessible storage, and can it still be queried? → <a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a>.</li>
-<li><strong>Disposal</strong>: deletion, anonymisation or pseudonymisation; proving it happened.</li>
+<li><strong>Disposal</strong>: deletion or <a class="ref t-pattern" href="../knowledge/da-pat-0023.html">anonymisation</a>, and proof that it happened. <a class="ref t-pattern" href="../knowledge/da-pat-0022.html">Pseudonymisation</a> is not disposal: who has the key can still find the person, so the law still sees it as personal data.</li>
 </ul>
 <p>Retention <em>obligations</em> and deletion <em>obligations</em> can conflict (e.g. audit history vs. right to erasure). Such conflicts must be flagged and decided by the <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> with the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a>, not silently resolved in design.</p>
 <h2>Distinctions</h2>
@@ -76,10 +76,10 @@
 <li>Claims data: active use 2 years, archive 5 years, anonymise afterwards unless under litigation hold.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0023</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>business, cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/10-data-lifecycle/Data%20Lifecycle.md">10-data-lifecycle/Data Lifecycle.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0023</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-lifecycle.html">Data Lifecycle</a></dd><dt>Layer</dt><dd>business, cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/10-data-lifecycle/Data%20Lifecycle.md">10-data-lifecycle/Data Lifecycle.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a><span class="muted">Standard</span></td></tr><tr><td><code>constrained-by</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0010.html">Historical Requirements Are Explicit</a><span class="muted">Principle</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0001.html">Data Architecture</a><span class="muted">Concept</span></td></tr><tr><td><code>has-part</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a><span class="muted">Concept</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0075.html">Old Data Kept in Place</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0074.html">Separate Archive</a><span class="muted">Pattern</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0041.html">Retention Period</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>UK Government, The Government Data Quality Framework, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework</a></li></ul>
+      <h2>Sources</h2><ul><li>UK Government, The Government Data Quality Framework, 2020, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework</a></li><li>Regulation (EU) 2016/679 (GDPR), recital 26, <a href="https://gdpr-info.eu/recitals/no-26/">https://gdpr-info.eu/recitals/no-26/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0023%20-%20Data%20Lifecycle">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
