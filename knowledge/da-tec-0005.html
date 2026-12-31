@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 343 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 364 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-tech"></span>Technology · <a href="../explore/technologies.html">Technologies</a></p>
   <h1>MongoDB</h1>
   <p class="lead">Document database that stores each item as a JSON-like document with a flexible structure.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Store items that differ from each other, without changing a table for each new property.</p>
@@ -67,24 +67,25 @@
 </ul>
 <h2>Limitations</h2>
 <ul>
-<li>The flexible structure moves the task of guarding it to you.*</li>
+<li>The structure is free by default. You can set rules that the database checks, but you have to write them yourself.</li>
+<li>Its licence, the Server Side Public License, is not recognised as open source by the Open Source Initiative. Read it before you offer the database to others as a service.</li>
 <li>Versions between the main ones have a shorter life; check the schedule before you choose one.</li>
 </ul>
 <h2>Architecture Role</h2>
 <p>Main database for items with a varying structure.</p>
 <h2>Applicable Patterns</h2>
-<p><a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a></p>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a></p>
 <h2>Alternatives</h2>
 <p>A JSON column in a <a class="ref t-pattern" href="../knowledge/da-pat-0049.html">Relational Database</a>; other document databases.</p>
 <h2>Integration</h2>
 <p>Libraries for many languages; also offered as a service in the cloud.</p>
 <h2>Verification Notes</h2>
-<p>An example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.</p></div>
+<p>An example of the pattern, not a recommendation.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-TEC-0005</code></dd><dt>Type</dt><dd>Technology</dd><dt>Domain</dt><dd><a href="../explore/technologies.html">Technologies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Support ends</dt><dd>MongoDB 7.0: 2027-08-31<br>MongoDB 8.0: 2029-10-31<br>MongoDB 9.0: 2031-10-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/17-technology/databases/MongoDB.md">17-technology/databases/MongoDB.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-TEC-0005</code></dd><dt>Type</dt><dd>Technology</dd><dt>Domain</dt><dd><a href="../explore/technologies.html">Technologies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Support ends</dt><dd>MongoDB 7.0: 2027-08-31<br>MongoDB 8.0: 2029-10-31<br>MongoDB 9.0: 2031-10-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/17-technology/databases/MongoDB.md">17-technology/databases/MongoDB.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>implements</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a><span class="muted">Pattern</span></td></tr><tr><td><code>implements</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0032.html">Document Model</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>MongoDB, What is MongoDB?, <a href="https://www.mongodb.com/docs/manual/introduction/">https://www.mongodb.com/docs/manual/introduction/</a></li><li>MongoDB, Software Lifecycle Schedules, <a href="https://www.mongodb.com/legal/support-policy/lifecycles">https://www.mongodb.com/legal/support-policy/lifecycles</a></li><li>MongoDB documentation, Documents, <a href="https://www.mongodb.com/docs/manual/core/document/">https://www.mongodb.com/docs/manual/core/document/</a></li></ul>
+      <h2>Sources</h2><ul><li>MongoDB, What is MongoDB?, <a href="https://www.mongodb.com/docs/manual/introduction/">https://www.mongodb.com/docs/manual/introduction/</a></li><li>MongoDB, Software Lifecycle Schedules, <a href="https://www.mongodb.com/legal/support-policy/lifecycles">https://www.mongodb.com/legal/support-policy/lifecycles</a></li><li>MongoDB documentation, Documents, <a href="https://www.mongodb.com/docs/manual/core/document/">https://www.mongodb.com/docs/manual/core/document/</a></li><li>MongoDB manual, Schema Validation, <a href="https://www.mongodb.com/docs/manual/core/schema-validation/">https://www.mongodb.com/docs/manual/core/schema-validation/</a></li><li>MongoDB, Server Side Public License FAQ, <a href="https://www.mongodb.com/legal/licensing/server-side-public-license/faq">https://www.mongodb.com/legal/licensing/server-side-public-license/faq</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-TEC-0005%20-%20MongoDB">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

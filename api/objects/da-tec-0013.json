@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Part of Apache Spark that processes a stream as a series of small batches.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "17-technology/integration/Apache Spark Structured Streaming.md",
   "relationships": [
     {
@@ -38,6 +45,20 @@
       "ref": "Apache Spark, Versioning Policy",
       "date": "2026-12-24",
       "note": "Grade A. Supports: six months of fixes for most versions, and security fixes for 3.5 until November 2027. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Spark, Versioning Policy, read again",
+      "date": "2026-12-31",
+      "note": "Grade A. Supports: six months for most versions, 18 months for the last version of a main line, and 4.5 as that version for line 4. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -48,5 +69,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Apache Spark Structured Streaming\n\n## Purpose\n\nKeep data fresh to the minute, with the same way of working as in batches.\n\n## Capabilities\n\n- The same code works for a batch and for a stream.\n- Can process each record exactly once from source to result, when it is set up for that.\n\n## Limitations\n\n- Most versions get fixes for only six months.\n- Its mode without small batches promises less: a record may be processed twice.\n\n## Architecture Role\n\nLoading and transforming data for analysis.\n\n## Applicable Patterns\n\n[[Micro-Batch Processing]], [[Batch Extract-Transform-Load]]\n\n## Alternatives\n\n[[Apache Flink]] when seconds count.\n\n## Integration\n\nWrites to tables such as [[Apache Iceberg]].*\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+  "body_markdown": "# Apache Spark Structured Streaming\n\n## Purpose\n\nKeep data fresh to the minute, with the same way of working as in batches.\n\n## Capabilities\n\n- The same code works for a batch and for a stream.\n- Can process each record exactly once from source to result, when it is set up for that.\n\n## Limitations\n\n- Most versions get fixes for only six months. The last version of each main line gets 18 months; for line 4, that will be 4.5.\n- Its mode without small batches promises less: a record may be processed twice.\n\n## Architecture Role\n\nLoading and transforming data for analysis.\n\n## Applicable Patterns\n\n[[Micro-Batch Processing]], [[Batch Extract-Transform-Load]]\n\n## Alternatives\n\n[[Apache Flink]] when seconds count.\n\n## Integration\n\nWrites to tables such as [[Apache Iceberg]].*\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation.\n"
 }

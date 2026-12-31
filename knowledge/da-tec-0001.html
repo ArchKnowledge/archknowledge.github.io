@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 343 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 364 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-tech"></span>Technology · <a href="../explore/technologies.html">Technologies</a></p>
   <h1>SQL Server Temporal Tables</h1>
   <p class="lead">Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR SYSTEM_TIME queries.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Automatic retention of prior row versions for point-in-time analysis and audit.</p>
@@ -62,12 +62,12 @@
 <ul>
 <li>System-versioned tables with period columns and a linked history table.</li>
 <li>Query clauses <code>FOR SYSTEM_TIME AS OF | FROM … TO | BETWEEN … AND | CONTAINED IN | ALL</code>.</li>
-<li>History retention policies (availability depends on version/platform).</li>
+<li>Can delete old versions by itself after a period that you set, from SQL Server 2017 and in Azure SQL.</li>
 </ul>
 <h2>Limitations</h2>
 <ul>
 <li>Transaction time only; application-time (valid-time) periods from the SQL standard are not provided natively, so a <a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a> needs application-maintained valid time.</li>
-<li>Some schema changes require temporarily disabling system versioning.</li>
+<li>Some changes to the table need system versioning switched off for a moment, such as adding a computed column or an IDENTITY column.</li>
 </ul>
 <h2>Architecture Role</h2>
 <p>Physical implementation of the <a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a> pattern for <a class="ref t-concept" href="../knowledge/da-con-0010.html">Temporal Data Management</a>.</p>
@@ -80,10 +80,10 @@
 <h2>Verification Notes</h2>
 <p>The dates in <code>support_ends</code> are the end of extended support. Extended support for SQL Server 2016 ended on 14 July 2026. Extended Security Updates, a separate offer, run until July 2029. Azure SQL has no end date per version.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-TEC-0001</code></dd><dt>Type</dt><dd>Technology</dd><dt>Domain</dt><dd><a href="../explore/technologies.html">Technologies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Support ends</dt><dd>SQL Server 2016: 2026-07-14<br>SQL Server 2017: 2027-10-12<br>SQL Server 2019: 2030-01-08<br>SQL Server 2022: 2033-01-11<br>SQL Server 2025: 2036-01-06</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/17-technology/databases/SQL%20Server%20Temporal%20Tables.md">17-technology/databases/SQL Server Temporal Tables.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-TEC-0001</code></dd><dt>Type</dt><dd>Technology</dd><dt>Domain</dt><dd><a href="../explore/technologies.html">Technologies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Support ends</dt><dd>SQL Server 2016: 2026-07-14<br>SQL Server 2017: 2027-10-12<br>SQL Server 2019: 2030-01-08<br>SQL Server 2022: 2033-01-11<br>SQL Server 2025: 2036-01-06</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/17-technology/databases/SQL%20Server%20Temporal%20Tables.md">17-technology/databases/SQL Server Temporal Tables.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0010.html">SQL Standard Temporal Support</a><span class="muted">Standard</span></td></tr><tr><td><code>implements</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>implements</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>Microsoft, Temporal tables, page dated 2026-08-18, <a href="https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables">https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables</a></li><li>Microsoft Lifecycle, SQL Server 2016, 2017, 2019, 2022 and 2025, <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016">https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016</a> (and one page per version)</li></ul>
+      <h2>Sources</h2><ul><li>Microsoft, Temporal tables, page dated 2026-08-18, <a href="https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables">https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables</a></li><li>Microsoft Lifecycle, SQL Server 2016, 2017, 2019, 2022 and 2025, <a href="https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016">https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016</a> (and one page per version)</li><li>Microsoft, Manage retention of historical data in system-versioned temporal tables, <a href="https://learn.microsoft.com/en-us/sql/relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables">https://learn.microsoft.com/en-us/sql/relational-databases/tables/manage-retention-of-historical-data-in-system-versioned-temporal-tables</a></li><li>Microsoft, Changing the schema of a system-versioned temporal table, <a href="https://learn.microsoft.com/en-us/sql/relational-databases/tables/changing-the-schema-of-a-system-versioned-temporal-table">https://learn.microsoft.com/en-us/sql/relational-databases/tables/changing-the-schema-of-a-system-versioned-temporal-table</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-TEC-0001%20-%20SQL%20Server%20Temporal%20Tables">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>

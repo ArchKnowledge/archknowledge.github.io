@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "summary": "Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "17-technology/integration/Debezium.md",
   "relationships": [
     {
@@ -24,7 +31,9 @@
   ],
   "sources": [
     "Debezium documentation, Features, https://debezium.io/documentation/reference/stable/features.html",
-    "Debezium documentation, Architecture, https://debezium.io/documentation/reference/stable/architecture.html"
+    "Debezium documentation, Architecture, https://debezium.io/documentation/reference/stable/architecture.html",
+    "Debezium, FAQ, https://debezium.io/documentation/faq/",
+    "Debezium, home page, https://debezium.io/"
   ],
   "evidence": [
     {
@@ -38,6 +47,20 @@
       "ref": "Debezium documentation, Architecture",
       "date": "2026-12-23",
       "note": "Grade A. Supports: Debezium Server is a ready-to-use application that sends changes to other messaging systems. The limitations in this object were not checked. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Debezium, home page and FAQ",
+      "date": "2026-12-31",
+      "note": "Grade A. Supports: the project is hosted by the Commonhaus Foundation, and applications must expect changes that arrive more than once. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -48,5 +71,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Debezium\n\n## Purpose\n\nCapture database changes from transaction logs and publish them as event streams.\n\n## Capabilities\n\n- Connectors for several relational and document databases.\n- Initial snapshots followed by streaming changes, including deletes.\n- Deployable as Kafka Connect connectors or as a standalone server for other sinks.\n\n## Limitations\n\n- Emits physical row changes; business meaning must be added downstream or via a [[Data Contract]].\n- Dependent on source log configuration and retention.\n\n## Architecture Role\n\nTechnical implementation of [[Change Data Capture]] in [[Data Integration]].\n\n## Applicable Patterns\n\n[[Change Data Capture]], synchronisation within [[Phased Data Migration]].\n\n## Alternatives\n\nVendor CDC tools; database-native replication.\n\n## Integration\n\nTypically: source DB \u2192 Debezium \u2192 Kafka topics \u2192 sink connectors / stream processing \u2192 platform.\n\n## Verification Notes\n\nSupported connectors and deployment modes to be verified per version.\n"
+  "body_markdown": "# Debezium\n\n## Purpose\n\nCapture database changes from transaction logs and publish them as event streams.\n\n## Capabilities\n\n- Connectors for several relational and document databases.\n- Initial snapshots followed by streaming changes, including deletes.\n- Deployable as Kafka Connect connectors or as a standalone server for other sinks.\n\n## Limitations\n\n- After a crash, the same change can arrive twice; see [[Idempotent Receiver]].\n- Emits physical row changes; business meaning must be added downstream or via a [[Data Contract]].\n- Dependent on source log configuration and retention.\n\n## Architecture Role\n\nTechnical implementation of [[Change Data Capture]] in [[Data Integration]].\n\n## Applicable Patterns\n\n[[Change Data Capture]], synchronisation within [[Phased Data Migration]].\n\n## Alternatives\n\nVendor CDC tools; database-native replication.\n\n## Integration\n\nTypically: source DB \u2192 Debezium \u2192 Kafka topics \u2192 sink connectors / stream processing \u2192 platform.\n\n## Verification Notes\n\nSupported connectors and deployment modes to be verified per version.\n"
 }

@@ -9,13 +9,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Open-source relational database that follows the SQL standard closely and can be extended.",
   "aliases": [
     "Postgres"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.1",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "17-technology/databases/PostgreSQL.md",
   "relationships": [
     {
@@ -71,7 +78,8 @@
     "PostgreSQL, About, https://www.postgresql.org/about/",
     "PostgreSQL, Versioning Policy, https://www.postgresql.org/support/versioning/",
     "PostgreSQL documentation, UUID functions, CREATE SEQUENCE and Database roles, https://www.postgresql.org/docs/current/functions-uuid.html",
-    "PostgreSQL documentation, Continuous archiving, Standby servers, Constraints and Materialized views, https://www.postgresql.org/docs/current/continuous-archiving.html"
+    "PostgreSQL documentation, Continuous archiving, Standby servers, Constraints and Materialized views, https://www.postgresql.org/docs/current/continuous-archiving.html",
+    "PostgreSQL documentation, Comparison of Different Solutions, https://www.postgresql.org/docs/current/different-replication-solutions.html"
   ],
   "evidence": [
     {
@@ -97,6 +105,20 @@
       "ref": "PostgreSQL, Continuous archiving, Standby servers, Constraints, Materialized views",
       "date": "2026-12-24",
       "note": "Grade A for the product itself. Supports: recovery to any time since a base copy, a standby server that takes over, an error when data breaks a constraint, and query results that are kept and refreshed. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL documentation, Comparison of Different Solutions",
+      "date": "2026-12-31",
+      "note": "Grade A for the product itself. Supports: for several servers that all take changes, the page names other software, such as Pgpool-II and Bucardo. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -107,5 +129,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# PostgreSQL\n\n## Purpose\n\nKeep the data of an application in tables, with rules that the database guards.\n\n## Capabilities\n\n- Returns to an earlier moment, and keeps a standby server ready.\n- Refuses data that breaks a constraint.\n- Keeps the result of a query as a table, and refreshes it on request.\n- Makes numbers in sequence, and identifiers in order of time (`uuidv7`, from version 18).\n- Gives rights to roles, and roles to users.\n- Follows at least 170 of the 177 required features of the SQL:2023 core, according to the project.\n- Transactions: changes that belong together succeed or fail together.\n- Can be extended, for example with PostGIS for maps.\n\n## Limitations\n\n- A new major version needs a planned upgrade of the data, at least every five years.\n- One server takes all changes, unless you add other software.*\n\n## Architecture Role\n\nMain database of an application.\n\n## Applicable Patterns\n\n[[Recovery to Any Moment]], [[Standby Copy That Takes Over]], [[Check at Entry]], [[Metrics as Prepared Tables]], [[Sequence Number]], [[Time-Ordered UUID]], [[Role-Based Access Control]], [[Relational Database]]\n\n## Alternatives\n\nOther relational databases, open source or from a supplier.\n\n## Integration\n\nNearly every language and reporting tool can use it.*\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+  "body_markdown": "# PostgreSQL\n\n## Purpose\n\nKeep the data of an application in tables, with rules that the database guards.\n\n## Capabilities\n\n- Returns to an earlier moment, and keeps a standby server ready.\n- Refuses data that breaks a constraint.\n- Keeps the result of a query as a table, and refreshes it on request.\n- Makes numbers in sequence, and identifiers in order of time (`uuidv7`, from version 18).\n- Gives rights to roles, and roles to users.\n- Follows at least 170 of the 177 required features of the SQL:2023 core, according to the project.\n- Transactions: changes that belong together succeed or fail together.\n- Can be extended, for example with PostGIS for maps.\n\n## Limitations\n\n- A new major version needs a planned upgrade of the data, at least every five years.\n- One server takes all changes, unless you add other software.\n\n## Architecture Role\n\nMain database of an application.\n\n## Applicable Patterns\n\n[[Recovery to Any Moment]], [[Standby Copy That Takes Over]], [[Check at Entry]], [[Metrics as Prepared Tables]], [[Sequence Number]], [[Time-Ordered UUID]], [[Role-Based Access Control]], [[Relational Database]]\n\n## Alternatives\n\nOther relational databases, open source or from a supplier.\n\n## Integration\n\nNearly every language and reporting tool can use it.*\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation.\n"
 }
