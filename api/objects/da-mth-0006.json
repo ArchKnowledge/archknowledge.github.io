@@ -1,0 +1,66 @@
+{
+  "id": "DA-MTH-0006",
+  "type": "method",
+  "title": "Four-Step Dimensional Design",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Design a model for reports in four steps - the process, what one row stands for, the dimensions and the facts.",
+  "aliases": [
+    "Kimball Method",
+    "Four-Step Design Process",
+    "Star Schema Design",
+    "Dimensional Modeling Process"
+  ],
+  "path": "03-data-modeling/methods/Four-Step Dimensional Design.md",
+  "relationships": [
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-PAT-0030",
+      "title": "Dimensional Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "Kimball Group, Four-Step Dimensional Design Process, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Kimball Group, Four-Step Dimensional Design Process",
+      "date": "2026-12-31",
+      "note": "Grade C, the firm of the person who developed the method. Supports: the four decisions in this order, and that people from the business take part. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Four-Step Dimensional Design\n\n## Purpose\n\nMake a [[Dimensional Model]] that answers the questions of the business and can grow with new reports.\n\n## Steps\n\n1. **Choose the process** that you want to measure, such as selling or repairing. Choose a process, not a department or a report.\n2. **Say what one row stands for**, such as one line of a receipt. Do this before anything else, and choose the most detailed level that you have.\n3. **Choose the dimensions**: by what do people want to filter and group? For example date, product and shop.\n4. **Choose the facts**: which numbers do you measure at the level of step 2? For example quantity and amount.\n\nThen look at the real data of the source, and check whether it can give what you designed.\n\n## Inputs\n\nThe questions people ask, and real data from the source systems.\n\n## Outputs\n\nA [[Dimensional Model]] for one process. Use the same dimensions for the next process, so that you can compare them.\n\n## When to Use\n\nFor a model that is mainly for reports and analysis. For a system in which people change data all the time, use [[Entity-Relationship Modeling]].\n\n## Disadvantages\n\n- It does not suit a system in which data changes all the time.\n- When the level of one row is chosen wrongly, you have to start again.\n"
+}

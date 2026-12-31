@@ -1,0 +1,70 @@
+{
+  "id": "DA-MTH-0010",
+  "type": "method",
+  "title": "Small Start with a Data Model",
+  "domain": "Data Modeling",
+  "layer": [
+    "conceptual",
+    "logical",
+    "physical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Start a new project with one page about what the data means, make the database schema for one small part right after it, and let both grow together.",
+  "aliases": [
+    "How to Start a Data Model",
+    "Where to Start with Data Modelling in a New Project",
+    "Start with the Database Schema or Not",
+    "First Steps of Data Modeling"
+  ],
+  "path": "03-data-modeling/methods/Small Start with a Data Model.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0002",
+      "title": "Meaning Before Representation"
+    },
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-CON-0006",
+      "title": "Conceptual Data Model"
+    },
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-CON-0009",
+      "title": "Physical Data Model"
+    }
+  ],
+  "sources": [
+    "Sadalage and Fowler, Evolutionary Database Design, 2016, https://martinfowler.com/articles/evodb.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Sadalage and Fowler, Evolutionary Database Design",
+      "date": "2026-12-31",
+      "note": "Grade C, practitioners. Supports: the design of a database can grow in small steps, if every change is kept and checked together with the software. The questions, the numbers and the order are our own advice. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Small Start with a Data Model\n\n## Purpose\n\nGive a new project a good basis for its data, without a long design phase.\n\n**Do not start with the database schema, but do not wait long with it either.** A schema hides choices that are hard to repair later: what one record stands for, and which history you need. See [[Physical-Model-First Design]].\n\n## Steps\n\n1. **Choose one small, real part** of the work, not the whole project.\n2. **Answer these questions** for the five to ten most important things in it:\n\n| Question | Example |\n|---|---|\n| What is it, in one sentence? | \"A customer is somebody with a running contract\" |\n| What does one record stand for? | One person, or one contract? |\n| How do you recognise the same one again? | A number that never changes; see [[Select Identifier Strategy]] |\n| How do they relate? | One customer, several contracts |\n| Must you know later what was true earlier? | \"Which address did we have in March?\"; see [[Select Historical Data Strategy]] |\n| Who decides about it? | The head of sales |\n| Is it about people? | Then ask which rules hold; see [[Data Protection by Design]] |\n\n3. **Draw it**, mostly as an ER diagram. [[Select Data Modeling Method]] tells when to draw in another way.\n4. **Choose the form**, with [[Select Data Modeling Paradigm]], and make the schema for this part.\n5. **Test it** with real records and with the five questions that people will ask most.\n6. **Let both grow.** Change the page and the schema in the same step, and do the next part in the same way.\n\nTwo cheap habits, also when nobody asks for history: record when each record was made and last changed, and copy values that must stay as they were, such as the price at the moment of an order.\n\n## Inputs\n\nPeople who know the work, a few real records, and the questions that people will ask. If data exists already, look at the real records first, and do not copy its old structure without thinking.\n\n## Outputs\n\nOne page with meaning, a drawing, and a schema for one part that works.\n\n## When to Use\n\nAt the start of a new project, and for each new part of it. When many teams share the data, or when rules demand it, the longer way is worth it; see [[Layered Model Derivation]].\n\nYou can start with the schema when it is a trial version that you will throw away, or technical data that nobody else uses.\n"
+}

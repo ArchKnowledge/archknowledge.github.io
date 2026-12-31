@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query-First Modeling · Architecture Knowledge Graph</title>
+<meta name="description" content="List first which data is read and written together and how often, and shape the data after that.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-mth-0007.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Query-First Modeling">
+<meta property="og:description" content="List first which data is read and written together and how often, and shape the data after that.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-mth-0007.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 462 of the 475 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-tool"></span>Method · <a href="../explore/data-modeling.html">Data Modeling</a></p>
+  <h1>Query-First Modeling</h1>
+  <p class="lead">List first which data is read and written together and how often, and shape the data after that.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Shape the data for a database that is only fast for searches that you planned.</p>
+<h2>Steps</h2>
+<ol>
+<li>List every search and every change that the application needs: "show the last ten orders of a customer".</li>
+<li>Note for each: how often, how fast, and how much data.</li>
+<li>Draw the things and how they relate; see <a class="ref t-tool" href="../knowledge/da-mth-0002.html">Entity-Relationship Modeling</a>. Meaning comes first here too.</li>
+<li>Decide per search what to keep together and what to repeat.</li>
+<li>Say for each repeated field where the original is, and how the copies are updated.</li>
+<li>Test with the amounts of data that you expect.</li>
+</ol>
+<h2>Inputs</h2>
+<p>The list of searches and changes, and the expected amounts.</p>
+<h2>Outputs</h2>
+<p>A design for this product, and the list of searches that it is made for.</p>
+<h2>When to Use</h2>
+<p>For key-value and document databases, see <a class="ref t-pattern" href="../knowledge/da-pat-0051.html">Key-Value Store</a> and <a class="ref t-pattern" href="../knowledge/da-pat-0050.html">Document Database</a>, and for products such as Cassandra.</p>
+<p>Do not use it for an ordinary relational database: start there with storing each fact once.</p>
+<h2>Disadvantages</h2>
+<ul>
+<li>A search that nobody planned can be slow, or need another copy of the data.</li>
+<li>Facts are repeated, and the copies have to be kept the same.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-MTH-0007</code></dd><dt>Type</dt><dd>Method</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/03-data-modeling/methods/Query-First%20Modeling.md">03-data-modeling/methods/Query-First Modeling.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>produces</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0033.html">Data Modeling Method Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0033.html">Data Modeling Method Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>AWS, NoSQL design for DynamoDB, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html">https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html</a></li><li>Apache Cassandra documentation, Data modeling introduction, <a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html">https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html</a></li><li>MongoDB, Designing Your Schema, <a href="https://www.mongodb.com/docs/manual/data-modeling/schema-design-process/">https://www.mongodb.com/docs/manual/data-modeling/schema-design-process/</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-MTH-0007%20-%20Query-First%20Modeling">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 475 objects, 1212 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

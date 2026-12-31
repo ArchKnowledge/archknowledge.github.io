@@ -1,0 +1,66 @@
+{
+  "id": "DA-MTH-0008",
+  "type": "method",
+  "title": "Normalisation of Existing Data",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Take a spreadsheet, form or table with real data, and split it step by step until each fact is stored once.",
+  "aliases": [
+    "Normalization",
+    "Bottom-Up Data Modeling",
+    "First, Second and Third Normal Form Steps",
+    "From Spreadsheet to Database"
+  ],
+  "path": "03-data-modeling/methods/Normalisation of Existing Data.md",
+  "relationships": [
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-PAT-0029",
+      "title": "Normalised Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "Microsoft, Database normalization description, https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Database normalization description",
+      "date": "2026-12-31",
+      "note": "Grade C, a supplier. Supports: the three steps, and that the third is enough for most applications. Its warning that many small tables can be slow is not repeated as a rule. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Normalisation of Existing Data\n\n## Purpose\n\nTurn data that exists into tables in which a change is made in one place.\n\n## Steps\n\n1. Take a table with real data, and say what one row stands for.\n2. **Split off groups that repeat.** Columns such as \"product 1\", \"product 2\" and \"product 3\" become rows of their own table.\n3. **Move what depends on only part of the key.** With the key order and product, the name of the product belongs to the product.\n4. **Move what depends on something other than the key.** The city of the customer belongs to the customer, not to the order.\n5. Compare the result with the words of the business. Tables that nobody can name are a sign that you missed something.\n\nSteps 2 to 4 are the first, second and third normal form.\n\n## Inputs\n\nSpreadsheets, forms or tables, with real data.\n\n## Outputs\n\nA [[Normalised Model]] of the data that is there.\n\n## When to Use\n\n- You replace a spreadsheet.\n- As a check on a model that you made in another way.\n\nCombine it with [[Entity-Relationship Modeling]].\n\n## Disadvantages\n\n- It only finds what is in the existing data, and not what is missing.\n- It repeats old mistakes when nobody asks what the words mean.\n"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "DA-MTH-0003",
+  "type": "method",
+  "title": "Fact-Based Modeling",
+  "domain": "Data Modeling",
+  "layer": [
+    "conceptual",
+    "information"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Write the facts and rules of the business as short sentences with examples, let people check those, and derive the model from them.",
+  "aliases": [
+    "Object-Role Modeling",
+    "ORM Fact Modeling",
+    "FCO-IM",
+    "NIAM",
+    "Fact-Oriented Modeling"
+  ],
+  "path": "03-data-modeling/methods/Fact-Based Modeling.md",
+  "relationships": [
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-CON-0007",
+      "title": "Information Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "Halpin, Augmenting UML with Fact-orientation, 2001, https://www.xml.coverpages.org/halpin-HICSS.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Halpin 2001, abstract and sections 1 to 3",
+      "date": "2026-12-31",
+      "note": "Grade C, written by a developer of this method. Supports: facts in sentences with examples let people from the business check a model, facts are used in place of attributes, and drawings without attributes often take more space. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "information-model"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Fact-Based Modeling\n\n## Purpose\n\nLet people check a data model who cannot read diagrams, such as lawyers or nurses. They check sentences and examples instead.\n\n## Steps\n\n1. Collect real examples: a form, a report, a list.\n2. Say what they mean in short sentences: \"Patient 12 has an appointment with doctor Smit on 3 May.\"\n3. Find the pattern in the sentences: \"Patient has an appointment with Doctor on Date.\"\n4. Write each rule as a sentence too, and give an example that is allowed and one that is not.\n5. Let people from the business say of each sentence: true or not true?\n6. Derive the tables or classes from the approved sentences.\n\n## Inputs\n\nReal examples, and people who may decide which rule is right.\n\n## Outputs\n\nChecked sentences and rules, and an [[Information Model]] that follows from them.\n\n## When to Use\n\n- Many rules, and a mistake is costly, as with laws, benefits or insurance.\n- The people who know the rules do not read technical drawings.\n\nFor a simple system, [[Entity-Relationship Modeling]] is enough. You can also borrow only steps 2 and 5, and use them beside another method.\n\nThe name Object-Role Modeling is often shortened to ORM. Developers use the same letters for something else: a library that connects program code to tables.\n\n## Disadvantages\n\n- It costs more time than an ER diagram, and the drawings often need more space.\n- Few people know the method, so somebody has to learn it.\n"
+}

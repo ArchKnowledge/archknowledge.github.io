@@ -1,0 +1,66 @@
+{
+  "id": "DA-MTH-0005",
+  "type": "method",
+  "title": "Event Storming",
+  "domain": "Data Modeling",
+  "layer": [
+    "business",
+    "conceptual"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Explore with everybody in one room what happens in the work, event by event, before you model the data.",
+  "aliases": [
+    "EventStorming",
+    "Event Storming Workshop",
+    "Domain Event Workshop"
+  ],
+  "path": "03-data-modeling/methods/Event Storming.md",
+  "relationships": [
+    {
+      "type": "precedes",
+      "direction": "out",
+      "target": "DA-MTH-0002",
+      "title": "Entity-Relationship Modeling"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "EventStorming, https://www.eventstorming.com/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "EventStorming, home page",
+      "date": "2026-12-31",
+      "note": "Grade C, the site of the person who developed the method. Supports: a flexible workshop in which people from different disciplines explore complex work together. The steps are described from common practice, not from this page. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Event Storming\n\n## Purpose\n\nFind out together what really happens in the work. A data model made too early only shows what one person thinks.\n\n## Steps\n\n1. Invite the people who do the work and the people who build the software.\n2. Let everybody write events on notes, in the past tense: \"order placed\", \"invoice sent\".\n3. Put them in the order of time, and talk about every difference.\n4. Mark what is unclear, and what goes wrong often.\n5. Note for each event: who or what caused it, and which data is needed.\n6. Group the notes. The things that return in many events are candidates for the data model. Groups with their own words can be a [[Bounded Context]].\n\n## Inputs\n\nThe right people for half a day or a day, a long wall or an online board, and notes.\n\n## Outputs\n\nA shared picture of the work, open questions, and a first list of things and words. It is **not** a data model yet: continue with [[Entity-Relationship Modeling]] or another method.\n\n## When to Use\n\n- People describe the same work in different ways.\n- A new system will change how several departments work.\n\nSkip it when the work is simple and everybody agrees on it. It does not mean that you have to store events; that is a separate choice, see [[Event Sourcing]].\n\n## Disadvantages\n\n- It gives no data model yet; another method has to follow.\n- It needs many people at the same time. When somebody important is missing, so is that part of the work.\n"
+}

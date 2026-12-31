@@ -1,0 +1,82 @@
+{
+  "id": "DA-MTH-0007",
+  "type": "method",
+  "title": "Query-First Modeling",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical",
+    "physical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "List first which data is read and written together and how often, and shape the data after that.",
+  "aliases": [
+    "Access Pattern Modeling",
+    "Query-Driven Modeling",
+    "NoSQL Data Modeling",
+    "Access Patterns First"
+  ],
+  "path": "03-data-modeling/methods/Query-First Modeling.md",
+  "relationships": [
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-CON-0009",
+      "title": "Physical Data Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "AWS, NoSQL design for DynamoDB, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html",
+    "Apache Cassandra documentation, Data modeling introduction, https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html",
+    "MongoDB, Designing Your Schema, https://www.mongodb.com/docs/manual/data-modeling/schema-design-process/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "AWS, NoSQL design for DynamoDB",
+      "date": "2026-12-31",
+      "note": "Grade C, a supplier. Supports: with a relational database you can design without knowing the searches, and with this kind of database you should know them first. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Apache Cassandra, Data modeling introduction",
+      "date": "2026-12-31",
+      "note": "Grade C, the documentation of a product. Supports: the searches determine the structure, and data is repeated in several tables. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "MongoDB, Designing Your Schema",
+      "date": "2026-12-31",
+      "note": "Grade C, the documentation of a product. Supports: first the most frequent operations, then the relations. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Query-First Modeling\n\n## Purpose\n\nShape the data for a database that is only fast for searches that you planned.\n\n## Steps\n\n1. List every search and every change that the application needs: \"show the last ten orders of a customer\".\n2. Note for each: how often, how fast, and how much data.\n3. Draw the things and how they relate; see [[Entity-Relationship Modeling]]. Meaning comes first here too.\n4. Decide per search what to keep together and what to repeat.\n5. Say for each repeated field where the original is, and how the copies are updated.\n6. Test with the amounts of data that you expect.\n\n## Inputs\n\nThe list of searches and changes, and the expected amounts.\n\n## Outputs\n\nA design for this product, and the list of searches that it is made for.\n\n## When to Use\n\nFor key-value and document databases, see [[Key-Value Store]] and [[Document Database]], and for products such as Cassandra.\n\nDo not use it for an ordinary relational database: start there with storing each fact once.\n\n## Disadvantages\n\n- A search that nobody planned can be slow, or need another copy of the data.\n- Facts are repeated, and the copies have to be kept the same.\n"
+}

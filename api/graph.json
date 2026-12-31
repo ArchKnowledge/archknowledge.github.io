@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-fc628ac9ac",
+  "version": "2026-12-31-0253f7e80c",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -338,7 +338,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "definition": "A structured representation of data \u2014 its entities, attributes, relationships and constraints \u2014 at a stated level of abstraction and for a stated purpose.",
@@ -498,6 +498,246 @@
         "covers_this_version": true
       },
       "path": "03-data-modeling/logical/Logical Data Model.md"
+    },
+    {
+      "id": "DA-MTH-0002",
+      "type": "method",
+      "title": "Entity-Relationship Modeling",
+      "domain": "Data Modeling",
+      "layer": [
+        "conceptual",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Draw which things there are, how they relate and what you want to know about them, before you choose how to store the data.",
+      "aliases": [
+        "ER Model",
+        "ER Diagram",
+        "ERD",
+        "Entity Relationship Modelling",
+        "Crow's Foot Diagram"
+      ],
+      "path": "03-data-modeling/methods/Entity-Relationship Modeling.md"
+    },
+    {
+      "id": "DA-MTH-0005",
+      "type": "method",
+      "title": "Event Storming",
+      "domain": "Data Modeling",
+      "layer": [
+        "business",
+        "conceptual"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Explore with everybody in one room what happens in the work, event by event, before you model the data.",
+      "aliases": [
+        "EventStorming",
+        "Event Storming Workshop",
+        "Domain Event Workshop"
+      ],
+      "path": "03-data-modeling/methods/Event Storming.md"
+    },
+    {
+      "id": "DA-MTH-0003",
+      "type": "method",
+      "title": "Fact-Based Modeling",
+      "domain": "Data Modeling",
+      "layer": [
+        "conceptual",
+        "information"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Write the facts and rules of the business as short sentences with examples, let people check those, and derive the model from them.",
+      "aliases": [
+        "Object-Role Modeling",
+        "ORM Fact Modeling",
+        "FCO-IM",
+        "NIAM",
+        "Fact-Oriented Modeling"
+      ],
+      "path": "03-data-modeling/methods/Fact-Based Modeling.md"
+    },
+    {
+      "id": "DA-MTH-0006",
+      "type": "method",
+      "title": "Four-Step Dimensional Design",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Design a model for reports in four steps - the process, what one row stands for, the dimensions and the facts.",
+      "aliases": [
+        "Kimball Method",
+        "Four-Step Design Process",
+        "Star Schema Design",
+        "Dimensional Modeling Process"
+      ],
+      "path": "03-data-modeling/methods/Four-Step Dimensional Design.md"
+    },
+    {
+      "id": "DA-MTH-0008",
+      "type": "method",
+      "title": "Normalisation of Existing Data",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Take a spreadsheet, form or table with real data, and split it step by step until each fact is stored once.",
+      "aliases": [
+        "Normalization",
+        "Bottom-Up Data Modeling",
+        "First, Second and Third Normal Form Steps",
+        "From Spreadsheet to Database"
+      ],
+      "path": "03-data-modeling/methods/Normalisation of Existing Data.md"
+    },
+    {
+      "id": "DA-MTH-0009",
+      "type": "method",
+      "title": "Ontology Modeling with Questions",
+      "domain": "Data Modeling",
+      "layer": [
+        "semantic"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "List the questions that a model of meaning must answer, and add only the terms and relations that those questions need.",
+      "aliases": [
+        "Competency Questions",
+        "Ontology Development",
+        "Ontology Engineering"
+      ],
+      "path": "03-data-modeling/methods/Ontology Modeling with Questions.md"
+    },
+    {
+      "id": "DA-MTH-0007",
+      "type": "method",
+      "title": "Query-First Modeling",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "List first which data is read and written together and how often, and shape the data after that.",
+      "aliases": [
+        "Access Pattern Modeling",
+        "Query-Driven Modeling",
+        "NoSQL Data Modeling",
+        "Access Patterns First"
+      ],
+      "path": "03-data-modeling/methods/Query-First Modeling.md"
+    },
+    {
+      "id": "DA-MTH-0010",
+      "type": "method",
+      "title": "Small Start with a Data Model",
+      "domain": "Data Modeling",
+      "layer": [
+        "conceptual",
+        "logical",
+        "physical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Start a new project with one page about what the data means, make the database schema for one small part right after it, and let both grow together.",
+      "aliases": [
+        "How to Start a Data Model",
+        "Where to Start with Data Modelling in a New Project",
+        "Start with the Database Schema or Not",
+        "First Steps of Data Modeling"
+      ],
+      "path": "03-data-modeling/methods/Small Start with a Data Model.md"
+    },
+    {
+      "id": "DA-MTH-0004",
+      "type": "method",
+      "title": "UML Class Modeling",
+      "domain": "Data Modeling",
+      "layer": [
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Draw things, their attributes and how they relate as classes, in the same language as the drawings of the software.",
+      "aliases": [
+        "UML Class Diagram",
+        "Class Diagram",
+        "Class Model"
+      ],
+      "path": "03-data-modeling/methods/UML Class Modeling.md"
     },
     {
       "id": "DA-CON-0009",
@@ -8985,7 +9225,7 @@
       "confidence": "medium",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "summary": "Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.",
@@ -9626,6 +9866,33 @@
       "path": "20-architecture-decisions/records/Select Data Migration Approach.md"
     },
     {
+      "id": "DA-ADR-0046",
+      "type": "decision",
+      "title": "Select Data Modeling Method",
+      "domain": "Data Modeling",
+      "layer": [
+        "conceptual",
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Reusable decision record for choosing how to make a data model - with an ER diagram, facts in sentences, UML, a workshop about events, or a method made for reports or for one kind of database.",
+      "aliases": [
+        "ER Diagram or UML",
+        "Which Data Modelling Method",
+        "Difference Between a Modelling Method and a Paradigm"
+      ],
+      "path": "20-architecture-decisions/records/Select Data Modeling Method.md"
+    },
+    {
       "id": "DA-ADR-0016",
       "type": "decision",
       "title": "Select Data Modeling Paradigm",
@@ -9639,9 +9906,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, or one wide table, per layer of a platform.",
       "aliases": [
         "Data Vault or Star Schema"
@@ -9651,7 +9918,7 @@
         "date": "2026-12-30",
         "version": "0.2.0",
         "next": "2028-12-30",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "20-architecture-decisions/records/Select Data Modeling Paradigm.md"
     },
@@ -11816,6 +12083,31 @@
       "path": "25-decision-intelligence/decision-trees/Data Migration Approach Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0033",
+      "type": "decision-tree",
+      "title": "Data Modeling Method Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "conceptual",
+        "information",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Guides the choice of a way to make a data model, with an ER diagram as the answer when nothing special is the case.",
+      "aliases": [
+        "Which Modelling Method Tree"
+      ],
+      "path": "25-decision-intelligence/decision-trees/Data Modeling Method Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0010",
       "type": "decision-tree",
       "title": "Data Modeling Paradigm Decision Tree",
@@ -12681,6 +12973,23 @@
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/scoring-models/Data Access Model Scoring Model.md"
+    },
+    {
+      "id": "DA-SCM-0033",
+      "type": "scoring-model",
+      "title": "Data Modeling Method Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Comparison of ways to make a data model on how well others can check it, finding rules, effort, how many people know it and the way to a schema.",
+      "path": "25-decision-intelligence/scoring-models/Data Modeling Method Scoring Model.md"
     },
     {
       "id": "DA-SCM-0010",
@@ -13580,6 +13889,66 @@
     {
       "source": "DA-CON-0008",
       "type": "realizes",
+      "target": "DA-CON-0007"
+    },
+    {
+      "source": "DA-MTH-0002",
+      "type": "produces",
+      "target": "DA-CON-0006"
+    },
+    {
+      "source": "DA-MTH-0002",
+      "type": "produces",
+      "target": "DA-CON-0008"
+    },
+    {
+      "source": "DA-MTH-0005",
+      "type": "precedes",
+      "target": "DA-MTH-0002"
+    },
+    {
+      "source": "DA-MTH-0003",
+      "type": "produces",
+      "target": "DA-CON-0007"
+    },
+    {
+      "source": "DA-MTH-0006",
+      "type": "produces",
+      "target": "DA-PAT-0030"
+    },
+    {
+      "source": "DA-MTH-0008",
+      "type": "produces",
+      "target": "DA-PAT-0029"
+    },
+    {
+      "source": "DA-MTH-0009",
+      "type": "produces",
+      "target": "DA-CON-0012"
+    },
+    {
+      "source": "DA-MTH-0007",
+      "type": "produces",
+      "target": "DA-CON-0009"
+    },
+    {
+      "source": "DA-MTH-0010",
+      "type": "realizes",
+      "target": "DA-PRI-0002"
+    },
+    {
+      "source": "DA-MTH-0010",
+      "type": "produces",
+      "target": "DA-CON-0006"
+    },
+    {
+      "source": "DA-MTH-0010",
+      "type": "produces",
+      "target": "DA-CON-0009"
+    },
+    {
+      "source": "DA-MTH-0004",
+      "type": "produces",
       "target": "DA-CON-0007"
     },
     {
@@ -16293,6 +16662,26 @@
       "target": "DA-DTR-0004"
     },
     {
+      "source": "DA-ADR-0046",
+      "type": "decided-by",
+      "target": "DA-ROL-0008"
+    },
+    {
+      "source": "DA-ADR-0046",
+      "type": "supported-by",
+      "target": "DA-DTR-0033"
+    },
+    {
+      "source": "DA-ADR-0046",
+      "type": "depends-on",
+      "target": "DA-PRI-0002"
+    },
+    {
+      "source": "DA-CON-0006",
+      "type": "decided-by",
+      "target": "DA-ADR-0046"
+    },
+    {
       "source": "DA-ADR-0016",
       "type": "decided-by",
       "target": "DA-ROL-0008"
@@ -17428,6 +17817,46 @@
       "target": "DA-APT-0005"
     },
     {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0002"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0003"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0004"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0005"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0006"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0007"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0008"
+    },
+    {
+      "source": "DA-DTR-0033",
+      "type": "recommends",
+      "target": "DA-MTH-0009"
+    },
+    {
       "source": "DA-DTR-0010",
       "type": "recommends",
       "target": "DA-PAT-0033"
@@ -18384,6 +18813,56 @@
     },
     {
       "source": "DA-SCM-0007",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0002"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0003"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0004"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0005"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0006"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0007"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0008"
+    },
+    {
+      "source": "DA-SCM-0033",
+      "type": "assesses",
+      "target": "DA-MTH-0009"
+    },
+    {
+      "source": "DA-ADR-0046",
+      "type": "supported-by",
+      "target": "DA-SCM-0033"
+    },
+    {
+      "source": "DA-SCM-0033",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

@@ -1,0 +1,392 @@
+{
+  "decision": {
+    "id": "DA-ADR-0046",
+    "title": "Select Data Modeling Method"
+  },
+  "tree": {
+    "id": "DA-DTR-0033",
+    "title": "Data Modeling Method Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Architect",
+  "start": "q1",
+  "facts": {
+    "modeling.for_analysis": {
+      "fact": "modeling.for_analysis",
+      "question": "Is the model mainly for reports and analysis?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.plan_searches_first": {
+      "fact": "modeling.plan_searches_first",
+      "question": "Will the data go into a database that is only fast for searches you plan beforehand, such as a key-value store?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.meaning_for_computers": {
+      "fact": "modeling.meaning_for_computers",
+      "question": "Must computers derive new facts from the meaning, or must several organisations mean exactly the same by each term?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.work_unclear": {
+      "fact": "modeling.work_unclear",
+      "question": "Do people describe the work itself in different ways, so that nobody can say yet what happens in which order?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.many_rules": {
+      "fact": "modeling.many_rules",
+      "question": "Are there many rules that people from the business must check one by one, and is a mistake costly?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.existing_lists": {
+      "fact": "modeling.existing_lists",
+      "question": "Is it mainly about putting existing data in order, such as a spreadsheet or an old list?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "modeling.uses_uml": {
+      "fact": "modeling.uses_uml",
+      "question": "Does the team already draw its software in UML?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "modeling.for_analysis",
+      "question": "Is the model mainly for reports and analysis?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "dimensional"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
+    },
+    "q2": {
+      "fact": "modeling.plan_searches_first",
+      "question": "Will the data go into a database that is only fast for searches you plan beforehand, such as a key-value store?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "queries"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
+    },
+    "q3": {
+      "fact": "modeling.meaning_for_computers",
+      "question": "Must computers derive new facts from the meaning, or must several organisations mean exactly the same by each term?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "ontology"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "modeling.work_unclear",
+      "question": "Do people describe the work itself in different ways, so that nobody can say yet what happens in which order?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "events"
+        },
+        "no": {
+          "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "modeling.many_rules",
+      "question": "Are there many rules that people from the business must check one by one, and is a mistake costly?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "facts"
+        },
+        "no": {
+          "label": "no",
+          "next": "q6"
+        }
+      }
+    },
+    "q6": {
+      "fact": "modeling.existing_lists",
+      "question": "Is it mainly about putting existing data in order, such as a spreadsheet or an old list?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "normalise"
+        },
+        "no": {
+          "label": "no",
+          "next": "q7"
+        }
+      }
+    },
+    "q7": {
+      "fact": "modeling.uses_uml",
+      "question": "Does the team already draw its software in UML?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "uml"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "er"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "dimensional": {
+      "label": "Four steps - process, row, dimensions, facts",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0006",
+          "title": "Four-Step Dimensional Design",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0006.html",
+          "summary": "Design a model for reports in four steps - the process, what one row stands for, the dimensions and the facts.",
+          "trust": "Method, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "It does not suit a system in which data changes all the time.",
+            "When the level of one row is chosen wrongly, you have to start again."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "queries": {
+      "label": "List the searches first, and shape the data after them",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0007",
+          "title": "Query-First Modeling",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0007.html",
+          "summary": "List first which data is read and written together and how often, and shape the data after that.",
+          "trust": "Method, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "A search that nobody planned can be slow, or need another copy of the data.",
+            "Facts are repeated, and the copies have to be kept the same."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "ontology": {
+      "label": "Start from the questions that the meaning must answer",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0009",
+          "title": "Ontology Modeling with Questions",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0009.html",
+          "summary": "List the questions that a model of meaning must answer, and add only the terms and relations that those questions need.",
+          "trust": "Method, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "It is more than most systems need.",
+            "It needs somebody with knowledge of formal meaning."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "events": {
+      "label": "First explore the work together, then draw an ER diagram",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0005",
+          "title": "Event Storming",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0005.html",
+          "summary": "Explore with everybody in one room what happens in the work, event by event, before you model the data.",
+          "trust": "Method, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "It gives no data model yet; another method has to follow.",
+            "It needs many people at the same time. When somebody important is missing, so is that part of the work."
+          ]
+        },
+        {
+          "id": "DA-MTH-0002",
+          "title": "Entity-Relationship Modeling",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0002.html",
+          "summary": "Draw which things there are, how they relate and what you want to know about them, before you choose how to store the data.",
+          "trust": "Method, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It shows few rules. Write the others beside the drawing.",
+            "It does not show what happens in the work, or in which order."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "facts": {
+      "label": "Facts and rules in sentences, checked with examples",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0003",
+          "title": "Fact-Based Modeling",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0003.html",
+          "summary": "Write the facts and rules of the business as short sentences with examples, let people check those, and derive the model from them.",
+          "trust": "Method, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "It costs more time than an ER diagram, and the drawings often need more space.",
+            "Few people know the method, so somebody has to learn it."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "normalise": {
+      "label": "Put the existing lists in order, and check the result with an ER diagram",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0008",
+          "title": "Normalisation of Existing Data",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0008.html",
+          "summary": "Take a spreadsheet, form or table with real data, and split it step by step until each fact is stored once.",
+          "trust": "Method, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "It only finds what is in the existing data, and not what is missing.",
+            "It repeats old mistakes when nobody asks what the words mean."
+          ]
+        },
+        {
+          "id": "DA-MTH-0002",
+          "title": "Entity-Relationship Modeling",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0002.html",
+          "summary": "Draw which things there are, how they relate and what you want to know about them, before you choose how to store the data.",
+          "trust": "Method, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It shows few rules. Write the others beside the drawing.",
+            "It does not show what happens in the work, or in which order."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "uml": {
+      "label": "UML class diagram",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0004",
+          "title": "UML Class Modeling",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0004.html",
+          "summary": "Draw things, their attributes and how they relate as classes, in the same language as the drawings of the software.",
+          "trust": "Method, medium confidence, not reviewed yet, 3 sources",
+          "disadvantages": [
+            "How to recognise the same one again is easily forgotten, because UML does not ask for it.",
+            "The drawing often follows the program code, and not the words of the business."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "er": {
+      "label": "ER diagram",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-MTH-0002",
+          "title": "Entity-Relationship Modeling",
+          "status": "proposed",
+          "href": "knowledge/da-mth-0002.html",
+          "summary": "Draw which things there are, how they relate and what you want to know about them, before you choose how to store the data.",
+          "trust": "Method, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It shows few rules. Write the others beside the drawing.",
+            "It does not show what happens in the work, or in which order."
+          ]
+        }
+      ],
+      "avoid": []
+    }
+  }
+}

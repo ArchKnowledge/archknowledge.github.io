@@ -1,0 +1,81 @@
+{
+  "id": "DA-MTH-0004",
+  "type": "method",
+  "title": "UML Class Modeling",
+  "domain": "Data Modeling",
+  "layer": [
+    "information",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Draw things, their attributes and how they relate as classes, in the same language as the drawings of the software.",
+  "aliases": [
+    "UML Class Diagram",
+    "Class Diagram",
+    "Class Model"
+  ],
+  "path": "03-data-modeling/methods/UML Class Modeling.md",
+  "relationships": [
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-CON-0007",
+      "title": "Information Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "OMG, Unified Modeling Language 2.5.1, 2017, https://www.omg.org/spec/UML/2.5.1/About-UML",
+    "Bavota et al., Identifying the Weaknesses of UML Class Diagrams during Data Model Comprehension, 2011, https://people.lu.usi.ch/bavotg/papers/models2011.pdf",
+    "Halpin, Augmenting UML with Fact-orientation, 2001, https://www.xml.coverpages.org/halpin-HICSS.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "OMG, about UML 2.5.1",
+      "date": "2026-12-31",
+      "note": "Grade A for the standard itself; only the page about the specification was read. Supports: a graphical language to specify and document parts of software systems. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Bavota et al. 2011, abstract and results",
+      "date": "2026-12-31",
+      "note": "Grade B, scientific research with 156 students. Supports in part: people understood UML class diagrams generally better than ER diagrams, except for a few parts. One of its own tests, and earlier experiments that it names, found no significant difference. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Halpin 2001, abstract and sections 1 to 3",
+      "date": "2026-12-31",
+      "note": "Grade C, written by a developer of this method. Supports: facts in sentences with examples let people from the business check a model, facts are used in place of attributes, and drawings without attributes often take more space. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "information-model",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# UML Class Modeling\n\n## Purpose\n\nDescribe data in the same drawing language as the software around it.\n\n## Steps\n\n1. Draw a class for each thing, with a sentence that says what it means.\n2. Add attributes. Leave out the behaviour: that belongs to the software, not to the data.\n3. Draw the relations, with how many on both sides.\n4. Say how you recognise the same one again. UML does not ask for this, so it is easily forgotten.\n5. Test the drawing with real records.\n\n## Inputs\n\nPeople who know the work, and the drawings of the software, if there are any.\n\n## Outputs\n\nAn [[Information Model]], or a [[Logical Data Model]] when it follows the form of the storage.\n\n## When to Use\n\n- The team already draws its software in UML.\n- You need general and special kinds of the same thing, such as a person and a company that are both customers.\n\nCompared with [[Entity-Relationship Modeling]] there is no clear winner. Experiments with students point in different directions. Choose what your readers know.\n\n## Disadvantages\n\n- How to recognise the same one again is easily forgotten, because UML does not ask for it.\n- The drawing often follows the program code, and not the words of the business.\n"
+}

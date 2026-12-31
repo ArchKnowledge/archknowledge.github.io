@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select Data Modeling Method · Architecture Knowledge Graph</title>
+<meta name="description" content="Reusable decision record for choosing how to make a data model - with an ER diagram, facts in sentences, UML, a workshop about events, or a method made for reports or for one kind of database.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0046.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Select Data Modeling Method">
+<meta property="og:description" content="Reusable decision record for choosing how to make a data model - with an ER diagram, facts in sentences, UML, a workshop about events, or a method made for reports or for one kind of database.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0046.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 462 of the 475 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-modeling.html">Data Modeling</a></p>
+  <h1>Select Data Modeling Method</h1>
+  <p class="lead">Reusable decision record for choosing how to make a data model - with an ER diagram, facts in sentences, UML, a workshop about events, or a method made for reports or for one kind of database.</p>
+  <p><a class="btn btn-primary" href="../decide/da-adr-0046.html">Answer the questions</a></p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Context</h2>
+<p>You are going to make a data model, and there are many methods with their own drawings and supporters. Decision archetype.</p>
+<p>A <strong>method</strong> is how you find out and draw what the data is. A <strong>paradigm</strong> is the form in which you store it: tables, documents or a graph. Choose the method first; the form is a separate choice, see <a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a>.</p>
+<h2>Problem</h2>
+<p>Which method finds the mistakes that matter, with the people and the time you have?</p>
+<h2>Options</h2>
+<ol>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0002.html">Entity-Relationship Modeling</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0003.html">Fact-Based Modeling</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0004.html">UML Class Modeling</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0005.html">Event Storming</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0006.html">Four-Step Dimensional Design</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0007.html">Query-First Modeling</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0008.html">Normalisation of Existing Data</a></li>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0009.html">Ontology Modeling with Questions</a></li>
+</ol>
+<h2>Evaluation Criteria</h2>
+<p>What the model is for; which people have to check it; how many rules there are; what exists already; what your readers know.</p>
+<h2>Trade-offs</h2>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Strong in</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entity-relationship</td>
+<td>Many people can read it; close to tables</td>
+<td>Shows few rules</td>
+</tr>
+<tr>
+<td>Fact-based</td>
+<td>People from the business check sentences</td>
+<td>More time, fewer people know it</td>
+</tr>
+<tr>
+<td>UML classes</td>
+<td>Fits drawings of the software</td>
+<td>Easily forgets how to recognise the same one again</td>
+</tr>
+<tr>
+<td>Event storming</td>
+<td>Finds out how the work really goes</td>
+<td>No data model yet</td>
+</tr>
+<tr>
+<td>Four-step dimensional</td>
+<td>Reports</td>
+<td>Not for work in which data changes all the time</td>
+</tr>
+<tr>
+<td>Query-first</td>
+<td>Databases that need planned searches</td>
+<td>New searches are hard to add</td>
+</tr>
+<tr>
+<td>Normalisation</td>
+<td>Putting existing lists in order</td>
+<td>Finds only what is there</td>
+</tr>
+<tr>
+<td>Ontology with questions</td>
+<td>Meaning that computers use</td>
+<td>More than most systems need</td>
+</tr>
+</tbody>
+</table></div>
+<p>Methods can be combined. Event storming and normalisation nearly always need another method beside them.</p>
+<h2>Decision</h2>
+<p>Pending — per context. <strong>Without a clear reason for another method, use an ER diagram.</strong> It is no better in every respect, but it asks the questions that matter, and most people learn to read it quickly. This advice is our own.</p>
+<h2>Consequences</h2>
+<p>The method decides which mistakes you find early. It does not decide where the data is stored. Changing the method later costs little, as long as the meaning is described in words.</p>
+<h2>Assumptions</h2>
+<ul>
+<li>People from the business have time to check the model.</li>
+</ul>
+<h2>Constraints</h2>
+<ul>
+<li>The skills of the team, and drawing tools that are there already.</li>
+</ul>
+<h2>Related Architecture</h2>
+<ul>
+<li><a class="ref t-tool" href="../knowledge/da-mth-0010.html">Small Start with a Data Model</a>: the first steps in a new project, with any of these methods.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a>: the form in which the data is stored.</li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0010.html">Select Semantic Modeling Formalism</a>: how formal the meaning is.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0046</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>conceptual, information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Data%20Modeling%20Method.md">20-architecture-decisions/records/Select Data Modeling Method.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0008.html">Data Architect</a><span class="muted">Role</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a><span class="muted">Principle</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0033.html">Data Modeling Method Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0033.html">Data Modeling Method Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0006.html">Conceptual Data Model</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Bavota et al., Identifying the Weaknesses of UML Class Diagrams during Data Model Comprehension, 2011, <a href="https://people.lu.usi.ch/bavotg/papers/models2011.pdf">https://people.lu.usi.ch/bavotg/papers/models2011.pdf</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0046%20-%20Select%20Data%20Modeling%20Method">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 475 objects, 1212 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

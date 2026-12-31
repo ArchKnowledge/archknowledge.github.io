@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Start with a Data Model · Architecture Knowledge Graph</title>
+<meta name="description" content="Start a new project with one page about what the data means, make the database schema for one small part right after it, and let both grow together.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-mth-0010.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Small Start with a Data Model">
+<meta property="og:description" content="Start a new project with one page about what the data means, make the database schema for one small part right after it, and let both grow together.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-mth-0010.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 462 of the 475 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-tool"></span>Method · <a href="../explore/data-modeling.html">Data Modeling</a></p>
+  <h1>Small Start with a Data Model</h1>
+  <p class="lead">Start a new project with one page about what the data means, make the database schema for one small part right after it, and let both grow together.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Give a new project a good basis for its data, without a long design phase.</p>
+<p><strong>Do not start with the database schema, but do not wait long with it either.</strong> A schema hides choices that are hard to repair later: what one record stands for, and which history you need. See <a class="ref t-anti" href="../knowledge/da-apt-0006.html">Physical-Model-First Design</a>.</p>
+<h2>Steps</h2>
+<ol>
+<li><strong>Choose one small, real part</strong> of the work, not the whole project.</li>
+<li><strong>Answer these questions</strong> for the five to ten most important things in it:</li>
+</ol>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Steps"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is it, in one sentence?</td>
+<td>"A customer is somebody with a running contract"</td>
+</tr>
+<tr>
+<td>What does one record stand for?</td>
+<td>One person, or one contract?</td>
+</tr>
+<tr>
+<td>How do you recognise the same one again?</td>
+<td>A number that never changes; see <a class="ref t-decision" href="../knowledge/da-adr-0022.html">Select Identifier Strategy</a></td>
+</tr>
+<tr>
+<td>How do they relate?</td>
+<td>One customer, several contracts</td>
+</tr>
+<tr>
+<td>Must you know later what was true earlier?</td>
+<td>"Which address did we have in March?"; see <a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a></td>
+</tr>
+<tr>
+<td>Who decides about it?</td>
+<td>The head of sales</td>
+</tr>
+<tr>
+<td>Is it about people?</td>
+<td>Then ask which rules hold; see <a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li><strong>Draw it</strong>, mostly as an ER diagram. <a class="ref t-decision" href="../knowledge/da-adr-0046.html">Select Data Modeling Method</a> tells when to draw in another way.</li>
+<li><strong>Choose the form</strong>, with <a class="ref t-decision" href="../knowledge/da-adr-0016.html">Select Data Modeling Paradigm</a>, and make the schema for this part.</li>
+<li><strong>Test it</strong> with real records and with the five questions that people will ask most.</li>
+<li><strong>Let both grow.</strong> Change the page and the schema in the same step, and do the next part in the same way.</li>
+</ol>
+<p>Two cheap habits, also when nobody asks for history: record when each record was made and last changed, and copy values that must stay as they were, such as the price at the moment of an order.</p>
+<h2>Inputs</h2>
+<p>People who know the work, a few real records, and the questions that people will ask. If data exists already, look at the real records first, and do not copy its old structure without thinking.</p>
+<h2>Outputs</h2>
+<p>One page with meaning, a drawing, and a schema for one part that works.</p>
+<h2>When to Use</h2>
+<p>At the start of a new project, and for each new part of it. When many teams share the data, or when rules demand it, the longer way is worth it; see <a class="ref t-tool" href="../knowledge/da-mth-0001.html">Layered Model Derivation</a>.</p>
+<p>You can start with the schema when it is a trial version that you will throw away, or technical data that nobody else uses.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-MTH-0010</code></dd><dt>Type</dt><dd>Method</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>conceptual, logical, physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/03-data-modeling/methods/Small%20Start%20with%20a%20Data%20Model.md">03-data-modeling/methods/Small Start with a Data Model.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>produces</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0006.html">Conceptual Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>produces</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0009.html">Physical Data Model</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a><span class="muted">Principle</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>Sadalage and Fowler, Evolutionary Database Design, 2016, <a href="https://martinfowler.com/articles/evodb.html">https://martinfowler.com/articles/evodb.html</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-MTH-0010%20-%20Small%20Start%20with%20a%20Data%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 475 objects, 1212 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

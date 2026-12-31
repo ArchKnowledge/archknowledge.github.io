@@ -1,0 +1,65 @@
+{
+  "id": "DA-MTH-0009",
+  "type": "method",
+  "title": "Ontology Modeling with Questions",
+  "domain": "Data Modeling",
+  "layer": [
+    "semantic"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "List the questions that a model of meaning must answer, and add only the terms and relations that those questions need.",
+  "aliases": [
+    "Competency Questions",
+    "Ontology Development",
+    "Ontology Engineering"
+  ],
+  "path": "03-data-modeling/methods/Ontology Modeling with Questions.md",
+  "relationships": [
+    {
+      "type": "produces",
+      "direction": "out",
+      "target": "DA-CON-0012",
+      "title": "Semantic Model"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0033",
+      "title": "Data Modeling Method Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model"
+    }
+  ],
+  "sources": [
+    "Noy and McGuinness, Ontology Development 101, 2001, https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Noy and McGuinness 2001, sections 2 and 3",
+      "date": "2026-12-31",
+      "note": "Grade B, a guide of a university that is often cited. Supports: questions decide the scope and are the test later, there is no single right model, and you work in rounds. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Ontology Modeling with Questions\n\n## Purpose\n\nDescribe what terms mean so precisely that computers can work with it, without describing the whole world.\n\n## Steps\n\n1. Write ten to twenty questions that the model must be able to answer.\n2. Look for terms that others published already, and use those where the meaning is the same.\n3. List the terms that the questions need.\n4. Order them: what is a special kind of what?\n5. Add relations and rules, and a few real examples.\n6. Try to answer the questions. Add only what is missing, and repeat.\n\n## Inputs\n\nThe questions, published terms, and people who know the field.\n\n## Outputs\n\nA [[Semantic Model]], in a form that you choose with [[Select Semantic Modeling Formalism]].\n\n## When to Use\n\n- Several organisations must mean exactly the same.\n- A computer must derive new facts from the meaning.\n\nFor most systems this is more than you need. A list of terms with one sentence each, beside an ER diagram, is enough there.\n\n## Disadvantages\n\n- It is more than most systems need.\n- It needs somebody with knowledge of formal meaning.\n"
+}
