@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-ded447f81f",
+  "version": "2026-12-31-43f71519c1",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -218,18 +218,19 @@
       "confidence": "high",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.",
       "aliases": [
-        "Single Authoritative Source"
+        "Single Authoritative Source",
+        "Which Version Is Right"
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "02-architecture/principles/Each Data Element Has an Authoritative Source.md"
@@ -5067,9 +5068,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.",
       "aliases": [
         "MDM Hub"
@@ -5558,6 +5559,32 @@
       "path": "19-architecture-patterns/One Application with Modules.md"
     },
     {
+      "id": "DA-PAT-0137",
+      "type": "pattern",
+      "title": "One Existing System Leads",
+      "domain": "Master Data",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.",
+      "aliases": [
+        "System of Record",
+        "Leading System",
+        "Leading Version"
+      ],
+      "path": "19-architecture-patterns/One Existing System Leads.md"
+    },
+    {
       "id": "DA-PAT-0113",
       "type": "pattern",
       "title": "One Part as a Separate Service",
@@ -5587,6 +5614,31 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/One Part as a Separate Service.md"
+    },
+    {
+      "id": "DA-PAT-0138",
+      "type": "pattern",
+      "title": "One Script for All Steps",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.",
+      "aliases": [
+        "Single-Job Pipeline",
+        "Run Script"
+      ],
+      "path": "19-architecture-patterns/One Script for All Steps.md"
     },
     {
       "id": "DA-PAT-0117",
@@ -6463,9 +6515,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Let one separate tool start the steps in all other tools, in the right order.",
       "aliases": [
         "Workflow Orchestrator",
@@ -8851,15 +8903,18 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "created": "2026-09-29",
-      "updated": "2026-12-24",
-      "summary": "Reusable decision record for choosing a master data implementation style \u2014 registry, consolidation, coexistence or centralized.",
+      "updated": "2026-12-31",
+      "summary": "Reusable decision record for choosing whether one existing system leads, or a master data hub in registry, consolidation, coexistence or centralized style.",
+      "aliases": [
+        "Which System Leads"
+      ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.1.2",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.2.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Master Data Hub Style.md"
@@ -8971,9 +9026,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.",
       "aliases": [
         "Pipeline Scheduling",
@@ -8981,9 +9036,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Pipeline Orchestration.md"
@@ -9036,9 +9091,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems \u2014 inside one application, from a standard, as a published list or from a hub.",
       "aliases": [
         "Code List Management",
@@ -9698,9 +9753,9 @@
       "confidence": "medium",
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.",
       "path": "23-examples/Merged Clinics Patient Data Example.md"
     },
@@ -10740,15 +10795,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
-      "summary": "Guides the choice between no MDM, reference data hub and the four master data hub styles.",
+      "updated": "2026-12-31",
+      "summary": "Guides the choice between one authoritative source, one leading system and the four master data hub styles.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.3.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.4.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Master Data Architecture Decision Tree.md"
@@ -10852,15 +10907,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice of how pipeline steps are started and ordered, after checking that each step can safely run again.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.3.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.4.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Pipeline Orchestration Decision Tree.md"
@@ -11557,16 +11612,16 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.",
+      "updated": "2026-12-31",
+      "summary": "Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.",
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-28",
         "version": "0.1.0",
         "next": "2028-12-28",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "25-decision-intelligence/scoring-models/Master Data Hub Style Scoring Model.md"
     },
@@ -11677,16 +11732,16 @@
       "confidence": "low",
       "epistemic_status": "expert-interpretation",
       "owner": "unassigned",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
-      "summary": "Comparison of four ways to start pipeline steps on order, overview, repair, early results and maintenance.",
+      "updated": "2026-12-31",
+      "summary": "Comparison of five ways to start pipeline steps on order, overview, repair, early results and maintenance.",
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-30",
         "version": "0.1.1",
         "next": "2028-12-30",
-        "covers_this_version": true
+        "covers_this_version": false
       },
       "path": "25-decision-intelligence/scoring-models/Pipeline Orchestration Scoring Model.md"
     },
@@ -14027,9 +14082,24 @@
       "target": "DA-CON-0044"
     },
     {
+      "source": "DA-PAT-0137",
+      "type": "realizes",
+      "target": "DA-CON-0025"
+    },
+    {
+      "source": "DA-PAT-0137",
+      "type": "realizes",
+      "target": "DA-PRI-0008"
+    },
+    {
       "source": "DA-PAT-0113",
       "type": "realizes",
       "target": "DA-CON-0044"
+    },
+    {
+      "source": "DA-PAT-0138",
+      "type": "realizes",
+      "target": "DA-CON-0029"
     },
     {
       "source": "DA-PAT-0117",
@@ -16299,6 +16369,11 @@
     {
       "source": "DA-DTR-0003",
       "type": "recommends",
+      "target": "DA-PAT-0137"
+    },
+    {
+      "source": "DA-DTR-0003",
+      "type": "recommends",
       "target": "DA-PAT-0012"
     },
     {
@@ -16400,6 +16475,11 @@
       "source": "DA-DTR-0025",
       "type": "recommends",
       "target": "DA-PAT-0097"
+    },
+    {
+      "source": "DA-DTR-0025",
+      "type": "recommends",
+      "target": "DA-PAT-0138"
     },
     {
       "source": "DA-DTR-0025",
@@ -17244,6 +17324,11 @@
     {
       "source": "DA-SCM-0003",
       "type": "assesses",
+      "target": "DA-PAT-0137"
+    },
+    {
+      "source": "DA-SCM-0003",
+      "type": "assesses",
       "target": "DA-PAT-0012"
     },
     {
@@ -17360,6 +17445,11 @@
       "source": "DA-SCM-0008",
       "type": "part-of",
       "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0025",
+      "type": "assesses",
+      "target": "DA-PAT-0138"
     },
     {
       "source": "DA-SCM-0025",

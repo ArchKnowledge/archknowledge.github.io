@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0025",
     "title": "Pipeline Orchestration Decision Tree",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -54,6 +54,19 @@
     "pipeline.several_tools": {
       "fact": "pipeline.several_tools",
       "question": "Do the steps run in several tools or systems?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "pipeline.few_jobs": {
+      "fact": "pipeline.few_jobs",
+      "question": "Is it only a handful of jobs, that one person or team can keep an eye on?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -118,11 +131,26 @@
       "answers": {
         "yes": {
           "label": "yes",
-          "outcome": "separate"
+          "next": "q6"
         },
         "no": {
           "label": "no",
           "outcome": "inside"
+        }
+      }
+    },
+    "q6": {
+      "fact": "pipeline.few_jobs",
+      "question": "Is it only a handful of jobs, that one person or team can keep an eye on?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "script"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "separate"
         }
       }
     },
@@ -241,6 +269,48 @@
         }
       ],
       "avoid": []
+    },
+    "script": {
+      "label": "One script that runs all steps in order is enough",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0138",
+          "title": "One Script for All Steps",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0138.html",
+          "summary": "Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "After a failure, everything usually runs again from the start.",
+            "With several scripts, you have to look at each one to see what happened."
+          ],
+          "risks": [
+            "A step fails, but the script goes on and publishes half the data. Test this once by letting a step fail on purpose.",
+            "The number of scripts grows until nobody can follow them. Then move to a Separate Orchestrator."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0021",
+          "title": "Guessing When the Previous Step Is Done",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0021.html",
+          "summary": "A job starts at three o'clock, because the job before it is usually done by half past two.",
+          "trust": "Anti-pattern, medium confidence, reviewed, 2 sources",
+          "consequences": [
+            "Wrong results that nobody notices, because no job failed.",
+            "The night becomes too short, although the computers mostly wait."
+          ],
+          "remediation": [
+            "State the order: Workflow Inside the Platform or Separate Orchestrator.",
+            "Between teams: Start When Data Arrives.",
+            "Show on each report how recent the data is, so that readers notice old figures.",
+            "As a first step, let a job check whether its input is complete, and stop if it is not."
+          ]
+        }
+      ]
     },
     "separate": {
       "label": "Let a separate orchestrator start the steps in all tools",

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 278 of the 457 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-principle"></span>Principle · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Each Data Element Has an Authoritative Source</h1>
   <p class="lead">For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Statement</h2>
 <p>For every shared data element, exactly one authoritative source shall be designated; other copies are derived and traceable to it.</p>
@@ -66,7 +66,12 @@
 <li>Several sources are allowed when each covers its own part, such as one per country. For each record there is still exactly one source.</li>
 <li>An error is reported to the source and corrected there, not only in the copy.</li>
 <li>Copies are read-only derivations with <a class="ref t-concept" href="../knowledge/da-con-0017.html">lineage</a>.</li>
-<li>Where several systems legitimately create the same entity, a <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a> defines authority per attribute.</li>
+<li>
+<p>Where several systems legitimately create the same entity, a <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a> defines authority per attribute.</p>
+</li>
+<li>
+<p>When the same data, list or document is kept in two places and corrected in both, choose which one leads. Edit only there, and replace the other copy; see <a class="ref t-pattern" href="../knowledge/da-pat-0137.html">One Existing System Leads</a>.</p>
+</li>
 </ul>
 <h2>Consequences</h2>
 <ul>
@@ -82,9 +87,9 @@
 <li><a class="ref t-principle" href="../knowledge/da-pri-0001.html">Data Has an Accountable Owner</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0008</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>conceptual, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/principles/Each%20Data%20Element%20Has%20an%20Authoritative%20Source.md">02-architecture/principles/Each Data Element Has an Authoritative Source.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRI-0008</code></dd><dt>Type</dt><dd>Principle</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>conceptual, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/principles/Each%20Data%20Element%20Has%20an%20Authoritative%20Source.md">02-architecture/principles/Each Data Element Has an Authoritative Source.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a><span class="muted">Concept</span></td></tr><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0009.html">Authoritative Sources Are Designated</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0004.html">Data Set Names One Source</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0005.html">Every Copy Comes From the Source</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>violated-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a><span class="muted">Anti-pattern</span></td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a><span class="muted">Concept</span></td></tr><tr><td><code>applies-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0027.html">Reference Data</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-acr-0009.html">Authoritative Sources Are Designated</a><span class="muted">Assessment criterion</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0004.html">Data Set Names One Source</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-gov" href="../knowledge/da-arl-0005.html">Every Copy Comes From the Source</a><span class="muted">Architecture rule</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0137.html">One Existing System Leads</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>violated-by</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a><span class="muted">Anti-pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>European Commission, New European Interoperability Framework, 2017, <a href="https://ec.europa.eu/isa2/sites/default/files/eif_brochure_final.pdf">https://ec.europa.eu/isa2/sites/default/files/eif_brochure_final.pdf</a></li><li>Digitale Overheid, 12 eisen stelsel van basisregistraties, <a href="https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/stelsel-van-basisregistraties/12-eisen-stelsel-van-basisregistraties/">https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/stelsel-van-basisregistraties/12-eisen-stelsel-van-basisregistraties/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PRI-0008%20-%20Each%20Data%20Element%20Has%20an%20Authoritative%20Source">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -98,7 +103,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 457 objects, 1152 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

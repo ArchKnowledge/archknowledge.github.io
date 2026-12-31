@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pipeline Orchestration Scoring Model · Architecture Knowledge Graph</title>
-<meta name="description" content="Comparison of four ways to start pipeline steps on order, overview, repair, early results and maintenance.">
+<meta name="description" content="Comparison of five ways to start pipeline steps on order, overview, repair, early results and maintenance.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0025.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Pipeline Orchestration Scoring Model">
-<meta property="og:description" content="Comparison of four ways to start pipeline steps on order, overview, repair, early results and maintenance.">
+<meta property="og:description" content="Comparison of five ways to start pipeline steps on order, overview, repair, early results and maintenance.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0025.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,17 +47,17 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 278 of the 457 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
   <h1>Pipeline Orchestration Scoring Model</h1>
-  <p class="lead">Comparison of four ways to start pipeline steps on order, overview, repair, early results and maintenance.</p>
+  <p class="lead">Comparison of five ways to start pipeline steps on order, overview, repair, early results and maintenance.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
-<p>Make the trade-offs between four ways to start the steps of a pipeline explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
+<p>Make the trade-offs between five ways to start the steps of a pipeline explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
 <h2>Criteria</h2>
 <!-- BEGIN GENERATED -->
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table: Criteria"><table>
@@ -109,6 +109,15 @@
 <td>3</td>
 <td>64.0%</td>
 </tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0138.html">One Script for All Steps</a></td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>64.0%</td>
+</tr>
 </tbody>
 </table></div>
 <p>Why these scores:</p>
@@ -145,6 +154,14 @@
 <li>Little to maintain, 3: Signals, checks and a latest moment for each data set.</li>
 </ul>
 </li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0138.html">One Script for All Steps</a></strong><ul>
+<li>Steps run in the right order, 4: Written down in the script.</li>
+<li>One overview, 2: Only its own steps, in its own log.</li>
+<li>Easy to repair after a failure, 3: Run the whole script again.</li>
+<li>Results are early, 3: Each step follows at once; the first waits for its time.</li>
+<li>Little to maintain, 4: One script, one timer and one message.</li>
+</ul>
+</li>
 </ul>
 <p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
 <!-- END GENERATED -->
@@ -158,9 +175,9 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0025</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Pipeline%20Orchestration%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Pipeline Orchestration Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0025</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Pipeline%20Orchestration%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Pipeline Orchestration Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0095.html">Separate Timers</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0033.html">Select Pipeline Orchestration</a><span class="muted">Decision</span></td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0138.html">One Script for All Steps</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0095.html">Separate Timers</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0033.html">Select Pipeline Orchestration</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0025%20-%20Pipeline%20Orchestration%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -174,7 +191,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 457 objects, 1152 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -1,0 +1,73 @@
+{
+  "id": "DA-PAT-0138",
+  "type": "pattern",
+  "title": "One Script for All Steps",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.",
+  "aliases": [
+    "Single-Job Pipeline",
+    "Run Script"
+  ],
+  "path": "19-architecture-patterns/One Script for All Steps.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0029",
+      "title": "Data Integration"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0025",
+      "title": "Pipeline Orchestration Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model"
+    }
+  ],
+  "sources": [
+    "GitHub Docs, Understanding GitHub Actions, https://docs.github.com/en/actions/get-started/understand-github-actions",
+    "The Turing Way, Reproducibility with Make, https://book.the-turing-way.org/reproducible-research/make/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "GitHub Docs, Understanding GitHub Actions, jobs",
+      "date": "2026-12-31",
+      "note": "Grade A for this product. Supports: the steps of one job run in order and depend on each other, and a workflow can start at set times. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "The Turing Way, Reproducibility with Make",
+      "date": "2026-12-31",
+      "note": "Grade B, a handbook for researchers. Supports: one file can say which steps an analysis has and in which order they run, with a tool that is easy to learn and available on many platforms. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# One Script for All Steps\n\n## Problem\n\nA few steps have to run after each other, not all in the same tool. Managing them with something extra would be more work than the steps themselves.\n\n## Context\n\nA handful of jobs, looked after by one person or one small team.\n\n## Forces\n\n- Little to maintain vs. hard to follow when the number of jobs grows.\n\n## Solution\n\nWrite one script that starts the steps in the right order. Let it stop as soon as a step fails, and send a message. Start it with one timer. Make sure that the whole script can run again without double data; see [[Repeatable Load Step]]. Keep the script with the rest of the code, and keep passwords out of it. Let something else notice when it has not run at all.\n\n## Architecture\n\n```text\ntimer \u2192 script: collect \u2192 check \u2192 transform \u2192 publish \u2192 done\n                   \u2514 a step fails \u2192 stop, and send a message\n```\n\n## Advantages\n\n- The order is written down in one place.\n- No extra system.\n\n## Disadvantages\n\n- After a failure, everything usually runs again from the start.\n- With several scripts, you have to look at each one to see what happened.\n\n## Risks\n\n- A step fails, but the script goes on and publishes half the data. Test this once by letting a step fail on purpose.\n- The number of scripts grows until nobody can follow them. Then move to a [[Separate Orchestrator]].\n\n## When to Use\n\n- A handful of jobs that one person or team can keep an eye on.\n\n## When Not to Use\n\n- Many jobs, or several teams that wait for each other \u2192 [[Separate Orchestrator]].\n- All steps run on one platform with its own workflow function \u2192 [[Workflow Inside the Platform]].\n\n## Alternatives\n\n[[Workflow Inside the Platform]]; [[Separate Orchestrator]].\n\n## Examples\n\n- Once a week, a script collects public figures, checks them and publishes a new page. The owner gets a message when the check fails.\n\n## Related Decisions\n\n- [[Select Pipeline Orchestration]]\n"
+}

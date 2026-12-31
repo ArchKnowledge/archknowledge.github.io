@@ -31,14 +31,22 @@
     {
       "id": "DA-ADR-0008",
       "title": "Select Master Data Hub Style",
-      "version": "0.1.2",
-      "state": "done",
-      "next_review": "2028-12-28",
+      "version": "0.2.0",
+      "state": "changed",
+      "next_review": null,
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-28"
       },
-      "changed": [],
+      "changed": [
+        {
+          "id": "DA-SCM-0003",
+          "title": "Master Data Hub Style Scoring Model",
+          "type": "scoring-model",
+          "reviewed_version": "0.1.0",
+          "version": "0.2.0"
+        }
+      ],
       "page": "review/da-adr-0008.html"
     },
     {
@@ -265,14 +273,22 @@
     {
       "id": "DA-ADR-0033",
       "title": "Select Pipeline Orchestration",
-      "version": "0.2.0",
-      "state": "done",
-      "next_review": "2028-12-30",
+      "version": "0.3.0",
+      "state": "changed",
+      "next_review": null,
       "last_review": {
         "by": "DaLuSt",
         "date": "2026-12-30"
       },
-      "changed": [],
+      "changed": [
+        {
+          "id": "DA-SCM-0025",
+          "title": "Pipeline Orchestration Scoring Model",
+          "type": "scoring-model",
+          "reviewed_version": "0.1.1",
+          "version": "0.2.0"
+        }
+      ],
       "page": "review/da-adr-0033.html"
     },
     {
@@ -343,7 +359,7 @@
     {
       "id": "DA-ADR-0030",
       "title": "Select Reference Data Management Style",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "state": "done",
       "next_review": "2028-12-30",
       "last_review": {
@@ -593,12 +609,12 @@
       "id": "DA-PRI-0008",
       "title": "Each Data Element Has an Authoritative Source",
       "type": "principle",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "state": "done",
-      "next_review": "2028-12-30",
+      "next_review": "2028-12-31",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30"
+        "date": "2026-12-31"
       },
       "recommended_by": [
         "DA-ADR-0008"
@@ -606,10 +622,23 @@
       "page": "knowledge/da-pri-0008.html"
     },
     {
+      "id": "DA-PAT-0137",
+      "title": "One Existing System Leads",
+      "type": "pattern",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "recommended_by": [
+        "DA-ADR-0008"
+      ],
+      "page": "knowledge/da-pat-0137.html"
+    },
+    {
       "id": "DA-PAT-0012",
       "title": "Master Data Hub",
       "type": "pattern",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "state": "done",
       "next_review": "2028-12-30",
       "last_review": {
@@ -2021,10 +2050,23 @@
       "page": "knowledge/da-pat-0095.html"
     },
     {
+      "id": "DA-PAT-0138",
+      "title": "One Script for All Steps",
+      "type": "pattern",
+      "version": "0.1.0",
+      "state": "first",
+      "next_review": null,
+      "last_review": null,
+      "recommended_by": [
+        "DA-ADR-0033"
+      ],
+      "page": "knowledge/da-pat-0138.html"
+    },
+    {
       "id": "DA-PAT-0097",
       "title": "Separate Orchestrator",
       "type": "pattern",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "state": "done",
       "next_review": "2028-12-30",
       "last_review": {

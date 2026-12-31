@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 278 of the 457 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-integration.html">Data Integration</a></p>
   <h1>Select Pipeline Orchestration</h1>
   <p class="lead">Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0033.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Its scoring model changed after that. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Data goes through several steps: collect, check, transform, publish. Something has to start each step at the right moment, and react when one fails. Decision archetype.</p>
@@ -66,12 +66,13 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0096.html">Workflow Inside the Platform</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0097.html">Separate Orchestrator</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0098.html">Start When Data Arrives</a></li>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0138.html">One Script for All Steps</a>, for a handful of jobs</li>
 </ol>
 <p>In every case: add <a class="ref t-pattern" href="../knowledge/da-pat-0099.html">Repeatable Load Step</a>, so that a failed step can simply run again.</p>
 <h2>Evaluation Criteria</h2>
 <p>Order between steps; overview; repair after a failure; early results; little to maintain.</p>
 <h2>Trade-offs</h2>
-<p>The more tools and dependencies, the more a separate orchestrator helps. It is also one more system that everything depends on. Begin with what your platform already offers.</p>
+<p>The more tools and dependencies, the more a separate orchestrator helps. It is also one more system that everything depends on. Begin with what your platform already offers. For a handful of jobs in several tools, one script is enough.</p>
 <h2>Decision</h2>
 <p>Pending — per platform, not per pipeline. The <a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a> decides together with the people who repair failures.</p>
 <h2>Consequences</h2>
@@ -99,7 +100,7 @@
 <li>Not covered: the steps of a business process, such as an approval by a person. That needs other tools.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0033</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Pipeline%20Orchestration.md">20-architecture-decisions/records/Select Pipeline Orchestration.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0033</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Pipeline%20Orchestration.md">20-architecture-decisions/records/Select Pipeline Orchestration.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0011.html">Solution Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0025.html">Pipeline Orchestration Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0025.html">Pipeline Orchestration Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0004.html">Municipal Reporting Example</a><span class="muted">Example</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -115,7 +116,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 457 objects, 1152 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

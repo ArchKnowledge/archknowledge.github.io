@@ -9,19 +9,25 @@
   "confidence": "low",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-23",
-  "updated": "2026-12-23",
-  "summary": "Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.",
+  "updated": "2026-12-31",
+  "summary": "Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.",
   "last_review": {
     "by": "DaLuSt",
     "date": "2026-12-28",
     "version": "0.1.0",
     "next": "2028-12-28",
-    "covers_this_version": true
+    "covers_this_version": false
   },
   "path": "25-decision-intelligence/scoring-models/Master Data Hub Style Scoring Model.md",
   "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0137",
+      "title": "One Existing System Leads"
+    },
     {
       "type": "assesses",
       "direction": "out",
@@ -59,7 +65,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Master Data Hub Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between styles of a [[Master Data Hub]] explicit. The [[Master Data Architecture Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Same values in every system (w1) | Better data quality (w1) | Few changes to source systems (w1) | Central control over changes (w1) | Low effort to build and run (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| Registry style ([[Master Data Hub]]) | 2 | 2 | 5 | 1 | 4 | 56.0% |\n| Consolidation style ([[Master Data Hub]]) | 3 | 3 | 5 | 2 | 3 | 64.0% |\n| Coexistence style ([[Master Data Hub]]) | 4 | 4 | 2 | 3 | 1 | 56.0% |\n| Centralized style ([[Master Data Hub]]) | 5 | 5 | 1 | 5 | 1 | 68.0% |\n\nWhy these scores:\n\n- **Registry style ([[Master Data Hub]])**\n    - Same values in every system, 2: Links the records, but every system keeps its own values.\n    - Better data quality, 2: Finds duplicates, but does not correct them in the sources.\n    - Few changes to source systems, 5: The sources stay as they are.\n    - Central control over changes, 1: Everyone keeps changing data in their own system.\n    - Low effort to build and run, 4: Stores only the index and the cross-references.\n- **Consolidation style ([[Master Data Hub]])**\n    - Same values in every system, 3: One agreed record for reports; operational systems still differ.\n    - Better data quality, 3: Cleans and merges in the hub, not in the sources.\n    - Few changes to source systems, 5: The sources only deliver data.\n    - Central control over changes, 2: The hub controls its own merged copy only.\n    - Low effort to build and run, 3: Needs matching, merging and rules for which value wins.\n- **Coexistence style ([[Master Data Hub]])**\n    - Same values in every system, 4: Improvements go back to the sources, with some delay and possible conflicts.\n    - Better data quality, 4: Corrections reach the sources as well.\n    - Few changes to source systems, 2: The sources must accept updates from the hub.\n    - Central control over changes, 3: Data is changed both in the hub and in the sources.\n    - Low effort to build and run, 1: Synchronising in two directions is complex.\n- **Centralized style ([[Master Data Hub]])**\n    - Same values in every system, 5: One place holds the values and distributes them.\n    - Better data quality, 5: Checks apply when the data is entered.\n    - Few changes to source systems, 1: Applications must take their master data from the hub.\n    - Central control over changes, 5: Data is changed in the hub only.\n    - Low effort to build and run, 1: Applications and ways of working have to change.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Master Data Hub Style Scoring Model\" --weight consistency=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "body_markdown": "# Master Data Hub Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between styles of a [[Master Data Hub]] explicit. The [[Master Data Architecture Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Same values in every system (w1) | Better data quality (w1) | Few changes to source systems (w1) | Central control over changes (w1) | Low effort to build and run (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| One existing system leads ([[One Existing System Leads]]) | 4 | 3 | 2 | 4 | 4 | 68.0% |\n| Registry style ([[Master Data Hub]]) | 2 | 2 | 5 | 1 | 4 | 56.0% |\n| Consolidation style ([[Master Data Hub]]) | 3 | 3 | 5 | 2 | 3 | 64.0% |\n| Coexistence style ([[Master Data Hub]]) | 4 | 4 | 2 | 3 | 1 | 56.0% |\n| Centralized style ([[Master Data Hub]]) | 5 | 5 | 1 | 5 | 1 | 68.0% |\n\nWhy these scores:\n\n- **One existing system leads ([[One Existing System Leads]])**\n    - Same values in every system, 4: The others have the same values, once their copy is refreshed.\n    - Better data quality, 3: Corrected in one place, with the checks that this system happens to have.\n    - Few changes to source systems, 2: The others stop editing, and need a copy.\n    - Central control over changes, 4: Changed in one system only, which belongs to one department.\n    - Low effort to build and run, 4: No new system, only copies to the others.\n- **Registry style ([[Master Data Hub]])**\n    - Same values in every system, 2: Links the records, but every system keeps its own values.\n    - Better data quality, 2: Finds duplicates, but does not correct them in the sources.\n    - Few changes to source systems, 5: The sources stay as they are.\n    - Central control over changes, 1: Everyone keeps changing data in their own system.\n    - Low effort to build and run, 4: Stores only the index and the cross-references.\n- **Consolidation style ([[Master Data Hub]])**\n    - Same values in every system, 3: One agreed record for reports; operational systems still differ.\n    - Better data quality, 3: Cleans and merges in the hub, not in the sources.\n    - Few changes to source systems, 5: The sources only deliver data.\n    - Central control over changes, 2: The hub controls its own merged copy only.\n    - Low effort to build and run, 3: Needs matching, merging and rules for which value wins.\n- **Coexistence style ([[Master Data Hub]])**\n    - Same values in every system, 4: Improvements go back to the sources, with some delay and possible conflicts.\n    - Better data quality, 4: Corrections reach the sources as well.\n    - Few changes to source systems, 2: The sources must accept updates from the hub.\n    - Central control over changes, 3: Data is changed both in the hub and in the sources.\n    - Low effort to build and run, 1: Synchronising in two directions is complex.\n- **Centralized style ([[Master Data Hub]])**\n    - Same values in every system, 5: One place holds the values and distributes them.\n    - Better data quality, 5: Checks apply when the data is entered.\n    - Few changes to source systems, 1: Applications must take their master data from the hub.\n    - Central control over changes, 5: Data is changed in the hub only.\n    - Low effort to build and run, 1: Applications and ways of working have to change.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Master Data Hub Style Scoring Model\" --weight consistency=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
   "scoring_model": {
     "scale": {
       "min": 1,
@@ -93,6 +99,25 @@
       }
     ],
     "options": [
+      {
+        "option": "[[One Existing System Leads]]",
+        "label": "One existing system leads",
+        "outcome": "leading",
+        "scores": {
+          "consistency": 4,
+          "quality": 3,
+          "source_change": 2,
+          "control": 4,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "The others have the same values, once their copy is refreshed.",
+          "quality": "Corrected in one place, with the checks that this system happens to have.",
+          "source_change": "The others stop editing, and need a copy.",
+          "control": "Changed in one system only, which belongs to one department.",
+          "effort": "No new system, only copies to the others."
+        }
+      },
       {
         "option": "[[Master Data Hub]]",
         "label": "Registry style",

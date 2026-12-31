@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Select Master Data Hub Style · Architecture Knowledge Graph</title>
-<meta name="description" content="Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.">
+<meta name="description" content="Reusable decision record for choosing whether one existing system leads, or a master data hub in registry, consolidation, coexistence or centralized style.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0008.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Select Master Data Hub Style">
-<meta property="og:description" content="Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.">
+<meta property="og:description" content="Reusable decision record for choosing whether one existing system leads, or a master data hub in registry, consolidation, coexistence or centralized style.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0008.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,25 +47,29 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 278 of the 457 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/master-data.html">Master Data</a></p>
   <h1>Select Master Data Hub Style</h1>
-  <p class="lead">Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.</p>
+  <p class="lead">Reusable decision record for choosing whether one existing system leads, or a master data hub in registry, consolidation, coexistence or centralized style.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0008.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-28. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Its scoring model changed after that. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Shared business entities are inconsistent across systems. Decision archetype.</p>
 <h2>Problem</h2>
-<p>Which <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a> style fits the organisation's authoring model and ambition?</p>
+<p>Can one of the existing systems lead? If not, which <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a> style fits the organisation's authoring model and ambition?</p>
 <h2>Options</h2>
-<p>Registry, consolidation, coexistence, centralized — see <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a>. For code lists: <a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a> or something simpler, see <a class="ref t-decision" href="../knowledge/da-adr-0030.html">Select Reference Data Management Style</a>.</p>
+<ol>
+<li><a class="ref t-pattern" href="../knowledge/da-pat-0137.html">One Existing System Leads</a>: the others take a copy, and no hub is needed.</li>
+<li>A hub in registry, consolidation, coexistence or centralized style; see <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a>.</li>
+</ol>
+<p>For code lists: <a class="ref t-pattern" href="../knowledge/da-pat-0013.html">Reference Data Hub</a> or something simpler, see <a class="ref t-decision" href="../knowledge/da-adr-0030.html">Select Reference Data Management Style</a>.</p>
 <h2>Evaluation Criteria</h2>
 <p>Where authoring must happen; need for operational (vs analytical) consistency; tolerance for source changes; latency; organisational readiness for ownership.</p>
 <h2>Trade-offs</h2>
-<p>Invasiveness and cost increase from registry to centralized; so do consistency and control.</p>
+<p>A leading system costs least, but the others have to stop editing. Within the hub styles, invasiveness and cost increase from registry to centralized; so do consistency and control.</p>
 <h2>Decision</h2>
 <p>Pending — per context; decided by <a class="ref t-gov" href="../knowledge/da-rol-0010.html">Enterprise Architect</a> with the <a class="ref t-gov" href="../knowledge/da-rol-0001.html">data owners</a> of the entity.</p>
 <h2>Consequences</h2>
@@ -84,7 +88,7 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0008</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.2</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Master%20Data%20Hub%20Style.md">20-architecture-decisions/records/Select Master Data Hub Style.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0008</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/master-data.html">Master Data</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Master%20Data%20Hub%20Style.md">20-architecture-decisions/records/Select Master Data Hub Style.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0010.html">Enterprise Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0003.html">Master Data Hub Style Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0003.html">Merged Clinics Patient Data Example</a><span class="muted">Example</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a><span class="muted">Concept</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-refarch" href="../knowledge/da-rar-0002.html">Master Data Management Reference Architecture</a><span class="muted">Reference architecture</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -100,7 +104,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 457 objects, 1152 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

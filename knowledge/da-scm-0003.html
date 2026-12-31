@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Master Data Hub Style Scoring Model · Architecture Knowledge Graph</title>
-<meta name="description" content="Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.">
+<meta name="description" content="Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-scm-0003.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Master Data Hub Style Scoring Model">
-<meta property="og:description" content="Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.">
+<meta property="og:description" content="Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-scm-0003.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 278 of the 457 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Scoring model · <a href="../explore/decision-intelligence.html">Decision Intelligence</a></p>
   <h1>Master Data Hub Style Scoring Model</h1>
-  <p class="lead">Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.</p>
+  <p class="lead">Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-28. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Make the trade-offs between styles of a <a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a> explicit. The <a class="ref t-decision" href="../knowledge/da-dtr-0003.html">Master Data Architecture Decision Tree</a> chooses for a situation; this model shows what each option costs and gains in general.</p>
@@ -73,6 +73,15 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>One existing system leads (<a class="ref t-pattern" href="../knowledge/da-pat-0137.html">One Existing System Leads</a>)</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>68.0%</td>
+</tr>
 <tr>
 <td>Registry style (<a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a>)</td>
 <td>2</td>
@@ -113,6 +122,14 @@
 </table></div>
 <p>Why these scores:</p>
 <ul>
+<li><strong>One existing system leads (<a class="ref t-pattern" href="../knowledge/da-pat-0137.html">One Existing System Leads</a>)</strong><ul>
+<li>Same values in every system, 4: The others have the same values, once their copy is refreshed.</li>
+<li>Better data quality, 3: Corrected in one place, with the checks that this system happens to have.</li>
+<li>Few changes to source systems, 2: The others stop editing, and need a copy.</li>
+<li>Central control over changes, 4: Changed in one system only, which belongs to one department.</li>
+<li>Low effort to build and run, 4: No new system, only copies to the others.</li>
+</ul>
+</li>
 <li><strong>Registry style (<a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a>)</strong><ul>
 <li>Same values in every system, 2: Links the records, but every system keeps its own values.</li>
 <li>Better data quality, 2: Finds duplicates, but does not correct them in the sources.</li>
@@ -158,9 +175,9 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0003</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-23</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Master%20Data%20Hub%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Master Data Hub Style Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0003</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/Master%20Data%20Hub%20Style%20Scoring%20Model.md">25-decision-intelligence/scoring-models/Master Data Hub Style Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a><span class="muted">Decision</span></td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0012.html">Master Data Hub</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0137.html">One Existing System Leads</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0003%20-%20Master%20Data%20Hub%20Style%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -174,7 +191,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 457 objects, 1152 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

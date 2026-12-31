@@ -47,7 +47,7 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 278 of the 457 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
@@ -72,6 +72,7 @@
 <li><strong><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a></strong>. All systems need the same patient details during care. The clinics keep their own systems for now, and these can take over changes.<ul>
 <li>Is the entity shared by more than one system or process with material cost of inconsistency? <strong>Yes</strong></li>
 <li>Is it a code list or classification rather than a business entity? <strong>No</strong></li>
+<li>Can one of the systems or files that you have now be the only place where this data is changed, while the others take a copy? <strong>No</strong></li>
 <li>Is consistency needed operationally, not only for analytics? <strong>Yes</strong></li>
 <li>Can authoring be moved to one place? <strong>No</strong></li>
 <li>Can source systems accept updates back from the hub? <strong>Yes</strong></li>
@@ -120,7 +121,7 @@
 <li>The advice does not say how long files must be kept, or whether the research is allowed. Those are questions for the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> and the law of the country.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0003</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Merged%20Clinics%20Patient%20Data%20Example.md">23-examples/Merged Clinics Patient Data Example.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0003</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Merged%20Clinics%20Patient%20Data%20Example.md">23-examples/Merged Clinics Patient Data Example.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0013.html">Select Data Access Model</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0036.html">Select Encryption Key Management</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0008.html">Select Master Data Hub Style</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0014.html">Select Personal Data Protection Technique</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0029.html">Select Record Matching Approach</a><span class="muted">Decision</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0028.html">Select Retention and Archiving Approach</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
@@ -136,7 +137,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 457 objects, 1152 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

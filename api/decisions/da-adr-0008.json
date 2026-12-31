@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0003",
     "title": "Master Data Architecture Decision Tree",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "draft": true,
   "decided_by": "The Enterprise Architect",
@@ -28,6 +28,19 @@
     "mdm.is_code_list": {
       "fact": "mdm.is_code_list",
       "question": "Is it a code list or classification rather than a business entity?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "mdm.existing_can_lead": {
+      "fact": "mdm.existing_can_lead",
+      "question": "Can one of the systems or files that you have now be the only place where this data is changed, while the others take a copy?",
       "type": "boolean",
       "answers": [
         "yes",
@@ -105,6 +118,21 @@
         },
         "no": {
           "label": "no",
+          "next": "q6"
+        }
+      }
+    },
+    "q6": {
+      "fact": "mdm.existing_can_lead",
+      "question": "Can one of the systems or files that you have now be the only place where this data is changed, while the others take a copy?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "leading"
+        },
+        "no": {
+          "label": "no",
           "next": "q3"
         }
       }
@@ -175,6 +203,29 @@
       "label": "No MDM - this is a code list, so use the decision Select Reference Data Management Style",
       "next": null,
       "options": [],
+      "avoid": []
+    },
+    "leading": {
+      "label": "No hub needed - one of the systems that you have leads, and the others take a copy",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0137",
+          "title": "One Existing System Leads",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0137.html",
+          "summary": "Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "People in other departments can no longer correct the data themselves.",
+            "The leading system is made for one department, and may miss fields that others need."
+          ],
+          "risks": [
+            "Somebody changes a copy after all, and loses the change at the next refresh. Block it, or say so clearly on the screen.",
+            "The leading system holds personal data that others do not need. Pass on only what they do need."
+          ]
+        }
+      ],
       "avoid": []
     },
     "consolidation": {

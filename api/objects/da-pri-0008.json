@@ -13,18 +13,19 @@
   "confidence": "high",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.",
   "aliases": [
-    "Single Authoritative Source"
+    "Single Authoritative Source",
+    "Which Version Is Right"
   ],
   "last_review": {
     "by": "DaLuSt",
-    "date": "2026-12-30",
-    "version": "0.2.0",
-    "next": "2028-12-30",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
     "covers_this_version": true
   },
   "path": "02-architecture/principles/Each Data Element Has an Authoritative Source.md",
@@ -58,6 +59,12 @@
       "direction": "in",
       "target": "DA-PAT-0012",
       "title": "Master Data Hub"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0137",
+      "title": "One Existing System Leads"
     },
     {
       "type": "realized-by",
@@ -114,6 +121,14 @@
       "version": "0.2.0",
       "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/219",
       "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/241",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The change was accepted as one sentence."
     }
   ],
   "governance": {
@@ -125,5 +140,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Each Data Element Has an Authoritative Source\n\n## Statement\n\nFor every shared data element, exactly one authoritative source shall be designated; other copies are derived and traceable to it.\n\n## Rationale\n\nMultiple uncoordinated sources of the same fact produce contradictory answers and unresolvable reconciliation disputes.\n\n## Implications\n\n- Authoritative source is recorded as metadata per data element or data set.\n- Several sources are allowed when each covers its own part, such as one per country. For each record there is still exactly one source.\n- An error is reported to the source and corrected there, not only in the copy.\n- Copies are read-only derivations with [[Data Lineage|lineage]].\n- Where several systems legitimately create the same entity, a [[Master Data Hub]] defines authority per attribute.\n\n## Consequences\n\n- Positive: defensible answers, simpler integration.\n- Negative: may require re-platforming data entry.\n\n## Applicability\n\nShared master, reference and key transactional data.\n\n## Exceptions\n\nTransitional states during [[Data Migration]], explicitly time-boxed.\n\n## Related Principles\n\n- [[Data Has an Accountable Owner]]\n"
+  "body_markdown": "# Each Data Element Has an Authoritative Source\n\n## Statement\n\nFor every shared data element, exactly one authoritative source shall be designated; other copies are derived and traceable to it.\n\n## Rationale\n\nMultiple uncoordinated sources of the same fact produce contradictory answers and unresolvable reconciliation disputes.\n\n## Implications\n\n- Authoritative source is recorded as metadata per data element or data set.\n- Several sources are allowed when each covers its own part, such as one per country. For each record there is still exactly one source.\n- An error is reported to the source and corrected there, not only in the copy.\n- Copies are read-only derivations with [[Data Lineage|lineage]].\n- Where several systems legitimately create the same entity, a [[Master Data Hub]] defines authority per attribute.\n\n- When the same data, list or document is kept in two places and corrected in both, choose which one leads. Edit only there, and replace the other copy; see [[One Existing System Leads]].\n\n## Consequences\n\n- Positive: defensible answers, simpler integration.\n- Negative: may require re-platforming data entry.\n\n## Applicability\n\nShared master, reference and key transactional data.\n\n## Exceptions\n\nTransitional states during [[Data Migration]], explicitly time-boxed.\n\n## Related Principles\n\n- [[Data Has an Accountable Owner]]\n"
 }

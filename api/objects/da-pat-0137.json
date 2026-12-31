@@ -1,0 +1,80 @@
+{
+  "id": "DA-PAT-0137",
+  "type": "pattern",
+  "title": "One Existing System Leads",
+  "domain": "Master Data",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.",
+  "aliases": [
+    "System of Record",
+    "Leading System",
+    "Leading Version"
+  ],
+  "path": "19-architecture-patterns/One Existing System Leads.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0025",
+      "title": "Master Data"
+    },
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-PRI-0008",
+      "title": "Each Data Element Has an Authoritative Source"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0003",
+      "title": "Master Data Architecture Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0003",
+      "title": "Master Data Hub Style Scoring Model"
+    }
+  ],
+  "sources": [
+    "Digitale Overheid, 12 eisen stelsel van basisregistraties, https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/stelsel-van-basisregistraties/12-eisen-stelsel-van-basisregistraties/",
+    "Microsoft, Master Data Management in Microsoft Dynamics AX 2012, https://learn.microsoft.com/en-us/dynamicsax-2012/appuser-itpro/master-data-management-in-microsoft-dynamics-ax"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Digitale Overheid, 12 eisen, requirements 2 and 3",
+      "date": "2026-12-31",
+      "note": "Grade A for Dutch base registers, in Dutch. Supports: everybody uses the register, may not collect the same data again, and reports mistakes to it. About registers of the government, not about systems within one organisation. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Master Data Management in Dynamics AX 2012, single-master",
+      "date": "2026-12-31",
+      "note": "Grade C, the documentation of an old product. Supports: one system may change the data, and all others can only read it. In this product, the changes still travel through a hub. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# One Existing System Leads\n\n## Problem\n\nThe same data is in two or more places, and it is corrected in each of them. After a while nobody knows which version is right.\n\n## Context\n\nOne of the places already has most of the data, and the people who know it best work there.\n\n## Forces\n\n- Nothing new to buy vs. others have to give up editing.\n\n## Solution\n\nChoose one place that leads. Change the data only there. All others take a copy, and cannot change it. Refresh the copies automatically when you can, and show how recent they are. Whoever finds a mistake in a copy reports it, and it is corrected in the leading place. Before you start, compare the versions once and bring the right values together in the leading place.\n\n## Architecture\n\n```text\npeople \u2192 leading system \u2192 copy \u2192 other systems (read only)\n              \u2191 report a mistake \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Always clear which version is right.\n- Nothing new to buy or to maintain.\n\n## Disadvantages\n\n- People in other departments can no longer correct the data themselves.\n- The leading system is made for one department, and may miss fields that others need.\n\n## Risks\n\n- Somebody changes a copy after all, and loses the change at the next refresh. Block it, or say so clearly on the screen.\n- The leading system holds personal data that others do not need. Pass on only what they do need.\n\n## When to Use\n\n- One existing system can hold all the data, and the others can live with a copy.\n- Something small, such as a list or a document that is kept in two places.\n\n## When Not to Use\n\n- Several departments have to keep entering the data in their own system \u2192 [[Master Data Hub]].\n- The same customer exists many times in the leading system itself. First merge those; see [[Select Record Matching Approach]].\n\n## Alternatives\n\n[[Master Data Hub]].\n\n## Examples\n\n- Sales and invoicing both kept addresses. Now only sales changes them, and invoicing takes a copy each night.\n- A club kept its member list in two files. The file of the secretary now leads. The treasurer gets a copy that cannot be edited.\n\n## Related Decisions\n\n- [[Select Master Data Hub Style]]\n"
+}
