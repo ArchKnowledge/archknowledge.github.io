@@ -1,0 +1,60 @@
+{
+  "id": "DA-CON-0051",
+  "type": "concept",
+  "title": "Data Debt",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "definition": "Data that was not kept right, unique or described, so that everybody who uses it has to repair or check it again.",
+  "aliases": [
+    "Data Quality Debt",
+    "Information Debt"
+  ],
+  "path": "02-architecture/concepts/Data Debt.md",
+  "relationships": [
+    {
+      "type": "specializes",
+      "direction": "out",
+      "target": "DA-CON-0049",
+      "title": "Debt in Systems and Data"
+    },
+    {
+      "type": "related-to",
+      "direction": "out",
+      "target": "DA-CON-0021",
+      "title": "Data Quality"
+    }
+  ],
+  "sources": [
+    "Foidl, Felderer and Biffl, Technical Debt in Data-Intensive Software Systems, 2019, https://arxiv.org/abs/1905.13455"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Foidl et al. 2019, abstract",
+      "date": "2026-12-31",
+      "note": "Grade C, a position paper. Supports: debt can arise in three parts, the software, the storage of data and the data itself. It does not use the term data debt. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Data Debt\n\n## Definition\n\nData Debt is data that was not kept right, unique or described, so that everybody who uses it has to repair or check it again.\n\n## Explanation\n\nThe interest is paid by the users of the data, and mostly not by those who caused it. So it often stays unseen: the repairs are done in a spreadsheet, every month again; see [[Repair in Every Report]].\n\n| Form | Example | What helps |\n|---|---|---|\n| Wrong or missing values | Addresses without a postcode | [[Select Where Data Quality Is Checked]] |\n| The same thing twice | One customer in three systems | [[Select Record Matching Approach]] and [[Select Master Data Hub Style]] |\n| Meaning not written down | Nobody knows what status 7 is | [[Business Glossary]] |\n| Nobody decides | Two departments each keep their own version | [[Data Has an Accountable Owner]] |\n| Kept too long | Files of customers who left years ago | [[Select Retention and Archiving Approach]] |\n| History not kept | The old price is overwritten | [[Select Historical Data Strategy]] |\n\n**Stop the cause first.** Cleaning data without changing the way it comes in, is work that returns next year. See [[Quality Is Managed at the Source]].\n\nHistory that was not kept is the one form that you cannot pay back.\n\n## Distinctions\n\n- Data debt \u2260 technical debt. A new system does not solve it. When you move, the wrong data moves along; see [[Migration Without Data Profiling]].\n- Data debt \u2260 personal data kept too long. That is debt too, but it can also break the law. Solve it first.\n\n## Examples\n\n- Every quarter, somebody in finance spends two days on matching customer names from two systems.\n\n## Open Questions\n\n- We found no fixed definition of data debt. This one is our own. The source shows that debt can sit in the data itself, but does not use the term.\n"
+}

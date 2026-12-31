@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical Debt · Architecture Knowledge Graph</title>
-<meta name="description" content="The state of software that makes every later change take more work than needed.">
+<meta name="description" content="The state of the technology that an organisation uses, when that state makes every later change take more work than needed.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-con-0047.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Technical Debt">
-<meta property="og:description" content="The state of software that makes every later change take more work than needed.">
+<meta property="og:description" content="The state of the technology that an organisation uses, when that state makes every later change take more work than needed.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0047.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,19 +47,27 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 482 of the 491 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 482 of the 496 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/architecture.html">Architecture</a></p>
   <h1>Technical Debt</h1>
-  <p class="lead">The state of software that makes every later change take more work than needed.</p>
+  <p class="lead">The state of the technology that an organisation uses, when that state makes every later change take more work than needed.</p>
   
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Definition</h2>
-<p>Technical Debt is the state of software that makes every later change take more work than needed.</p>
+<p>Technical Debt is the state of the technology that an organisation uses, when that state makes every later change take more work than needed.</p>
 <h2>Explanation</h2>
-<p>The word compares software with a loan. The extra work for each change is the interest. Cleaning up is paying back.</p>
+<p>The word compares technology with a loan. The extra work for each change is the interest. Cleaning up is paying back; see <a class="ref t-concept" href="../knowledge/da-con-0049.html">Debt in Systems and Data</a>.</p>
+<p>It can sit in different places:</p>
+<ul>
+<li><strong>in the program</strong>: see <a class="ref t-concept" href="../knowledge/da-con-0050.html">Software Debt</a>;</li>
+<li><strong>between programs</strong>: connections that nobody dares to touch; see <a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a>;</li>
+<li><strong>under the programs</strong>: old versions of databases and servers;</li>
+<li><strong>around them</strong>: installing by hand, or no place to test.</li>
+</ul>
+<p>These are examples. There are other ways to divide it.</p>
 <p>That gives a simple rule: debt costs money only where you change something. An untidy part that nobody touches, and that is safe, hardly costs anything. An untidy part that changes every week is expensive.</p>
 <p>In a study of 39 code bases, solving an issue in code of low quality took 124 percent more time on average.</p>
 <h2>Distinctions</h2>
@@ -73,9 +81,9 @@
 <li>Adding a field to a form takes a day in one system, and three weeks in another, because five other systems break.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0047</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/concepts/Technical%20Debt.md">02-architecture/concepts/Technical Debt.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0047</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/architecture.html">Architecture</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/02-architecture/concepts/Technical%20Debt.md">02-architecture/concepts/Technical Debt.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0004.html">Architecture Decision</a><span class="muted">Concept</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0048.html">Modernisation</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0004.html">Architecture Decision</a><span class="muted">Concept</span></td></tr><tr><td><code>specializes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0049.html">Debt in Systems and Data</a><span class="muted">Concept</span></td></tr><tr><td><code>generalizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0050.html">Software Debt</a><span class="muted">Concept</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0048.html">Modernisation</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Fowler, Technical Debt, 2019, <a href="https://martinfowler.com/bliki/TechnicalDebt.html">https://martinfowler.com/bliki/TechnicalDebt.html</a></li><li>Tornhill and Borg, Code Red: The Business Impact of Code Quality, 2022, <a href="https://arxiv.org/abs/2203.04374">https://arxiv.org/abs/2203.04374</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0047%20-%20Technical%20Debt">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -89,7 +97,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 491 objects, 1248 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 496 objects, 1254 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -1,0 +1,63 @@
+{
+  "id": "DA-CON-0052",
+  "type": "concept",
+  "title": "Knowledge Debt",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "definition": "Knowledge that an organisation needs but that was never shared or written down, so that work stops or goes wrong when one person is away.",
+  "aliases": [
+    "Documentation Debt",
+    "Key Person Dependency",
+    "Bus Factor",
+    "Only One Person Knows How It Works"
+  ],
+  "path": "02-architecture/concepts/Knowledge Debt.md",
+  "relationships": [
+    {
+      "type": "specializes",
+      "direction": "out",
+      "target": "DA-CON-0049",
+      "title": "Debt in Systems and Data"
+    }
+  ],
+  "sources": [
+    "Avelino et al., A Novel Approach for Estimating Truck Factors, 2016, https://arxiv.org/abs/1604.06766",
+    "Ahmad and Gustavsson, The Pandora's box of social, process, and people debts in software engineering, 2022, https://doi.org/10.1002/smr.2516"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Avelino et al. 2016, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, 133 popular open source projects. Supports: 65 percent of them would be in trouble when one or two people left. It does not use the term knowledge debt. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Ahmad and Gustavsson 2022, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, a review of 17 studies. Supports: debt is also described for people, processes and working together, and most of those studies describe rather than measure. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Knowledge Debt\n\n## Definition\n\nKnowledge Debt is knowledge that an organisation needs but that was never shared or written down, so that work stops or goes wrong when one person is away.\n\n## Explanation\n\nIt grows without a sound, because everything goes well as long as that person is there. In a study of 133 popular open source projects, 65 percent would be in trouble if one or two people left.\n\nWhat is mostly missing:\n\n- **how**: the steps of a task that only one person does;\n- **why**: the reason for a rule or a choice; see [[Architecture Decision]];\n- **what**: the meaning of words and codes; see [[Business Glossary]];\n- **where**: which programs, contracts and passwords there are, and who can reach them. Keep passwords in a safe made for that, never in a document.\n\n**Two people is better than a thick document.** Let a second person do the task once with the first one beside them, and let the second person write the page. What is unclear shows up at once.\n\n## Distinctions\n\n- Knowledge debt \u2260 too few documents. A hundred pages that nobody trusts is also knowledge debt.\n- Knowledge debt \u2260 a lack of training. Here the knowledge is in the organisation, but in one head.\n\n## Examples\n\n- Only one person knows how the yearly report is made. They retire in March, and the report is due in April.\n\n## Open Questions\n\n- The term has no fixed definition, and this one is our own. The numbers come from open source projects, and may be different in a company.\n"
+}

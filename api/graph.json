@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-5144fbaae2",
+  "version": "2026-12-31-dfe2eac7e6",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -142,6 +142,57 @@
       "path": "02-architecture/concepts/Data Architecture.md"
     },
     {
+      "id": "DA-CON-0051",
+      "type": "concept",
+      "title": "Data Debt",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "Data that was not kept right, unique or described, so that everybody who uses it has to repair or check it again.",
+      "aliases": [
+        "Data Quality Debt",
+        "Information Debt"
+      ],
+      "path": "02-architecture/concepts/Data Debt.md"
+    },
+    {
+      "id": "DA-CON-0049",
+      "type": "concept",
+      "title": "Debt in Systems and Data",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "Work on systems, data or knowledge that was left undone, and that makes later work harder until somebody does it.",
+      "aliases": [
+        "Kinds of Debt",
+        "Digital Debt",
+        "Overdue Maintenance of Systems and Data"
+      ],
+      "path": "02-architecture/concepts/Debt in Systems and Data.md"
+    },
+    {
       "id": "DA-CON-0002",
       "type": "concept",
       "title": "Information Architecture",
@@ -171,6 +222,33 @@
       "path": "02-architecture/concepts/Information Architecture.md"
     },
     {
+      "id": "DA-CON-0052",
+      "type": "concept",
+      "title": "Knowledge Debt",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "Knowledge that an organisation needs but that was never shared or written down, so that work stops or goes wrong when one person is away.",
+      "aliases": [
+        "Documentation Debt",
+        "Key Person Dependency",
+        "Bus Factor",
+        "Only One Person Knows How It Works"
+      ],
+      "path": "02-architecture/concepts/Knowledge Debt.md"
+    },
+    {
       "id": "DA-CON-0048",
       "type": "concept",
       "title": "Modernisation",
@@ -195,6 +273,30 @@
         "Application Modernisation"
       ],
       "path": "02-architecture/concepts/Modernisation.md"
+    },
+    {
+      "id": "DA-CON-0050",
+      "type": "concept",
+      "title": "Software Debt",
+      "domain": "Architecture",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "The part of technical debt that is in the program itself, such as untidy code, a wrong design or missing tests.",
+      "aliases": [
+        "Code Debt"
+      ],
+      "path": "02-architecture/concepts/Software Debt.md"
     },
     {
       "id": "DA-CON-0040",
@@ -243,10 +345,10 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "created": "2026-12-31",
       "updated": "2026-12-31",
-      "definition": "The state of software that makes every later change take more work than needed.",
+      "definition": "The state of the technology that an organisation uses, when that state makes every later change take more work than needed.",
       "aliases": [
         "Tech Debt",
         "Legacy Debt",
@@ -283,6 +385,33 @@
         "covers_this_version": true
       },
       "path": "02-architecture/methods/Layered Model Derivation.md"
+    },
+    {
+      "id": "DA-MTH-0011",
+      "type": "method",
+      "title": "Small Plan to Reduce Debt",
+      "domain": "Architecture",
+      "layer": [
+        "business",
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Reduce debt in technology, software, data and knowledge with a few hours a month and a short list, in a version for a small, a medium and a large organisation.",
+      "aliases": [
+        "Debt Reduction Plan",
+        "Plan Against Technical Debt",
+        "Catching Up on Overdue Maintenance"
+      ],
+      "path": "02-architecture/methods/Small Plan to Reduce Debt.md"
     },
     {
       "id": "DA-PRI-0003",
@@ -9403,7 +9532,8 @@
       "updated": "2026-12-31",
       "summary": "Renewal starts with energy and then loses its people and money, so that old and new both stay for good.",
       "aliases": [
-        "Half-Finished Modernisation"
+        "Half-Finished Modernisation",
+        "Old and New Systems Both Keep Running"
       ],
       "path": "19-architecture-patterns/anti-patterns/Modernisation That Stops Halfway.md"
     },
@@ -10736,7 +10866,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-31",
       "updated": "2026-12-31",
       "summary": "Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.",
@@ -14284,6 +14414,16 @@
       "target": "DA-STD-0008"
     },
     {
+      "source": "DA-CON-0051",
+      "type": "specializes",
+      "target": "DA-CON-0049"
+    },
+    {
+      "source": "DA-CON-0051",
+      "type": "related-to",
+      "target": "DA-CON-0021"
+    },
+    {
       "source": "DA-CON-0002",
       "type": "related-to",
       "target": "DA-CON-0001"
@@ -14304,14 +14444,29 @@
       "target": "DA-CON-0012"
     },
     {
+      "source": "DA-CON-0052",
+      "type": "specializes",
+      "target": "DA-CON-0049"
+    },
+    {
       "source": "DA-CON-0048",
       "type": "related-to",
+      "target": "DA-CON-0047"
+    },
+    {
+      "source": "DA-CON-0050",
+      "type": "specializes",
       "target": "DA-CON-0047"
     },
     {
       "source": "DA-CON-0040",
       "type": "related-to",
       "target": "DA-CON-0004"
+    },
+    {
+      "source": "DA-CON-0047",
+      "type": "specializes",
+      "target": "DA-CON-0049"
     },
     {
       "source": "DA-CON-0047",
@@ -14342,6 +14497,11 @@
       "source": "DA-PAT-0014",
       "type": "supported-by",
       "target": "DA-MTH-0001"
+    },
+    {
+      "source": "DA-MTH-0011",
+      "type": "related-to",
+      "target": "DA-CON-0049"
     },
     {
       "source": "DA-PRI-0003",

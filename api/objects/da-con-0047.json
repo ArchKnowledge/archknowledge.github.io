@@ -13,10 +13,10 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-31",
   "updated": "2026-12-31",
-  "definition": "The state of software that makes every later change take more work than needed.",
+  "definition": "The state of the technology that an organisation uses, when that state makes every later change take more work than needed.",
   "aliases": [
     "Tech Debt",
     "Legacy Debt",
@@ -24,6 +24,12 @@
   ],
   "path": "02-architecture/concepts/Technical Debt.md",
   "relationships": [
+    {
+      "type": "specializes",
+      "direction": "out",
+      "target": "DA-CON-0049",
+      "title": "Debt in Systems and Data"
+    },
     {
       "type": "related-to",
       "direction": "out",
@@ -35,6 +41,12 @@
       "direction": "in",
       "target": "DA-CON-0048",
       "title": "Modernisation"
+    },
+    {
+      "type": "generalizes",
+      "direction": "in",
+      "target": "DA-CON-0050",
+      "title": "Software Debt"
     }
   ],
   "sources": [
@@ -64,5 +76,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Technical Debt\n\n## Definition\n\nTechnical Debt is the state of software that makes every later change take more work than needed.\n\n## Explanation\n\nThe word compares software with a loan. The extra work for each change is the interest. Cleaning up is paying back.\n\nThat gives a simple rule: debt costs money only where you change something. An untidy part that nobody touches, and that is safe, hardly costs anything. An untidy part that changes every week is expensive.\n\nIn a study of 39 code bases, solving an issue in code of low quality took 124 percent more time on average.\n\n## Distinctions\n\n- Old \u2260 debt. A program of twenty years old can be easy to change, and one of last year can be a mess.\n- Debt \u2260 a security problem. Software that can no longer be kept secure is a risk for today, also when nobody changes it.\n- On purpose \u2260 by accident. A quick solution for a deadline can be a good choice, when you write down what it costs and when you repair it.\n\n## Examples\n\n- Adding a field to a form takes a day in one system, and three weeks in another, because five other systems break.\n"
+  "body_markdown": "# Technical Debt\n\n## Definition\n\nTechnical Debt is the state of the technology that an organisation uses, when that state makes every later change take more work than needed.\n\n## Explanation\n\nThe word compares technology with a loan. The extra work for each change is the interest. Cleaning up is paying back; see [[Debt in Systems and Data]].\n\nIt can sit in different places:\n\n- **in the program**: see [[Software Debt]];\n- **between programs**: connections that nobody dares to touch; see [[Point-to-Point Integration Sprawl]];\n- **under the programs**: old versions of databases and servers;\n- **around them**: installing by hand, or no place to test.\n\nThese are examples. There are other ways to divide it.\n\nThat gives a simple rule: debt costs money only where you change something. An untidy part that nobody touches, and that is safe, hardly costs anything. An untidy part that changes every week is expensive.\n\nIn a study of 39 code bases, solving an issue in code of low quality took 124 percent more time on average.\n\n## Distinctions\n\n- Old \u2260 debt. A program of twenty years old can be easy to change, and one of last year can be a mess.\n- Debt \u2260 a security problem. Software that can no longer be kept secure is a risk for today, also when nobody changes it.\n- On purpose \u2260 by accident. A quick solution for a deadline can be a good choice, when you write down what it costs and when you repair it.\n\n## Examples\n\n- Adding a field to a form takes a day in one system, and three weeks in another, because five other systems break.\n"
 }

@@ -1,0 +1,60 @@
+{
+  "id": "DA-CON-0050",
+  "type": "concept",
+  "title": "Software Debt",
+  "domain": "Architecture",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "definition": "The part of technical debt that is in the program itself, such as untidy code, a wrong design or missing tests.",
+  "aliases": [
+    "Code Debt"
+  ],
+  "path": "02-architecture/concepts/Software Debt.md",
+  "relationships": [
+    {
+      "type": "specializes",
+      "direction": "out",
+      "target": "DA-CON-0047",
+      "title": "Technical Debt"
+    }
+  ],
+  "sources": [
+    "Tornhill and Borg, Code Red: The Business Impact of Code Quality, 2022, https://arxiv.org/abs/2203.04374",
+    "Sterling, Managing Software Debt, Addison-Wesley, 2010, publisher's page, https://www.informit.com/store/managing-software-debt-building-for-inevitable-change-9780321554130"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Tornhill and Borg 2022, abstract",
+      "date": "2026-12-31",
+      "note": "Grade B, 39 codebases, measured with a tool that one of the authors helped to make. Supports: solving an issue in code of low quality takes 124 percent more time on average, and such code has 15 times more defects. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Sterling 2010, description by the publisher",
+      "date": "2026-12-31",
+      "note": "Grade C, one author. Supports: software debt has five forms: technical, quality, configuration management, design and platform experience. The book itself was not read. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Software Debt\n\n## Definition\n\nSoftware Debt is the part of technical debt that is in the program itself, such as untidy code, a wrong design or missing tests.\n\n## Explanation\n\nYou find it where two things come together: a part of the program that is hard to read, and that changes often. In a study of 39 code bases, code of low quality had 15 times more defects, and solving an issue took 124 percent more time on average.\n\nWays to pay it back, from small to large:\n\n1. Tidy the part that you change anyway, in the same task.\n2. Write tests around a part that often breaks, before you change it.\n3. Rewrite one part behind the same interface.\n4. Replace the program; see [[Select Build or Buy]].\n\nAlso a bought program can have software debt. You cannot repair that yourself. What you can do is ask the supplier, use the newest version, and keep your own changes few; see [[Product Rebuilt to Fit]].\n\n## Distinctions\n\n- Software debt \u2260 [[Technical Debt]]. Technical debt also covers connections, servers and the way of installing.\n- Software debt \u2260 faults. A fault does something wrong now. Debt makes it slower to solve.\n\n## Examples\n\n- The price of a ticket is calculated in four places in a program. Every new discount has to be built four times, and one is always forgotten.\n\n## Open Questions\n\n- The words are used in different ways. Some use both as the same. Sterling's book turns it around, and calls technical debt one of five forms of software debt. We chose the division that fits \"what is in the program, and what is around it\". Agree in your own organisation what you mean.\n"
+}
