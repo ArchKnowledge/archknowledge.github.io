@@ -47,47 +47,53 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 266 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-modeling.html">Data Modeling</a></p>
   <h1>Physical-Model-First Design</h1>
   <p class="lead">Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
-<p>Design starts with <code>CREATE TABLE</code>. Meaning, scope and history requirements are implicit in the physical design.</p>
+<p>Somebody starts with tables in the database. What the data means, and which history is needed, is never written down.</p>
 <h2>Symptoms</h2>
 <ul>
-<li>No conceptual or information model exists; ER diagrams are reverse-engineered.</li>
-<li>Technology choices dictate business definitions.</li>
+<li>The only description of the data is a drawing that was made from the tables afterwards.</li>
+<li>People explain a word of the business by pointing at a column.</li>
 </ul>
 <h2>Root Causes</h2>
 <ul>
-<li>Developer-led delivery without architecture roles; tools that start physical.</li>
+<li>Building starts before anyone has asked what the data is about.</li>
+<li>The tool that is used only knows tables.</li>
 </ul>
 <h2>Consequences</h2>
 <ul>
-<li>Semantic drift; hard-to-change history mechanisms; poor reuse.</li>
+<li>Two teams use the same table in a different way, and nobody notices; see <a class="ref t-anti" href="../knowledge/da-apt-0001.html">Implicit Semantics</a>.</li>
+<li>History that was not kept from the start cannot be added later.</li>
+<li>The next application cannot reuse the data, and makes its own version.</li>
 </ul>
 <h2>Detection</h2>
 <ul>
-<li>Models exist only at physical level; no concept links.</li>
+<li>Ask what one row of an important table stands for. If people have to look at the code, or give different answers, it was never written down.</li>
 </ul>
 <h2>Remediation</h2>
 <ul>
-<li>Introduce lightweight conceptual and information models for shared data; add traceability.</li>
+<li>For data that others will use too, first write down what one row stands for, what it means, who owns it, and whether you need its history.</li>
+<li>For tables that already exist, begin with the data that is shared most, and describe it in a <a class="ref t-pattern" href="../knowledge/da-pat-0136.html">Data Dictionary</a>.</li>
+<li>Link the fields to the words of the business; see <a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a>.</li>
+<li>Do not design everything beforehand. The design can grow with the software, as long as the description grows with it.</li>
 </ul>
 <h2>Alternative Patterns</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a>.</p>
 <h2>When It May Be Acceptable</h2>
-<p>Technical/internal data with no semantic sharing; prototypes that will be redesigned.</p></div>
+<p>Technical data that nobody else uses, and a trial version that will be thrown away.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0006</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-26</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Physical-Model-First%20Design.md">19-architecture-patterns/anti-patterns/Physical-Model-First Design.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0006</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-modeling.html">Data Modeling</a></dd><dt>Layer</dt><dd>physical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Physical-Model-First%20Design.md">19-architecture-patterns/anti-patterns/Physical-Model-First Design.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>causes</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0001.html">Implicit Semantics</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0003.html">Decisions Belong to Their Layer</a><span class="muted">Principle</span></td></tr><tr><td><code>violates</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0002.html">Meaning Before Representation</a><span class="muted">Principle</span></td></tr><tr><td><code>mitigated-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0014.html">Concept-to-Model Traceability</a><span class="muted">Pattern</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf</a></li></ul>
+      <h2>Sources</h2><ul><li>NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf</a></li><li>Sadalage and Fowler, Evolutionary Database Design, 2016, <a href="https://martinfowler.com/articles/evodb.html">https://martinfowler.com/articles/evodb.html</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-APT-0006%20-%20Physical-Model-First%20Design">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -100,7 +106,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

@@ -13,15 +13,22 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-30",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "A description of every field or column in one data set, with its meaning, unit, codes and allowed values.",
   "aliases": [
     "Codebook",
     "Field Descriptions",
     "Column Descriptions"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/Data Dictionary.md",
   "relationships": [
     {
@@ -66,6 +73,14 @@
       "ref": "IBM, What is a data catalog?, data catalog vs. data dictionary",
       "date": "2026-12-30",
       "note": "Grade C, a supplier. Supports the difference: a catalogue gives an overview of all data, and a dictionary defines the structure and content of one data set. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -77,5 +92,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Dictionary\n\n## Problem\n\nA column is called `stat_cd` and contains 1, 2 and 9. Nobody knows what the codes stand for.\n\n## Context\n\nPeople already have the right data set, and want to use it.\n\n## Forces\n\n- Complete for every field vs. time that the makers do not have.\n\n## Solution\n\nDescribe each field of the data set. Take the names and types from the database automatically, and let the people who make the data write the rest. Explain what the name does not tell you: the unit, the codes, and what an empty field means. Keep it beside the data and change it in the same step; see [[Descriptions Beside the Data]]. Start with the data set that causes most questions.\n\n## What Belongs in It\n\nFor the whole data set: its name, what one row stands for, who maintains it, and the version or date. Then one entry for each field.\n\n| Write down | Example |\n|---|---|\n| The name, exactly as in the data | `stat_cd` |\n| A readable name | Status of the order |\n| What it means, with a link to the glossary if there is one | The last step that the order reached |\n| Type and format | Whole number, one digit |\n| Unit | Does not apply |\n| Allowed values, and what each one means | 1 = received, 2 = sent, 9 = cancelled |\n| Whether it may be empty, and what empty means | Never empty |\n| Whether it identifies the row, or refers to other data | No |\n| Where it comes from, or how it is calculated | Order system |\n| Whether it says something about a person | No |\n\nUse invented examples, and never real data about people.\n\n**Does not belong in it:** discussions about what a word means for the whole business, and data sets of others. Those belong in a [[Business Glossary]] or a [[Data Catalogue]].\n\n## Architecture\n\n```text\ndatabase \u2192 names and types \u2500\u2510\nmakers \u2192 meaning, codes, unit \u2500\u2534\u2192 data dictionary of one data set \u2192 people who use the data\n```\n\n## Advantages\n\n- Fewer mistakes with codes, units and empty fields.\n- Can be checked automatically: a new field without a description is noticed.\n\n## Disadvantages\n\n- Useful only when people already know which data set they need.\n- Each data set needs its own.\n\n## Risks\n\n- Descriptions that repeat the name: \"status code: the code of the status\".\n- It is made once, and the data changes after that.\n\n## When to Use\n\n- People have the data, but do not understand the fields or the codes.\n\n## When Not to Use\n\n- People argue about the word itself \u2192 [[Business Glossary]].\n- People do not know which data exists \u2192 [[Data Catalogue]].\n\n## Alternatives\n\nA [[Data Contract]], when other teams depend on the data and changes must be agreed too.\n\n## Examples\n\n- A team that sells bicycles explains that `amount` is in euro cents and without VAT. Until then, two reports were wrong by a factor of a hundred.\n\n## Related Decisions\n\n- [[Select Glossary, Dictionary or Catalogue]]\n"
+  "body_markdown": "# Data Dictionary\n\n## Problem\n\nA column is called `stat_cd` and contains 1, 2 and 9. Nobody knows what the codes stand for.\n\n## Context\n\nPeople already have the right data set, and want to use it.\n\n## Forces\n\n- Complete for every field vs. time that the makers do not have.\n\n## Solution\n\nDescribe each field of the data set. Take the names and types from the database automatically, and let the people who make the data write the rest. Explain what the name does not tell you: the unit, the codes, and what an empty field means. Keep it beside the data and change it in the same step; see [[Descriptions Beside the Data]]. Start with the data set that causes most questions.\n\n## What Belongs in It\n\nFor the whole data set: its name, what one row stands for, who maintains it, and the version or date. Then one entry for each field.\n\n| Write down | Example |\n|---|---|\n| The name, exactly as in the data | `stat_cd` |\n| A readable name | Status of the order |\n| What it means, with a link to the glossary if there is one | The last step that the order reached |\n| Type and format | Whole number, one digit |\n| Unit | Does not apply |\n| Allowed values, and what each one means | 1 = received, 2 = sent, 9 = cancelled |\n| Whether it may be empty, and what empty means | Never empty |\n| Whether it identifies the row, or refers to other data | No |\n| Where it comes from, or how it is calculated | Order system |\n| Whether it says something about a person | No |\n| Known problems | Often empty before 2020 |\n\nUse invented examples, and never real data about people.\n\n**Does not belong in it:** discussions about what a word means for the whole business, and data sets of others. Those belong in a [[Business Glossary]] or a [[Data Catalogue]].\n\n## Architecture\n\n```text\ndatabase \u2192 names and types \u2500\u2510\nmakers \u2192 meaning, codes, unit \u2500\u2534\u2192 data dictionary of one data set \u2192 people who use the data\n```\n\n## Advantages\n\n- Fewer mistakes with codes, units and empty fields.\n- Can be checked automatically: a new field without a description is noticed.\n\n## Disadvantages\n\n- Useful only when people already know which data set they need.\n- Each data set needs its own.\n\n## Risks\n\n- Descriptions that repeat the name: \"status code: the code of the status\".\n- It is made once, and the data changes after that.\n\n## When to Use\n\n- People have the data, but do not understand the fields or the codes.\n\n## When Not to Use\n\n- People argue about the word itself \u2192 [[Business Glossary]].\n- People do not know which data exists \u2192 [[Data Catalogue]].\n\n## Alternatives\n\nA [[Data Contract]], when other teams depend on the data and changes must be agreed too.\n\n## Examples\n\n- A team that sells bicycles explains that `amount` is in euro cents and without VAT. Until then, two reports were wrong by a factor of a hundred.\n\n## Related Decisions\n\n- [[Select Glossary, Dictionary or Catalogue]]\n"
 }

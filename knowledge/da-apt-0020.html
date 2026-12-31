@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 266 of the 455 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 280 of the 455 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-anti"></span>Anti-pattern · <a href="../explore/data-governance.html">Data Governance</a></p>
   <h1>Data Sent Without an Agreement</h1>
   <p class="lead">Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A partner asks for "just a list", and a helpful colleague mails it.</p>
@@ -82,6 +82,7 @@
 </ul>
 <h2>Remediation</h2>
 <ul>
+<li>Has personal data already gone out without permission? Ask the receiver to delete it, and let a <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> check straight away whether you must report it. In the EU that can be required within 72 hours.</li>
 <li>Make a list of everything that leaves, and stop what nobody needs.</li>
 <li>Make a <a class="ref t-concept" href="../knowledge/da-con-0045.html">Data Sharing Agreement</a> for the rest, with an end date.</li>
 <li>Appoint a <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> who decides within a few days.</li>
@@ -90,12 +91,12 @@
 <h2>Alternative Patterns</h2>
 <p><a class="ref t-pattern" href="../knowledge/da-pat-0090.html">File Exchange</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0091.html">Partner Interface</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0092.html">Live Data Share</a>.</p>
 <h2>When It May Be Acceptable</h2>
-<p>Data that is already public. A licence then says what others may do with it.</p></div>
+<p>Data that is already public. A licence then says what others may do with it. Also in an emergency where a life is at risk. Send only what is needed, and record it afterwards.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0020</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Data%20Sent%20Without%20an%20Agreement.md">19-architecture-patterns/anti-patterns/Data Sent Without an Agreement.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-APT-0020</code></dd><dt>Type</dt><dd>Anti-pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/anti-patterns/Data%20Sent%20Without%20an%20Agreement.md">19-architecture-patterns/anti-patterns/Data Sent Without an Agreement.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigated-by</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0045.html">Data Sharing Agreement</a><span class="muted">Concept</span></td></tr><tr><td><code>warned-against-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0024.html">Data Sharing Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>UK Central Digital and Data Office, Data Sharing Governance Framework, <a href="https://www.gov.uk/government/publications/data-sharing-governance-framework/data-sharing-governance-framework">https://www.gov.uk/government/publications/data-sharing-governance-framework/data-sharing-governance-framework</a></li><li>European Data Protection Board, Data controller or data processor, Data protection guide for small business, <a href="https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en">https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en</a></li></ul>
+      <h2>Sources</h2><ul><li>UK Central Digital and Data Office, Data Sharing Governance Framework, <a href="https://www.gov.uk/government/publications/data-sharing-governance-framework/data-sharing-governance-framework">https://www.gov.uk/government/publications/data-sharing-governance-framework/data-sharing-governance-framework</a></li><li>European Data Protection Board, Data controller or data processor, Data protection guide for small business, <a href="https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en">https://www.edpb.europa.eu/sme-data-protection-guide/data-controller-data-processor_en</a></li><li>GDPR, article 33, <a href="https://gdpr-info.eu/art-33-gdpr/">https://gdpr-info.eu/art-33-gdpr/</a></li><li>GDPR, article 6, <a href="https://gdpr-info.eu/art-6-gdpr/">https://gdpr-info.eu/art-6-gdpr/</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-APT-0020%20-%20Data%20Sent%20Without%20an%20Agreement">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -108,7 +109,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-30: 455 objects, 1145 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 455 objects, 1145 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

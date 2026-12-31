@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "summary": "Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "19-architecture-patterns/anti-patterns/Physical-Model-First Design.md",
   "relationships": [
     {
@@ -44,7 +51,8 @@
     }
   ],
   "sources": [
-    "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+    "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf",
+    "Sadalage and Fowler, Evolutionary Database Design, 2016, https://martinfowler.com/articles/evodb.html"
   ],
   "evidence": [
     {
@@ -52,6 +60,20 @@
       "ref": "FIPS 184, annex A2.2 and A2.3",
       "date": "2026-12-26",
       "note": "Grade B. Supports: data defined from the storage side for one application is hard to reuse for the next, which leads to redundant and inconsistent definitions, and a database structure is too limited to serve as the conceptual definition. Not covered: the symptoms, and when this approach is acceptable. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Sadalage and Fowler, Evolutionary Database Design",
+      "date": "2026-12-31",
+      "note": "Grade C, recognised authors. Supports: designing everything beforehand is impractical when the requirements still change; a database design can grow with the application. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
     }
   ],
   "governance": {
@@ -62,5 +84,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Physical-Model-First Design\n\n## Problem\n\nDesign starts with `CREATE TABLE`. Meaning, scope and history requirements are implicit in the physical design.\n\n## Symptoms\n\n- No conceptual or information model exists; ER diagrams are reverse-engineered.\n- Technology choices dictate business definitions.\n\n## Root Causes\n\n- Developer-led delivery without architecture roles; tools that start physical.\n\n## Consequences\n\n- Semantic drift; hard-to-change history mechanisms; poor reuse.\n\n## Detection\n\n- Models exist only at physical level; no concept links.\n\n## Remediation\n\n- Introduce lightweight conceptual and information models for shared data; add traceability.\n\n## Alternative Patterns\n\n[[Concept-to-Model Traceability]].\n\n## When It May Be Acceptable\n\nTechnical/internal data with no semantic sharing; prototypes that will be redesigned.\n"
+  "body_markdown": "# Physical-Model-First Design\n\n## Problem\n\nSomebody starts with tables in the database. What the data means, and which history is needed, is never written down.\n\n## Symptoms\n\n- The only description of the data is a drawing that was made from the tables afterwards.\n- People explain a word of the business by pointing at a column.\n\n## Root Causes\n\n- Building starts before anyone has asked what the data is about.\n- The tool that is used only knows tables.\n\n## Consequences\n\n- Two teams use the same table in a different way, and nobody notices; see [[Implicit Semantics]].\n- History that was not kept from the start cannot be added later.\n- The next application cannot reuse the data, and makes its own version.\n\n## Detection\n\n- Ask what one row of an important table stands for. If people have to look at the code, or give different answers, it was never written down.\n\n## Remediation\n\n- For data that others will use too, first write down what one row stands for, what it means, who owns it, and whether you need its history.\n- For tables that already exist, begin with the data that is shared most, and describe it in a [[Data Dictionary]].\n- Link the fields to the words of the business; see [[Concept-to-Model Traceability]].\n- Do not design everything beforehand. The design can grow with the software, as long as the description grows with it.\n\n## Alternative Patterns\n\n[[Concept-to-Model Traceability]].\n\n## When It May Be Acceptable\n\nTechnical data that nobody else uses, and a trial version that will be thrown away.\n"
 }
