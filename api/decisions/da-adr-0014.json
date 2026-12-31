@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0008",
     "title": "Personal Data Protection Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Data Owner",
@@ -76,6 +76,19 @@
         true,
         false
       ]
+    },
+    "privacy.not_needed": {
+      "fact": "privacy.not_needed",
+      "question": "Can the purpose reasonably be reached without collecting or using data about people?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -90,7 +103,7 @@
         },
         "no": {
           "label": "no",
-          "next": "q1"
+          "next": "q5"
         }
       }
     },
@@ -153,9 +166,30 @@
           "outcome": "delete"
         }
       }
+    },
+    "q5": {
+      "fact": "privacy.not_needed",
+      "question": "Can the purpose reasonably be reached without collecting or using data about people?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "no-people"
+        },
+        "no": {
+          "label": "no",
+          "next": "q1"
+        }
+      }
     }
   },
   "outcomes": {
+    "no-people": {
+      "label": "Do not collect or use data about people for this",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "synthetic": {
       "label": "Made-up data, without real people",
       "next": null,

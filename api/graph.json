@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-d22558f360",
+  "version": "2026-12-31-91523d5822",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -4024,9 +4024,9 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "created": "2026-09-29",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and service levels, which tools check automatically.",
       "last_review": {
         "by": "DaLuSt",
@@ -4349,6 +4349,38 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/Data Warehouse.md"
+    },
+    {
+      "id": "DA-PAT-0141",
+      "type": "pattern",
+      "title": "Dated Copy",
+      "domain": "Data Modeling",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Keep a copy of the data as it was at a few fixed moments, such as the last day of each year.",
+      "aliases": [
+        "Periodic Snapshot",
+        "Yearly Copy"
+      ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-31",
+        "version": "0.1.0",
+        "next": "2028-12-31",
+        "covers_this_version": true
+      },
+      "path": "19-architecture-patterns/Dated Copy.md"
     },
     {
       "id": "DA-PAT-0073",
@@ -5196,9 +5228,9 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.",
       "aliases": [
         "Point-to-Point Channel",
@@ -7382,6 +7414,38 @@
       "path": "19-architecture-patterns/Wide Table.md"
     },
     {
+      "id": "DA-PAT-0142",
+      "type": "pattern",
+      "title": "Work List in the Database",
+      "domain": "Data Integration",
+      "layer": [
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Put work for later in a table of the database that you already have, instead of a separate queue.",
+      "aliases": [
+        "Job Table",
+        "Database as a Queue"
+      ],
+      "last_review": {
+        "by": "DaLuSt",
+        "date": "2026-12-31",
+        "version": "0.1.0",
+        "next": "2028-12-31",
+        "covers_this_version": true
+      },
+      "path": "19-architecture-patterns/Work List in the Database.md"
+    },
+    {
       "id": "DA-PAT-0096",
       "type": "pattern",
       "title": "Workflow Inside the Platform",
@@ -8429,9 +8493,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.",
       "aliases": [
         "Make or Buy Decision",
@@ -8440,9 +8504,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Build or Buy.md"
@@ -8494,9 +8558,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.",
       "aliases": [
         "Cloud or On-Premises",
@@ -8504,9 +8568,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Cloud or Own Data Centre.md"
@@ -8640,9 +8704,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams that own their data products.",
       "aliases": [
         "Data Operating Model",
@@ -8650,9 +8714,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.2.0",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Data Ownership Model.md"
@@ -8672,15 +8736,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the data in the sources.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Data Platform Architecture.md"
@@ -8858,15 +8922,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing how history is kept for a data set \u2014 none, system-versioned, SCD2, bitemporal or event-sourced \u2014 based on explicit reconstruction requirements.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.2.0",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Historical Data Strategy.md"
@@ -8950,9 +9014,9 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.",
       "aliases": [
         "Synchronous or Asynchronous Communication",
@@ -8960,9 +9024,9 @@
       ],
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Interaction Style Between Systems.md"
@@ -9077,15 +9141,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.3.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.4.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "20-architecture-decisions/records/Select Personal Data Protection Technique.md"
@@ -9835,7 +9899,7 @@
       "confidence": "medium",
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "created": "2026-12-24",
       "updated": "2026-12-31",
       "summary": "Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.",
@@ -9852,9 +9916,9 @@
       "confidence": "medium",
       "epistemic_status": "hypothesis",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.",
       "path": "23-examples/Municipal Reporting Example.md"
     },
@@ -10373,15 +10437,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between reusing software, a ready-made product, your own software, and a custom part beside a product.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Build or Buy Decision Tree.md"
@@ -10513,15 +10577,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between a central data team, a central team with people in the departments, and federated ownership, and warns against decentralising too early.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.2.0",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Data Ownership Model Decision Tree.md"
@@ -10541,15 +10605,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between a reporting database, a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Data Platform Architecture Decision Tree.md"
@@ -10681,15 +10745,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "created": "2026-09-29",
-      "updated": "2026-12-28",
+      "updated": "2026-12-31",
       "summary": "Guides the choice of a history mechanism from explicit reconstruction requirements.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-28",
-        "version": "0.6.0",
-        "next": "2028-12-28",
+        "date": "2026-12-31",
+        "version": "0.7.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Database History Pattern Decision Tree.md"
@@ -10793,15 +10857,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between a public cloud, a hosting partner, an own data centre and a combination.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Hosting Decision Tree.md"
@@ -10849,15 +10913,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-24",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between waiting for an answer, asking for it later, a queue, events and a webhook.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Interaction Style Decision Tree.md"
@@ -10961,15 +11025,15 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "created": "2026-12-23",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "summary": "Guides the choice between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and how data can be deleted.",
       "last_review": {
         "by": "DaLuSt",
-        "date": "2026-12-30",
-        "version": "0.2.0",
-        "next": "2028-12-30",
+        "date": "2026-12-31",
+        "version": "0.3.0",
+        "next": "2028-12-31",
         "covers_this_version": true
       },
       "path": "25-decision-intelligence/decision-trees/Personal Data Protection Decision Tree.md"
@@ -13814,6 +13878,11 @@
       "target": "DA-CON-0028"
     },
     {
+      "source": "DA-PAT-0141",
+      "type": "realizes",
+      "target": "DA-CON-0010"
+    },
+    {
       "source": "DA-PAT-0073",
       "type": "realizes",
       "target": "DA-CON-0041"
@@ -14562,6 +14631,11 @@
       "source": "DA-PAT-0129",
       "type": "realizes",
       "target": "DA-CON-0008"
+    },
+    {
+      "source": "DA-PAT-0142",
+      "type": "realizes",
+      "target": "DA-CON-0038"
     },
     {
       "source": "DA-PAT-0096",
@@ -15930,6 +16004,11 @@
     },
     {
       "source": "DA-DTR-0019",
+      "type": "recommends",
+      "target": "DA-PAT-0140"
+    },
+    {
+      "source": "DA-DTR-0019",
       "type": "warns-against",
       "target": "DA-APT-0015"
     },
@@ -16092,6 +16171,11 @@
       "source": "DA-DTR-0011",
       "type": "recommends",
       "target": "DA-PAT-0008"
+    },
+    {
+      "source": "DA-DTR-0011",
+      "type": "recommends",
+      "target": "DA-PRI-0001"
     },
     {
       "source": "DA-DTR-0011",
@@ -16305,6 +16389,11 @@
     },
     {
       "source": "DA-DTR-0001",
+      "type": "recommends",
+      "target": "DA-PAT-0141"
+    },
+    {
+      "source": "DA-DTR-0001",
       "type": "depends-on",
       "target": "DA-PRI-0010"
     },
@@ -16477,6 +16566,11 @@
       "source": "DA-DTR-0016",
       "type": "recommends",
       "target": "DA-PAT-0132"
+    },
+    {
+      "source": "DA-DTR-0016",
+      "type": "recommends",
+      "target": "DA-PAT-0142"
     },
     {
       "source": "DA-DTR-0016",

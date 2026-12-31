@@ -1,0 +1,75 @@
+{
+  "id": "DA-PAT-0142",
+  "type": "pattern",
+  "title": "Work List in the Database",
+  "domain": "Data Integration",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Put work for later in a table of the database that you already have, instead of a separate queue.",
+  "aliases": [
+    "Job Table",
+    "Database as a Queue"
+  ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
+  "path": "19-architecture-patterns/Work List in the Database.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0038",
+      "title": "Interaction Style"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0016",
+      "title": "Interaction Style Decision Tree"
+    }
+  ],
+  "sources": [
+    "PostgreSQL documentation, SELECT, The Locking Clause, https://www.postgresql.org/docs/current/sql-select.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "PostgreSQL, SELECT, on SKIP LOCKED",
+      "date": "2026-12-31",
+      "note": "Grade A for PostgreSQL. Supports: skipping locked rows can be used when several programs take work from a table that is used like a queue. It also warns that this is not suitable for general work. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249",
+      "note": "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Work List in the Database\n\n## Problem\n\nSome work can wait, such as sending an e-mail. A separate queue would be one more system to run and to watch.\n\n## Context\n\nOne application or one team, one database, and little work: at most a few items per second.\n\n## Forces\n\n- Nothing extra to run vs. more work for the database.\n\n## Solution\n\nMake a table with one line for each piece of work: what to do, since when, and whether it is done. Write that line together with the data itself, in one step, so that both are saved or neither. A small program takes the oldest open line, does the work, and marks it as done. When it fails, it writes down why, and tries again later. After a few times it stops, and warns somebody. Delete old lines.\n\n## Architecture\n\n```text\napplication \u2192 data + line with work (one step) \u2192 database \u2190 small program \u2192 does the work \u2192 done\n```\n\n## Advantages\n\n- The work and the data can never disagree.\n- You can see with one question what is still waiting.\n\n## Disadvantages\n\n- Sender and receiver share a database, so they cannot change apart from each other.\n- It gives the database more to do, all day.\n\n## Risks\n\n- Two programs take the same line. Lock the line while you work on it.\n- The program stops after the work and before \"done\". Then the work happens twice, so make sure that this does no harm; see [[Idempotent Receiver]].\n- Nobody sees that work is piling up. Warn somebody when the oldest open line is too old.\n\n## When to Use\n\n- A few hundred reminders a day, sent by the same team.\n\n## When Not to Use\n\n- Sender and receiver are different systems or teams \u2192 [[Message Queue]].\n- Several systems must react \u2192 [[Event-Driven Integration]].\n- The table becomes a bottleneck in a test \u2192 [[Message Queue]].\n\n## Alternatives\n\n[[Message Queue]].\n\n## Examples\n\n- A dentist's application puts reminders in a table. A small program sends them every five minutes.\n\n## Related Decisions\n\n- [[Select Interaction Style Between Systems]]\n"
+}

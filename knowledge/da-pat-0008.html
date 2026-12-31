@@ -47,7 +47,7 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 284 of the 459 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 286 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
@@ -57,7 +57,7 @@
   <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
-<p>Consumers depend on data whose structure and meaning the producer changes without notice.</p>
+<p>Consumers depend on data, and the producer changes the structure or meaning of a table without telling them.</p>
 <h2>Context</h2>
 <p>Multiple teams producing and consuming data (data mesh, microservices, platforms).</p>
 <h2>Forces</h2>
@@ -107,7 +107,7 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0031.html">Select Canonical Model or Direct Mappings</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0008</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>1.0.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Contract.md">19-architecture-patterns/Data Contract.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0008</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>information, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>1.0.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Data%20Contract.md">19-architecture-patterns/Data Contract.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0007.html">Data Swamp</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0001.html">Implicit Semantics</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0003.html">Point-to-Point Integration Sprawl</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0005.html">Quality Is Managed at the Source</a><span class="muted">Principle</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0061.html">Compatible Changes Only</a><span class="muted">Pattern</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0006.html">Shared Data Change Example</a><span class="muted">Example</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a><span class="muted">Pattern</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0035.html">Federated Data Ownership</a><span class="muted">Pattern</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0029.html">Data Integration</a><span class="muted">Concept</span></td></tr><tr><td><code>implemented-by</code></td><td><a class="ref t-tech" href="../knowledge/da-tec-0041.html">Data Contract CLI</a><span class="muted">Technology</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-rrl-0002.html">Cross-Team Interfaces Need a Data Contract</a><span class="muted">Recommendation rule</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0002.html">Data Integration Pattern Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0011.html">Data Ownership Model Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0009.html">Data Processing Style Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0039.html">Compatible Change</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>Harrer &amp; Wider, Data Contracts, martinfowler.com, 2026-11-18, <a href="https://martinfowler.com/articles/data-contracts.html">https://martinfowler.com/articles/data-contracts.html</a></li><li>Bitol, Open Data Contract Standard v3.2.0, <a href="https://bitol-io.github.io/open-data-contract-standard/latest/">https://bitol-io.github.io/open-data-contract-standard/latest/</a></li></ul>
@@ -123,7 +123,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 459 objects, 1160 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 461 objects, 1166 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

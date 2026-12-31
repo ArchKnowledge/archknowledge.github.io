@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0006",
     "title": "Data Platform Architecture Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Platform Architect",
@@ -102,6 +102,19 @@
         true,
         false
       ]
+    },
+    "platform.built_in_reports": {
+      "fact": "platform.built_in_reports",
+      "question": "Can the reports of the systems that you already have answer the questions?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -116,7 +129,7 @@
         },
         "no": {
           "label": "no",
-          "outcome": "in-place"
+          "next": "q7"
         }
       }
     },
@@ -209,9 +222,30 @@
           "outcome": "lakehouse"
         }
       }
+    },
+    "q7": {
+      "fact": "platform.built_in_reports",
+      "question": "Can the reports of the systems that you already have answer the questions?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "built-in"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "in-place"
+        }
+      }
     }
   },
   "outcomes": {
+    "built-in": {
+      "label": "No platform needed - use the reports that your systems already have",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "in-place": {
       "label": "No separate platform - query the data where it is",
       "next": null,

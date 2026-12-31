@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work List in the Database · Architecture Knowledge Graph</title>
+<meta name="description" content="Put work for later in a table of the database that you already have, instead of a separate queue.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0142.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Work List in the Database">
+<meta property="og:description" content="Put work for later in a table of the database that you already have, instead of a separate queue.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0142.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 286 of the 461 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-integration.html">Data Integration</a></p>
+  <h1>Work List in the Database</h1>
+  <p class="lead">Put work for later in a table of the database that you already have, instead of a separate queue.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>Some work can wait, such as sending an e-mail. A separate queue would be one more system to run and to watch.</p>
+<h2>Context</h2>
+<p>One application or one team, one database, and little work: at most a few items per second.</p>
+<h2>Forces</h2>
+<ul>
+<li>Nothing extra to run vs. more work for the database.</li>
+</ul>
+<h2>Solution</h2>
+<p>Make a table with one line for each piece of work: what to do, since when, and whether it is done. Write that line together with the data itself, in one step, so that both are saved or neither. A small program takes the oldest open line, does the work, and marks it as done. When it fails, it writes down why, and tries again later. After a few times it stops, and warns somebody. Delete old lines.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">application → data + line with work (one step) → database ← small program → does the work → done
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>The work and the data can never disagree.</li>
+<li>You can see with one question what is still waiting.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>Sender and receiver share a database, so they cannot change apart from each other.</li>
+<li>It gives the database more to do, all day.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>Two programs take the same line. Lock the line while you work on it.</li>
+<li>The program stops after the work and before "done". Then the work happens twice, so make sure that this does no harm; see <a class="ref t-pattern" href="../knowledge/da-pat-0060.html">Idempotent Receiver</a>.</li>
+<li>Nobody sees that work is piling up. Warn somebody when the oldest open line is too old.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>A few hundred reminders a day, sent by the same team.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Sender and receiver are different systems or teams → <a class="ref t-pattern" href="../knowledge/da-pat-0058.html">Message Queue</a>.</li>
+<li>Several systems must react → <a class="ref t-pattern" href="../knowledge/da-pat-0028.html">Event-Driven Integration</a>.</li>
+<li>The table becomes a bottleneck in a test → <a class="ref t-pattern" href="../knowledge/da-pat-0058.html">Message Queue</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0058.html">Message Queue</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>A dentist's application puts reminders in a table. A small program sends them every five minutes.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0024.html">Select Interaction Style Between Systems</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0142</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-integration.html">Data Integration</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It is a way to use the database that you already have.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Work%20List%20in%20the%20Database.md">19-architecture-patterns/Work List in the Database.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0038.html">Interaction Style</a><span class="muted">Concept</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0016.html">Interaction Style Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>PostgreSQL documentation, SELECT, The Locking Clause, <a href="https://www.postgresql.org/docs/current/sql-select.html">https://www.postgresql.org/docs/current/sql-select.html</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0142%20-%20Work%20List%20in%20the%20Database">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 461 objects, 1166 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

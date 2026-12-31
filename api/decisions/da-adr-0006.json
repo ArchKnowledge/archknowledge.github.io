@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0001",
     "title": "Database History Pattern Decision Tree",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "draft": true,
   "decided_by": "The Data Architect",
@@ -102,6 +102,19 @@
         true,
         false
       ]
+    },
+    "history.fixed_moments_enough": {
+      "fact": "history.fixed_moments_enough",
+      "question": "Is it enough to know how the data was at a few fixed moments, such as the end of each year?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -161,7 +174,7 @@
         },
         "no": {
           "label": "no",
-          "outcome": "scd2"
+          "next": "q8"
         }
       }
     },
@@ -209,9 +222,47 @@
           "outcome": "reason-field"
         }
       }
+    },
+    "q8": {
+      "fact": "history.fixed_moments_enough",
+      "question": "Is it enough to know how the data was at a few fixed moments, such as the end of each year?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "dated-copy"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "scd2"
+        }
+      }
     }
   },
   "outcomes": {
+    "dated-copy": {
+      "label": "Keep a dated copy at each of those moments",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0141",
+          "title": "Dated Copy",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0141.html",
+          "summary": "Keep a copy of the data as it was at a few fixed moments, such as the last day of each year.",
+          "trust": "Pattern, medium confidence, reviewed, 1 source",
+          "disadvantages": [
+            "You cannot see what changed between two moments, or when.",
+            "Copies of large tables take much space."
+          ],
+          "risks": [
+            "Somebody forgets the copy, and that moment is gone for good. Let a program do it, or put it in two calendars.",
+            "The copies hold personal data that you should have deleted. Leave out names when you only count."
+          ]
+        }
+      ],
+      "avoid": []
+    },
     "current-state": {
       "label": "Current state only - record 'no history' explicitly in the information model",
       "next": null,

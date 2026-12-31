@@ -1,0 +1,75 @@
+{
+  "id": "DA-PAT-0141",
+  "type": "pattern",
+  "title": "Dated Copy",
+  "domain": "Data Modeling",
+  "layer": [
+    "logical",
+    "technical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Keep a copy of the data as it was at a few fixed moments, such as the last day of each year.",
+  "aliases": [
+    "Periodic Snapshot",
+    "Yearly Copy"
+  ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
+  "path": "19-architecture-patterns/Dated Copy.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0010",
+      "title": "Temporal Data Management"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0001",
+      "title": "Database History Pattern Decision Tree"
+    }
+  ],
+  "sources": [
+    "Kimball Group, Periodic Snapshot Fact Tables, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Kimball Group, Periodic Snapshot Fact Tables",
+      "date": "2026-12-31",
+      "note": "Grade B, recognised authors. Supports: a table with one row for each period is a recognised form. It is about figures per period, and not about copies of a whole list. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249",
+      "note": "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture",
+      "technical"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Dated Copy\n\n## Problem\n\nYou want to know how things were on a certain date. Keeping every change would be a lot of work for one figure a year.\n\n## Context\n\nThe dates are known beforehand, such as 1 January or the end of each month. Nobody asks what happened in between.\n\n## Forces\n\n- Little work vs. nothing about the days in between.\n\n## Solution\n\nCopy the data at each fixed moment, and add the date. Put the copies together in one table, with the date as a column, so that you can compare the years. Copy only the fields that you need. Let nobody change a copy afterwards. Write down how long you keep the copies.\n\n## Architecture\n\n```text\nlist of today \u2192 on 1 January \u2192 copy with the date 2027-01-01 \u2192 one table with all copies\n```\n\n## Advantages\n\n- Everybody can read it: one date is one list.\n- The daily system does not change.\n\n## Disadvantages\n\n- You cannot see what changed between two moments, or when.\n- Copies of large tables take much space.\n\n## Risks\n\n- Somebody forgets the copy, and that moment is gone for good. Let a program do it, or put it in two calendars.\n- The copies hold personal data that you should have deleted. Leave out names when you only count.\n\n## When to Use\n\n- How many members each choir had on 1 January.\n- The stock at the end of each month.\n\n## When Not to Use\n\n- You need to know the state at any moment \u2192 [[System-Versioned History Table]].\n- A sale has to keep the segment that the customer had that day \u2192 [[Slowly Changing Dimension Type 2]].\n\n## Alternatives\n\n[[Slowly Changing Dimension Type 2]]; [[System-Versioned History Table]].\n\n## Examples\n\n- A sports association counts its members per club every first of January, and keeps that list with the date.\n\n## Related Decisions\n\n- [[Select Historical Data Strategy]]\n"
+}

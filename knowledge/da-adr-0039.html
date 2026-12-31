@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 284 of the 459 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 286 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/data-platforms.html">Data Platforms</a></p>
   <h1>Select Cloud or Own Data Centre</h1>
   <p class="lead">Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0039.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>An application is new, or its equipment or contract ends. Where should it run? Decision archetype, for one application at a time. General advice helps less here than with other decisions: contracts, people and costs of the organisation weigh most.</p>
@@ -66,12 +66,13 @@
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0116.html">Servers Run by a Hosting Partner</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0117.html">Own Data Centre</a></li>
 <li><a class="ref t-pattern" href="../knowledge/da-pat-0118.html">Cloud and Own Data Centre Together</a></li>
+<li>Nothing to host: a ready-made program that its supplier runs</li>
 </ol>
 <p>Not an option: <a class="ref t-anti" href="../knowledge/da-apt-0026.html">Moved to the Cloud Unchanged</a>.</p>
 <h2>Evaluation Criteria</h2>
 <p>Grows and shrinks with the load; little work; low costs at a steady load; short distance and control; easy to leave.</p>
 <h2>Trade-offs</h2>
-<p>A cloud sells flexibility. Who needs it gets good value, and who has a steady and heavy load may pay for something they do not use. An own data centre is only cheaper when the people are there anyway.</p>
+<p>A program that its supplier runs is the least work, but the supplier then holds your data and decides about changes. A cloud sells flexibility. Who needs it gets good value, and who has a steady and heavy load may pay for something they do not use. An own data centre is only cheaper when the people are there anyway.</p>
 <h2>Decision</h2>
 <p>Pending — per application. Calculate over five years, and include people, equipment, moving, and leaving again. The <a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a> decides, with the people responsible for money and security.</p>
 <h2>Consequences</h2>
@@ -100,10 +101,10 @@
 <li>Which European cloud suppliers cannot be forced by a foreign government? This record names none, because that depends on their owners and changes over time.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0039</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Cloud%20or%20Own%20Data%20Centre.md">20-architecture-decisions/records/Select Cloud or Own Data Centre.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0039</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-platforms.html">Data Platforms</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Cloud%20or%20Own%20Data%20Centre.md">20-architecture-decisions/records/Select Cloud or Own Data Centre.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0012.html">Platform Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0030.html">Hosting Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0030.html">Hosting Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0028.html">Data Platform</a><span class="muted">Concept</span></td></tr></tbody></table>
-      <h2>Sources</h2><ul><li>United States Code, title 18, section 2713, <a href="https://www.law.cornell.edu/uscode/text/18/2713">https://www.law.cornell.edu/uscode/text/18/2713</a></li></ul>
+      <h2>Sources</h2><ul><li>NIST, Glossary, Software as a Service, <a href="https://csrc.nist.gov/glossary/term/software_as_a_service">https://csrc.nist.gov/glossary/term/software_as_a_service</a></li><li>United States Code, title 18, section 2713, <a href="https://www.law.cornell.edu/uscode/text/18/2713">https://www.law.cornell.edu/uscode/text/18/2713</a></li></ul>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-ADR-0039%20-%20Select%20Cloud%20or%20Own%20Data%20Centre">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
   </div>
@@ -116,7 +117,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 459 objects, 1160 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 461 objects, 1166 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

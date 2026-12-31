@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0019",
     "title": "Build or Buy Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Solution Architect",
@@ -76,6 +76,19 @@
         true,
         false
       ]
+    },
+    "sourcing.office_programs_enough": {
+      "fact": "sourcing.office_programs_enough",
+      "question": "Can you do it well enough with the office programs that you have, such as a shared list, a form and a calendar?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -90,7 +103,7 @@
         },
         "no": {
           "label": "no",
-          "next": "q2"
+          "next": "q7"
         }
       }
     },
@@ -105,7 +118,7 @@
         },
         "no": {
           "label": "no",
-          "next": "q2"
+          "next": "q7"
         }
       }
     },
@@ -168,9 +181,49 @@
           "outcome": "partner"
         }
       }
+    },
+    "q7": {
+      "fact": "sourcing.office_programs_enough",
+      "question": "Can you do it well enough with the office programs that you have, such as a shared list, a form and a calendar?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "office"
+        },
+        "no": {
+          "label": "no",
+          "next": "q2"
+        }
+      }
     }
   },
   "outcomes": {
+    "office": {
+      "label": "Buy and build nothing yet - use the office programs that you have",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0140",
+          "title": "One Shared Spreadsheet",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0140.html",
+          "summary": "Keep one simple list in one shared spreadsheet, instead of a database with an application around it.",
+          "trust": "Pattern, medium confidence, reviewed, 3 sources",
+          "disadvantages": [
+            "It hardly guards any rules, such as a member number that may exist only once.",
+            "You cannot easily see who changed what, or give somebody the right to see only some lines."
+          ],
+          "risks": [
+            "Somebody sorts one column, and every line is wrong from then on.",
+            "Mistakes in formulas are common. Let a second person look at the ones that matter.",
+            "Codes lose their leading zeros. Store codes as text.",
+            "The file with personal data is shared with too many people, or copied."
+          ]
+        }
+      ],
+      "avoid": []
+    },
     "reuse": {
       "label": "Use the software that is already there",
       "next": null,

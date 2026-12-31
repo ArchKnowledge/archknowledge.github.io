@@ -6,7 +6,7 @@
   "tree": {
     "id": "DA-DTR-0030",
     "title": "Hosting Decision Tree",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "draft": true,
   "decided_by": "The Platform Architect",
@@ -76,6 +76,19 @@
         true,
         false
       ]
+    },
+    "hosting.supplier_runs_it": {
+      "fact": "hosting.supplier_runs_it",
+      "question": "Is it a ready-made program that its supplier runs for you?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
     }
   },
   "nodes": {
@@ -90,7 +103,7 @@
         },
         "no": {
           "label": "no",
-          "next": "q3"
+          "next": "q6"
         }
       }
     },
@@ -153,12 +166,33 @@
           "next": "q2"
         }
       }
+    },
+    "q6": {
+      "fact": "hosting.supplier_runs_it",
+      "question": "Is it a ready-made program that its supplier runs for you?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "supplier"
+        },
+        "no": {
+          "label": "no",
+          "next": "q3"
+        }
+      }
     }
   },
   "outcomes": {
+    "supplier": {
+      "label": "You have nothing to host. Agree with the supplier where the data is stored, who can see it, and how you get it back when you leave",
+      "next": null,
+      "options": [],
+      "avoid": []
+    },
     "european": {
       "label": "Only consider cloud suppliers that such a government cannot force, and let a lawyer check the exact rule and who owns the supplier",
-      "next": "q3",
+      "next": "q6",
       "options": [],
       "avoid": []
     },
