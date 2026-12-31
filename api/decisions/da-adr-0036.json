@@ -398,5 +398,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0027",
+      "title": "Encryption Key Management Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0027.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "secrecy",
+        "name": "The supplier cannot read the data",
+        "weight": 1
+      },
+      {
+        "id": "control",
+        "name": "You can block access and see the use",
+        "weight": 1
+      },
+      {
+        "id": "loss",
+        "name": "Small chance of losing the key",
+        "weight": 1
+      },
+      {
+        "id": "functions",
+        "name": "Functions of the store keep working",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Keys Managed by the Platform",
+        "label": "Keys Managed by the Platform",
+        "scores": {
+          "secrecy": 1,
+          "control": 1,
+          "loss": 5,
+          "functions": 5,
+          "effort": 5
+        },
+        "because": {
+          "secrecy": "The supplier has data and key.",
+          "control": "Only through rights on the data.",
+          "loss": "The platform makes backups of the keys.",
+          "functions": "Everything works.",
+          "effort": "On by default."
+        },
+        "href": "knowledge/da-pat-0104.html"
+      },
+      {
+        "title": "Own Keys in the Key Service",
+        "label": "Own Keys in the Key Service",
+        "scores": {
+          "secrecy": 2,
+          "control": 4,
+          "loss": 3,
+          "functions": 5,
+          "effort": 3
+        },
+        "because": {
+          "secrecy": "The platform still handles readable data.",
+          "control": "Block a key and see each use.",
+          "loss": "Deleting is possible, with a waiting time.",
+          "functions": "Nearly everything works.",
+          "effort": "Rights, log and practice for each key."
+        },
+        "href": "knowledge/da-pat-0105.html"
+      },
+      {
+        "title": "Keys Kept Outside the Platform",
+        "label": "Keys Kept Outside the Platform",
+        "scores": {
+          "secrecy": 3,
+          "control": 5,
+          "loss": 2,
+          "functions": 3,
+          "effort": 1
+        },
+        "because": {
+          "secrecy": "You can refuse, but data in use is readable.",
+          "control": "Fully outside the platform.",
+          "loss": "Nobody else can recover it.",
+          "functions": "Not with every service, and slower.",
+          "effort": "A second system, day and night."
+        },
+        "href": "knowledge/da-pat-0106.html"
+      },
+      {
+        "title": "Encryption Before Storing",
+        "label": "Encryption Before Storing",
+        "scores": {
+          "secrecy": 5,
+          "control": 4,
+          "loss": 2,
+          "functions": 1,
+          "effort": 2
+        },
+        "because": {
+          "secrecy": "The store only gets unreadable data.",
+          "control": "Without your key nobody reads it.",
+          "loss": "Nobody else can recover it.",
+          "functions": "Most stores cannot search or add up the field.",
+          "effort": "Changes in every application that uses the field."
+        },
+        "href": "knowledge/da-pat-0107.html"
+      }
+    ]
   }
 }

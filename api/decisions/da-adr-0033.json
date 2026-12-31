@@ -401,5 +401,141 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0025",
+      "title": "Pipeline Orchestration Scoring Model",
+      "version": "0.2.1",
+      "href": "knowledge/da-scm-0025.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "order",
+        "name": "Steps run in the right order",
+        "weight": 1
+      },
+      {
+        "id": "overview",
+        "name": "One overview",
+        "weight": 1
+      },
+      {
+        "id": "repair",
+        "name": "Easy to repair after a failure",
+        "weight": 1
+      },
+      {
+        "id": "early",
+        "name": "Results are early",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to maintain",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Separate Timers",
+        "label": "Separate Timers",
+        "scores": {
+          "order": 1,
+          "overview": 1,
+          "repair": 2,
+          "early": 2,
+          "effort": 5
+        },
+        "because": {
+          "order": "Only the clock connects jobs.",
+          "overview": "Each job stands alone.",
+          "repair": "By hand, job by job.",
+          "early": "Waits for the set time, also when all is ready.",
+          "effort": "Every system can do it."
+        },
+        "href": "knowledge/da-pat-0095.html"
+      },
+      {
+        "title": "Workflow Inside the Platform",
+        "label": "Workflow Inside the Platform",
+        "scores": {
+          "order": 4,
+          "overview": 3,
+          "repair": 4,
+          "early": 3,
+          "effort": 4
+        },
+        "because": {
+          "order": "The order is stated, inside one platform.",
+          "overview": "Everything in the platform, nothing outside it.",
+          "repair": "Run again from the failed step.",
+          "early": "Each step follows at once; the first waits for its time.",
+          "effort": "Part of what you already run."
+        },
+        "href": "knowledge/da-pat-0096.html"
+      },
+      {
+        "title": "Separate Orchestrator",
+        "label": "Separate Orchestrator",
+        "scores": {
+          "order": 5,
+          "overview": 5,
+          "repair": 5,
+          "early": 3,
+          "effort": 1
+        },
+        "because": {
+          "order": "The order is stated across all tools.",
+          "overview": "All steps in all tools.",
+          "repair": "Run one step or an old period again.",
+          "early": "Each step follows at once; the first waits for its time.",
+          "effort": "An extra system that everything depends on."
+        },
+        "href": "knowledge/da-pat-0097.html"
+      },
+      {
+        "title": "Start When Data Arrives",
+        "label": "Start When Data Arrives",
+        "scores": {
+          "order": 3,
+          "overview": 2,
+          "repair": 3,
+          "early": 5,
+          "effort": 3
+        },
+        "because": {
+          "order": "Each step follows its input, but nobody states the whole.",
+          "overview": "Hard to see what will run today.",
+          "repair": "Send the start signal again.",
+          "early": "Starts as soon as the data is complete.",
+          "effort": "Signals, checks and a latest moment for each data set."
+        },
+        "href": "knowledge/da-pat-0098.html"
+      },
+      {
+        "title": "One Script for All Steps",
+        "label": "One Script for All Steps",
+        "scores": {
+          "order": 4,
+          "overview": 2,
+          "repair": 3,
+          "early": 3,
+          "effort": 4
+        },
+        "because": {
+          "order": "Written down in the script.",
+          "overview": "Only its own steps, in its own log.",
+          "repair": "Run the whole script again.",
+          "early": "Each step follows at once; the first waits for its time.",
+          "effort": "One script, one timer and one message."
+        },
+        "href": "knowledge/da-pat-0138.html"
+      }
+    ]
   }
 }

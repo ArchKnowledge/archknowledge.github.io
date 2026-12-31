@@ -287,5 +287,103 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0012",
+      "title": "Metric Placement Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0012.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "consistency",
+        "name": "Same number everywhere",
+        "weight": 1
+      },
+      {
+        "id": "freedom",
+        "name": "Free grouping",
+        "weight": 1
+      },
+      {
+        "id": "reach",
+        "name": "Works with every tool",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to run",
+        "weight": 1
+      },
+      {
+        "id": "independence",
+        "name": "Independent of one product",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Metrics in the Reporting Tool",
+        "label": "Metrics in the Reporting Tool",
+        "scores": {
+          "consistency": 2,
+          "freedom": 4,
+          "reach": 1,
+          "effort": 5,
+          "independence": 1
+        },
+        "because": {
+          "consistency": "Only within that tool.",
+          "freedom": "Any grouping the model knows.",
+          "reach": "Other tools cannot use it, or only with difficulty.",
+          "effort": "No extra system.",
+          "independence": "Has to be built again in another tool."
+        },
+        "href": "knowledge/da-pat-0037.html"
+      },
+      {
+        "title": "Metrics in a Shared Semantic Layer",
+        "label": "Metrics in a Shared Semantic Layer",
+        "scores": {
+          "consistency": 5,
+          "freedom": 5,
+          "reach": 3,
+          "effort": 2,
+          "independence": 3
+        },
+        "because": {
+          "consistency": "All tools ask the same layer.",
+          "freedom": "Calculated on request for any grouping.",
+          "reach": "Only tools that can connect.",
+          "effort": "One more system, or tied to the platform.",
+          "independence": "Free of the reporting tool, but not of the layer."
+        },
+        "href": "knowledge/da-pat-0038.html"
+      },
+      {
+        "title": "Metrics as Prepared Tables",
+        "label": "Metrics as Prepared Tables",
+        "scores": {
+          "consistency": 4,
+          "freedom": 1,
+          "reach": 5,
+          "effort": 3,
+          "independence": 5
+        },
+        "because": {
+          "consistency": "One calculation, but tables can multiply.",
+          "freedom": "Only the prepared groupings.",
+          "reach": "Every tool reads tables.",
+          "effort": "Part of loading, with more tables to look after.",
+          "independence": "Tables can be moved anywhere."
+        },
+        "href": "knowledge/da-pat-0039.html"
+      }
+    ]
   }
 }

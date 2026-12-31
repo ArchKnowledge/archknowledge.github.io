@@ -275,5 +275,114 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0034",
+      "title": "Data Governance Model Scoring Model",
+      "version": "0.1.0",
+      "href": "knowledge/da-scm-0034.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "autonomy",
+        "name": "Freedom for the domains",
+        "weight": 1
+      },
+      {
+        "id": "consistency",
+        "name": "Data fits together",
+        "weight": 1
+      },
+      {
+        "id": "simplicity",
+        "name": "Easy to introduce",
+        "weight": 1
+      },
+      {
+        "id": "overhead",
+        "name": "Little governance work",
+        "weight": 1
+      },
+      {
+        "id": "scale",
+        "name": "Can grow to many domains",
+        "weight": 1
+      },
+      {
+        "id": "compliance",
+        "name": "Easy to show that you comply with rules",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Central Data Governance",
+        "label": "Central Data Governance",
+        "scores": {
+          "autonomy": 1,
+          "consistency": 5,
+          "simplicity": 3,
+          "overhead": 3,
+          "scale": 2,
+          "compliance": 5
+        },
+        "because": {
+          "autonomy": "The domains carry out what others decide.",
+          "consistency": "One meaning and one rule for everybody, if they are kept.",
+          "simplicity": "One group is quickly formed, but every domain has to change.",
+          "overhead": "One group does most of the work, but exceptions take time.",
+          "scale": "Every new domain and question comes to the same group.",
+          "compliance": "One place that knows the rules and can show them."
+        },
+        "href": "knowledge/da-pat-0145.html"
+      },
+      {
+        "title": "Federated Data Governance",
+        "label": "Federated Data Governance",
+        "scores": {
+          "autonomy": 4,
+          "consistency": 4,
+          "simplicity": 2,
+          "overhead": 2,
+          "scale": 4,
+          "compliance": 4
+        },
+        "because": {
+          "autonomy": "Free, except for the short list.",
+          "consistency": "Shared data fits together, the rest may differ.",
+          "simplicity": "Needs people in every domain, a shared group and a mandate.",
+          "overhead": "Work in every domain, and meetings to agree.",
+          "scale": "Each domain brings its own people; the short list stays short.",
+          "compliance": "The same rules for privacy, but each domain has to keep them."
+        },
+        "href": "knowledge/da-pat-0146.html"
+      },
+      {
+        "title": "Local Data Governance",
+        "label": "Local Data Governance",
+        "scores": {
+          "autonomy": 5,
+          "consistency": 2,
+          "simplicity": 4,
+          "overhead": 4,
+          "scale": 2,
+          "compliance": 2
+        },
+        "because": {
+          "autonomy": "Each domain decides everything itself.",
+          "consistency": "Only the data that is exchanged fits, pair by pair.",
+          "simplicity": "Nothing changes until data is exchanged.",
+          "overhead": "Little at first, more with every exchange.",
+          "scale": "Every new exchange needs its own agreement.",
+          "compliance": "Every domain has to show it separately, in its own words."
+        },
+        "href": "knowledge/da-pat-0147.html"
+      }
+    ]
   }
 }

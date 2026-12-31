@@ -530,5 +530,157 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0006",
+      "title": "Data Platform Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0006.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "reports",
+        "name": "Reports with consistent figures",
+        "weight": 1
+      },
+      {
+        "id": "any_data",
+        "name": "Any kind of data",
+        "weight": 1
+      },
+      {
+        "id": "ml",
+        "name": "Direct use by machine learning",
+        "weight": 1
+      },
+      {
+        "id": "freshness",
+        "name": "Fresh data",
+        "weight": 1
+      },
+      {
+        "id": "open",
+        "name": "Not tied to one product",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Data Warehouse",
+        "label": "Data Warehouse",
+        "scores": {
+          "reports": 5,
+          "any_data": 1,
+          "ml": 2,
+          "freshness": 3,
+          "open": 2,
+          "effort": 3
+        },
+        "because": {
+          "reports": "Made for this: agreed structure, history and fast SQL.",
+          "any_data": "Holds tables; documents and images fit poorly.",
+          "ml": "Tools often need an export first.",
+          "freshness": "As fresh as the last load.",
+          "open": "Data is usually stored in the format of one product.",
+          "effort": "One product, but data must be modeled before use."
+        },
+        "href": "knowledge/da-pat-0017.html"
+      },
+      {
+        "title": "Data Lakehouse",
+        "label": "Data Lakehouse",
+        "scores": {
+          "reports": 4,
+          "any_data": 5,
+          "ml": 5,
+          "freshness": 4,
+          "open": 5,
+          "effort": 2
+        },
+        "because": {
+          "reports": "Tables with transactions and SQL; speed depends on format and engine.",
+          "any_data": "Files and tables use the same storage.",
+          "ml": "Tools read the open files directly.",
+          "freshness": "One load step less than a lake with a warehouse.",
+          "open": "Open formats that several engines can read.",
+          "effort": "Table format, catalog and engines must be chosen, connected and maintained."
+        },
+        "href": "knowledge/da-pat-0019.html"
+      },
+      {
+        "title": "Data Lake",
+        "label": "Data Lake",
+        "scores": {
+          "reports": 1,
+          "any_data": 5,
+          "ml": 4,
+          "freshness": 4,
+          "open": 4,
+          "effort": 3
+        },
+        "because": {
+          "reports": "Every reader interprets the raw data in their own way.",
+          "any_data": "Stores data as received.",
+          "ml": "Direct access, but every user cleans the data again.",
+          "freshness": "Data can be stored without modeling it first.",
+          "open": "Files can be in open formats, although every tool brings its own structure.",
+          "effort": "Storing is easy; keeping it findable and trusted is not."
+        },
+        "href": "knowledge/da-pat-0018.html"
+      },
+      {
+        "title": "Data Lake",
+        "label": "Data lake with data warehouse",
+        "scores": {
+          "reports": 5,
+          "any_data": 5,
+          "ml": 4,
+          "freshness": 2,
+          "open": 2,
+          "effort": 1
+        },
+        "because": {
+          "reports": "The warehouse serves the reports.",
+          "any_data": "The lake takes everything that is not in tables.",
+          "ml": "Tools use the lake, but not the cleaned data in the warehouse.",
+          "freshness": "Data is loaded twice before it reaches a report.",
+          "open": "The warehouse part keeps its own format.",
+          "effort": "Two systems, two copies and the loads between them."
+        },
+        "href": "knowledge/da-pat-0018.html",
+        "outcome": "lake-and-warehouse"
+      },
+      {
+        "title": "Data Virtualization",
+        "label": "Data Virtualization",
+        "scores": {
+          "reports": 2,
+          "any_data": 2,
+          "ml": 1,
+          "freshness": 5,
+          "open": 3,
+          "effort": 4
+        },
+        "because": {
+          "reports": "Shared definitions are possible, but there is no history and the sources can disagree.",
+          "any_data": "Works for sources that can answer queries.",
+          "ml": "Large reads overload the sources.",
+          "freshness": "Reads the source at the moment of the question.",
+          "open": "No copy to move, but the views belong to one product.",
+          "effort": "No storage or loads to manage."
+        },
+        "href": "knowledge/da-pat-0007.html"
+      }
+    ]
   }
 }

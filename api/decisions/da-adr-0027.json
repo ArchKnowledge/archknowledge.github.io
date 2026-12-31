@@ -572,5 +572,191 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0019",
+      "title": "Build or Buy Scoring Model",
+      "version": "0.3.0",
+      "href": "knowledge/da-scm-0019.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "speed",
+        "name": "Soon in use",
+        "weight": 1
+      },
+      {
+        "id": "fit",
+        "name": "Fits a special task",
+        "weight": 1
+      },
+      {
+        "id": "freedom",
+        "name": "Free to change it",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work and knowledge of your own",
+        "weight": 1
+      },
+      {
+        "id": "exit",
+        "name": "Easy to leave or replace",
+        "weight": 1
+      },
+      {
+        "id": "risk",
+        "name": "Small chance of a costly failure",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Reuse of Existing Software",
+        "label": "Reuse of Existing Software",
+        "scores": {
+          "speed": 5,
+          "fit": 2,
+          "freedom": 2,
+          "effort": 4,
+          "exit": 3,
+          "risk": 4
+        },
+        "because": {
+          "speed": "It already runs.",
+          "fit": "It was made for somebody else.",
+          "freedom": "The owner decides, and others wait too.",
+          "effort": "The owner does most of the work.",
+          "exit": "No contract, but your data is in someone else's system.",
+          "risk": "It has proved itself, but maybe not with your use."
+        },
+        "href": "knowledge/da-pat-0069.html"
+      },
+      {
+        "title": "Existing Software Improved",
+        "label": "Existing Software Improved",
+        "scores": {
+          "speed": 4,
+          "fit": 3,
+          "freedom": 3,
+          "effort": 3,
+          "exit": 2,
+          "risk": 4
+        },
+        "because": {
+          "speed": "Each small change is soon in use.",
+          "fit": "Better than before, within what the software allows.",
+          "freedom": "You choose the changes, but the core stays as it is.",
+          "effort": "No move, but the old software and its changes need care.",
+          "exit": "You stay where you are, and each change ties you a little more.",
+          "risk": "Small steps that you can undo."
+        },
+        "href": "knowledge/da-pat-0143.html",
+        "only_when": [
+          {
+            "fact": "sourcing.exists_already",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Do you already have software that does most of what is needed, or can you share that of another organisation? → yes"
+      },
+      {
+        "title": "Ready-Made Software",
+        "label": "Ready-Made Software",
+        "scores": {
+          "speed": 4,
+          "fit": 1,
+          "freedom": 2,
+          "effort": 4,
+          "exit": 2,
+          "risk": 2
+        },
+        "because": {
+          "speed": "Set up and connect, without building.",
+          "fit": "Made for what everybody needs.",
+          "freedom": "Settings only; the supplier decides the rest.",
+          "effort": "The supplier maintains it, but you follow its versions.",
+          "exit": "Depends on how you can get your data out.",
+          "risk": "Moving data, connections and people can cost far more than planned."
+        },
+        "href": "knowledge/da-pat-0070.html"
+      },
+      {
+        "title": "Custom Part Beside a Product",
+        "label": "Custom Part Beside a Product",
+        "scores": {
+          "speed": 3,
+          "fit": 4,
+          "freedom": 4,
+          "effort": 2,
+          "exit": 3,
+          "risk": 2
+        },
+        "because": {
+          "speed": "The common part is there soon, the special part later.",
+          "fit": "The special part is made to measure.",
+          "freedom": "Your own part is free, the product is not.",
+          "effort": "A product, your own part and a connection.",
+          "exit": "Each part can be replaced separately.",
+          "risk": "The same as with a product, and a connection that has to work."
+        },
+        "href": "knowledge/da-pat-0072.html"
+      },
+      {
+        "title": "Custom Software",
+        "label": "Custom Software",
+        "scores": {
+          "speed": 1,
+          "fit": 5,
+          "freedom": 5,
+          "effort": 1,
+          "exit": 4,
+          "risk": 2
+        },
+        "because": {
+          "speed": "Everything has to be made first.",
+          "fit": "Made for this task.",
+          "freedom": "You decide about every change.",
+          "effort": "All maintenance and knowledge is yours.",
+          "exit": "No supplier holds you, but the knowledge is with a few people.",
+          "risk": "Everything has to be made, and large projects can go far over budget."
+        },
+        "href": "knowledge/da-pat-0071.html"
+      },
+      {
+        "title": "One Shared Spreadsheet",
+        "label": "One Shared Spreadsheet",
+        "scores": {
+          "speed": 5,
+          "fit": 2,
+          "freedom": 4,
+          "effort": 4,
+          "exit": 5,
+          "risk": 4
+        },
+        "because": {
+          "speed": "The programs are already there.",
+          "fit": "You can make any list, but it guards few rules.",
+          "freedom": "You change it yourself, within what the program can do.",
+          "effort": "Nothing to maintain, but somebody has to keep the list clean.",
+          "exit": "A list is easy to move to something else.",
+          "risk": "You can stop at any moment, but nothing guards the list."
+        },
+        "href": "knowledge/da-pat-0140.html",
+        "only_when": [
+          {
+            "fact": "sourcing.office_programs_enough",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Can you do it well enough with the office programs that you have, such as a shared list, a form and a calendar? → yes"
+      }
+    ]
   }
 }

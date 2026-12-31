@@ -326,5 +326,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0017",
+      "title": "Schema Change Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0017.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "calm",
+        "name": "Users do not have to do anything soon",
+        "weight": 1
+      },
+      {
+        "id": "unknown",
+        "name": "Works when you do not know all users",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work for the owner",
+        "weight": 1
+      },
+      {
+        "id": "clean",
+        "name": "Old forms do not stay behind",
+        "weight": 1
+      },
+      {
+        "id": "repair",
+        "name": "Can repair a wrong structure",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Compatible Changes Only",
+        "label": "Compatible Changes Only",
+        "scores": {
+          "calm": 5,
+          "unknown": 5,
+          "effort": 4,
+          "clean": 2,
+          "repair": 1
+        },
+        "because": {
+          "calm": "Users notice nothing, if they can handle a new field or a new value in a list.",
+          "unknown": "Nobody has to be asked, but tell the users you know that values can be added.",
+          "effort": "A tool does most of the checking.",
+          "clean": "Old fields stay for ever.",
+          "repair": "Can only add."
+        },
+        "href": "knowledge/da-pat-0061.html"
+      },
+      {
+        "title": "Coordinated Change",
+        "label": "Coordinated Change",
+        "scores": {
+          "calm": 1,
+          "unknown": 1,
+          "effort": 4,
+          "clean": 5,
+          "repair": 5
+        },
+        "because": {
+          "calm": "Everyone has to change at the same moment.",
+          "unknown": "One forgotten user breaks.",
+          "effort": "One release, but it needs good preparation.",
+          "clean": "The old form is gone at once.",
+          "repair": "Anything can change."
+        },
+        "href": "knowledge/da-pat-0064.html"
+      },
+      {
+        "title": "Parallel Change",
+        "label": "Parallel Change",
+        "scores": {
+          "calm": 3,
+          "unknown": 2,
+          "effort": 2,
+          "clean": 4,
+          "repair": 5
+        },
+        "because": {
+          "calm": "Users have to move, but within a period.",
+          "unknown": "You have to know when the last user has moved.",
+          "effort": "Two forms to fill, and users to follow up.",
+          "clean": "The old form goes, if somebody does the last step.",
+          "repair": "Anything can change."
+        },
+        "href": "knowledge/da-pat-0062.html"
+      },
+      {
+        "title": "Versions Side by Side",
+        "label": "Versions Side by Side",
+        "scores": {
+          "calm": 4,
+          "unknown": 4,
+          "effort": 1,
+          "clean": 2,
+          "repair": 5
+        },
+        "because": {
+          "calm": "The old version stays for a long time.",
+          "unknown": "The announced end reaches most users.",
+          "effort": "Every version needs maintenance.",
+          "clean": "Old versions stay for years.",
+          "repair": "Anything can change in a new version."
+        },
+        "href": "knowledge/da-pat-0063.html"
+      }
+    ]
   }
 }

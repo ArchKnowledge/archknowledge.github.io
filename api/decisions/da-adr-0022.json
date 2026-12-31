@@ -316,5 +316,122 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0014",
+      "title": "Identifier Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0014.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "stable",
+        "name": "Never has to change",
+        "weight": 1
+      },
+      {
+        "id": "independent",
+        "name": "Created without asking one place",
+        "weight": 1
+      },
+      {
+        "id": "compact",
+        "name": "Small and fast",
+        "weight": 1
+      },
+      {
+        "id": "discreet",
+        "name": "Shows outsiders nothing",
+        "weight": 1
+      },
+      {
+        "id": "readable",
+        "name": "People can read it",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Natural Identifier",
+        "label": "Natural Identifier",
+        "scores": {
+          "stable": 2,
+          "independent": 3,
+          "compact": 3,
+          "discreet": 2,
+          "readable": 5
+        },
+        "because": {
+          "stable": "Somebody else decides, and most codes change at some point.",
+          "independent": "Exists already, but new items wait for the body that gives the code.",
+          "compact": "Depends on the length of the code.",
+          "discreet": "Means something to everyone who knows the list.",
+          "readable": "People already know it."
+        },
+        "href": "knowledge/da-pat-0045.html"
+      },
+      {
+        "title": "Sequence Number",
+        "label": "Sequence Number",
+        "scores": {
+          "stable": 5,
+          "independent": 1,
+          "compact": 5,
+          "discreet": 1,
+          "readable": 4
+        },
+        "because": {
+          "stable": "Has no meaning that can change.",
+          "independent": "Only the database can give the next number.",
+          "compact": "4 or 8 bytes, and new values follow each other.",
+          "discreet": "The next number is easy to guess and shows volumes.",
+          "readable": "Short, but without meaning."
+        },
+        "href": "knowledge/da-pat-0046.html"
+      },
+      {
+        "title": "Time-Ordered UUID",
+        "label": "Time-Ordered UUID",
+        "scores": {
+          "stable": 5,
+          "independent": 5,
+          "compact": 4,
+          "discreet": 3,
+          "readable": 1
+        },
+        "because": {
+          "stable": "Has no meaning that can change.",
+          "independent": "Any device can create one.",
+          "compact": "16 bytes, and new values are close together.",
+          "discreet": "Volumes stay hidden, but the time of creation is visible.",
+          "readable": "Too long to read out."
+        },
+        "href": "knowledge/da-pat-0047.html"
+      },
+      {
+        "title": "Separate Public Identifier",
+        "label": "Separate Public Identifier",
+        "scores": {
+          "stable": 5,
+          "independent": 2,
+          "compact": 3,
+          "discreet": 5,
+          "readable": 2
+        },
+        "because": {
+          "stable": "Has no meaning, and the number inside can change freely.",
+          "independent": "The number inside still comes from one database.",
+          "compact": "One more field, index and translation.",
+          "discreet": "Random, so it shows nothing.",
+          "readable": "Random, but it can be made shorter than a UUID."
+        },
+        "href": "knowledge/da-pat-0048.html"
+      }
+    ]
   }
 }

@@ -380,5 +380,201 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0002",
+      "title": "Integration Style Scoring Model",
+      "version": "0.4.1",
+      "href": "knowledge/da-scm-0002.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "freshness",
+        "name": "Fresh data",
+        "weight": 1
+      },
+      {
+        "id": "source_load",
+        "name": "Low load on the source",
+        "weight": 1
+      },
+      {
+        "id": "history",
+        "name": "Keeps history",
+        "weight": 1
+      },
+      {
+        "id": "meaning",
+        "name": "Carries business meaning",
+        "weight": 1
+      },
+      {
+        "id": "source_change",
+        "name": "No change to the source application",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      },
+      {
+        "id": "independence",
+        "name": "Works when the source is down",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Batch Extract-Transform-Load",
+        "label": "Batch Extract-Transform-Load",
+        "scores": {
+          "freshness": 1,
+          "source_load": 3,
+          "history": 3,
+          "meaning": 2,
+          "source_change": 4,
+          "effort": 4,
+          "independence": 4
+        },
+        "because": {
+          "freshness": "The data is as old as the last run.",
+          "source_load": "Reads large sets, but outside busy hours.",
+          "history": "Every load can be kept; changes between two loads are lost.",
+          "meaning": "Delivers the tables of the source; meaning is added in the transformation.",
+          "source_change": "Needs read access only.",
+          "effort": "Simple, easy to restart and to reconcile.",
+          "independence": "The receiver has its own copy, as old as the last run."
+        },
+        "href": "knowledge/da-pat-0006.html"
+      },
+      {
+        "title": "Micro-Batch Processing",
+        "label": "Micro-Batch Processing",
+        "scores": {
+          "freshness": 3,
+          "source_load": 2,
+          "history": 3,
+          "meaning": 2,
+          "source_change": 4,
+          "effort": 3,
+          "independence": 4
+        },
+        "because": {
+          "freshness": "The data is some minutes old.",
+          "source_load": "Reads the source every few minutes, also in busy hours.",
+          "history": "Every load can be kept; changes between two loads are lost.",
+          "meaning": "Delivers the tables of the source; meaning is added in the transformation.",
+          "source_change": "Needs read access only.",
+          "effort": "Works like batch, but each run has to be finished before the next one starts.",
+          "independence": "The receiver has its own copy, some minutes old."
+        },
+        "href": "knowledge/da-pat-0026.html"
+      },
+      {
+        "title": "Change Data Capture",
+        "label": "Change Data Capture",
+        "scores": {
+          "freshness": 5,
+          "source_load": 4,
+          "history": 4,
+          "meaning": 1,
+          "source_change": 4,
+          "effort": 2,
+          "independence": 4
+        },
+        "because": {
+          "freshness": "Changes arrive shortly after they happen.",
+          "source_load": "Reads the log instead of the tables.",
+          "history": "Passes on every row change, including deletes; the target has to keep them.",
+          "meaning": "Shows which rows changed, not why, in the structure of the source tables.",
+          "source_change": "The application stays as it is, but the database must give access to its log.",
+          "effort": "Needs a connector, monitoring and repair after gaps.",
+          "independence": "The receiver has its own copy; changes wait until the source is back."
+        },
+        "href": "knowledge/da-pat-0005.html"
+      },
+      {
+        "title": "Event-Driven Integration",
+        "label": "Event-Driven Integration",
+        "scores": {
+          "freshness": 5,
+          "source_load": 4,
+          "history": 3,
+          "meaning": 5,
+          "source_change": 2,
+          "effort": 2,
+          "independence": 4
+        },
+        "because": {
+          "freshness": "Events are passed on as they happen.",
+          "source_load": "Consumers read the channel, not the operational tables.",
+          "history": "A log keeps events for as long as it is set up to; the receiver has to keep them for longer.",
+          "meaning": "An event says what happened in business terms.",
+          "source_change": "The application has to publish the events.",
+          "effort": "Needs a channel, agreements on events, and receivers that can handle a message twice.",
+          "independence": "The receiver works on with what it has kept; new events wait until the source is back."
+        },
+        "href": "knowledge/da-pat-0028.html"
+      },
+      {
+        "title": "Data Virtualization",
+        "label": "Data Virtualization",
+        "scores": {
+          "freshness": 5,
+          "source_load": 1,
+          "history": 1,
+          "meaning": 3,
+          "source_change": 4,
+          "effort": 4,
+          "independence": 1
+        },
+        "because": {
+          "freshness": "Reads the source at the moment of the question.",
+          "source_load": "Every question runs on the source systems.",
+          "history": "Shows only what the source still has.",
+          "meaning": "The view can add shared names and definitions.",
+          "source_change": "Needs read access only.",
+          "effort": "Quick to set up; there are no copies to manage, unless you use a cache.",
+          "independence": "Without the source there is no answer."
+        },
+        "href": "knowledge/da-pat-0007.html"
+      },
+      {
+        "title": "Small Job by Hand",
+        "label": "Small Job by Hand",
+        "scores": {
+          "freshness": 1,
+          "source_load": 5,
+          "history": 2,
+          "meaning": 3,
+          "source_change": 5,
+          "effort": 4,
+          "independence": 4
+        },
+        "because": {
+          "freshness": "As old as the last time that somebody did it.",
+          "source_load": "One small export, a few times a year.",
+          "history": "Only if each export is kept, with its date.",
+          "meaning": "The person can explain the figures and add a note.",
+          "source_change": "Uses the screens and exports that are already there.",
+          "effort": "Nothing to build or run, but the same work again each time.",
+          "independence": "The receiver has its own copy, as old as the last time."
+        },
+        "href": "knowledge/da-pat-0139.html",
+        "only_when": [
+          {
+            "fact": "integration.rare_and_small",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two? → yes"
+      }
+    ]
   }
 }

@@ -353,5 +353,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0028",
+      "title": "Vector Search Placement Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0028.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "words",
+        "name": "Finds exact words and codes too",
+        "weight": 1
+      },
+      {
+        "id": "fresh",
+        "name": "Always up to date",
+        "weight": 1
+      },
+      {
+        "id": "growth",
+        "name": "Room to grow",
+        "weight": 1
+      },
+      {
+        "id": "systems",
+        "name": "Few extra systems",
+        "weight": 1
+      },
+      {
+        "id": "start",
+        "name": "Quick to start",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Compare All Vectors",
+        "label": "Compare All Vectors",
+        "scores": {
+          "words": 1,
+          "fresh": 2,
+          "growth": 1,
+          "systems": 5,
+          "start": 5
+        },
+        "because": {
+          "words": "Only by meaning, unless you build the rest.",
+          "fresh": "Calculated again after a change.",
+          "growth": "Slower with each passage.",
+          "systems": "A file is enough.",
+          "start": "A small program."
+        },
+        "href": "knowledge/da-pat-0108.html"
+      },
+      {
+        "title": "Vectors in the Existing Database",
+        "label": "Vectors in the Existing Database",
+        "scores": {
+          "words": 3,
+          "fresh": 5,
+          "growth": 3,
+          "systems": 5,
+          "start": 4
+        },
+        "because": {
+          "words": "Next to the text search of the database.",
+          "fresh": "Written together with the record.",
+          "growth": "Until the database gets too busy.",
+          "systems": "The database that you have.",
+          "start": "A column and a job."
+        },
+        "href": "knowledge/da-pat-0109.html"
+      },
+      {
+        "title": "Vectors in the Search Index",
+        "label": "Vectors in the Search Index",
+        "scores": {
+          "words": 5,
+          "fresh": 3,
+          "growth": 4,
+          "systems": 3,
+          "start": 3
+        },
+        "because": {
+          "words": "Made to combine both.",
+          "fresh": "A copy that runs a little behind.",
+          "growth": "Spreads over several servers.",
+          "systems": "None extra if you already have one.",
+          "start": "Fill and tune an index."
+        },
+        "href": "knowledge/da-pat-0110.html"
+      },
+      {
+        "title": "Separate Vector Database",
+        "label": "Separate Vector Database",
+        "scores": {
+          "words": 3,
+          "fresh": 3,
+          "growth": 5,
+          "systems": 1,
+          "start": 2
+        },
+        "because": {
+          "words": "Some products also search on words.",
+          "fresh": "A copy that runs a little behind.",
+          "growth": "Made for very large numbers.",
+          "systems": "A new system to run and secure.",
+          "start": "Set up, fill and connect."
+        },
+        "href": "knowledge/da-pat-0111.html"
+      }
+    ]
   }
 }

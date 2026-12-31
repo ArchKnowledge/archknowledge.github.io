@@ -378,5 +378,103 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0011",
+      "title": "Data Ownership Model Scoring Model",
+      "version": "0.2.2",
+      "href": "knowledge/da-scm-0011.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "speed",
+        "name": "Quick when demand grows",
+        "weight": 1
+      },
+      {
+        "id": "knowledge",
+        "name": "Knowledge of the data",
+        "weight": 1
+      },
+      {
+        "id": "consistency",
+        "name": "Data fits together",
+        "weight": 1
+      },
+      {
+        "id": "skills",
+        "name": "Needs few specialists",
+        "weight": 1
+      },
+      {
+        "id": "start",
+        "name": "Easy to start",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Central Data Team",
+        "label": "Central Data Team",
+        "scores": {
+          "speed": 2,
+          "knowledge": 2,
+          "consistency": 4,
+          "skills": 4,
+          "start": 4
+        },
+        "because": {
+          "speed": "All requests wait in one queue.",
+          "knowledge": "The team has to ask the business.",
+          "consistency": "One team, one way of working.",
+          "skills": "Specialists are in one place.",
+          "start": "Needs one team and one budget."
+        },
+        "href": "knowledge/da-pat-0034.html"
+      },
+      {
+        "title": "Central Team with Embedded Specialists",
+        "label": "Central Team with Embedded Specialists",
+        "scores": {
+          "speed": 3,
+          "knowledge": 4,
+          "consistency": 4,
+          "skills": 2,
+          "start": 3
+        },
+        "because": {
+          "speed": "Departments have their own contact, but the team stays one team.",
+          "knowledge": "The specialists learn the data in the department.",
+          "consistency": "One team and one way of working, if the specialists keep to it.",
+          "skills": "Needs enough people to give departments their own specialist.",
+          "start": "The team exists already; its people get another place to work."
+        },
+        "href": "knowledge/da-pat-0124.html"
+      },
+      {
+        "title": "Federated Data Ownership",
+        "label": "Federated Data Ownership",
+        "scores": {
+          "speed": 4,
+          "knowledge": 5,
+          "consistency": 3,
+          "skills": 1,
+          "start": 1
+        },
+        "because": {
+          "speed": "Teams work side by side.",
+          "knowledge": "The people who know the data deliver it.",
+          "consistency": "Only if shared rules are kept.",
+          "skills": "Every team needs its own.",
+          "start": "Changes tasks and budgets across the organisation."
+        },
+        "href": "knowledge/da-pat-0035.html"
+      }
+    ]
   }
 }

@@ -418,5 +418,125 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0035",
+      "title": "Modernisation Strategy Scoring Model",
+      "version": "0.1.0",
+      "href": "knowledge/da-scm-0035.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "value",
+        "name": "Value for the business",
+        "weight": 1
+      },
+      {
+        "id": "cost",
+        "name": "Low costs over the whole life",
+        "weight": 1
+      },
+      {
+        "id": "sustainable",
+        "name": "Can be kept and changed for years",
+        "weight": 1
+      },
+      {
+        "id": "safety",
+        "name": "Low risk of the change",
+        "weight": 1
+      },
+      {
+        "id": "speed",
+        "name": "New features soon",
+        "weight": 1
+      },
+      {
+        "id": "scale",
+        "name": "Can grow",
+        "weight": 1
+      },
+      {
+        "id": "simplicity",
+        "name": "Asks little of the organisation",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "New Features on the Existing Landscape",
+        "label": "New Features on the Existing Landscape",
+        "scores": {
+          "value": 3,
+          "cost": 2,
+          "sustainable": 1,
+          "safety": 4,
+          "speed": 4,
+          "scale": 2,
+          "simplicity": 5
+        },
+        "because": {
+          "value": "Quick results at first, fewer each year.",
+          "cost": "Little to pay now, but every change and repair gets more expensive.",
+          "sustainable": "What makes change slow stays, and grows.",
+          "safety": "No large move. The old systems themselves do become less safe with the years.",
+          "speed": "Nothing to wait for, although each feature is slower than the last.",
+          "scale": "The limits of the old systems stay.",
+          "simplicity": "Everybody keeps working as now."
+        },
+        "href": "knowledge/da-pat-0148.html"
+      },
+      {
+        "title": "Modernisation Before New Features",
+        "label": "Modernisation Before New Features",
+        "scores": {
+          "value": 2,
+          "cost": 2,
+          "sustainable": 5,
+          "safety": 1,
+          "speed": 1,
+          "scale": 5,
+          "simplicity": 3
+        },
+        "because": {
+          "value": "Nothing new for a long time, and then everything at once.",
+          "cost": "A large sum at the start, and a real chance of going over it.",
+          "sustainable": "Everything is new and made to one design, if it is finished.",
+          "safety": "One large move, and value only at the end.",
+          "speed": "New features wait until it is done.",
+          "scale": "The new landscape is made for it.",
+          "simplicity": "A large project, but with one plan and one goal."
+        },
+        "href": "knowledge/da-pat-0149.html"
+      },
+      {
+        "title": "Modernisation Alongside New Features",
+        "label": "Modernisation Alongside New Features",
+        "scores": {
+          "value": 4,
+          "cost": 3,
+          "sustainable": 4,
+          "safety": 3,
+          "speed": 3,
+          "scale": 4,
+          "simplicity": 2
+        },
+        "because": {
+          "value": "Results all the time, on the parts that matter.",
+          "cost": "Two landscapes for years, but only the parts that pay off are renewed.",
+          "sustainable": "The parts that change most are renewed. Quiet old parts stay.",
+          "safety": "Many small moves, each with a way back.",
+          "speed": "Part of the time goes to renewal, so the first features come later.",
+          "scale": "The parts that must grow are renewed first.",
+          "simplicity": "Needs shared principles, guarded time and somebody who can say no."
+        },
+        "href": "knowledge/da-pat-0150.html"
+      }
+    ]
   }
 }

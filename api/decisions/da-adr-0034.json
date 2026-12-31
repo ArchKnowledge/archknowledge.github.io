@@ -309,5 +309,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0026",
+      "title": "Metadata Catalogue Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0026.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "find",
+        "name": "Others can find it",
+        "weight": 1
+      },
+      {
+        "id": "current",
+        "name": "Stays current",
+        "weight": 1
+      },
+      {
+        "id": "meaning",
+        "name": "Explains the meaning",
+        "weight": 1
+      },
+      {
+        "id": "origin",
+        "name": "Shows where data comes from",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to set up",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Descriptions Beside the Data",
+        "label": "Descriptions Beside the Data",
+        "scores": {
+          "find": 2,
+          "current": 4,
+          "meaning": 4,
+          "origin": 1,
+          "effort": 4
+        },
+        "because": {
+          "find": "You have to know where to look.",
+          "current": "Changes together with the data.",
+          "meaning": "Written by the makers.",
+          "origin": "One system at a time.",
+          "effort": "A habit and a check, no product."
+        },
+        "href": "knowledge/da-pat-0100.html"
+      },
+      {
+        "title": "Shared List of Data Sets",
+        "label": "Shared List of Data Sets",
+        "scores": {
+          "find": 4,
+          "current": 2,
+          "meaning": 3,
+          "origin": 1,
+          "effort": 5
+        },
+        "because": {
+          "find": "One list that everybody can read.",
+          "current": "By hand, confirmed once a year.",
+          "meaning": "A few lines and a person to ask.",
+          "origin": "Not in the list.",
+          "effort": "Can start this week."
+        },
+        "href": "knowledge/da-pat-0101.html"
+      },
+      {
+        "title": "Data Catalogue",
+        "label": "Data Catalogue",
+        "scores": {
+          "find": 5,
+          "current": 4,
+          "meaning": 3,
+          "origin": 5,
+          "effort": 1
+        },
+        "because": {
+          "find": "Search over all systems.",
+          "current": "Technical facts by themselves; the meaning by hand.",
+          "meaning": "Only where people have added it.",
+          "origin": "Collected from the pipelines.",
+          "effort": "A product and a connection to each system."
+        },
+        "href": "knowledge/da-pat-0102.html"
+      },
+      {
+        "title": "Connected Catalogues",
+        "label": "Connected Catalogues",
+        "scores": {
+          "find": 4,
+          "current": 3,
+          "meaning": 3,
+          "origin": 2,
+          "effort": 2
+        },
+        "because": {
+          "find": "One search page, for the common facts.",
+          "current": "As current as each catalogue.",
+          "meaning": "As good as each catalogue.",
+          "origin": "Usually stops at the border of a catalogue.",
+          "effort": "Agreements and a connection for each catalogue."
+        },
+        "href": "knowledge/da-pat-0103.html"
+      }
+    ]
   }
 }

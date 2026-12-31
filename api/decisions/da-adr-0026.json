@@ -359,5 +359,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0018",
+      "title": "Data Quality Check Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0018.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "early",
+        "name": "Finds mistakes early",
+        "weight": 1
+      },
+      {
+        "id": "protection",
+        "name": "Wrong data does not reach users",
+        "weight": 1
+      },
+      {
+        "id": "flow",
+        "name": "The work goes on",
+        "weight": 1
+      },
+      {
+        "id": "range",
+        "name": "Finds many kinds of mistakes",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little effort",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Check at Entry",
+        "label": "Check at Entry",
+        "scores": {
+          "early": 5,
+          "protection": 4,
+          "flow": 3,
+          "range": 2,
+          "effort": 3
+        },
+        "because": {
+          "early": "The person who knows the answer is still there.",
+          "protection": "The mistake never gets in, but damage on the way is not seen.",
+          "flow": "People have to correct before they can go on.",
+          "range": "Sees one record, not the whole.",
+          "effort": "Each system needs its own checks."
+        },
+        "href": "knowledge/da-pat-0066.html"
+      },
+      {
+        "title": "Data Quality Gate",
+        "label": "Data Quality Gate",
+        "scores": {
+          "early": 3,
+          "protection": 4,
+          "flow": 4,
+          "range": 3,
+          "effort": 3
+        },
+        "because": {
+          "early": "Finds them on the way, after the entry.",
+          "protection": "Records that fail are set aside.",
+          "flow": "The other records go on.",
+          "range": "Rules for single records, not for what is missing.",
+          "effort": "Rules, and somebody who handles the records that were set aside."
+        },
+        "href": "knowledge/da-pat-0010.html"
+      },
+      {
+        "title": "Check Before Publishing",
+        "label": "Check Before Publishing",
+        "scores": {
+          "early": 2,
+          "protection": 5,
+          "flow": 2,
+          "range": 4,
+          "effort": 3
+        },
+        "because": {
+          "early": "Finds them just before use.",
+          "protection": "Users see nothing until the whole is right.",
+          "flow": "One serious mistake holds back everything.",
+          "range": "Also sees missing data and strange totals.",
+          "effort": "Needs a hidden copy and a safe way to switch."
+        },
+        "href": "knowledge/da-pat-0067.html"
+      },
+      {
+        "title": "Data Quality Monitoring",
+        "label": "Data Quality Monitoring",
+        "scores": {
+          "early": 1,
+          "protection": 1,
+          "flow": 5,
+          "range": 5,
+          "effort": 4
+        },
+        "because": {
+          "early": "The data has already been used.",
+          "protection": "Warns, but stops nothing.",
+          "flow": "Nothing has to wait.",
+          "range": "Also finds changes that nobody made a rule for.",
+          "effort": "Easy to add to what exists, but the warnings need attention."
+        },
+        "href": "knowledge/da-pat-0068.html"
+      }
+    ]
   }
 }

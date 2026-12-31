@@ -350,5 +350,103 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0008",
+      "title": "Personal Data Protection Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0008.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "leak",
+        "name": "Little harm after a leak",
+        "weight": 1
+      },
+      {
+        "id": "analysis",
+        "name": "Useful for detailed analysis",
+        "weight": 1
+      },
+      {
+        "id": "contact",
+        "name": "The person can still be reached",
+        "weight": 1
+      },
+      {
+        "id": "duties",
+        "name": "Fewer duties for personal data",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Anonymisation",
+        "label": "Anonymisation",
+        "scores": {
+          "leak": 5,
+          "analysis": 2,
+          "contact": 1,
+          "duties": 5,
+          "effort": 2
+        },
+        "because": {
+          "leak": "Nobody can be recognised, if it was done well.",
+          "analysis": "Totals and patterns only.",
+          "contact": "There is no way back to the person.",
+          "duties": "The GDPR does not apply to anonymous data.",
+          "effort": "Needs tests for recognisable persons, again for each new data set."
+        },
+        "href": "knowledge/da-pat-0023.html"
+      },
+      {
+        "title": "Pseudonymisation",
+        "label": "Pseudonymisation",
+        "scores": {
+          "leak": 3,
+          "analysis": 4,
+          "contact": 3,
+          "duties": 2,
+          "effort": 3
+        },
+        "because": {
+          "leak": "Codes hide the identity, but other fields can still point to someone.",
+          "analysis": "Records of one person can be combined over time.",
+          "contact": "Only through the key or link table.",
+          "duties": "It stays personal data, but it is a recognised safeguard.",
+          "effort": "The key or link table needs separate management."
+        },
+        "href": "knowledge/da-pat-0022.html"
+      },
+      {
+        "title": "Data Masking",
+        "label": "Data Masking",
+        "scores": {
+          "leak": 1,
+          "analysis": 2,
+          "contact": 5,
+          "duties": 1,
+          "effort": 4
+        },
+        "because": {
+          "leak": "The stored data is still complete.",
+          "analysis": "Hidden fields cannot be analysed, and own queries can reveal them.",
+          "contact": "Users see the person, without the hidden fields.",
+          "duties": "All duties for personal data stay.",
+          "effort": "Rules per field; existing screens keep working."
+        },
+        "href": "knowledge/da-pat-0024.html"
+      }
+    ]
   }
 }

@@ -291,5 +291,103 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0009",
+      "title": "Data Processing Style Scoring Model",
+      "version": "0.2.0",
+      "href": "knowledge/da-scm-0009.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "delay",
+        "name": "Short delay",
+        "weight": 1
+      },
+      {
+        "id": "correctness",
+        "name": "Correct results without extra work",
+        "weight": 1
+      },
+      {
+        "id": "repair",
+        "name": "Easy to repeat after a mistake",
+        "weight": 1
+      },
+      {
+        "id": "skills",
+        "name": "Fits common skills",
+        "weight": 1
+      },
+      {
+        "id": "operations",
+        "name": "Low effort to run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Batch Extract-Transform-Load",
+        "label": "Batch Extract-Transform-Load",
+        "scores": {
+          "delay": 1,
+          "correctness": 4,
+          "repair": 5,
+          "skills": 5,
+          "operations": 4
+        },
+        "because": {
+          "delay": "The result is as old as the last run.",
+          "correctness": "Works on a whole set of data, but records that arrive late are missed until a later run.",
+          "repair": "Run the job again.",
+          "skills": "The best-known way of processing data.",
+          "operations": "Runs at fixed times, mostly at night."
+        },
+        "href": "knowledge/da-pat-0006.html"
+      },
+      {
+        "title": "Micro-Batch Processing",
+        "label": "Micro-Batch Processing",
+        "scores": {
+          "delay": 3,
+          "correctness": 4,
+          "repair": 4,
+          "skills": 4,
+          "operations": 3
+        },
+        "because": {
+          "delay": "A few minutes.",
+          "correctness": "Late records need attention.",
+          "repair": "Repeat the failed run, if runs do not overlap.",
+          "skills": "Uses the same skills as batch.",
+          "operations": "Many runs a day have to be watched."
+        },
+        "href": "knowledge/da-pat-0026.html"
+      },
+      {
+        "title": "Stream Processing",
+        "label": "Stream Processing",
+        "scores": {
+          "delay": 5,
+          "correctness": 2,
+          "repair": 2,
+          "skills": 2,
+          "operations": 1
+        },
+        "because": {
+          "delay": "Seconds or less.",
+          "correctness": "Late, repeated and unordered events must be handled.",
+          "repair": "Needs stored events and a careful restart.",
+          "skills": "Few teams have experience with it.",
+          "operations": "Always on, so it needs support at any hour."
+        },
+        "href": "knowledge/da-pat-0027.html"
+      }
+    ]
   }
 }

@@ -313,5 +313,122 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0023",
+      "title": "Exchange Model Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0023.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "translations",
+        "name": "Few translations with many systems",
+        "weight": 1
+      },
+      {
+        "id": "agreement",
+        "name": "Little to agree on",
+        "weight": 1
+      },
+      {
+        "id": "change",
+        "name": "A system can change on its own",
+        "weight": 1
+      },
+      {
+        "id": "outside",
+        "name": "Understood by other organisations",
+        "weight": 1
+      },
+      {
+        "id": "speed",
+        "name": "First connection works quickly",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Direct Mapping",
+        "label": "Direct Mapping",
+        "scores": {
+          "translations": 1,
+          "agreement": 4,
+          "change": 2,
+          "outside": 2,
+          "speed": 5
+        },
+        "because": {
+          "translations": "One for each pair and direction.",
+          "agreement": "Only the two teams involved.",
+          "change": "A change touches every translation of that system.",
+          "outside": "Only by the partner it was made for.",
+          "speed": "Nothing to set up first."
+        },
+        "href": "knowledge/da-pat-0085.html"
+      },
+      {
+        "title": "Published Source Format",
+        "label": "Published Source Format",
+        "scores": {
+          "translations": 3,
+          "agreement": 5,
+          "change": 4,
+          "outside": 2,
+          "speed": 4
+        },
+        "because": {
+          "translations": "One for each receiver of each source.",
+          "agreement": "The source decides, after listening to the receivers.",
+          "change": "The source can change inside, as long as the published format stays.",
+          "outside": "Partners have to learn the words of the source.",
+          "speed": "The source has to design one format first."
+        },
+        "href": "knowledge/da-pat-0086.html"
+      },
+      {
+        "title": "Shared Exchange Model",
+        "label": "Shared Exchange Model",
+        "scores": {
+          "translations": 5,
+          "agreement": 1,
+          "change": 3,
+          "outside": 2,
+          "speed": 2
+        },
+        "because": {
+          "translations": "Two for each system at most.",
+          "agreement": "All parties have to agree on the meaning.",
+          "change": "Free inside, but a change to the model needs everybody.",
+          "outside": "Partners have to learn your model.",
+          "speed": "The model has to be agreed first."
+        },
+        "href": "knowledge/da-pat-0087.html"
+      },
+      {
+        "title": "Adopted Industry Exchange Model",
+        "label": "Adopted Industry Exchange Model",
+        "scores": {
+          "translations": 5,
+          "agreement": 3,
+          "change": 3,
+          "outside": 5,
+          "speed": 2
+        },
+        "because": {
+          "translations": "Two for each system at most.",
+          "agreement": "The standard is given, but the choices in it are not.",
+          "change": "Free inside, but the standard changes slowly.",
+          "outside": "Many partners know it already.",
+          "speed": "Takes time to learn and to test."
+        },
+        "href": "knowledge/da-pat-0088.html"
+      }
+    ]
   }
 }

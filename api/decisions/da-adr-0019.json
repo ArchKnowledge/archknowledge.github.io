@@ -372,5 +372,135 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0013",
+      "title": "AI Grounding Scoring Model",
+      "version": "0.2.2",
+      "href": "knowledge/da-scm-0013.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "figures",
+        "name": "Right figures",
+        "weight": 1
+      },
+      {
+        "id": "connections",
+        "name": "Connected questions",
+        "weight": 1
+      },
+      {
+        "id": "traceable",
+        "name": "Traceable to a source",
+        "weight": 1
+      },
+      {
+        "id": "fresh",
+        "name": "Up to date",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to build and maintain",
+        "weight": 1
+      },
+      {
+        "id": "growth",
+        "name": "Room to grow",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Retrieval from Documents",
+        "label": "Retrieval from Documents",
+        "scores": {
+          "figures": 1,
+          "connections": 2,
+          "traceable": 4,
+          "fresh": 3,
+          "effort": 3,
+          "growth": 5
+        },
+        "because": {
+          "figures": "Text search does not count or add up.",
+          "connections": "Finds passages, not connections.",
+          "traceable": "Refers to passages.",
+          "fresh": "As soon as the search index has been updated.",
+          "effort": "Search, splitting and access rules.",
+          "growth": "Large collections are what it is for."
+        },
+        "href": "knowledge/da-pat-0040.html"
+      },
+      {
+        "title": "Retrieval over a Knowledge Graph",
+        "label": "Retrieval over a Knowledge Graph",
+        "scores": {
+          "figures": 2,
+          "connections": 5,
+          "traceable": 4,
+          "fresh": 2,
+          "effort": 1,
+          "growth": 4
+        },
+        "because": {
+          "figures": "Can count things in the graph, but is no reporting tool.",
+          "connections": "Follows connections and summarises groups.",
+          "traceable": "Each connection can carry its source.",
+          "fresh": "Only after the graph itself has been updated.",
+          "effort": "The graph has to be built and maintained.",
+          "growth": "Grows, with more upkeep."
+        },
+        "href": "knowledge/da-pat-0041.html"
+      },
+      {
+        "title": "Questions Turned into Queries",
+        "label": "Questions Turned into Queries",
+        "scores": {
+          "figures": 4,
+          "connections": 3,
+          "traceable": 5,
+          "fresh": 5,
+          "effort": 3,
+          "growth": 4
+        },
+        "because": {
+          "figures": "The database calculates correctly, but the model can write the wrong query.",
+          "connections": "Only connections that are in the tables.",
+          "traceable": "The query shows how the result was reached.",
+          "fresh": "Reads the data at the moment of the question.",
+          "effort": "Needs good descriptions of the data.",
+          "growth": "Grows with the database."
+        },
+        "href": "knowledge/da-pat-0042.html"
+      },
+      {
+        "title": "All Sources in the Prompt",
+        "label": "All Sources in the Prompt",
+        "scores": {
+          "figures": 1,
+          "connections": 3,
+          "traceable": 3,
+          "fresh": 4,
+          "effort": 5,
+          "growth": 1
+        },
+        "because": {
+          "figures": "The model does the sums itself.",
+          "connections": "Sees everything, but may overlook parts.",
+          "traceable": "Can refer, within one long text.",
+          "fresh": "As new as the files that are sent along.",
+          "effort": "Nothing to build.",
+          "growth": "Stops when the sources no longer fit."
+        },
+        "href": "knowledge/da-pat-0043.html"
+      }
+    ]
   }
 }

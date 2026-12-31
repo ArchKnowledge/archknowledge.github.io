@@ -385,5 +385,122 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0022",
+      "title": "Reference Data Management Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0022.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "consistency",
+        "name": "Same codes in all systems",
+        "weight": 1
+      },
+      {
+        "id": "own-say",
+        "name": "Own say in the content",
+        "weight": 1
+      },
+      {
+        "id": "outside",
+        "name": "Fits with other organisations",
+        "weight": 1
+      },
+      {
+        "id": "change",
+        "name": "Changes arrive quickly",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Code List Inside One Application",
+        "label": "Code List Inside One Application",
+        "scores": {
+          "consistency": 1,
+          "own-say": 5,
+          "outside": 1,
+          "change": 4,
+          "effort": 5
+        },
+        "because": {
+          "consistency": "Only one application knows the list.",
+          "own-say": "The team decides alone.",
+          "outside": "Others do not know the codes.",
+          "change": "At once, but only in this application.",
+          "effort": "A table in the application."
+        },
+        "href": "knowledge/da-pat-0081.html"
+      },
+      {
+        "title": "Adopted Standard Code List",
+        "label": "Adopted Standard Code List",
+        "scores": {
+          "consistency": 4,
+          "own-say": 1,
+          "outside": 5,
+          "change": 2,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "One known list, if everybody follows its changes.",
+          "own-say": "The recognised body decides.",
+          "outside": "Others use the same codes.",
+          "change": "You wait for a new version.",
+          "effort": "Others keep it up; you take over the changes."
+        },
+        "href": "knowledge/da-pat-0082.html"
+      },
+      {
+        "title": "Published Code List",
+        "label": "Published Code List",
+        "scores": {
+          "consistency": 3,
+          "own-say": 4,
+          "outside": 2,
+          "change": 3,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "One source, but copies can be behind.",
+          "own-say": "The owner decides, after asking the users.",
+          "outside": "Only partners who know your list.",
+          "change": "When each system takes a new copy.",
+          "effort": "A file or table, and a person for a few hours."
+        },
+        "href": "knowledge/da-pat-0083.html"
+      },
+      {
+        "title": "Reference Data Hub",
+        "label": "Reference Data Hub",
+        "scores": {
+          "consistency": 5,
+          "own-say": 4,
+          "outside": 3,
+          "change": 4,
+          "effort": 1
+        },
+        "because": {
+          "consistency": "Shows which system has which version.",
+          "own-say": "The owner decides, after asking the users.",
+          "outside": "Can translate to the codes of others.",
+          "change": "Passes a change on to all systems.",
+          "effort": "One more system to buy, connect and look after."
+        },
+        "href": "knowledge/da-pat-0013.html"
+      }
+    ]
   }
 }

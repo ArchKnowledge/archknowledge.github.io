@@ -324,5 +324,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0030",
+      "title": "Hosting Scoring Model",
+      "version": "0.1.3",
+      "href": "knowledge/da-scm-0030.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "growth",
+        "name": "Grows and shrinks with the load",
+        "weight": 1
+      },
+      {
+        "id": "work",
+        "name": "Little work for your own people",
+        "weight": 1
+      },
+      {
+        "id": "steady",
+        "name": "Low costs at a steady, heavy load",
+        "weight": 1
+      },
+      {
+        "id": "control",
+        "name": "Short distance and full control",
+        "weight": 1
+      },
+      {
+        "id": "leave",
+        "name": "Easy to leave",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Public Cloud with Managed Services",
+        "label": "Public Cloud with Managed Services",
+        "scores": {
+          "growth": 5,
+          "work": 4,
+          "steady": 2,
+          "control": 2,
+          "leave": 2
+        },
+        "because": {
+          "growth": "Within minutes.",
+          "work": "The supplier does much, and you do rights and settings.",
+          "steady": "You also pay for flexibility that you do not use.",
+          "control": "The supplier decides about the base.",
+          "leave": "Special services tie you to one supplier."
+        },
+        "href": "knowledge/da-pat-0115.html"
+      },
+      {
+        "title": "Servers Run by a Hosting Partner",
+        "label": "Servers Run by a Hosting Partner",
+        "scores": {
+          "growth": 2,
+          "work": 4,
+          "steady": 4,
+          "control": 3,
+          "leave": 3
+        },
+        "because": {
+          "growth": "New servers take days or weeks.",
+          "work": "The partner does the servers.",
+          "steady": "Fixed costs, without people of your own.",
+          "control": "Your own servers, in the building of another.",
+          "leave": "Ordinary servers, but a contract."
+        },
+        "href": "knowledge/da-pat-0116.html"
+      },
+      {
+        "title": "Own Data Centre",
+        "label": "Own Data Centre",
+        "scores": {
+          "growth": 1,
+          "work": 1,
+          "steady": 4,
+          "control": 5,
+          "leave": 3
+        },
+        "because": {
+          "growth": "You have to buy first.",
+          "work": "Everything, day and night.",
+          "steady": "Low, when the people are there anyway.",
+          "control": "Your equipment, your building.",
+          "leave": "No supplier, but equipment that is paid for."
+        },
+        "href": "knowledge/da-pat-0117.html"
+      },
+      {
+        "title": "Cloud and Own Data Centre Together",
+        "label": "Cloud and Own Data Centre Together",
+        "scores": {
+          "growth": 3,
+          "work": 2,
+          "steady": 3,
+          "control": 4,
+          "leave": 3
+        },
+        "because": {
+          "growth": "Only the part in the cloud.",
+          "work": "Two worlds and a connection.",
+          "steady": "Depends on the division.",
+          "control": "What must stay close, stays close.",
+          "leave": "The part in the cloud can move again."
+        },
+        "href": "knowledge/da-pat-0118.html"
+      }
+    ]
   }
 }

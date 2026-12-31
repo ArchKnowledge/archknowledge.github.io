@@ -231,5 +231,103 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0005",
+      "title": "Semantic Formalism Scoring Model",
+      "version": "0.1.1",
+      "href": "knowledge/da-scm-0005.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "reasoning",
+        "name": "Machines can draw conclusions",
+        "weight": 1
+      },
+      {
+        "id": "structure",
+        "name": "Shows how terms relate",
+        "weight": 1
+      },
+      {
+        "id": "maintenance",
+        "name": "Business people can maintain it",
+        "weight": 1
+      },
+      {
+        "id": "exchange",
+        "name": "Can be exchanged in a standard form",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Controlled Vocabulary",
+        "label": "Controlled Vocabulary",
+        "scores": {
+          "reasoning": 1,
+          "structure": 2,
+          "maintenance": 5,
+          "exchange": 3,
+          "effort": 5
+        },
+        "because": {
+          "reasoning": "A list has no relationships to reason over.",
+          "structure": "Links synonyms to a term, but has no hierarchy.",
+          "maintenance": "A list with definitions is easy to read and change.",
+          "exchange": "SKOS can hold it, although there is little structure to share.",
+          "effort": "Can start as a simple list."
+        },
+        "href": "knowledge/da-con-0015.html"
+      },
+      {
+        "title": "Taxonomy",
+        "label": "Taxonomy",
+        "scores": {
+          "reasoning": 2,
+          "structure": 3,
+          "maintenance": 4,
+          "exchange": 5,
+          "effort": 3
+        },
+        "because": {
+          "reasoning": "Broader and narrower terms allow grouping, not more.",
+          "structure": "Shows a hierarchy, but not what kind of relationship it is.",
+          "maintenance": "Business people can maintain a hierarchy with some guidance.",
+          "exchange": "SKOS is a W3C standard for exactly this.",
+          "effort": "Needs agreement on one hierarchy."
+        },
+        "href": "knowledge/da-con-0014.html"
+      },
+      {
+        "title": "Ontology",
+        "label": "Ontology",
+        "scores": {
+          "reasoning": 5,
+          "structure": 5,
+          "maintenance": 1,
+          "exchange": 4,
+          "effort": 1
+        },
+        "because": {
+          "reasoning": "Logical axioms let software derive facts and find contradictions.",
+          "structure": "Every type of relationship has its own meaning.",
+          "maintenance": "Needs an ontology engineer and knowledge of logic.",
+          "exchange": "OWL 2 is a W3C standard, but reuse takes expertise.",
+          "effort": "Building, testing and explaining it takes much work."
+        },
+        "href": "knowledge/da-con-0013.html"
+      }
+    ]
   }
 }

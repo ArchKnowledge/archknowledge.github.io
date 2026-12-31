@@ -520,5 +520,142 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0004",
+      "title": "Migration Approach Scoring Model",
+      "version": "0.3.1",
+      "href": "knowledge/da-scm-0004.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "downtime",
+        "name": "Short interruption",
+        "weight": 1
+      },
+      {
+        "id": "impact",
+        "name": "Small impact when something goes wrong",
+        "weight": 1
+      },
+      {
+        "id": "learning",
+        "name": "Learning along the way",
+        "weight": 1
+      },
+      {
+        "id": "interfaces",
+        "name": "Few temporary interfaces",
+        "weight": 1
+      },
+      {
+        "id": "duration",
+        "name": "Short total duration",
+        "weight": 1
+      },
+      {
+        "id": "inseparable",
+        "name": "Works for data that cannot be split",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Big Bang Data Migration",
+        "label": "Big Bang Data Migration",
+        "scores": {
+          "downtime": 1,
+          "impact": 1,
+          "learning": 2,
+          "interfaces": 5,
+          "duration": 4,
+          "inseparable": 5
+        },
+        "because": {
+          "downtime": "The systems stop during the whole switch.",
+          "impact": "All risk comes together in one moment, and going back is hard once people work in the new system.",
+          "learning": "Only rehearsals show what will go wrong.",
+          "interfaces": "Old and new never have to run side by side.",
+          "duration": "There is one switch, although rehearsals take time.",
+          "inseparable": "Everything moves at once, so nothing has to be split."
+        },
+        "href": "knowledge/da-pat-0016.html"
+      },
+      {
+        "title": "Phased Data Migration",
+        "label": "Phased Data Migration",
+        "scores": {
+          "downtime": 4,
+          "impact": 4,
+          "learning": 5,
+          "interfaces": 1,
+          "duration": 2,
+          "inseparable": 1
+        },
+        "because": {
+          "downtime": "Each wave needs only a short stop.",
+          "impact": "A problem affects one wave, not everyone.",
+          "learning": "Every wave improves the next one.",
+          "interfaces": "Old and new must be kept in step until the last wave.",
+          "duration": "Several waves together take longer.",
+          "inseparable": "Needs boundaries that do not cut through shared data."
+        },
+        "href": "knowledge/da-pat-0015.html"
+      },
+      {
+        "title": "Migration with a Running Copy",
+        "label": "Migration with a Running Copy",
+        "scores": {
+          "downtime": 5,
+          "impact": 2,
+          "learning": 3,
+          "interfaces": 2,
+          "duration": 3,
+          "inseparable": 5
+        },
+        "because": {
+          "downtime": "People wait only a few minutes, during the switch.",
+          "impact": "Everybody still switches at once, although the comparison beforehand finds many problems.",
+          "learning": "You can compare with real data for weeks, but nobody works in the new system yet.",
+          "interfaces": "The stream of changes has to be built, and is thrown away afterwards.",
+          "duration": "One switch, after the time that is needed to build and compare the copy.",
+          "inseparable": "Everything is copied and switched together, so nothing has to be split."
+        },
+        "href": "knowledge/da-pat-0134.html"
+      },
+      {
+        "title": "Small Job by Hand",
+        "label": "Small Job by Hand",
+        "scores": {
+          "downtime": 3,
+          "impact": 4,
+          "learning": 4,
+          "interfaces": 5,
+          "duration": 3,
+          "inseparable": 4
+        },
+        "because": {
+          "downtime": "People can go on, but changes in those days have to be made in both systems.",
+          "impact": "Every record is checked, and the old data stays as it was.",
+          "learning": "People see each strange record while they move it.",
+          "interfaces": "Nothing is built between old and new.",
+          "duration": "A few days for little data, and not possible for much.",
+          "inseparable": "Everything moves in the same few days, so nothing has to be split."
+        },
+        "href": "knowledge/da-pat-0139.html",
+        "only_when": [
+          {
+            "fact": "migration.few_records",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Is it so little data that people can move it with their own hands and check every record within a few days? → yes"
+      }
+    ]
   }
 }

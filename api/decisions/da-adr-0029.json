@@ -476,5 +476,129 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0021",
+      "title": "Record Matching Scoring Model",
+      "version": "0.2.1",
+      "href": "knowledge/da-scm-0021.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "precision",
+        "name": "Few false matches",
+        "weight": 1
+      },
+      {
+        "id": "recall",
+        "name": "Few missed matches",
+        "weight": 1
+      },
+      {
+        "id": "explain",
+        "name": "Easy to explain",
+        "weight": 1
+      },
+      {
+        "id": "dirty",
+        "name": "Copes with mistakes and empty fields",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Matching on a Shared Identifier",
+        "label": "Matching on a Shared Identifier",
+        "scores": {
+          "precision": 5,
+          "recall": 2,
+          "explain": 5,
+          "dirty": 1,
+          "effort": 5
+        },
+        "because": {
+          "precision": "A good number stands for one thing only.",
+          "recall": "Finds nothing where the number is missing.",
+          "explain": "The number is the same.",
+          "dirty": "One wrong digit is enough to miss it.",
+          "effort": "One comparison, and hardly any upkeep."
+        },
+        "href": "knowledge/da-pat-0077.html"
+      },
+      {
+        "title": "Matching with Fixed Rules",
+        "label": "Matching with Fixed Rules",
+        "scores": {
+          "precision": 4,
+          "recall": 2,
+          "explain": 4,
+          "dirty": 2,
+          "effort": 4
+        },
+        "because": {
+          "precision": "Strict rules that combine fields are seldom wrong.",
+          "recall": "A typing mistake is enough to miss a match.",
+          "explain": "Each link names the rule that made it.",
+          "dirty": "Only mistakes that somebody thought of.",
+          "effort": "Easy to begin, harder as rules are added."
+        },
+        "href": "knowledge/da-pat-0078.html"
+      },
+      {
+        "title": "Matching by Score",
+        "label": "Matching by Score",
+        "scores": {
+          "precision": 3,
+          "recall": 4,
+          "explain": 2,
+          "dirty": 5,
+          "effort": 2
+        },
+        "because": {
+          "precision": "Depends on the limit that you choose.",
+          "recall": "One wrong field does not stop a match.",
+          "explain": "A sum of points, hard to put into one sentence.",
+          "dirty": "Made for data with mistakes and gaps.",
+          "effort": "Needs knowledge, examples and regular tests."
+        },
+        "href": "knowledge/da-pat-0079.html"
+      },
+      {
+        "title": "Small Job by Hand",
+        "label": "Small Job by Hand",
+        "scores": {
+          "precision": 4,
+          "recall": 4,
+          "explain": 3,
+          "dirty": 4,
+          "effort": 1
+        },
+        "because": {
+          "precision": "People look at the whole record, but they get tired.",
+          "recall": "People recognise a name that is spelled in another way.",
+          "explain": "Only if somebody writes down why.",
+          "dirty": "People understand most mistakes and gaps.",
+          "effort": "Every record takes time, so it only works for a short list."
+        },
+        "href": "knowledge/da-pat-0139.html",
+        "only_when": [
+          {
+            "fact": "matching.few_records",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once? → yes"
+      }
+    ]
   }
 }

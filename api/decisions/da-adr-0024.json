@@ -515,5 +515,167 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0016",
+      "title": "Interaction Style Scoring Model",
+      "version": "0.2.1",
+      "href": "knowledge/da-scm-0016.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "certainty",
+        "name": "The sender soon knows the result",
+        "weight": 1
+      },
+      {
+        "id": "independence",
+        "name": "The sender goes on when the receiver is down",
+        "weight": 1
+      },
+      {
+        "id": "receivers",
+        "name": "Easy to add receivers",
+        "weight": 1
+      },
+      {
+        "id": "ease",
+        "name": "Easy to build",
+        "weight": 1
+      },
+      {
+        "id": "overview",
+        "name": "Easy to follow and to find errors",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Request and Response",
+        "label": "Request and Response",
+        "scores": {
+          "certainty": 5,
+          "independence": 1,
+          "receivers": 1,
+          "ease": 5,
+          "overview": 4
+        },
+        "because": {
+          "certainty": "The answer comes in the same call.",
+          "independence": "Without the receiver, the sender stops.",
+          "receivers": "Each receiver needs its own call.",
+          "ease": "Every team knows it.",
+          "overview": "One call, one answer, one error message."
+        },
+        "href": "knowledge/da-pat-0056.html"
+      },
+      {
+        "title": "Asynchronous Request and Reply",
+        "label": "Asynchronous Request and Reply",
+        "scores": {
+          "certainty": 4,
+          "independence": 3,
+          "receivers": 1,
+          "ease": 3,
+          "overview": 3
+        },
+        "because": {
+          "certainty": "The result comes later, but the sender can see the progress.",
+          "independence": "The receiver must be there for the confirmation, but not during the work.",
+          "receivers": "Made for one sender and one receiver.",
+          "ease": "Progress, results and cleaning up have to be built.",
+          "overview": "The number connects request and result."
+        },
+        "href": "knowledge/da-pat-0057.html"
+      },
+      {
+        "title": "Message Queue",
+        "label": "Message Queue",
+        "scores": {
+          "certainty": 1,
+          "independence": 5,
+          "receivers": 2,
+          "ease": 3,
+          "overview": 3
+        },
+        "because": {
+          "certainty": "The sender only knows that the message was saved.",
+          "independence": "The queue keeps the message until the receiver is back.",
+          "receivers": "Each message goes to one receiver.",
+          "ease": "Needs a queue, and receivers that can handle repeats.",
+          "overview": "The length of the queue and the failed messages show problems."
+        },
+        "href": "knowledge/da-pat-0058.html"
+      },
+      {
+        "title": "Event-Driven Integration",
+        "label": "Event-Driven Integration",
+        "scores": {
+          "certainty": 1,
+          "independence": 5,
+          "receivers": 5,
+          "ease": 2,
+          "overview": 2
+        },
+        "because": {
+          "certainty": "The publisher does not know who reacts.",
+          "independence": "The channel keeps the events.",
+          "receivers": "A new receiver subscribes, and the publisher changes nothing.",
+          "ease": "Needs a channel, agreements on content, and receivers that can handle repeats and another order.",
+          "overview": "No system knows the whole process."
+        },
+        "href": "knowledge/da-pat-0028.html"
+      },
+      {
+        "title": "Webhook",
+        "label": "Webhook",
+        "scores": {
+          "certainty": 2,
+          "independence": 4,
+          "receivers": 3,
+          "ease": 3,
+          "overview": 3
+        },
+        "because": {
+          "certainty": "The sender knows only that the message arrived.",
+          "independence": "The sender tries again later, but not without end.",
+          "receivers": "One more address, one more call.",
+          "ease": "Ordinary web techniques, but signatures and new attempts are needed.",
+          "overview": "The sender sees which calls failed, the receiver does not see what it missed."
+        },
+        "href": "knowledge/da-pat-0059.html"
+      },
+      {
+        "title": "Work List in the Database",
+        "label": "Work List in the Database",
+        "scores": {
+          "certainty": 1,
+          "independence": 4,
+          "receivers": 1,
+          "ease": 4,
+          "overview": 4
+        },
+        "because": {
+          "certainty": "The sender only knows that the work was saved.",
+          "independence": "The work waits until the program is back, but without the database both stop.",
+          "receivers": "Made for one receiver that uses the same database.",
+          "ease": "One table and a small program.",
+          "overview": "One question shows what is waiting and what failed."
+        },
+        "href": "knowledge/da-pat-0142.html",
+        "only_when": [
+          {
+            "fact": "interaction.table_is_enough",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Do the sender and the receiver use the same database, and is it at most a few messages per second? → yes"
+      }
+    ]
   }
 }

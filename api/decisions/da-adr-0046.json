@@ -388,5 +388,226 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0033",
+      "title": "Data Modeling Method Scoring Model",
+      "version": "0.1.0",
+      "href": "knowledge/da-scm-0033.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "readable",
+        "name": "People from the business can check it",
+        "weight": 1
+      },
+      {
+        "id": "rules",
+        "name": "Finds rules and mistakes in meaning",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little time and training",
+        "weight": 1
+      },
+      {
+        "id": "known",
+        "name": "Many people know it",
+        "weight": 1
+      },
+      {
+        "id": "schema",
+        "name": "Short way to a database schema",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Entity-Relationship Modeling",
+        "label": "Entity-Relationship Modeling",
+        "scores": {
+          "readable": 4,
+          "rules": 3,
+          "effort": 4,
+          "known": 5,
+          "schema": 4
+        },
+        "because": {
+          "readable": "A drawing with few symbols, and lines you can read aloud.",
+          "rules": "It asks how things relate and how many, but shows few other rules.",
+          "effort": "A first drawing is made in hours.",
+          "known": "It is taught in most courses on databases.",
+          "schema": "Things become tables, almost one to one."
+        },
+        "href": "knowledge/da-mth-0002.html"
+      },
+      {
+        "title": "Fact-Based Modeling",
+        "label": "Fact-Based Modeling",
+        "scores": {
+          "readable": 5,
+          "rules": 5,
+          "effort": 2,
+          "known": 1,
+          "schema": 4
+        },
+        "because": {
+          "readable": "Sentences and examples instead of a drawing.",
+          "rules": "Each rule is a sentence with an example that is not allowed.",
+          "effort": "Every fact is written out and checked.",
+          "known": "Few courses teach it.",
+          "schema": "Tables follow from the sentences by fixed steps."
+        },
+        "href": "knowledge/da-mth-0003.html"
+      },
+      {
+        "title": "UML Class Modeling",
+        "label": "UML Class Modeling",
+        "scores": {
+          "readable": 3,
+          "rules": 3,
+          "effort": 3,
+          "known": 4,
+          "schema": 3
+        },
+        "because": {
+          "readable": "Readable after an explanation, with more symbols.",
+          "rules": "Shows kinds of the same thing well, but does not ask for keys.",
+          "effort": "More to learn than an ER diagram.",
+          "known": "Many developers know it, fewer people outside software.",
+          "schema": "Keys and tables still have to be worked out."
+        },
+        "href": "knowledge/da-mth-0004.html"
+      },
+      {
+        "title": "Event Storming",
+        "label": "Event Storming",
+        "scores": {
+          "readable": 5,
+          "rules": 3,
+          "effort": 3,
+          "known": 3,
+          "schema": 1
+        },
+        "because": {
+          "readable": "Notes on a wall, in the words of the work.",
+          "rules": "Finds disagreement about the work, but no exact rules.",
+          "effort": "Easy to learn, but it needs many people for a day.",
+          "known": "Known among software teams, less elsewhere.",
+          "schema": "It gives events and words, not tables."
+        },
+        "href": "knowledge/da-mth-0005.html"
+      },
+      {
+        "title": "Four-Step Dimensional Design",
+        "label": "Four-Step Dimensional Design",
+        "scores": {
+          "readable": 4,
+          "rules": 2,
+          "effort": 4,
+          "known": 4,
+          "schema": 5
+        },
+        "because": {
+          "readable": "People recognise what they filter and count by.",
+          "rules": "It asks what one row stands for, and few other rules.",
+          "effort": "Four choices for each process.",
+          "known": "Well known among people who make reports.",
+          "schema": "The four answers are the tables."
+        },
+        "href": "knowledge/da-mth-0006.html",
+        "only_when": [
+          {
+            "fact": "modeling.for_analysis",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Is the model mainly for reports and analysis? → yes"
+      },
+      {
+        "title": "Query-First Modeling",
+        "label": "Query-First Modeling",
+        "scores": {
+          "readable": 2,
+          "rules": 1,
+          "effort": 3,
+          "known": 3,
+          "schema": 5
+        },
+        "because": {
+          "readable": "A list of searches is clear, the design that follows is not.",
+          "rules": "It is about speed, not about meaning.",
+          "effort": "The list of searches takes time, and changes often.",
+          "known": "Known among teams that use these databases.",
+          "schema": "The result is the design for the product."
+        },
+        "href": "knowledge/da-mth-0007.html",
+        "only_when": [
+          {
+            "fact": "modeling.plan_searches_first",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Will the data go into a database that is only fast for searches you plan beforehand, such as a key-value store? → yes"
+      },
+      {
+        "title": "Normalisation of Existing Data",
+        "label": "Normalisation of Existing Data",
+        "scores": {
+          "readable": 2,
+          "rules": 2,
+          "effort": 4,
+          "known": 4,
+          "schema": 5
+        },
+        "because": {
+          "readable": "The steps are technical, the start with real data helps.",
+          "rules": "Finds facts that are stored twice, not what is missing.",
+          "effort": "Three steps on data that you have.",
+          "known": "It is taught in most courses on databases.",
+          "schema": "The result is a set of tables."
+        },
+        "href": "knowledge/da-mth-0008.html",
+        "only_when": [
+          {
+            "fact": "modeling.existing_lists",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Is it mainly about putting existing data in order, such as a spreadsheet or an old list? → yes"
+      },
+      {
+        "title": "Ontology Modeling with Questions",
+        "label": "Ontology Modeling with Questions",
+        "scores": {
+          "readable": 2,
+          "rules": 5,
+          "effort": 1,
+          "known": 2,
+          "schema": 1
+        },
+        "because": {
+          "readable": "The questions are clear, the formal model is not.",
+          "rules": "Terms and rules are so precise that a computer can test them.",
+          "effort": "It takes special knowledge and several rounds.",
+          "known": "Known in a small field.",
+          "schema": "It describes meaning, not storage."
+        },
+        "href": "knowledge/da-mth-0009.html",
+        "only_when": [
+          {
+            "fact": "modeling.meaning_for_computers",
+            "equals": true
+          }
+        ],
+        "only_when_text": "Must computers derive new facts from the meaning, or must several organisations mean exactly the same by each term? → yes"
+      }
+    ]
   }
 }

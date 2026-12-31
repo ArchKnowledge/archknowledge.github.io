@@ -340,5 +340,146 @@
       ],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0003",
+      "title": "Master Data Hub Style Scoring Model",
+      "version": "0.2.0",
+      "href": "knowledge/da-scm-0003.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "consistency",
+        "name": "Same values in every system",
+        "weight": 1
+      },
+      {
+        "id": "quality",
+        "name": "Better data quality",
+        "weight": 1
+      },
+      {
+        "id": "source_change",
+        "name": "Few changes to source systems",
+        "weight": 1
+      },
+      {
+        "id": "control",
+        "name": "Central control over changes",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "One Existing System Leads",
+        "label": "One existing system leads",
+        "scores": {
+          "consistency": 4,
+          "quality": 3,
+          "source_change": 2,
+          "control": 4,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "The others have the same values, once their copy is refreshed.",
+          "quality": "Corrected in one place, with the checks that this system happens to have.",
+          "source_change": "The others stop editing, and need a copy.",
+          "control": "Changed in one system only, which belongs to one department.",
+          "effort": "No new system, only copies to the others."
+        },
+        "href": "knowledge/da-pat-0137.html",
+        "outcome": "leading"
+      },
+      {
+        "title": "Master Data Hub",
+        "label": "Registry style",
+        "scores": {
+          "consistency": 2,
+          "quality": 2,
+          "source_change": 5,
+          "control": 1,
+          "effort": 4
+        },
+        "because": {
+          "consistency": "Links the records, but every system keeps its own values.",
+          "quality": "Finds duplicates, but does not correct them in the sources.",
+          "source_change": "The sources stay as they are.",
+          "control": "Everyone keeps changing data in their own system.",
+          "effort": "Stores only the index and the cross-references."
+        },
+        "href": "knowledge/da-pat-0012.html",
+        "outcome": "registry"
+      },
+      {
+        "title": "Master Data Hub",
+        "label": "Consolidation style",
+        "scores": {
+          "consistency": 3,
+          "quality": 3,
+          "source_change": 5,
+          "control": 2,
+          "effort": 3
+        },
+        "because": {
+          "consistency": "One agreed record for reports; operational systems still differ.",
+          "quality": "Cleans and merges in the hub, not in the sources.",
+          "source_change": "The sources only deliver data.",
+          "control": "The hub controls its own merged copy only.",
+          "effort": "Needs matching, merging and rules for which value wins."
+        },
+        "href": "knowledge/da-pat-0012.html",
+        "outcome": "consolidation"
+      },
+      {
+        "title": "Master Data Hub",
+        "label": "Coexistence style",
+        "scores": {
+          "consistency": 4,
+          "quality": 4,
+          "source_change": 2,
+          "control": 3,
+          "effort": 1
+        },
+        "because": {
+          "consistency": "Improvements go back to the sources, with some delay and possible conflicts.",
+          "quality": "Corrections reach the sources as well.",
+          "source_change": "The sources must accept updates from the hub.",
+          "control": "Data is changed both in the hub and in the sources.",
+          "effort": "Synchronising in two directions is complex."
+        },
+        "href": "knowledge/da-pat-0012.html",
+        "outcome": "coexistence"
+      },
+      {
+        "title": "Master Data Hub",
+        "label": "Centralized style",
+        "scores": {
+          "consistency": 5,
+          "quality": 5,
+          "source_change": 1,
+          "control": 5,
+          "effort": 1
+        },
+        "because": {
+          "consistency": "One place holds the values and distributes them.",
+          "quality": "Checks apply when the data is entered.",
+          "source_change": "Applications must take their master data from the hub.",
+          "control": "Data is changed in the hub only.",
+          "effort": "Applications and ways of working have to change."
+        },
+        "href": "knowledge/da-pat-0012.html",
+        "outcome": "centralized"
+      }
+    ]
   }
 }

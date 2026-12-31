@@ -376,5 +376,84 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0007",
+      "title": "Data Access Model Scoring Model",
+      "version": "0.1.1",
+      "href": "knowledge/da-scm-0007.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "precision",
+        "name": "Precise access per record",
+        "weight": 1
+      },
+      {
+        "id": "explain",
+        "name": "Easy to explain and review",
+        "weight": 1
+      },
+      {
+        "id": "change",
+        "name": "Follows changes without manual work",
+        "weight": 1
+      },
+      {
+        "id": "prerequisites",
+        "name": "Needs little other data",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Low effort to build and run",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Role-Based Access Control",
+        "label": "Role-Based Access Control",
+        "scores": {
+          "precision": 2,
+          "explain": 5,
+          "change": 2,
+          "prerequisites": 4,
+          "effort": 4
+        },
+        "because": {
+          "precision": "A role covers a whole data set, not single records.",
+          "explain": "A list of roles and who has them.",
+          "change": "Someone has to change the roles when a job changes.",
+          "prerequisites": "Needs only a list of job functions.",
+          "effort": "Built into almost every database and platform."
+        },
+        "href": "knowledge/da-pat-0020.html"
+      },
+      {
+        "title": "Attribute-Based Access Control",
+        "label": "Attribute-Based Access Control",
+        "scores": {
+          "precision": 5,
+          "explain": 2,
+          "change": 4,
+          "prerequisites": 1,
+          "effort": 2
+        },
+        "because": {
+          "precision": "Rules look at the record, the user and the situation.",
+          "explain": "Who can see a record has to be calculated.",
+          "change": "Access changes when a property changes.",
+          "prerequisites": "Needs correct properties of all users and data.",
+          "effort": "Rules have to be written, tested and enforced in every tool."
+        },
+        "href": "knowledge/da-pat-0021.html"
+      }
+    ]
   }
 }

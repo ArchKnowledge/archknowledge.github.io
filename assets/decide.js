@@ -1,6 +1,7 @@
 /* Decision machine in the browser: asks the questions of one decision tree and shows the advice.
    `explore` and `combine` do the same as the functions with those names in
    00-system/validation/decision_engine.py, and `turningPoints` as `turning_points` in advisor.py; a test compares them for every combination of answers.
+   `compare` does the same as `fitting`, `score` and `first_place`, and `disagreements` as `score_conflicts`; a test compares those too.
    The answers live in the part of the address after '#', which a browser does not send to the server. */
 (function () {
   'use strict';
@@ -98,7 +99,44 @@
     return found;
   }
 
-  if (typeof module !== 'undefined') { module.exports = { explore: explore, combine: combine, turningPoints: turningPoints }; return; }
+  // The options that have a place in this situation, best score first, with the visitor's weights. It knows no other answers.
+  function compare(model, facts, weights) {
+    var options = model.options.filter(function (o) {
+      return (o.only_when || []).every(function (c) { var v = facts[c.fact]; return v === UNKNOWN || (v !== undefined && holds(c, v)); });
+    });
+    function ranking(w) {
+      var total = model.criteria.reduce(function (n, c) { return n + w[c.id]; }, 0) || 1;
+      return options.map(function (o) {
+        var sum = model.criteria.reduce(function (n, c) { return n + w[c.id] * o.scores[c.id]; }, 0);
+        return { option: o, score: Math.round(1000 * sum / (total * model.scale.max)) / 10 };
+      }).sort(function (a, b) { return b.score - a.score; });
+    }
+    function first(w) {
+      var list = ranking(w);
+      return list.filter(function (x) { return x.score === list[0].score; }).map(function (x) { return x.option.label; }).sort();
+    }
+    var now = first(weights), changes = [];
+    model.criteria.forEach(function (c) {
+      var twice = Object.assign({}, weights);
+      twice[c.id] = 2 * weights[c.id];
+      var then = first(twice);
+      if (then.join('|') !== now.join('|')) changes.push({ criterion: c.name, options: then });
+    });
+    return { ranking: ranking(weights), first: now, changes: changes };
+  }
+
+  // Where another option scores higher than the first option of an outcome. `outcomes`: [{id, options: [title]}]
+  function disagreements(outcomes, ranking) {
+    return outcomes.map(function (o) {
+      if (!o.options.length) return null;
+      var mine = ranking.find(function (x) { return x.option.outcome === o.id; }) ||
+        ranking.find(function (x) { return !x.option.outcome && x.option.label.toLowerCase() === o.options[0].toLowerCase(); });
+      var higher = mine ? ranking.filter(function (x) { return x.score > mine.score; }) : [];
+      return higher.length ? { outcome: o.id, first: mine.option.label, higher: higher.map(function (x) { return x.option.label; }) } : null;
+    }).filter(Boolean);
+  }
+
+  if (typeof module !== 'undefined') { module.exports = { explore: explore, combine: combine, turningPoints: turningPoints, compare: compare, disagreements: disagreements }; return; }
 
   // ------------------------------------------------------------------ page
   function el(tag, attrs, children) {
@@ -115,6 +153,7 @@
     var logic = JSON.parse(document.getElementById('decision-data').textContent);
     var root = document.querySelector('meta[name="akg-root"]').content;
     var moved = false;   // move the focus only after the visitor did something
+    var WEIGHT = 'weight.';   // in the address: weight.<criterion>=0 or 2
 
     function read(fact, text) {
       var spec = logic.facts[fact];
@@ -129,9 +168,21 @@
       return Array.from(new URLSearchParams(location.hash.slice(1))).map(function (p) { return [p[0], read(p[0], p[1])]; })
         .filter(function (p) { return p[1] !== undefined; });
     }
-    function go(list) {
+    function write(list, weights) {
+      return new URLSearchParams(list.map(function (p) { return [p[0], key(p[1])]; })
+        .concat(Object.keys(weights).filter(function (c) { return weights[c] !== 1; }).map(function (c) { return [WEIGHT + c, weights[c]]; }))).toString();
+    }
+    function chosenWeights() {   // {criterion: 0, 1 or 2}; 1 when the visitor chose nothing
+      var given = new URLSearchParams(location.hash.slice(1)), found = {};
+      (logic.comparison ? logic.comparison.criteria : []).forEach(function (c) {
+        var text = given.get(WEIGHT + c.id);
+        found[c.id] = text === '0' || text === '2' ? Number(text) : 1;
+      });
+      return found;
+    }
+    function go(list, startAgain) {
       moved = true;
-      var next = new URLSearchParams(list.map(function (p) { return [p[0], key(p[1])]; })).toString();
+      var next = write(list, startAgain ? {} : chosenWeights());
       if (next === location.hash.slice(1)) render(); else location.hash = next;
     }
     function say(fact, value) {
@@ -200,6 +251,63 @@
       return el('section', { 'class': 'outcome' }, parts);
     }
 
+    function names(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+
+    // What matters to the visitor, and how the options compare then. The tree keeps the last word.
+    function comparison(given, outcomes) {
+      var model = logic.comparison, facts = Object.fromEntries(given), results = el('div', {});
+      var advised = outcomes.map(function (o) { return { id: o.id, options: logic.outcomes[o.id].options.map(function (x) { return x.title; }) }; });
+      function isAdvised(o) {
+        return advised.some(function (a) { return o.outcome ? o.outcome === a.id : a.options.length && a.options[0].toLowerCase() === o.label.toLowerCase(); });
+      }
+      function show() {
+        var chosen = chosenWeights(), weights = {}, own = false;
+        model.criteria.forEach(function (c) { weights[c.id] = c.weight * chosen[c.id]; own = own || chosen[c.id] !== 1; });
+        if (!model.criteria.some(function (c) { return weights[c.id]; })) {
+          return results.replaceChildren(el('p', { role: 'status' }, 'Choose at least one thing that matters.'));
+        }
+        var r = compare(model, facts, weights), rank = 0;
+        var open = Array.from(results.querySelectorAll('details[open]')).map(function (d) { return d.getAttribute('data-option'); });
+        var first = names(r.first) + (r.first.length > 1 ? ' share the first place.' : ' comes first.');
+        var parts = [el('p', { role: 'status' }, el('strong', {}, (own ? 'With what matters to you: ' : 'When everything counts the same: ') + first)),
+          r.changes.length ? el('ul', { 'class': 'muted turns' }, r.changes.map(function (c) {
+            return el('li', {}, 'If “' + c.criterion + '” counts twice as much as now: ' + names(c.options) + (c.options.length > 1 ? ' share the first place.' : ' comes first.'));
+          })) : el('p', { 'class': 'muted' }, 'That stays the same when any one of these things counts twice as much as now.')];
+        if (own) disagreements(advised, r.ranking).forEach(function (d) {
+          parts.push(el('div', { 'class': 'notice' }, el('p', {}, names(d.higher) + (d.higher.length > 1 ? ' score' : ' scores') + ' higher than the advice, ' + d.first +
+            '. The advice looks at your situation, and this comparison does not, so the advice stays the same. Do look at the reasons for the difference.')));
+        });
+        parts.push(el('ol', { 'class': 'ranking' }, r.ranking.map(function (x, i) {
+          if (!i || x.score !== r.ranking[i - 1].score) rank = i + 1;
+          var o = x.option, why = el('details', { 'data-option': o.label }, [el('summary', {}, 'Scores and reasons'), el('ul', {}, model.criteria.map(function (c) {
+            return el('li', { 'class': weights[c.id] ? '' : 'muted' }, [c.name + ': ', el('strong', {}, o.scores[c.id] + ' of ' + model.scale.max), '. ' + o.because[c.id] + (weights[c.id] ? '' : ' (does not count)')]);
+          }))]);
+          why.open = open.indexOf(o.label) >= 0;
+          var bar = el('span', { 'class': 'bar', 'aria-hidden': 'true' }, el('span', {}));
+          bar.firstChild.style.width = x.score + '%';
+          return el('li', {}, [el('p', {}, [el('span', { 'class': 'place' }, rank + '. '), link({ title: o.label, href: o.href }), isAdvised(o) ? el('span', { 'class': 'badge' }, 'the advice') : null]), bar, why]);
+        })));
+        var left = model.options.filter(function (o) { return !r.ranking.some(function (x) { return x.option === o; }); });
+        if (left.length) parts.push(el('p', { 'class': 'muted' }, 'Left out, because it does not fit your answers: ' + left.map(function (o) { return o.label + ' (only if: ' + o.only_when_text + ')'; }).join('; ') + '.'));
+        results.replaceChildren.apply(results, parts);
+      }
+      var form = el('div', { 'class': 'weights' }, model.criteria.map(function (c) {
+        var pick = el('select', { id: WEIGHT + c.id }, [[1, 'Counts normally'], [2, 'Counts double'], [0, 'Does not count']].map(function (p) { return el('option', { value: p[0] }, p[1]); }));
+        pick.value = String(chosenWeights()[c.id]);
+        pick.addEventListener('change', function () {
+          var next = chosenWeights();
+          next[c.id] = Number(pick.value);
+          history.replaceState(null, '', '#' + write(given, next));   // no jump and no new step in the history
+          show();
+        });
+        return el('div', {}, [el('label', { 'for': WEIGHT + c.id }, c.name), pick]);
+      }));
+      show();
+      return el('section', { 'class': 'compare', 'aria-labelledby': 'compare' }, [el('h2', { id: 'compare' }, 'What matters most to you?'),
+        el('p', {}, 'Compare the options in general. Say what counts more or less for you, and see whether the order changes.'), form, results,
+        el('p', { 'class': 'muted' }, ['The scores, from ' + model.scale.min + ' (worst) to ' + model.scale.max + ' (best), are our own judgement and not measurements. From ', link(model.model), ', version ' + model.model.version + '.'])]);
+    }
+
     function render() {
       var given = answers(), result = combine(explore(logic, Object.fromEntries(given)));
       var parts = [];
@@ -210,6 +318,7 @@
           el('p', { 'class': 'eyebrow' }, 'Advice'),
           el('h2', { id: 'advice', tabindex: '-1' }, depends ? 'It depends on what you do not know yet' : 'What fits your situation')]
           .concat(result.outcomes.map(advice), el('p', { 'class': 'muted' }, (logic.draft ? 'This is advice from draft knowledge that no architect has approved. ' : 'This is advice. ') + logic.decided_by + ' takes the decision.'))));
+        if (logic.comparison) parts.push(comparison(given, result.outcomes));
       }
       if (given.length) {
         var points_ = turningPoints(logic, Object.fromEntries(given));
@@ -221,7 +330,7 @@
               el('button', { type: 'button', 'class': 'link-button', 'aria-label': 'Change the answer to: ' + q, onclick: function () { go(given.slice(0, i)); } }, 'Change'),
               turns(points_.filter(function (t) { return t.fact === p[0]; }))]);
           })),
-          el('button', { type: 'button', 'class': 'btn btn-secondary', onclick: function () { go([]); } }, 'Start again')]));
+          el('button', { type: 'button', 'class': 'btn btn-secondary', onclick: function () { go([], true); } }, 'Start again')]));
       }
       machine.replaceChildren.apply(machine, parts);
       if (moved) { var h = document.getElementById(result.stops.length ? 'question' : 'advice'); h.focus({ preventScroll: true }); machine.scrollIntoView({ block: 'start' }); }

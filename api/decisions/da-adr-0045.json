@@ -312,5 +312,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0032",
+      "title": "Glossary, Dictionary or Catalogue Scoring Model",
+      "version": "0.1.1",
+      "href": "knowledge/da-scm-0032.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "words",
+        "name": "Explains the words",
+        "weight": 1
+      },
+      {
+        "id": "fields",
+        "name": "Explains the fields",
+        "weight": 1
+      },
+      {
+        "id": "find",
+        "name": "Helps to find data",
+        "weight": 1
+      },
+      {
+        "id": "current",
+        "name": "Stays current",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little to set up",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Business Glossary",
+        "label": "Business Glossary",
+        "scores": {
+          "words": 5,
+          "fields": 1,
+          "find": 2,
+          "current": 3,
+          "effort": 3
+        },
+        "because": {
+          "words": "Made for exactly that.",
+          "fields": "Knows no fields or codes.",
+          "find": "At most it names the systems.",
+          "current": "Words change slowly, but somebody has to ask now and then.",
+          "effort": "Little technique, but departments have to agree."
+        },
+        "href": "knowledge/da-pat-0135.html"
+      },
+      {
+        "title": "Data Dictionary",
+        "label": "Data Dictionary",
+        "scores": {
+          "words": 2,
+          "fields": 5,
+          "find": 1,
+          "current": 4,
+          "effort": 3
+        },
+        "because": {
+          "words": "Only the words in one data set.",
+          "fields": "Every field, with its unit and codes.",
+          "find": "Useful only when you have the data already.",
+          "current": "Names and types come from the database; the rest changes in the same step.",
+          "effort": "One data set at a time."
+        },
+        "href": "knowledge/da-pat-0136.html"
+      },
+      {
+        "title": "Data Catalogue",
+        "label": "Data Catalogue",
+        "scores": {
+          "words": 2,
+          "fields": 3,
+          "find": 5,
+          "current": 4,
+          "effort": 1
+        },
+        "because": {
+          "words": "Only where people have added the meaning.",
+          "fields": "Shows all fields, but explains few of them by itself.",
+          "find": "Search over all systems.",
+          "current": "Technical facts by themselves; the meaning by hand.",
+          "effort": "A product and a connection to each system."
+        },
+        "href": "knowledge/da-pat-0102.html"
+      },
+      {
+        "title": "Shared List of Data Sets",
+        "label": "Shared List of Data Sets",
+        "scores": {
+          "words": 2,
+          "fields": 1,
+          "find": 4,
+          "current": 2,
+          "effort": 5
+        },
+        "because": {
+          "words": "A few lines for each data set.",
+          "fields": "Shows no fields.",
+          "find": "One list that everybody can read.",
+          "current": "By hand, confirmed once a year.",
+          "effort": "Can start this week."
+        },
+        "href": "knowledge/da-pat-0101.html"
+      }
+    ]
   }
 }

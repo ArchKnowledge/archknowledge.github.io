@@ -298,5 +298,103 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0036",
+      "title": "Level of Care for a Data Element Scoring Model",
+      "version": "0.1.0",
+      "href": "knowledge/da-scm-0036.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "prevents",
+        "name": "Finds faults before they do harm",
+        "weight": 1
+      },
+      {
+        "id": "proof",
+        "name": "Can show how a figure came about",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      },
+      {
+        "id": "quick",
+        "name": "Quick to arrange",
+        "weight": 1
+      },
+      {
+        "id": "reach",
+        "name": "Also protects other uses",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Full Care for Critical Data",
+        "label": "Full Care for Critical Data",
+        "scores": {
+          "prevents": 5,
+          "proof": 5,
+          "effort": 1,
+          "quick": 2,
+          "reach": 5
+        },
+        "because": {
+          "prevents": "Checked at the entry and again before the use.",
+          "proof": "Each step from source to use is written down.",
+          "effort": "An owner, a register and checks, for as long as it is used.",
+          "quick": "Owners, limits and checks have to be agreed first.",
+          "reach": "Everybody gets the same checked value."
+        },
+        "href": "knowledge/da-pat-0151.html"
+      },
+      {
+        "title": "Check Where the Data Is Used",
+        "label": "Check Where the Data Is Used",
+        "scores": {
+          "prevents": 3,
+          "proof": 2,
+          "effort": 4,
+          "quick": 5,
+          "reach": 1
+        },
+        "because": {
+          "prevents": "Found just in time, if the check is really done.",
+          "proof": "Only the check is written down, not the way there.",
+          "effort": "One check at one place.",
+          "quick": "Can start tomorrow.",
+          "reach": "Others can still use the wrong value."
+        },
+        "href": "knowledge/da-pat-0152.html"
+      },
+      {
+        "title": "Basic Rules for All Data",
+        "label": "Basic Rules for All Data",
+        "scores": {
+          "prevents": 1,
+          "proof": 1,
+          "effort": 5,
+          "quick": 4,
+          "reach": 2
+        },
+        "because": {
+          "prevents": "Only impossible values are refused.",
+          "proof": "There is a description, but no record of the steps.",
+          "effort": "A few rules that ask hardly any work.",
+          "quick": "A few rules, but for all data.",
+          "reach": "The rules hold everywhere, but find little."
+        },
+        "href": "knowledge/da-pat-0153.html"
+      }
+    ]
   }
 }

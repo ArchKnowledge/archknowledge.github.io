@@ -248,5 +248,122 @@
       "options": [],
       "avoid": []
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0031",
+      "title": "Backup and Recovery Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0031.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "mistakes",
+        "name": "Helps against mistakes and attackers",
+        "weight": 1
+      },
+      {
+        "id": "loss",
+        "name": "Loses little",
+        "weight": 1
+      },
+      {
+        "id": "speed",
+        "name": "Works again quickly",
+        "weight": 1
+      },
+      {
+        "id": "costs",
+        "name": "Low costs",
+        "weight": 1
+      },
+      {
+        "id": "practise",
+        "name": "Easy to practise",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Backup Kept Apart",
+        "label": "Backup Kept Apart",
+        "scores": {
+          "mistakes": 5,
+          "loss": 2,
+          "speed": 2,
+          "costs": 4,
+          "practise": 4
+        },
+        "because": {
+          "mistakes": "Older versions stay, out of reach.",
+          "loss": "Everything since the last copy is gone.",
+          "speed": "Restoring can take hours.",
+          "costs": "Only storage.",
+          "practise": "Restore a part in a test system."
+        },
+        "href": "knowledge/da-pat-0120.html"
+      },
+      {
+        "title": "Recovery to Any Moment",
+        "label": "Recovery to Any Moment",
+        "scores": {
+          "mistakes": 4,
+          "loss": 5,
+          "speed": 2,
+          "costs": 3,
+          "practise": 3
+        },
+        "because": {
+          "mistakes": "Returns to just before the mistake, if the log is out of reach.",
+          "loss": "Loses minutes at most.",
+          "speed": "Restoring and replaying take time.",
+          "costs": "More storage and watching.",
+          "practise": "More steps."
+        },
+        "href": "knowledge/da-pat-0121.html"
+      },
+      {
+        "title": "Standby Copy That Takes Over",
+        "label": "Standby Copy That Takes Over",
+        "scores": {
+          "mistakes": 1,
+          "loss": 4,
+          "speed": 5,
+          "costs": 1,
+          "practise": 2
+        },
+        "because": {
+          "mistakes": "Mistakes are copied along.",
+          "loss": "Only the last seconds.",
+          "speed": "Takes over within minutes.",
+          "costs": "Nearly a second system.",
+          "practise": "Switching over and back is exciting."
+        },
+        "href": "knowledge/da-pat-0122.html"
+      },
+      {
+        "title": "Rebuild From the Source",
+        "label": "Rebuild From the Source",
+        "scores": {
+          "mistakes": 4,
+          "loss": 4,
+          "speed": 2,
+          "costs": 5,
+          "practise": 4
+        },
+        "because": {
+          "mistakes": "The source is somewhere else.",
+          "loss": "Nothing, if the source is complete.",
+          "speed": "Depends on the amount.",
+          "costs": "No extra storage.",
+          "practise": "Can be done beside the live set."
+        },
+        "href": "knowledge/da-pat-0123.html"
+      }
+    ]
   }
 }

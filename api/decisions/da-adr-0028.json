@@ -491,5 +491,122 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0020",
+      "title": "Retention and Archiving Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0020.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "access",
+        "name": "Quickly at hand",
+        "weight": 1
+      },
+      {
+        "id": "cost",
+        "name": "Low costs of keeping",
+        "weight": 1
+      },
+      {
+        "id": "risk",
+        "name": "Little harm when data leaks",
+        "weight": 1
+      },
+      {
+        "id": "later",
+        "name": "Can still answer new questions",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "Old Data Kept in Place",
+        "label": "Old Data Kept in Place",
+        "scores": {
+          "access": 5,
+          "cost": 2,
+          "risk": 1,
+          "later": 5,
+          "effort": 4
+        },
+        "because": {
+          "access": "Users find it in the same system.",
+          "cost": "Stays on expensive storage.",
+          "risk": "Everything is still there, within reach of many.",
+          "later": "All details are kept.",
+          "effort": "Divide the data once, then remove a part each year."
+        },
+        "href": "knowledge/da-pat-0075.html"
+      },
+      {
+        "title": "Separate Archive",
+        "label": "Separate Archive",
+        "scores": {
+          "access": 2,
+          "cost": 4,
+          "risk": 3,
+          "later": 4,
+          "effort": 2
+        },
+        "because": {
+          "access": "Fetching can take hours.",
+          "cost": "Cheap storage, but fetching costs money.",
+          "risk": "Everything is still there, but few can reach it.",
+          "later": "All details, if it can still be read and understood.",
+          "effort": "Moving, checking, and keeping it readable for years."
+        },
+        "href": "knowledge/da-pat-0074.html"
+      },
+      {
+        "title": "Anonymisation",
+        "label": "Anonymisation",
+        "scores": {
+          "access": 4,
+          "cost": 5,
+          "risk": 4,
+          "later": 2,
+          "effort": 2
+        },
+        "because": {
+          "access": "Totals are small and easy to use.",
+          "cost": "Little is left to keep.",
+          "risk": "Nobody can be recognised, if it was tested well.",
+          "later": "Only questions that the totals can answer.",
+          "effort": "Testing whether nobody can be recognised is hard."
+        },
+        "href": "knowledge/da-pat-0023.html"
+      },
+      {
+        "title": "Deletion on Schedule",
+        "label": "Deletion on Schedule",
+        "scores": {
+          "access": 1,
+          "cost": 5,
+          "risk": 5,
+          "later": 1,
+          "effort": 3
+        },
+        "because": {
+          "access": "It is gone.",
+          "cost": "Nothing to keep.",
+          "risk": "What is gone cannot leak.",
+          "later": "Nothing is left.",
+          "effort": "Easy in one system, more work with many copies."
+        },
+        "href": "knowledge/da-pat-0073.html"
+      }
+    ]
   }
 }

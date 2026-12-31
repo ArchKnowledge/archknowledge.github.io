@@ -432,5 +432,141 @@
         }
       ]
     }
+  },
+  "comparison": {
+    "model": {
+      "id": "DA-SCM-0024",
+      "title": "Data Sharing Scoring Model",
+      "version": "0.1.2",
+      "href": "knowledge/da-scm-0024.html"
+    },
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "control",
+        "name": "Control after delivery",
+        "weight": 1
+      },
+      {
+        "id": "fresh",
+        "name": "Up-to-date data",
+        "weight": 1
+      },
+      {
+        "id": "easy",
+        "name": "Easy for a new partner",
+        "weight": 1
+      },
+      {
+        "id": "little",
+        "name": "Shows as little as possible",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "title": "File Exchange",
+        "label": "File Exchange",
+        "scores": {
+          "control": 1,
+          "fresh": 2,
+          "easy": 5,
+          "little": 2,
+          "effort": 4
+        },
+        "because": {
+          "control": "A complete copy is outside.",
+          "fresh": "As old as the last file.",
+          "easy": "Everyone can read a file.",
+          "little": "The whole set, unless you leave fields out.",
+          "effort": "Making, placing and checking a file."
+        },
+        "href": "knowledge/da-pat-0090.html"
+      },
+      {
+        "title": "Partner Interface",
+        "label": "Partner Interface",
+        "scores": {
+          "control": 4,
+          "fresh": 5,
+          "easy": 3,
+          "little": 4,
+          "effort": 2
+        },
+        "because": {
+          "control": "You see each question and can stop access.",
+          "fresh": "Each answer is current.",
+          "easy": "The partner has to build a connection.",
+          "little": "One item per question.",
+          "effort": "A service that must always be available."
+        },
+        "href": "knowledge/da-pat-0091.html"
+      },
+      {
+        "title": "Live Data Share",
+        "label": "Live Data Share",
+        "scores": {
+          "control": 3,
+          "fresh": 5,
+          "easy": 2,
+          "little": 3,
+          "effort": 4
+        },
+        "because": {
+          "control": "Access can end, but you cannot take back what the partner saved.",
+          "fresh": "The partner reads the present data, unless they get a copy in another region or cloud.",
+          "easy": "Only with technology that fits.",
+          "little": "All records in the chosen part.",
+          "effort": "A view and a right to read."
+        },
+        "href": "knowledge/da-pat-0092.html"
+      },
+      {
+        "title": "Data Clean Room",
+        "label": "Data Clean Room",
+        "scores": {
+          "control": 5,
+          "fresh": 3,
+          "easy": 1,
+          "little": 5,
+          "effort": 2
+        },
+        "because": {
+          "control": "Only approved results come out.",
+          "fresh": "As recent as the data that both sides bring in.",
+          "easy": "Both sides have to prepare a lot.",
+          "little": "No separate records.",
+          "effort": "Rules, questions and tests for each case."
+        },
+        "href": "knowledge/da-pat-0093.html"
+      },
+      {
+        "title": "Data Space",
+        "label": "Data Space",
+        "scores": {
+          "control": 3,
+          "fresh": 4,
+          "easy": 3,
+          "little": 3,
+          "effort": 1
+        },
+        "because": {
+          "control": "Conditions are recorded, but hard to check.",
+          "fresh": "Members get the data from the source.",
+          "easy": "Join once, and then share with many.",
+          "little": "Depends on the conditions of each member.",
+          "effort": "Rules, members and technology have to be set up."
+        },
+        "href": "knowledge/da-pat-0094.html"
+      }
+    ]
   }
 }
