@@ -13,15 +13,15 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.",
   "last_review": {
     "by": "DaLuSt",
-    "date": "2026-12-30",
-    "version": "0.2.0",
-    "next": "2028-12-30",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
     "covers_this_version": true
   },
   "path": "18-reference-architectures/Master Data Management Reference Architecture.md",
@@ -88,6 +88,14 @@
       "version": "0.2.0",
       "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229",
       "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -99,5 +107,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Master Data Management Reference Architecture\n\n## Purpose\n\nReusable structure for consistent, governed master and reference data.\n\n## Scope\n\nMaster data entities (party, product, location) and reference data code lists.\n\n## Context\n\nEntities maintained in several systems with inconsistent identifiers and values.\n\n## Architecture\n\n```text\nSource systems \u21c4 integration \u21c4 MDM hub (match \u00b7 merge \u00b7 survivorship \u00b7 cross-reference \u00b7 golden record)\n                                   \u2502            \u25b2\n                                   \u25bc            \u2502 stewardship workflow (Data Steward)\n                           distribution (API / events / batch) \u2192 consumers & analytical platform\nReference Data Hub (code lists, mappings, validity) \u2500\u25b6 hub, sources, consumers\n```\n\n## Components\n\n[[Master Data Hub]] (style per [[Select Master Data Hub Style]]); [[Reference Data Hub]]; stewardship workflow; data quality services; distribution services.\n\n## Interfaces\n\nInbound from sources (CDC/batch/API); outbound APIs and events; steward UI.\n\n## Data Flows\n\nSource records \u2192 match/merge \u2192 [[Golden Record]] \u2192 distribution; steward decisions \u2192 hub \u2192 sources (coexistence/centralized styles).\n\n## Governance\n\nOwners per entity; stewards resolve match exceptions; survivorship rules approved by owners.\n\n## Security\n\nParty data is typically personal data ([[GDPR]]): minimisation, purpose limitation, access control.\n\n## Operational Considerations\n\nMatch tuning and the backlog of steward tasks. When the hub is down, other systems work on with their own copy. People may then see old data for a while, so decide for each system whether that is acceptable. Make sure that a merge can be undone; see [[Merging Without a Way Back]].\n\n## Variants\n\nRegistry, consolidation, coexistence, centralized (see [[Master Data Architecture Decision Tree]]).\n\n## Trade-offs\n\nControl and consistency vs. invasiveness and organisational change.\n\n## Implementation Considerations\n\nStart with one entity, and evolve when ownership is established. Let the decision tree choose the style. Consolidation suits reports, but not systems that need the right data all day.\n"
+  "body_markdown": "# Master Data Management Reference Architecture\n\n## Purpose\n\nReusable structure for consistent, governed master and reference data.\n\n## Scope\n\nMaster data entities (party, product, location) and reference data code lists.\n\n## Context\n\nEntities maintained in several systems with inconsistent identifiers and values.\n\n## Architecture\n\n```text\nSource systems \u21c4 integration \u21c4 MDM hub (match \u00b7 merge \u00b7 survivorship \u00b7 cross-reference \u00b7 golden record)\n                                   \u2502            \u25b2\n                                   \u25bc            \u2502 stewardship workflow (Data Steward)\n                           distribution (API / events / batch) \u2192 consumers & analytical platform\nReference Data Hub (code lists, mappings, validity) \u2500\u25b6 hub, sources, consumers\n```\n\n## Components\n\n[[Master Data Hub]] (style per [[Select Master Data Hub Style]]); [[Reference Data Hub]]; stewardship workflow; data quality services; distribution services.\n\n## Interfaces\n\nInbound from sources (CDC/batch/API); outbound APIs and events; steward UI.\n\n## Data Flows\n\nSource records \u2192 match/merge \u2192 [[Golden Record]] \u2192 distribution; steward decisions \u2192 hub \u2192 sources (coexistence/centralized styles).\n\n## Governance\n\nOwners per entity; stewards resolve match exceptions; survivorship rules approved by owners.\n\n## Security\n\nParty data is typically personal data ([[GDPR]]): minimisation, purpose limitation, access control.\n\n## Operational Considerations\n\nMatch tuning and the backlog of steward tasks. When the hub is down, other systems work on with their own copy. People may then see old data for a while, so decide for each system whether that is acceptable. Make sure that a merge can be undone; see [[Merging Without a Way Back]].\n\n## Variants\n\nWithout a hub: [[One Existing System Leads]], and the others take a copy. With a hub: registry, consolidation, coexistence or centralized. [[Master Data Architecture Decision Tree]] helps to choose.\n\n## Trade-offs\n\nControl and consistency vs. invasiveness and organisational change.\n\n## Implementation Considerations\n\nStart with one entity, and evolve when ownership is established. Let the decision tree choose the style. Consolidation suits reports, but not systems that need the right data all day.\n"
 }

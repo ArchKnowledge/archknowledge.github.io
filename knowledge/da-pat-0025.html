@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crypto-Shredding · Architecture Knowledge Graph</title>
-<meta name="description" content="Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.">
+<meta name="description" content="Encrypt the data of each person with their own key, so that the data becomes unreadable everywhere once every copy of the key is destroyed.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0025.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Crypto-Shredding">
-<meta property="og:description" content="Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.">
+<meta property="og:description" content="Encrypt the data of each person with their own key, so that the data becomes unreadable everywhere once every copy of the key is destroyed.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0025.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -52,9 +52,9 @@
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></p>
   <h1>Crypto-Shredding</h1>
-  <p class="lead">Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.</p>
+  <p class="lead">Encrypt the data of each person with their own key, so that the data becomes unreadable everywhere once every copy of the key is destroyed.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Problem</h2>
 <p>A person asks for deletion, but their data is in a store where single records cannot be removed, such as an event store or a backup.</p>
@@ -69,7 +69,7 @@
 <p>Encrypt personal fields with a key per person before storing them. Keep the keys in a separate store where they can be deleted. To delete a person's data, destroy the key, also in every backup of the key store. Until the last copy is gone, the data can still be read. Leave personal data out of the store altogether where possible.</p>
 <h2>Architecture</h2>
 <pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">Event → personal fields encrypted with the key of this person → append-only store
-Key store (keys can be deleted) → delete the key → fields unreadable, also in copies and backups
+Key store (keys can be deleted) → delete the key and its backups → fields unreadable, also in copies of the data
 </code></pre>
 <h2>Advantages</h2>
 <ul>
@@ -114,7 +114,7 @@ Key store (keys can be deleted) → delete the key → fields unreadable, also i
 <li>Does destroying the key count as erasure under article 17 of the <a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a>? The EDPB calls encrypted personal data still personal data, and describes data as unintelligible once the key is gone, with conditions. Whether this is enough in a given case is a legal question for the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a> and legal counsel.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0025</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Crypto-Shredding.md">19-architecture-patterns/Crypto-Shredding.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0025</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It is a way to design your data or software, and works with any product.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Crypto-Shredding.md">19-architecture-patterns/Crypto-Shredding.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>constrained-by</code></td><td><a class="ref t-standard" href="../knowledge/da-std-0007.html">GDPR</a><span class="muted">Standard</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a><span class="muted">Concept</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0107.html">Encryption Before Storing</a><span class="muted">Pattern</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0008.html">Personal Data Protection Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a><span class="muted">Pattern</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version 2.0, adopted on 7 July 2026, <a href="https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf">https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf</a></li><li>NIST, Computer Security Resource Center Glossary, Cryptographic Erase (from SP 800-88 Rev. 2), <a href="https://csrc.nist.gov/glossary/term/cryptographic_erase">https://csrc.nist.gov/glossary/term/cryptographic_erase</a></li><li>NIST, SP 800-88 Rev. 2 Guidelines for Media Sanitization, 2025, <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf</a></li></ul>

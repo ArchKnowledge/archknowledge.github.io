@@ -9,15 +9,15 @@
   "confidence": "low",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "created": "2026-12-24",
-  "updated": "2026-12-30",
-  "summary": "Comparison of four ways to look after encryption keys on secrecy, control, loss, functions and work.",
+  "updated": "2026-12-31",
+  "summary": "Comparison of ways to look after encryption keys on secrecy, control, loss, functions and work.",
   "last_review": {
     "by": "DaLuSt",
-    "date": "2026-12-30",
-    "version": "0.1.1",
-    "next": "2028-12-30",
+    "date": "2026-12-31",
+    "version": "0.1.2",
+    "next": "2028-12-31",
     "covers_this_version": true
   },
   "path": "25-decision-intelligence/scoring-models/Encryption Key Management Scoring Model.md",
@@ -68,6 +68,14 @@
       "version": "0.1.1",
       "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189",
       "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.2",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -78,7 +86,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Encryption Key Management Scoring Model\n\n## Purpose\n\nMake the trade-offs between four ways to look after keys explicit. The [[Encryption Key Management Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | The supplier cannot read the data (w1) | You can block access and see the use (w1) | Small chance of losing the key (w1) | Functions of the store keep working (w1) | Little work (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Keys Managed by the Platform]] | 1 | 1 | 5 | 5 | 5 | 68.0% |\n| [[Own Keys in the Key Service]] | 2 | 4 | 3 | 5 | 3 | 68.0% |\n| [[Keys Kept Outside the Platform]] | 3 | 5 | 2 | 3 | 1 | 56.0% |\n| [[Encryption Before Storing]] | 5 | 4 | 2 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[Keys Managed by the Platform]]**\n    - The supplier cannot read the data, 1: The supplier has data and key.\n    - You can block access and see the use, 1: Only through rights on the data.\n    - Small chance of losing the key, 5: The platform makes backups of the keys.\n    - Functions of the store keep working, 5: Everything works.\n    - Little work, 5: On by default.\n- **[[Own Keys in the Key Service]]**\n    - The supplier cannot read the data, 2: The platform still handles readable data.\n    - You can block access and see the use, 4: Block a key and see each use.\n    - Small chance of losing the key, 3: Deleting is possible, with a waiting time.\n    - Functions of the store keep working, 5: Nearly everything works.\n    - Little work, 3: Rights, log and practice for each key.\n- **[[Keys Kept Outside the Platform]]**\n    - The supplier cannot read the data, 3: You can refuse, but data in use is readable.\n    - You can block access and see the use, 5: Fully outside the platform.\n    - Small chance of losing the key, 2: Nobody else can recover it.\n    - Functions of the store keep working, 3: Not with every service, and slower.\n    - Little work, 1: A second system, day and night.\n- **[[Encryption Before Storing]]**\n    - The supplier cannot read the data, 5: The store only gets unreadable data.\n    - You can block access and see the use, 4: Without your key nobody reads it.\n    - Small chance of losing the key, 2: Nobody else can recover it.\n    - Functions of the store keep working, 1: No searching or adding up on the field.\n    - Little work, 2: Changes in every application that uses the field.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Encryption Key Management Scoring Model\" --weight secrecy=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "body_markdown": "# Encryption Key Management Scoring Model\n\n## Purpose\n\nMake the trade-offs between ways to look after keys explicit. The [[Encryption Key Management Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | The supplier cannot read the data (w1) | You can block access and see the use (w1) | Small chance of losing the key (w1) | Functions of the store keep working (w1) | Little work (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Keys Managed by the Platform]] | 1 | 1 | 5 | 5 | 5 | 68.0% |\n| [[Own Keys in the Key Service]] | 2 | 4 | 3 | 5 | 3 | 68.0% |\n| [[Keys Kept Outside the Platform]] | 3 | 5 | 2 | 3 | 1 | 56.0% |\n| [[Encryption Before Storing]] | 5 | 4 | 2 | 1 | 2 | 56.0% |\n\nWhy these scores:\n\n- **[[Keys Managed by the Platform]]**\n    - The supplier cannot read the data, 1: The supplier has data and key.\n    - You can block access and see the use, 1: Only through rights on the data.\n    - Small chance of losing the key, 5: The platform makes backups of the keys.\n    - Functions of the store keep working, 5: Everything works.\n    - Little work, 5: On by default.\n- **[[Own Keys in the Key Service]]**\n    - The supplier cannot read the data, 2: The platform still handles readable data.\n    - You can block access and see the use, 4: Block a key and see each use.\n    - Small chance of losing the key, 3: Deleting is possible, with a waiting time.\n    - Functions of the store keep working, 5: Nearly everything works.\n    - Little work, 3: Rights, log and practice for each key.\n- **[[Keys Kept Outside the Platform]]**\n    - The supplier cannot read the data, 3: You can refuse, but data in use is readable.\n    - You can block access and see the use, 5: Fully outside the platform.\n    - Small chance of losing the key, 2: Nobody else can recover it.\n    - Functions of the store keep working, 3: Not with every service, and slower.\n    - Little work, 1: A second system, day and night.\n- **[[Encryption Before Storing]]**\n    - The supplier cannot read the data, 5: The store only gets unreadable data.\n    - You can block access and see the use, 4: Without your key nobody reads it.\n    - Small chance of losing the key, 2: Nobody else can recover it.\n    - Functions of the store keep working, 1: Most stores cannot search or add up the field.\n    - Little work, 2: Changes in every application that uses the field.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Encryption Key Management Scoring Model\" --weight secrecy=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
   "scoring_model": {
     "scale": {
       "min": 1,
@@ -176,7 +184,7 @@
           "secrecy": "The store only gets unreadable data.",
           "control": "Without your key nobody reads it.",
           "loss": "Nobody else can recover it.",
-          "functions": "No searching or adding up on the field.",
+          "functions": "Most stores cannot search or add up the field.",
           "effort": "Changes in every application that uses the field."
         }
       }

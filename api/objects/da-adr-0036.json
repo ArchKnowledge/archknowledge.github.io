@@ -13,9 +13,9 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-12-24",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "Reusable decision record for choosing who looks after the keys with which stored data is encrypted.",
   "aliases": [
     "Encryption Key Strategy",
@@ -23,9 +23,9 @@
   ],
   "last_review": {
     "by": "DaLuSt",
-    "date": "2026-12-30",
-    "version": "0.2.0",
-    "next": "2028-12-30",
+    "date": "2026-12-31",
+    "version": "0.2.1",
+    "next": "2028-12-31",
     "covers_this_version": true
   },
   "path": "20-architecture-decisions/records/Select Encryption Key Management.md",
@@ -85,6 +85,14 @@
       "version": "0.2.0",
       "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189",
       "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -96,5 +104,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Select Encryption Key Management\n\n## Context\n\nStored data is encrypted. Who has the key decides who can read the data, and who can lose it. Decision archetype, per kind of data.\n\n## Problem\n\nWho makes, keeps and blocks the keys?\n\n## Options\n\n1. [[Keys Managed by the Platform]]\n2. [[Own Keys in the Key Service]]\n3. [[Keys Kept Outside the Platform]]\n4. [[Encryption Before Storing]]\n\nOption 1 is the minimum for all data. Choose one of the others only for the data that needs it. Not an option: [[Key Stored Beside the Data]].\n\n## Evaluation Criteria\n\nThe supplier cannot read the data; you can block access; small chance of losing the key; functions of the store keep working; little work.\n\n## Trade-offs\n\nMore control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then the store can no longer search the field.\n\n## Decision\n\nPending \u2014 per kind of data. The [[Security Architect]] decides, with the [[Data Owner]] and, for personal data, the [[Privacy Specialist]].\n\n## Consequences\n\n- For options 2 to 4, somebody looks after the keys: rights, a log, replacing them, and practising a loss.\n- Access rights stay necessary in every option; see [[Select Data Access Model]].\n- The encryption method can be replaced later without rebuilding the application. Quantum computers may break some of today's methods, and NIST advises to start moving to new ones as soon as possible. Write down which method protects which data, and begin with data that must stay secret for many years.\n\n## Assumptions\n\n- Data on its way is also encrypted. That does not depend on this choice.\n\n## Constraints\n\n- Laws and contracts can prescribe where keys are, how strong they are, or which equipment is used.\n- Personal data in a country outside the EEA where the government can demand too much access: the European privacy regulators see strong encryption before sending as an effective measure for storage, if only you hold the keys, or somebody you trust in the EEA or in a country with equal protection. If the supplier has to work with readable data, they know no technical measure that is enough.\n\n## Related Architecture\n\n- [[Select Personal Data Protection Technique]]: first see whether you need the data in readable form at all.\n- [[Crypto-Shredding]]: deleting data by destroying its key.\n\n## Open Questions\n\n- May you send this personal data outside the EEA? The constraint above is a summary of advice by the regulators, and no legal advice. Ask the [[Privacy Specialist]] or a lawyer.\n- Not covered: methods that calculate with encrypted data, and equipment that also shields data during the work.\n"
+  "body_markdown": "# Select Encryption Key Management\n\n## Context\n\nStored data is encrypted. Who has the key decides who can read the data, and who can lose it. Decision archetype, per kind of data.\n\n## Problem\n\nWho makes, keeps and blocks the keys?\n\n## Options\n\n1. [[Keys Managed by the Platform]]\n2. [[Own Keys in the Key Service]]\n3. [[Keys Kept Outside the Platform]]\n4. [[Encryption Before Storing]]\n\nOption 1 is the minimum for all data. Choose one of the others only for the data that needs it. Not an option: [[Key Stored Beside the Data]].\n\n## Evaluation Criteria\n\nThe supplier cannot read the data; you can block access; small chance of losing the key; functions of the store keep working; little work.\n\n## Trade-offs\n\nMore control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then most stores can no longer search the field.\n\n## Decision\n\nPending \u2014 per kind of data. The [[Security Architect]] decides, with the [[Data Owner]] and, for personal data, the [[Privacy Specialist]].\n\n## Consequences\n\n- For options 2 to 4, somebody looks after the keys: rights, a log, replacing them, and practising a loss.\n- Access rights stay necessary in every option; see [[Select Data Access Model]].\n- The encryption method can be replaced later without rebuilding the application. Quantum computers may break some of today's methods, and NIST advises to start moving to new ones as soon as possible. Write down which method protects which data, and begin with data that must stay secret for many years.\n\n## Assumptions\n\n- Data on its way is also encrypted. That does not depend on this choice.\n\n## Constraints\n\n- Laws and contracts can prescribe where keys are, how strong they are, or which equipment is used.\n- Personal data in a country outside the EEA where the government can demand too much access: the European privacy regulators see strong encryption before sending as an effective measure for storage, if only you hold the keys, or somebody you trust in the EEA or in a country with equal protection. If the supplier has to work with readable data, they know no technical measure that is enough.\n\n## Related Architecture\n\n- [[Select Personal Data Protection Technique]]: first see whether you need the data in readable form at all.\n- [[Crypto-Shredding]]: deleting data by destroying its key.\n\n## Open Questions\n\n- May you send this personal data outside the EEA? The constraint above is a summary of advice by the regulators, and no legal advice. Ask the [[Privacy Specialist]] or a lawyer.\n- Not covered: methods that calculate with encrypted data, and equipment that also shields data during the work.\n"
 }

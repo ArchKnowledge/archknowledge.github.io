@@ -54,7 +54,7 @@
   <h1>Select Encryption Key Management</h1>
   <p class="lead">Reusable decision record for choosing who looks after the keys with which stored data is encrypted.</p>
   <p><a class="btn btn-primary" href="../decide/da-adr-0036.html">Answer the questions</a></p>
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>Stored data is encrypted. Who has the key decides who can read the data, and who can lose it. Decision archetype, per kind of data.</p>
@@ -71,7 +71,7 @@
 <h2>Evaluation Criteria</h2>
 <p>The supplier cannot read the data; you can block access; small chance of losing the key; functions of the store keep working; little work.</p>
 <h2>Trade-offs</h2>
-<p>More control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then the store can no longer search the field.</p>
+<p>More control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then most stores can no longer search the field.</p>
 <h2>Decision</h2>
 <p>Pending — per kind of data. The <a class="ref t-gov" href="../knowledge/da-rol-0013.html">Security Architect</a> decides, with the <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> and, for personal data, the <a class="ref t-gov" href="../knowledge/da-rol-0014.html">Privacy Specialist</a>.</p>
 <h2>Consequences</h2>
@@ -100,7 +100,7 @@
 <li>Not covered: methods that calculate with encrypted data, and equipment that also shields data during the work.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0036</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Encryption%20Key%20Management.md">20-architecture-decisions/records/Select Encryption Key Management.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0036</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/data-security-privacy.html">Data Security &amp; Privacy</a></dd><dt>Layer</dt><dd>logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Select%20Encryption%20Key%20Management.md">20-architecture-decisions/records/Select Encryption Key Management.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-gov" href="../knowledge/da-rol-0013.html">Security Architect</a><span class="muted">Role</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0027.html">Encryption Key Management Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>supported-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0027.html">Encryption Key Management Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0003.html">Merged Clinics Patient Data Example</a><span class="muted">Example</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0031.html">Data Protection by Design</a><span class="muted">Concept</span></td></tr></tbody></table>
       <h2>Sources</h2><ul><li>NIST, NIST Releases First 3 Finalized Post-Quantum Encryption Standards, 2024, <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards</a></li><li>European Data Protection Board, Recommendations 01/2020 on supplementary measures, version 2.0, 2021, <a href="https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf">https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf</a></li></ul>
