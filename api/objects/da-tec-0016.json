@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Open standard with which data processing tools report which data they read and wrote.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "17-technology/integration/OpenLineage.md",
   "relationships": [
     {
@@ -31,6 +38,20 @@
       "ref": "OpenLineage, About",
       "date": "2026-12-24",
       "note": "Grade A for the product itself. Supports: a common way to describe runs, jobs and data sets, with integrations for several tools, and Marquez as the reference implementation. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "OpenLineage, About OpenLineage, read again",
+      "date": "2026-12-31",
+      "note": "Grade A for the standard itself. Supports: the specification is open, and systems can use and extend it. That other work stays invisible follows from this. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -41,5 +62,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# OpenLineage\n\n## Purpose\n\nCollect the origin of data while it is processed, instead of writing it down afterwards.\n\n## Capabilities\n\n- Describes each run of a job, with the data it used and made.\n- Works with several tools, among them Apache Airflow, Apache Spark, Apache Flink, dbt and Trino.\n\n## Limitations\n\n- It describes how tools report. You still need a place that saves and shows it.\n- Work that is done outside these tools stays invisible.*\n\n## Architecture Role\n\nSource of [[Data Lineage]] for a metadata collection.\n\n## Applicable Patterns\n\n[[Metadata Harvesting]]\n\n## Alternatives\n\nReading query logs; connectors of a catalogue product.\n\n## Integration\n\nTools send their reports to an address that you choose.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.\n"
+  "body_markdown": "# OpenLineage\n\n## Purpose\n\nCollect the origin of data while it is processed, instead of writing it down afterwards.\n\n## Capabilities\n\n- Describes each run of a job, with the data it used and made.\n- Works with several tools, among them Apache Airflow, Apache Spark, Apache Flink, dbt and Trino.\n\n## Limitations\n\n- It describes how tools report. You still need a place that saves and shows it.\n- Work that is done outside these tools stays invisible, unless you let your own programs report it.\n\n## Architecture Role\n\nSource of [[Data Lineage]] for a metadata collection.\n\n## Applicable Patterns\n\n[[Metadata Harvesting]]\n\n## Alternatives\n\nReading query logs; connectors of a catalogue product.\n\n## Integration\n\nTools send their reports to an address that you choose.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation.\n"
 }

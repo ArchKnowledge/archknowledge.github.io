@@ -9,13 +9,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Open-source engine that decides on access with rules, separate from the application that asks.",
   "aliases": [
     "OPA"
   ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.1",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "17-technology/integration/Open Policy Agent.md",
   "relationships": [
     {
@@ -33,7 +40,8 @@
   ],
   "sources": [
     "Open Policy Agent, documentation, https://www.openpolicyagent.org/docs",
-    "Open Policy Agent documentation, Using OPA in CI/CD pipelines, https://www.openpolicyagent.org/docs/cicd"
+    "Open Policy Agent documentation, Using OPA in CI/CD pipelines, https://www.openpolicyagent.org/docs/cicd",
+    "Open Policy Agent documentation, Policy Testing, https://www.openpolicyagent.org/docs/policy-testing"
   ],
   "evidence": [
     {
@@ -47,6 +55,20 @@
       "ref": "Open Policy Agent, Using OPA in CI/CD pipelines",
       "date": "2026-12-24",
       "note": "Grade A for the product itself. Supports: checking configurations against rules before code reaches production. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Open Policy Agent documentation, Policy Testing",
+      "date": "2026-12-31",
+      "note": "Grade A for the product itself. Supports: rules can be tested with tests that you write in the same language. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -57,5 +79,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Open Policy Agent\n\n## Purpose\n\nKeep the rules for access in one place, instead of in every application.\n\n## Capabilities\n\n- Checks files against rules in a delivery pipeline.\n- Compares properties of the user, the data and the situation.\n- Rules are text, so you can review and test them like code.*\n\n## Limitations\n\n- It only decides. The application still has to ask, and to obey the answer.\n- The rules have their own language, Rego, which people have to learn.\n\n## Architecture Role\n\nDecision point for access, beside applications and interfaces.\n\n## Applicable Patterns\n\n[[Architecture Checks in the Delivery Pipeline]], [[Attribute-Based Access Control]], [[Role-Based Access Control]]\n\n## Alternatives\n\nRules inside a database; services of cloud suppliers.\n\n## Integration\n\nAn application sends the facts as JSON, and gets the decision back.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked. Versions and support dates were not looked up.\n"
+  "body_markdown": "# Open Policy Agent\n\n## Purpose\n\nKeep the rules for access in one place, instead of in every application.\n\n## Capabilities\n\n- Checks files against rules in a delivery pipeline.\n- Compares properties of the user, the data and the situation.\n- Rules are text, so you can review and test them like code.\n\n## Limitations\n\n- It only decides. The application still has to ask, and to obey the answer.\n- The rules have their own language, Rego, which people have to learn.\n\n## Architecture Role\n\nDecision point for access, beside applications and interfaces.\n\n## Applicable Patterns\n\n[[Architecture Checks in the Delivery Pipeline]], [[Attribute-Based Access Control]], [[Role-Based Access Control]]\n\n## Alternatives\n\nRules inside a database; services of cloud suppliers.\n\n## Integration\n\nAn application sends the facts as JSON, and gets the decision back.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
 }

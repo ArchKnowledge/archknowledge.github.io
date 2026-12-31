@@ -9,10 +9,20 @@
   "confidence": "medium",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "created": "2026-12-24",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Open protocol for giving other organisations access to live tables.",
+  "aliases": [
+    "OpenSharing"
+  ],
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.1.1",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "17-technology/integration/Delta Sharing.md",
   "relationships": [
     {
@@ -23,7 +33,8 @@
     }
   ],
   "sources": [
-    "Delta Sharing, https://delta.io/sharing/"
+    "Delta Sharing, https://delta.io/sharing/",
+    "Databricks documentation, What is OpenSharing?, https://docs.databricks.com/aws/en/delta-sharing/"
   ],
   "evidence": [
     {
@@ -31,6 +42,20 @@
       "ref": "Delta Sharing, introduction and key features",
       "date": "2026-12-24",
       "note": "Grade A for the product itself. Supports: an open protocol to share live data with other organisations without a copy to another system, readable from several programs. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Databricks documentation, What is OpenSharing?, page dated 2026-12-23",
+      "date": "2026-12-31",
+      "note": "Grade A for Databricks. Supports: OpenSharing is an open protocol for sharing data, and an open-source project for sharing Delta tables from other platforms. The page of the Delta Lake project still used the name Delta Sharing on this day. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.1.1",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -41,5 +66,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Delta Sharing\n\n## Purpose\n\nShare tables with others who use another platform.\n\n## Capabilities\n\n- Gives access to live data, without a copy to another system first.\n- The receiver can read it from Python, Spark and other programs.\n\n## Limitations\n\n- Made for tables in Delta Lake.\n- Rules about what the receiver may do still belong in a contract.\n\n## Architecture Role\n\nWay out of a platform, for partners.\n\n## Applicable Patterns\n\n[[Live Data Share]]\n\n## Alternatives\n\nSharing functions within one platform; [[File Exchange]].\n\n## Integration\n\nThe receiver gets a file with access data. Protect it like a password.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
+  "body_markdown": "# Delta Sharing\n\n## Purpose\n\nShare tables with others who use another platform. Databricks, which developed the protocol, now calls it OpenSharing.\n\n## Capabilities\n\n- Gives access to live data, without a copy to another system first.\n- The receiver can read it from Python, Spark and other programs.\n\n## Limitations\n\n- Made for tables in Delta Lake.\n- Rules about what the receiver may do still belong in a contract.\n\n## Architecture Role\n\nWay out of a platform, for partners.\n\n## Applicable Patterns\n\n[[Live Data Share]]\n\n## Alternatives\n\nSharing functions within one platform; [[File Exchange]].\n\n## Integration\n\nThe receiver gets a file with access data. Protect it like a password.\n\n## Verification Notes\n\nAn example of the pattern, not a recommendation. Versions and support dates were not looked up.\n"
 }
