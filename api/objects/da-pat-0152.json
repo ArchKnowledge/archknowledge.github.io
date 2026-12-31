@@ -1,0 +1,65 @@
+{
+  "id": "DA-PAT-0152",
+  "type": "pattern",
+  "title": "Check Where the Data Is Used",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Let the people or the program that use the data check it just before the use, and report what is wrong to the source.",
+  "aliases": [
+    "Check Before Use"
+  ],
+  "path": "19-architecture-patterns/Check Where the Data Is Used.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0053",
+      "title": "Critical Data Element"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0036",
+      "title": "Level of Care for a Data Element Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0036",
+      "title": "Level of Care for a Data Element Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, guidance, identify your critical data",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Check Where the Data Is Used\n\n## Problem\n\nA fault would do harm, but is easy to see at the moment of use. Guarding every step would cost more than it brings.\n\n## Context\n\nData with one or two uses, where a person or a program looks at it before anything happens.\n\n## Forces\n\n- Little work vs. finding the fault only at the end.\n\n## Solution\n\nWrite down one check that is always done just before the use. Name who does it, and what they do when it fails. Report each fault to the source, and count them. Many faults of the same kind are a reason to solve it at the source; see [[Quality Is Managed at the Source]].\n\n## Architecture\n\n```text\nsource \u2192 ... \u2192 check just before use \u2192 use\n   \u25b2                  \u2502 wrong\n   \u2514\u2500\u2500 report \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Quick to arrange, and little work.\n\n## Disadvantages\n\n- It protects only this use. Others can still use the wrong value.\n- A fault is found late, when there is little time to solve it.\n\n## Risks\n\n- People repair the value for themselves and tell nobody \u2192 [[Repair in Every Report]].\n- Under pressure of time, the check is skipped.\n\n## When to Use\n\n- Somebody would notice the fault in time, and can put it right.\n\n## When Not to Use\n\n- Many uses depend on the same data, or the fault cannot be seen at the end \u2192 [[Full Care for Critical Data]].\n\n## Alternatives\n\n[[Full Care for Critical Data]], [[Basic Rules for All Data]].\n\n## Examples\n\n- A driver sees the address before leaving, and calls the customer when it cannot be right. The office corrects it in the customer system.\n\n## Related Decisions\n\n- [[Select Level of Care for a Data Element]]\n"
+}

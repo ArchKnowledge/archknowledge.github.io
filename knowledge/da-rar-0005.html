@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Data Element Reference Architecture · Architecture Knowledge Graph</title>
+<meta name="description" content="Reference architecture for detecting, recognising, registering and managing the few data elements that may not be wrong.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-rar-0005.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Critical Data Element Reference Architecture">
+<meta property="og:description" content="Reference architecture for detecting, recognising, registering and managing the few data elements that may not be wrong.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-rar-0005.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 496 of the 507 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-refarch"></span>Reference architecture · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Critical Data Element Reference Architecture</h1>
+  <p class="lead">Reference architecture for detecting, recognising, registering and managing the few data elements that may not be wrong.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>A structure to detect, recognise, register and manage critical data elements, so that the most care goes to the data that can do the most harm.</p>
+<h2>Scope</h2>
+<p>From the question "which data may really not be wrong?" up to the daily checks and the yearly look back. It does not replace the rules for all other data: that gets <a class="ref t-pattern" href="../knowledge/da-pat-0153.html">Basic Rules for All Data</a>.</p>
+<h2>Context</h2>
+<p>An organisation in which important decisions, reports or payments depend on data from several systems. Nobody can say quickly where a figure comes from, or who solves a fault in it.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text"> 1 DETECT            2 RECOGNISE          3 REGISTER           4 MANAGE
+ important uses ──▶  test per element ──▶ one register    ──▶  checks at the source
+ work back to        used for something   meaning, use,        and before the use
+ the fields          important? harm?     owner, places,       faults to the owner
+      ▲              noticed in time?     origin, checks       changes announced
+      │                   │                    │                    │
+      │                   ▼ no                 ▼                    ▼
+      │              basic rules          catalogue, contracts   figures per element
+      └──────────────── look back every year, and after each large change ◀──┘
+</code></pre>
+<h2>Components</h2>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Components"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detect</td>
+<td>List of important uses</td>
+<td>Decisions, reports, payments and duties, with somebody who answers for each</td>
+</tr>
+<tr>
+<td>Detect</td>
+<td>Map of origin; see <a class="ref t-concept" href="../knowledge/da-con-0017.html">Data Lineage</a></td>
+<td>Shows from which fields a figure is made</td>
+</tr>
+<tr>
+<td>Recognise</td>
+<td>Test for each element</td>
+<td><a class="ref t-decision" href="../knowledge/da-adr-0049.html">Select Level of Care for a Data Element</a></td>
+</tr>
+<tr>
+<td>Register</td>
+<td><a class="ref t-tool" href="../knowledge/da-tpl-0005.html">Critical Data Element Register</a></td>
+<td>One line for each element, with everything needed to guard it</td>
+</tr>
+<tr>
+<td>Manage</td>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0010.html">Data Quality Gate</a></td>
+<td>Checks at the source and before the use</td>
+</tr>
+<tr>
+<td>Manage</td>
+<td>List of faults</td>
+<td>Each fault goes to the owner, with a time in which it must be solved</td>
+</tr>
+<tr>
+<td>Manage</td>
+<td>Notice of changes</td>
+<td>Nobody changes a critical field without telling its users; see <a class="ref t-decision" href="../knowledge/da-adr-0025.html">Select Schema Change Policy</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Interfaces</h2>
+<ul>
+<li><strong>With the systems</strong>: the register names each place where the element is stored. Checks read from there.</li>
+<li><strong>With the catalogue</strong>: if there is one, the register is a mark and some extra fields in it, not a second list.</li>
+<li><strong>With suppliers of data</strong>: a <a class="ref t-pattern" href="../knowledge/da-pat-0008.html">Data Contract</a> states the minimum quality, also for data from outside.</li>
+</ul>
+<h2>Data Flows</h2>
+<ol>
+<li>An important use gives a list of fields.</li>
+<li>Fields that pass the test go to the register, with their owner.</li>
+<li>The checks send their results to the owner, and to the people who use the data.</li>
+<li>When data does not pass, the user gets a warning, or the use stops. That is agreed beforehand for each element.</li>
+</ol>
+<h2>Governance</h2>
+<ul>
+<li>The one who answers for the use says <strong>that</strong> an element is critical. The <a class="ref t-gov" href="../knowledge/da-rol-0001.html">Data Owner</a> says <strong>what</strong> correct means, and solves faults.</li>
+<li>The <a class="ref t-gov" href="../knowledge/da-rol-0002.html">Data Steward</a> keeps the register up to date.</li>
+<li>An element leaves the list in the same way as it came on it: with a reason and a name.</li>
+<li>When two departments disagree, see <a class="ref t-gov" href="../knowledge/da-prc-0002.html">Settling a Disagreement about Shared Data</a>.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li>The register shows where the most important data is. Give access only to people who need it, and never put real values in it.</li>
+<li>Critical and confidential are two separate marks. An element can have both.</li>
+</ul>
+<h2>Operational Considerations</h2>
+<ul>
+<li>Look every month at a few figures: how many elements passed their checks, how many faults were open too long, and how many elements have no owner.</li>
+<li>Look again at the whole list once a year, and after a new system, a new law or a serious fault.</li>
+<li>Work by hand and spreadsheets on the way from source to report need a check too. The European Central Bank asks large banks for that explicitly.</li>
+</ul>
+<h2>Variants</h2>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Variants"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>How to do it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small</td>
+<td>One sheet with five to ten elements. One person looks at it every month</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>The register in the catalogue or in a shared list, an owner for each element, and automatic checks in the source systems</td>
+</tr>
+<tr>
+<td>Large</td>
+<td>A register for each domain with the same fields, one small shared list for what crosses domains, and the origin recorded automatically</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Trade-offs</h2>
+<ul>
+<li>A short list that is really guarded, or a long list on paper. Choose short; see <a class="ref t-anti" href="../knowledge/da-apt-0029.html">Everything Is Critical</a>.</li>
+<li>Checking at the source is best for everybody. Checking before the use is quicker to arrange, but only protects that one use.</li>
+<li>Stopping the use when data is wrong prevents harm, but can also stop the work.</li>
+</ul>
+<h2>Implementation Considerations</h2>
+<ol>
+<li>Choose <strong>one</strong> important report, decision or payment.</li>
+<li>Use the questions in <a class="ref t-tool" href="../knowledge/da-mth-0012.html">Finding Critical Data Elements</a>, and end with at most ten elements.</li>
+<li>Fill in the register, and give each element an owner with time for it.</li>
+<li>Make one check for each element. More can follow.</li>
+<li>After three months: which faults did you find, and did it prevent harm? Only then do the next use.</li>
+</ol>
+<p>The numbers, the order and the division by size are our own advice. The sources describe what has to be arranged, mostly for governments and large banks.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-RAR-0005</code></dd><dt>Type</dt><dd>Reference architecture</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, logical, technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/18-reference-architectures/Critical%20Data%20Element%20Reference%20Architecture.md">18-reference-architectures/Critical Data Element Reference Architecture.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>supported-by</code></td><td><a class="ref t-tool" href="../knowledge/da-tpl-0005.html">Critical Data Element Register</a><span class="muted">Template</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf">https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf</a></li><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>Microsoft, Critical data elements in Unified Catalog, <a href="https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements">https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-RAR-0005%20-%20Critical%20Data%20Element%20Reference%20Architecture">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 507 objects, 1278 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

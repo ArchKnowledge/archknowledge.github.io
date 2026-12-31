@@ -1,0 +1,146 @@
+{
+  "id": "DA-SCM-0036",
+  "type": "scoring-model",
+  "title": "Level of Care for a Data Element Scoring Model",
+  "domain": "Decision Intelligence",
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "low",
+  "epistemic_status": "expert-interpretation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Comparison of full care, a check where the data is used, and basic rules for all data, on faults found, proof, work, speed and reach.",
+  "path": "25-decision-intelligence/scoring-models/Level of Care for a Data Element Scoring Model.md",
+  "relationships": [
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0151",
+      "title": "Full Care for Critical Data"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0152",
+      "title": "Check Where the Data Is Used"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0153",
+      "title": "Basic Rules for All Data"
+    },
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-FWK-0001",
+      "title": "Architecture Decision Framework"
+    },
+    {
+      "type": "supports",
+      "direction": "in",
+      "target": "DA-ADR-0049",
+      "title": "Select Level of Care for a Data Element"
+    }
+  ],
+  "sources": [],
+  "evidence": [],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Level of Care for a Data Element Scoring Model\n\n## Purpose\n\nMake the trade-offs between levels of care for data explicit. The [[Level of Care for a Data Element Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Finds faults before they do harm (w1) | Can show how a figure came about (w1) | Little work (w1) | Quick to arrange (w1) | Also protects other uses (w1) | Weighted |\n|---|---|---|---|---|---|---|\n| [[Full Care for Critical Data]] | 5 | 5 | 1 | 2 | 5 | 72.0% |\n| [[Check Where the Data Is Used]] | 3 | 2 | 4 | 5 | 1 | 60.0% |\n| [[Basic Rules for All Data]] | 1 | 1 | 5 | 4 | 2 | 52.0% |\n\nWhy these scores:\n\n- **[[Full Care for Critical Data]]**\n    - Finds faults before they do harm, 5: Checked at the entry and again before the use.\n    - Can show how a figure came about, 5: Each step from source to use is written down.\n    - Little work, 1: An owner, a register and checks, for as long as it is used.\n    - Quick to arrange, 2: Owners, limits and checks have to be agreed first.\n    - Also protects other uses, 5: Everybody gets the same checked value.\n- **[[Check Where the Data Is Used]]**\n    - Finds faults before they do harm, 3: Found just in time, if the check is really done.\n    - Can show how a figure came about, 2: Only the check is written down, not the way there.\n    - Little work, 4: One check at one place.\n    - Quick to arrange, 5: Can start tomorrow.\n    - Also protects other uses, 1: Others can still use the wrong value.\n- **[[Basic Rules for All Data]]**\n    - Finds faults before they do harm, 1: Only impossible values are refused.\n    - Can show how a figure came about, 1: There is a description, but no record of the steps.\n    - Little work, 5: A few rules that ask hardly any work.\n    - Quick to arrange, 4: A few rules, but for all data.\n    - Also protects other uses, 2: The rules hold everywhere, but find little.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Level of Care for a Data Element Scoring Model\" --weight effort=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nWith equal weights, full care has the highest total. That does not mean that all data should get it: the table does not count that the work returns for every element. Use the tree first.\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "scoring_model": {
+    "scale": {
+      "min": 1,
+      "max": 5
+    },
+    "criteria": [
+      {
+        "id": "prevents",
+        "name": "Finds faults before they do harm",
+        "weight": 1
+      },
+      {
+        "id": "proof",
+        "name": "Can show how a figure came about",
+        "weight": 1
+      },
+      {
+        "id": "effort",
+        "name": "Little work",
+        "weight": 1
+      },
+      {
+        "id": "quick",
+        "name": "Quick to arrange",
+        "weight": 1
+      },
+      {
+        "id": "reach",
+        "name": "Also protects other uses",
+        "weight": 1
+      }
+    ],
+    "options": [
+      {
+        "option": "[[Full Care for Critical Data]]",
+        "scores": {
+          "prevents": 5,
+          "proof": 5,
+          "effort": 1,
+          "quick": 2,
+          "reach": 5
+        },
+        "because": {
+          "prevents": "Checked at the entry and again before the use.",
+          "proof": "Each step from source to use is written down.",
+          "effort": "An owner, a register and checks, for as long as it is used.",
+          "quick": "Owners, limits and checks have to be agreed first.",
+          "reach": "Everybody gets the same checked value."
+        }
+      },
+      {
+        "option": "[[Check Where the Data Is Used]]",
+        "scores": {
+          "prevents": 3,
+          "proof": 2,
+          "effort": 4,
+          "quick": 5,
+          "reach": 1
+        },
+        "because": {
+          "prevents": "Found just in time, if the check is really done.",
+          "proof": "Only the check is written down, not the way there.",
+          "effort": "One check at one place.",
+          "quick": "Can start tomorrow.",
+          "reach": "Others can still use the wrong value."
+        }
+      },
+      {
+        "option": "[[Basic Rules for All Data]]",
+        "scores": {
+          "prevents": 1,
+          "proof": 1,
+          "effort": 5,
+          "quick": 4,
+          "reach": 2
+        },
+        "because": {
+          "prevents": "Only impossible values are refused.",
+          "proof": "There is a description, but no record of the steps.",
+          "effort": "A few rules that ask hardly any work.",
+          "quick": "A few rules, but for all data.",
+          "reach": "The rules hold everywhere, but find little."
+        }
+      }
+    ]
+  }
+}

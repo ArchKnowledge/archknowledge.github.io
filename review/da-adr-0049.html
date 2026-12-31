@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Select Level of Care for a Data Element · Architecture Knowledge Graph</title>
+<meta name="description" content="Judge the advice of the Architecture Knowledge Graph for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is used, or the basic rules for all data.">
+<link rel="canonical" href="https://archknowledge.github.io/review/da-adr-0049.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Review: Select Level of Care for a Data Element">
+<meta property="og:description" content="Judge the advice of the Architecture Knowledge Graph for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is used, or the basic rules for all data.">
+<meta property="og:url" content="https://archknowledge.github.io/review/da-adr-0049.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+<script src="../assets/review.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html">Explore</a></li>
+<li><a href="../decide.html" aria-current="page">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 496 of the 507 topics, and approved 0.</p>
+
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="../review.html">Review</a></p>
+  <h1>Select Level of Care for a Data Element</h1>
+  <p class="lead">Is this good advice for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is used, or the basic rules for all data?</p>
+  <p class="notice" role="note">Written with AI assistance. Nobody has reviewed it yet. Your answers stay in your browser until you send them yourself.</p>
+  
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="DA-ADR-0049 version 0.1.0, DA-DTR-0036 version 0.1.0, DA-SCM-0036 version 0.1.0" data-object="DA-ADR-0049 Select Level of Care for a Data Element" data-url="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new?template=review.yml">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p><fieldset data-advice="Not critical: the basic rules for all data are enough"><legend>A department wants the fax number of customers on the list of critical data. Nothing important is done with it.</legend><p><strong>Advice: Not critical: the basic rules for all data are enough.</strong> Without an important use, nothing is critical.</p><div class="pick"><label><input type="radio" name="s0" value="Yes"> Yes</label><label><input type="radio" name="s0" value="It depends"> It depends</label><label><input type="radio" name="s0" value="No"> No</label><label><input type="radio" name="s0" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r0"></label></fieldset><fieldset data-advice="Not critical: the basic rules for all data are enough"><legend>The preferred colour of a customer goes into the design of a yearly present, which the board finds important. When it is wrong, hardly anybody minds.</legend><p><strong>Advice: Not critical: the basic rules for all data are enough.</strong> Important for somebody, but a fault does little harm.</p><div class="pick"><label><input type="radio" name="s1" value="Yes"> Yes</label><label><input type="radio" name="s1" value="It depends"> It depends</label><label><input type="radio" name="s1" value="No"> No</label><label><input type="radio" name="s1" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r1"></label></fieldset><fieldset data-advice="Important, but a check just before the use is enough"><legend>A moving company needs the right address, or a truck drives for nothing. No rule asks for proof. The planner always calls the customer the day before and corrects the address.</legend><p><strong>Advice: Important, but a check just before the use is enough.</strong> The call finds the fault in time.</p><div class="pick"><label><input type="radio" name="s2" value="Yes"> Yes</label><label><input type="radio" name="s2" value="It depends"> It depends</label><label><input type="radio" name="s2" value="No"> No</label><label><input type="radio" name="s2" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r2"></label></fieldset><fieldset data-advice="Critical: give this element full care"><legend>The dose of a medicine for a child depends on the weight in the file. The law demands that the hospital can show it. The weight is measured, not calculated.</legend><p><strong>Advice: Critical: give this element full care.</strong> Serious harm, and a duty to show it.</p><div class="pick"><label><input type="radio" name="s3" value="Yes"> Yes</label><label><input type="radio" name="s3" value="It depends"> It depends</label><label><input type="radio" name="s3" value="No"> No</label><label><input type="radio" name="s3" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r3"></label></fieldset><fieldset data-advice="Critical: give full care to this figure and to the data that it is made from"><legend>A water authority decides about closing a flood gate on the expected water level. That is calculated from ten measuring points. Nobody would see in time that it is wrong.</legend><p><strong>Advice: Critical: give full care to this figure and to the data that it is made from.</strong> The level is only as good as the measurements behind it.</p><div class="pick"><label><input type="radio" name="s4" value="Yes"> Yes</label><label><input type="radio" name="s4" value="It depends"> It depends</label><label><input type="radio" name="s4" value="No"> No</label><label><input type="radio" name="s4" value="I cannot judge this"> I cannot judge this</label></div><label class="more">What would you advise, or what does it depend on? <input type="text" name="r4"></label></fieldset></section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol><li>Does an important decision, a duty, a payment or the safety of people depend on this piece of data?</li><li>Would it do serious harm if it were wrong, missing or late?</li><li>Does a law, a supervisor or a contract demand that you guard this data or can show where it comes from?</li><li>Would somebody always notice a fault before it does harm, and be able to put it right?</li><li>Is it calculated from other data?</li></ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From 1 (worst) to 5 (best). They compare the options in general, not for one situation.</p><details><summary>Full Care for Critical Data</summary><ul><li>Finds faults before they do harm: <strong>5</strong>. Checked at the entry and again before the use.</li><li>Can show how a figure came about: <strong>5</strong>. Each step from source to use is written down.</li><li>Little work: <strong>1</strong>. An owner, a register and checks, for as long as it is used.</li><li>Quick to arrange: <strong>2</strong>. Owners, limits and checks have to be agreed first.</li><li>Also protects other uses: <strong>5</strong>. Everybody gets the same checked value.</li></ul></details><details><summary>Check Where the Data Is Used</summary><ul><li>Finds faults before they do harm: <strong>3</strong>. Found just in time, if the check is really done.</li><li>Can show how a figure came about: <strong>2</strong>. Only the check is written down, not the way there.</li><li>Little work: <strong>4</strong>. One check at one place.</li><li>Quick to arrange: <strong>5</strong>. Can start tomorrow.</li><li>Also protects other uses: <strong>1</strong>. Others can still use the wrong value.</li></ul></details><details><summary>Basic Rules for All Data</summary><ul><li>Finds faults before they do harm: <strong>1</strong>. Only impossible values are refused.</li><li>Can show how a figure came about: <strong>1</strong>. There is a description, but no record of the steps.</li><li>Little work: <strong>5</strong>. A few rules that ask hardly any work.</li><li>Quick to arrange: <strong>4</strong>. A few rules, but for all data.</li><li>Also protects other uses: <strong>2</strong>. The rules hold everywhere, but find little.</li></ul></details>
+      <div class="pick"><label><input type="radio" name="scores" value="Yes"> Yes</label><label><input type="radio" name="scores" value="Not with all of them"> Not with all of them</label><label><input type="radio" name="scores" value="I did not look at them"> I did not look at them</label></div>
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p><details><summary>Basic Rules for All Data</summary><ul><li><strong>UK Government, guidance, identify your critical data.</strong> Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant.</li><li><strong>Microsoft, Critical data elements.</strong> Grade C, a supplier about its own product, which it is ending. Supports: one critical data element stands for columns with different names in several tables, and guarding the quality of all data alike is impractical and costly. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>Microsoft, Critical data elements in Unified Catalog, <a href="https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements">https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements</a></li></ul></details><details><summary>Check Where the Data Is Used</summary><ul><li><strong>UK Government, guidance, identify your critical data.</strong> Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li></ul></details><details><summary>Full Care for Critical Data</summary><ul><li><strong>ECB 2024, sections 3.3 to 3.5.</strong> Grade A for what this supervisor expects of large banks. Supports: owners for critical data elements from beginning to end, uniform definitions, the origin of data down to the field, checks from the first system to the report, tolerances, and control over work by hand. Checked by an AI assistant.</li><li><strong>UK Government, guidance, identify your critical data.</strong> Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant.</li></ul><p>Where to find them:</p><ul><li>European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf">https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf</a></li><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li></ul></details>
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      <div class="pick"><label><input type="radio" name="verdict" value="Good as it is"> Good as it is</label><label><input type="radio" name="verdict" value="Good after the changes I describe"> Good after the changes I describe</label><label><input type="radio" name="verdict" value="Has to be rewritten"> Has to be rewritten</label></div>
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="https://tally.so/r/0QN1YP?page=Review%20of%20DA-ADR-0049%20-%20Select%20Level%20of%20Care%20for%20a%20Data%20Element" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 507 objects, 1278 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

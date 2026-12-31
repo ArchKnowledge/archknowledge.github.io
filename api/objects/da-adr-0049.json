@@ -1,0 +1,85 @@
+{
+  "id": "DA-ADR-0049",
+  "type": "decision",
+  "title": "Select Level of Care for a Data Element",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Reusable decision record for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is used, or the basic rules for all data.",
+  "aliases": [
+    "Is This Data Element Critical",
+    "Critical Data Element Test"
+  ],
+  "path": "20-architecture-decisions/records/Select Level of Care for a Data Element.md",
+  "relationships": [
+    {
+      "type": "decided-by",
+      "direction": "out",
+      "target": "DA-ROL-0001",
+      "title": "Data Owner"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-DTR-0036",
+      "title": "Level of Care for a Data Element Decision Tree"
+    },
+    {
+      "type": "depends-on",
+      "direction": "out",
+      "target": "DA-PRI-0001",
+      "title": "Data Has an Accountable Owner"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-SCM-0036",
+      "title": "Level of Care for a Data Element Scoring Model"
+    },
+    {
+      "type": "decides",
+      "direction": "in",
+      "target": "DA-CON-0053",
+      "title": "Critical Data Element"
+    }
+  ],
+  "sources": [
+    "UK Government, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
+    "European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, guidance, identify your critical data",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "ECB 2024, section 3.2 and footnote 19",
+      "date": "2026-12-31",
+      "note": "Grade A for what this supervisor expects of large banks. Supports: critical data elements are the ones used to calculate key risk indicators, with a direct or significant impact on them, and the institution must name them. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Select Level of Care for a Data Element\n\n## Context\n\nAn organisation cannot guard all its data equally well. For a field that somebody calls important, it must be decided how much care it gets. Decision archetype, used for one data element and one use at a time.\n\n## Problem\n\nIs this piece of data critical, and what do we do for it?\n\n## Options\n\n1. [[Full Care for Critical Data]]\n2. [[Check Where the Data Is Used]]\n3. [[Basic Rules for All Data]]\n\n## Evaluation Criteria\n\nFaults found before they do harm; being able to show how a figure came about; little work; quick to arrange; also protects other uses.\n\n## Trade-offs\n\nFull care finds the most faults and asks the most work, for as long as the data is used. A check at the end is quick, and protects only that use. The basic rules cost almost nothing, and leave most faults where they are.\n\n## Decision\n\nPending \u2014 per element and per use. **Ask what happens when it is wrong, and whether somebody would notice in time.** \"It is important\" is not enough as a reason.\n\nA mark as critical is worth something only with an owner and a check. Without those, it changes nothing.\n\n## Consequences\n\n- An element with full care goes into the [[Critical Data Element Register]], with the use, the harm and a date to look again.\n- The other elements are not forgotten: the basic rules hold for them.\n- When the use changes, the question is asked again.\n\n## Assumptions\n\n- The use is known, and somebody answers for it.\n- The person who answers knows what goes wrong in practice, and not only on paper.\n\n## Constraints\n\n- A law or supervisor can demand full care for certain data, whatever these questions say. The European Central Bank expects large banks to name the elements behind their most important risk figures.\n\n## Related Architecture\n\n- [[Critical Data Element Reference Architecture]]: how detecting, recognising, registering and managing fit together.\n- [[Finding Critical Data Elements]]: the questions for a meeting.\n- [[Select Where Data Quality Is Checked]]: where the checks are placed.\n\n## Open Questions\n\n- When is harm serious? That differs for each organisation. Agree beforehand on an amount of money, a number of people or a duty that may not be broken.\n- We found no study that measures how many elements an organisation can guard well.\n"
+}

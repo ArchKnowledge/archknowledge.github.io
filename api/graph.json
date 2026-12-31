@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-0409bd9349",
+  "version": "2026-12-31-bf5894e9e4",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -1314,6 +1314,32 @@
       "path": "05-metadata/concepts/Metadata.md"
     },
     {
+      "id": "DA-CON-0053",
+      "type": "concept",
+      "title": "Critical Data Element",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "definition": "A piece of data on which an important decision, a duty or the work itself depends, and which does serious harm there when it is wrong, missing or late.",
+      "aliases": [
+        "CDE",
+        "Critical Data",
+        "Key Data Element"
+      ],
+      "path": "06-data-governance/Critical Data Element.md"
+    },
+    {
       "id": "DA-CON-0018",
       "type": "concept",
       "title": "Data Governance",
@@ -1701,6 +1727,31 @@
         "covers_this_version": true
       },
       "path": "06-data-governance/decision-rights/Decision Rights Model.md"
+    },
+    {
+      "id": "DA-MTH-0012",
+      "type": "method",
+      "title": "Finding Critical Data Elements",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "The questions to detect, recognise, register and manage critical data elements, working back from an important use to the fields behind it.",
+      "aliases": [
+        "Questions About Critical Data",
+        "Critical Data Element Identification"
+      ],
+      "path": "06-data-governance/methods/Finding Critical Data Elements.md"
     },
     {
       "id": "DA-PRI-0001",
@@ -2188,7 +2239,7 @@
       "confidence": "high",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "definition": "The degree to which data is fit for its intended uses, assessed against explicit requirements along defined quality dimensions.",
@@ -4256,6 +4307,32 @@
       "path": "17-technology/integration/WrenAI.md"
     },
     {
+      "id": "DA-RAR-0005",
+      "type": "reference-architecture",
+      "title": "Critical Data Element Reference Architecture",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical",
+        "technical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Reference architecture for detecting, recognising, registering and managing the few data elements that may not be wrong.",
+      "aliases": [
+        "CDE Management Architecture",
+        "Architecture for Critical Data"
+      ],
+      "path": "18-reference-architectures/Critical Data Element Reference Architecture.md"
+    },
+    {
       "id": "DA-RAR-0004",
       "type": "reference-architecture",
       "title": "Data Migration Reference Architecture",
@@ -4659,6 +4736,31 @@
       "path": "19-architecture-patterns/Backup Kept Apart.md"
     },
     {
+      "id": "DA-PAT-0153",
+      "type": "pattern",
+      "title": "Basic Rules for All Data",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Give all data the same few simple rules, and keep extra care for the data that can do harm.",
+      "aliases": [
+        "Basic Data Care",
+        "Minimum Data Quality"
+      ],
+      "path": "19-architecture-patterns/Basic Rules for All Data.md"
+    },
+    {
       "id": "DA-PAT-0006",
       "type": "pattern",
       "title": "Batch Extract-Transform-Load",
@@ -4975,6 +5077,30 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/Check Digit.md"
+    },
+    {
+      "id": "DA-PAT-0152",
+      "type": "pattern",
+      "title": "Check Where the Data Is Used",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Let the people or the program that use the data check it just before the use, and report what is wrong to the source.",
+      "aliases": [
+        "Check Before Use"
+      ],
+      "path": "19-architecture-patterns/Check Where the Data Is Used.md"
     },
     {
       "id": "DA-PAT-0066",
@@ -6277,6 +6403,31 @@
         "covers_this_version": true
       },
       "path": "19-architecture-patterns/File Exchange.md"
+    },
+    {
+      "id": "DA-PAT-0151",
+      "type": "pattern",
+      "title": "Full Care for Critical Data",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Give a critical data element an owner, a limit, a known origin and checks from the source to its use.",
+      "aliases": [
+        "Critical Data Element Management",
+        "CDE Controls"
+      ],
+      "path": "19-architecture-patterns/Full Care for Critical Data.md"
     },
     {
       "id": "DA-PAT-0036",
@@ -9373,6 +9524,30 @@
       "path": "19-architecture-patterns/anti-patterns/Data Swamp.md"
     },
     {
+      "id": "DA-APT-0029",
+      "type": "anti-pattern",
+      "title": "Everything Is Critical",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "common-practice",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.",
+      "aliases": [
+        "Too Many Critical Data Elements"
+      ],
+      "path": "19-architecture-patterns/anti-patterns/Everything Is Critical.md"
+    },
+    {
       "id": "DA-APT-0004",
       "type": "anti-pattern",
       "title": "Governance as Afterthought",
@@ -10865,6 +11040,31 @@
       "path": "20-architecture-decisions/records/Select Interaction Style Between Systems.md"
     },
     {
+      "id": "DA-ADR-0049",
+      "type": "decision",
+      "title": "Select Level of Care for a Data Element",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Reusable decision record for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is used, or the basic rules for all data.",
+      "aliases": [
+        "Is This Data Element Critical",
+        "Critical Data Element Test"
+      ],
+      "path": "20-architecture-decisions/records/Select Level of Care for a Data Element.md"
+    },
+    {
       "id": "DA-ADR-0008",
       "type": "decision",
       "title": "Select Master Data Hub Style",
@@ -11763,6 +11963,28 @@
       "path": "21-assessments/criteria/Migration Is Reconciled.md"
     },
     {
+      "id": "DA-TPL-0005",
+      "type": "template",
+      "title": "Critical Data Element Register",
+      "domain": "Data Governance",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "What to write down about each critical data element - why it is critical, who owns it, where it is, when it is good enough and which check guards it.",
+      "aliases": [
+        "CDE Register",
+        "Fields for a Critical Data Element",
+        "Critical Data List"
+      ],
+      "path": "22-templates/Critical Data Element Register.md"
+    },
+    {
       "id": "DA-TPL-0003",
       "type": "template",
       "title": "Data Model Review Checklist",
@@ -11845,7 +12067,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "summary": "Template specifying the mandatory and optional metadata for a data asset type across the nine metadata categories.",
@@ -13173,6 +13395,30 @@
       "path": "25-decision-intelligence/decision-trees/Interaction Style Decision Tree.md"
     },
     {
+      "id": "DA-DTR-0036",
+      "type": "decision-tree",
+      "title": "Level of Care for a Data Element Decision Tree",
+      "domain": "Decision Intelligence",
+      "layer": [
+        "business",
+        "logical"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Finds out with at most five questions whether a data element is critical for a use, and how much care it needs.",
+      "aliases": [
+        "Critical Data Element Decision Tree"
+      ],
+      "path": "25-decision-intelligence/decision-trees/Level of Care for a Data Element Decision Tree.md"
+    },
+    {
       "id": "DA-DTR-0003",
       "type": "decision-tree",
       "title": "Master Data Architecture Decision Tree",
@@ -14088,6 +14334,23 @@
       "path": "25-decision-intelligence/scoring-models/Interaction Style Scoring Model.md"
     },
     {
+      "id": "DA-SCM-0036",
+      "type": "scoring-model",
+      "title": "Level of Care for a Data Element Scoring Model",
+      "domain": "Decision Intelligence",
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "low",
+      "epistemic_status": "expert-interpretation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "Comparison of full care, a check where the data is used, and basic rules for all data, on faults found, proof, work, speed and reach.",
+      "path": "25-decision-intelligence/scoring-models/Level of Care for a Data Element Scoring Model.md"
+    },
+    {
       "id": "DA-SCM-0003",
       "type": "scoring-model",
       "title": "Master Data Hub Style Scoring Model",
@@ -14897,6 +15160,11 @@
       "target": "DA-STD-0004"
     },
     {
+      "source": "DA-CON-0053",
+      "type": "related-to",
+      "target": "DA-CON-0021"
+    },
+    {
       "source": "DA-CON-0016",
       "type": "governed-by",
       "target": "DA-CON-0018"
@@ -15045,6 +15313,16 @@
       "source": "DA-GOV-0002",
       "type": "realizes",
       "target": "DA-PRI-0003"
+    },
+    {
+      "source": "DA-MTH-0012",
+      "type": "related-to",
+      "target": "DA-CON-0053"
+    },
+    {
+      "source": "DA-CON-0021",
+      "type": "supported-by",
+      "target": "DA-MTH-0012"
     },
     {
       "source": "DA-PRI-0001",
@@ -15892,6 +16170,16 @@
       "target": "DA-PAT-0042"
     },
     {
+      "source": "DA-CON-0021",
+      "type": "supported-by",
+      "target": "DA-RAR-0005"
+    },
+    {
+      "source": "DA-CON-0018",
+      "type": "supported-by",
+      "target": "DA-RAR-0005"
+    },
+    {
       "source": "DA-RAR-0004",
       "type": "realizes",
       "target": "DA-CON-0024"
@@ -16052,6 +16340,11 @@
       "target": "DA-CON-0046"
     },
     {
+      "source": "DA-PAT-0153",
+      "type": "realizes",
+      "target": "DA-CON-0021"
+    },
+    {
       "source": "DA-PAT-0006",
       "type": "realizes",
       "target": "DA-CON-0029"
@@ -16130,6 +16423,11 @@
       "source": "DA-PAT-0130",
       "type": "realizes",
       "target": "DA-CON-0036"
+    },
+    {
+      "source": "DA-PAT-0152",
+      "type": "realizes",
+      "target": "DA-CON-0053"
     },
     {
       "source": "DA-PAT-0066",
@@ -16475,6 +16773,11 @@
       "source": "DA-PAT-0090",
       "type": "governed-by",
       "target": "DA-CON-0045"
+    },
+    {
+      "source": "DA-PAT-0151",
+      "type": "realizes",
+      "target": "DA-CON-0053"
     },
     {
       "source": "DA-PAT-0036",
@@ -17197,6 +17500,16 @@
       "target": "DA-APT-0007"
     },
     {
+      "source": "DA-PAT-0151",
+      "type": "mitigates",
+      "target": "DA-APT-0029"
+    },
+    {
+      "source": "DA-PAT-0153",
+      "type": "mitigates",
+      "target": "DA-APT-0029"
+    },
+    {
       "source": "DA-APT-0004",
       "type": "violates",
       "target": "DA-PRI-0009"
@@ -17747,6 +18060,26 @@
       "target": "DA-ADR-0024"
     },
     {
+      "source": "DA-ADR-0049",
+      "type": "decided-by",
+      "target": "DA-ROL-0001"
+    },
+    {
+      "source": "DA-ADR-0049",
+      "type": "supported-by",
+      "target": "DA-DTR-0036"
+    },
+    {
+      "source": "DA-ADR-0049",
+      "type": "depends-on",
+      "target": "DA-PRI-0001"
+    },
+    {
+      "source": "DA-CON-0053",
+      "type": "decided-by",
+      "target": "DA-ADR-0049"
+    },
+    {
       "source": "DA-ADR-0008",
       "type": "decided-by",
       "target": "DA-ROL-0010"
@@ -18140,6 +18473,11 @@
       "source": "DA-ACR-0010",
       "type": "part-of",
       "target": "DA-ASM-0002"
+    },
+    {
+      "source": "DA-RAR-0005",
+      "type": "supported-by",
+      "target": "DA-TPL-0005"
     },
     {
       "source": "DA-CTL-0003",
@@ -19220,6 +19558,26 @@
       "source": "DA-DTR-0016",
       "type": "warns-against",
       "target": "DA-APT-0012"
+    },
+    {
+      "source": "DA-DTR-0036",
+      "type": "recommends",
+      "target": "DA-PAT-0151"
+    },
+    {
+      "source": "DA-DTR-0036",
+      "type": "recommends",
+      "target": "DA-PAT-0152"
+    },
+    {
+      "source": "DA-DTR-0036",
+      "type": "recommends",
+      "target": "DA-PAT-0153"
+    },
+    {
+      "source": "DA-DTR-0036",
+      "type": "warns-against",
+      "target": "DA-APT-0029"
     },
     {
       "source": "DA-DTR-0003",
@@ -20303,6 +20661,31 @@
     },
     {
       "source": "DA-SCM-0016",
+      "type": "part-of",
+      "target": "DA-FWK-0001"
+    },
+    {
+      "source": "DA-SCM-0036",
+      "type": "assesses",
+      "target": "DA-PAT-0151"
+    },
+    {
+      "source": "DA-SCM-0036",
+      "type": "assesses",
+      "target": "DA-PAT-0152"
+    },
+    {
+      "source": "DA-SCM-0036",
+      "type": "assesses",
+      "target": "DA-PAT-0153"
+    },
+    {
+      "source": "DA-ADR-0049",
+      "type": "supported-by",
+      "target": "DA-SCM-0036"
+    },
+    {
+      "source": "DA-SCM-0036",
       "type": "part-of",
       "target": "DA-FWK-0001"
     },

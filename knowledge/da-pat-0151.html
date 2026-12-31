@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Care for Critical Data · Architecture Knowledge Graph</title>
+<meta name="description" content="Give a critical data element an owner, a limit, a known origin and checks from the source to its use.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-pat-0151.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Full Care for Critical Data">
+<meta property="og:description" content="Give a critical data element an owner, a limit, a known origin and checks from the source to its use.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-pat-0151.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 496 of the 507 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-pattern"></span>Pattern · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Full Care for Critical Data</h1>
+  <p class="lead">Give a critical data element an owner, a limit, a known origin and checks from the source to its use.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Problem</h2>
+<p>A fault in this piece of data does serious harm, and nobody would notice it in time.</p>
+<h2>Context</h2>
+<p>A few elements on which payments, legal reports, safety or large decisions depend.</p>
+<h2>Forces</h2>
+<ul>
+<li>Being sure that it is right vs. the work that this asks, every month.</li>
+</ul>
+<h2>Solution</h2>
+<p>Put the element in the <a class="ref t-tool" href="../knowledge/da-tpl-0005.html">Critical Data Element Register</a>, and arrange six things:</p>
+<ol>
+<li><strong>One owner</strong>, with time, who decides what is right.</li>
+<li><strong>One meaning</strong>, for all systems in which it is stored.</li>
+<li><strong>A known origin</strong>: each step from the first entry to the use, also the steps by hand.</li>
+<li><strong>A limit</strong>: when is it good enough?</li>
+<li><strong>Two checks</strong>: where it is entered, and just before its use. Agree what happens when it fails.</li>
+<li><strong>Notice of changes</strong> to everybody who uses it.</li>
+</ol>
+<p>For a calculated element, do the same for the elements from which it is made.</p>
+<h2>Architecture</h2>
+<pre tabindex="0" role="group" aria-label="Text block: Architecture"><code class="language-text">entry → check → system → ... each step known ... → check → use
+          └───────── faults → owner ─────────────────┘
+</code></pre>
+<h2>Advantages</h2>
+<ul>
+<li>Faults are found before they do harm.</li>
+<li>You can show others how a figure came about.</li>
+</ul>
+<h2>Disadvantages</h2>
+<ul>
+<li>It is work that never ends.</li>
+</ul>
+<h2>Risks</h2>
+<ul>
+<li>The list gets too long → <a class="ref t-anti" href="../knowledge/da-apt-0029.html">Everything Is Critical</a>.</li>
+<li>The owner has no time → <a class="ref t-anti" href="../knowledge/da-apt-0008.html">Ownership in Name Only</a>.</li>
+</ul>
+<h2>When to Use</h2>
+<ul>
+<li>A fault does serious harm, and is not noticed in time by itself.</li>
+</ul>
+<h2>When Not to Use</h2>
+<ul>
+<li>Somebody always notices and repairs it before it does harm → <a class="ref t-pattern" href="../knowledge/da-pat-0152.html">Check Where the Data Is Used</a>.</li>
+</ul>
+<h2>Alternatives</h2>
+<p><a class="ref t-pattern" href="../knowledge/da-pat-0152.html">Check Where the Data Is Used</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0153.html">Basic Rules for All Data</a>.</p>
+<h2>Examples</h2>
+<ul>
+<li>A hospital guards the weight of children, because the dose of a medicine depends on it. The value is checked at entry, and again when a medicine is ordered.</li>
+</ul>
+<h2>Related Decisions</h2>
+<ul>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0049.html">Select Level of Care for a Data Element</a></li>
+<li><a class="ref t-decision" href="../knowledge/da-adr-0026.html">Select Where Data Quality Is Checked</a></li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PAT-0151</code></dd><dt>Type</dt><dd>Pattern</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Example product</dt><dd>None. It is a way to divide care and attention. A catalogue or a program for checks can help, but is not needed.</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/19-architecture-patterns/Full%20Care%20for%20Critical%20Data.md">19-architecture-patterns/Full Care for Critical Data.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0029.html">Everything Is Critical</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0053.html">Critical Data Element</a><span class="muted">Concept</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0036.html">Level of Care for a Data Element Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>recommended-by</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0036.html">Level of Care for a Data Element Decision Tree</a><span class="muted">Decision tree</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf">https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf</a></li><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-PAT-0151%20-%20Full%20Care%20for%20Critical%20Data">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 507 objects, 1278 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

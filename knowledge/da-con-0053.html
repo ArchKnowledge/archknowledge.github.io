@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Data Element · Architecture Knowledge Graph</title>
+<meta name="description" content="A piece of data on which an important decision, a duty or the work itself depends, and which does serious harm there when it is wrong, missing or late.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-con-0053.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Critical Data Element">
+<meta property="og:description" content="A piece of data on which an important decision, a duty or the work itself depends, and which does serious harm there when it is wrong, missing or late.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-con-0053.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 496 of the 507 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-concept"></span>Concept · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Critical Data Element</h1>
+  <p class="lead">A piece of data on which an important decision, a duty or the work itself depends, and which does serious harm there when it is wrong, missing or late.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Definition</h2>
+<p>A Critical Data Element is a piece of data on which an important decision, a duty or the work itself depends, and which does serious harm there when it is wrong, missing or late.</p>
+<h2>Explanation</h2>
+<p>An organisation has thousands of fields, and nobody can guard them all equally well. So pick out the few that really matter, and give those more care.</p>
+<p>Two things have to be true together:</p>
+<ol>
+<li><strong>It is used for something important</strong>: a payment, a legal report, the safety of people, or a decision of the board.</li>
+<li><strong>A fault does serious harm</strong>, and is not noticed by itself in time.</li>
+</ol>
+<p>The same field can be critical for one use and not for another. A date of birth decides about the dose of a medicine for a child, but hardly matters for a newsletter. So always write down <strong>for which use</strong> it is critical.</p>
+<h2>Distinctions</h2>
+<ul>
+<li>Element ≠ column. "Date of birth" is one element. It can be a column in six systems, with six names.</li>
+<li>Critical ≠ confidential. The opening hours of an emergency post are public and critical. A private note can be confidential and hardly used. Confidential data has its own rules; see <a class="ref t-gov" href="../knowledge/da-ctl-0008.html">Security Classification Control</a>.</li>
+<li>Critical ≠ <a class="ref t-concept" href="../knowledge/da-con-0025.html">Master Data</a>. Much master data is critical, but not every field of it. A measured value that is no master data can be critical too.</li>
+<li>Critical ≠ of bad quality. A critical element can be perfectly fine. It gets care so that it stays like that.</li>
+</ul>
+<p>Supervisors can use a narrower meaning. For large banks in the euro area, the European Central Bank means the data from which the most important risk figures are calculated.</p>
+<h2>Examples</h2>
+<ul>
+<li>For an energy company: the bank account number for refunds, the meter reading for bills, and the address for a gas leak.</li>
+<li>Usually not critical: a fax number.</li>
+</ul></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-CON-0053</code></dd><dt>Type</dt><dd>Concept</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>common-practice</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/06-data-governance/Critical%20Data%20Element.md">06-data-governance/Critical Data Element.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0049.html">Select Level of Care for a Data Element</a><span class="muted">Decision</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0152.html">Check Where the Data Is Used</a><span class="muted">Pattern</span></td></tr><tr><td><code>realized-by</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0151.html">Full Care for Critical Data</a><span class="muted">Pattern</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-tool" href="../knowledge/da-mth-0012.html">Finding Critical Data Elements</a><span class="muted">Method</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf">https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf</a></li><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>Microsoft, Critical data elements in Unified Catalog, <a href="https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements">https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-CON-0053%20-%20Critical%20Data%20Element">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 507 objects, 1278 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -12,7 +12,7 @@
   "confidence": "high",
   "epistemic_status": "common-practice",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "created": "2026-09-29",
   "updated": "2026-12-31",
   "definition": "The degree to which data is fit for its intended uses, assessed against explicit requirements along defined quality dimensions.",
@@ -33,6 +33,12 @@
       "direction": "out",
       "target": "DA-CON-0016",
       "title": "Metadata"
+    },
+    {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-MTH-0012",
+      "title": "Finding Critical Data Elements"
     },
     {
       "type": "measured-by",
@@ -71,6 +77,12 @@
       "title": "Data Quality Gate"
     },
     {
+      "type": "supported-by",
+      "direction": "out",
+      "target": "DA-RAR-0005",
+      "title": "Critical Data Element Reference Architecture"
+    },
+    {
       "type": "decided-by",
       "direction": "out",
       "target": "DA-ADR-0026",
@@ -89,10 +101,22 @@
       "title": "Data Debt"
     },
     {
+      "type": "related-to",
+      "direction": "in",
+      "target": "DA-CON-0053",
+      "title": "Critical Data Element"
+    },
+    {
       "type": "dependency-of",
       "direction": "in",
       "target": "DA-CON-0024",
       "title": "Data Migration"
+    },
+    {
+      "type": "realized-by",
+      "direction": "in",
+      "target": "DA-PAT-0153",
+      "title": "Basic Rules for All Data"
     },
     {
       "type": "realized-by",
@@ -147,5 +171,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Quality\n\n## Definition\n\nData Quality is the degree to which data is fit for its intended uses, assessed against explicit requirements along defined [[Data Quality Dimension|quality dimensions]].\n\n## Explanation\n\nQuality is **relative to use**: the same data can be adequate for trend reporting and inadequate for invoicing. Therefore quality requirements must be explicit, owned and measurable. Architecture contributes by: placing controls near the source ([[Quality Is Managed at the Source]]), building [[Data Quality Gate|quality gates]] into flows, providing lineage for root-cause analysis, and designing models that prevent invalid states.\n\nRelevant standards include [[ISO IEC 25012 Data Quality Model]] (a quality model for data) and [[ISO 8000 Data Quality]] (a series on data quality and master data exchange).\n\n## Distinctions\n\n- Data quality vs **data validation**: validation is one mechanism to check quality rules.\n- Data quality vs **metadata quality**: metadata has quality too (completeness of definitions, accuracy of lineage).\n\n## Examples\n\n- \"99.5% of active policies have a valid postal code, so that letters arrive\": a use, and a requirement that you can measure. For a count per country, the same data would be good enough with far fewer postal codes.\n"
+  "body_markdown": "# Data Quality\n\n## Definition\n\nData Quality is the degree to which data is fit for its intended uses, assessed against explicit requirements along defined [[Data Quality Dimension|quality dimensions]].\n\n## Explanation\n\nNot all data needs the same care. [[Select Level of Care for a Data Element]] helps to find the few pieces that do.\n\nQuality is **relative to use**: the same data can be adequate for trend reporting and inadequate for invoicing. Therefore quality requirements must be explicit, owned and measurable. Architecture contributes by: placing controls near the source ([[Quality Is Managed at the Source]]), building [[Data Quality Gate|quality gates]] into flows, providing lineage for root-cause analysis, and designing models that prevent invalid states.\n\nRelevant standards include [[ISO IEC 25012 Data Quality Model]] (a quality model for data) and [[ISO 8000 Data Quality]] (a series on data quality and master data exchange).\n\n## Distinctions\n\n- Data quality vs **data validation**: validation is one mechanism to check quality rules.\n- Data quality vs **metadata quality**: metadata has quality too (completeness of definitions, accuracy of lineage).\n\n## Examples\n\n- \"99.5% of active policies have a valid postal code, so that letters arrive\": a use, and a requirement that you can measure. For a count per country, the same data would be good enough with far fewer postal codes.\n"
 }

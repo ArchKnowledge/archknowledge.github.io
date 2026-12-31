@@ -1,0 +1,72 @@
+{
+  "id": "DA-APT-0029",
+  "type": "anti-pattern",
+  "title": "Everything Is Critical",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.",
+  "aliases": [
+    "Too Many Critical Data Elements"
+  ],
+  "path": "19-architecture-patterns/anti-patterns/Everything Is Critical.md",
+  "relationships": [
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0151",
+      "title": "Full Care for Critical Data"
+    },
+    {
+      "type": "mitigated-by",
+      "direction": "in",
+      "target": "DA-PAT-0153",
+      "title": "Basic Rules for All Data"
+    },
+    {
+      "type": "warned-against-by",
+      "direction": "in",
+      "target": "DA-DTR-0036",
+      "title": "Level of Care for a Data Element Decision Tree"
+    }
+  ],
+  "sources": [
+    "UK Government, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
+    "Microsoft, Critical data elements in Unified Catalog, https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, guidance, identify your critical data",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Critical data elements",
+      "date": "2026-12-31",
+      "note": "Grade C, a supplier about its own product, which it is ending. Supports: one critical data element stands for columns with different names in several tables, and guarding the quality of all data alike is impractical and costly. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Everything Is Critical\n\n## Problem\n\nEvery department wants its own fields on the list, and nobody dares to say no. In the end there are hundreds of critical elements, and they are guarded as badly as all the others.\n\n## Symptoms\n\n- Nobody can name the ten most important elements.\n- Most elements have no check, or an owner who does not know it.\n- Nothing ever leaves the list.\n\n## Root Causes\n\n- It began with a list of all fields, and not with an important use.\n- \"Critical\" was asked without \"for what?\" and \"what happens when it is wrong?\".\n- Being on the list seems to say that your work is important.\n\n## Consequences\n\n- The work of guarding is spread so thin that real faults are missed.\n- People stop taking the word seriously.\n\n## Detection\n\n- Take ten elements from the list, and ask who solved the last fault in each. If nobody knows, the list is only paper.\n\n## Remediation\n\n- Write the use and the harm behind each element. Remove those for which nobody can.\n- Let whoever adds one also name its owner and its check.\n- Set a limit for each use, for example ten.\n\n## Alternative Patterns\n\n[[Full Care for Critical Data]] for a few; [[Basic Rules for All Data]] for the rest.\n\n## When It May Be Acceptable\n\nWhen a law or supervisor names a long list. Then keep that list, and mark within it what does the most harm.\n"
+}

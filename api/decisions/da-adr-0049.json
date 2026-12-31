@@ -1,0 +1,302 @@
+{
+  "decision": {
+    "id": "DA-ADR-0049",
+    "title": "Select Level of Care for a Data Element"
+  },
+  "tree": {
+    "id": "DA-DTR-0036",
+    "title": "Level of Care for a Data Element Decision Tree",
+    "version": "0.1.0"
+  },
+  "draft": true,
+  "decided_by": "The Data Owner",
+  "start": "q1",
+  "facts": {
+    "element.important_use": {
+      "fact": "element.important_use",
+      "question": "Does an important decision, a duty, a payment or the safety of people depend on this piece of data?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "element.serious_harm": {
+      "fact": "element.serious_harm",
+      "question": "Would it do serious harm if it were wrong, missing or late?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "element.demanded_by_law": {
+      "fact": "element.demanded_by_law",
+      "question": "Does a law, a supervisor or a contract demand that you guard this data or can show where it comes from?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "element.noticed_in_time": {
+      "fact": "element.noticed_in_time",
+      "question": "Would somebody always notice a fault before it does harm, and be able to put it right?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    },
+    "element.is_calculated": {
+      "fact": "element.is_calculated",
+      "question": "Is it calculated from other data?",
+      "type": "boolean",
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "candidates": [
+        true,
+        false
+      ]
+    }
+  },
+  "nodes": {
+    "q1": {
+      "fact": "element.important_use",
+      "question": "Does an important decision, a duty, a payment or the safety of people depend on this piece of data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q2"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "basic"
+        }
+      }
+    },
+    "q2": {
+      "fact": "element.serious_harm",
+      "question": "Would it do serious harm if it were wrong, missing or late?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q3"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "basic"
+        }
+      }
+    },
+    "q3": {
+      "fact": "element.demanded_by_law",
+      "question": "Does a law, a supervisor or a contract demand that you guard this data or can show where it comes from?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "next": "q5"
+        },
+        "no": {
+          "label": "no",
+          "next": "q4"
+        }
+      }
+    },
+    "q4": {
+      "fact": "element.noticed_in_time",
+      "question": "Would somebody always notice a fault before it does harm, and be able to put it right?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "check_at_use"
+        },
+        "no": {
+          "label": "no",
+          "next": "q5"
+        }
+      }
+    },
+    "q5": {
+      "fact": "element.is_calculated",
+      "question": "Is it calculated from other data?",
+      "test": null,
+      "answers": {
+        "yes": {
+          "label": "yes",
+          "outcome": "critical_with_sources"
+        },
+        "no": {
+          "label": "no",
+          "outcome": "critical"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "basic": {
+      "label": "Not critical: the basic rules for all data are enough",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0153",
+          "title": "Basic Rules for All Data",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0153.html",
+          "summary": "Give all data the same few simple rules, and keep extra care for the data that can do harm.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "Faults stay in the data until somebody stumbles over them."
+          ],
+          "risks": [
+            "The use changes, and the data has become critical without anybody noticing. Ask again with each new use."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0029",
+          "title": "Everything Is Critical",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0029.html",
+          "summary": "The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "The work of guarding is spread so thin that real faults are missed.",
+            "People stop taking the word seriously."
+          ],
+          "remediation": [
+            "Write the use and the harm behind each element. Remove those for which nobody can.",
+            "Let whoever adds one also name its owner and its check.",
+            "Set a limit for each use, for example ten."
+          ]
+        }
+      ]
+    },
+    "check_at_use": {
+      "label": "Important, but a check just before the use is enough",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0152",
+          "title": "Check Where the Data Is Used",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0152.html",
+          "summary": "Let the people or the program that use the data check it just before the use, and report what is wrong to the source.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 1 source",
+          "disadvantages": [
+            "It protects only this use. Others can still use the wrong value.",
+            "A fault is found late, when there is little time to solve it."
+          ],
+          "risks": [
+            "People repair the value for themselves and tell nobody → Repair in Every Report.",
+            "Under pressure of time, the check is skipped."
+          ]
+        }
+      ],
+      "avoid": []
+    },
+    "critical_with_sources": {
+      "label": "Critical: give full care to this figure and to the data that it is made from",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0151",
+          "title": "Full Care for Critical Data",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0151.html",
+          "summary": "Give a critical data element an owner, a limit, a known origin and checks from the source to its use.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It is work that never ends."
+          ],
+          "risks": [
+            "The list gets too long → Everything Is Critical.",
+            "The owner has no time → Ownership in Name Only."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0029",
+          "title": "Everything Is Critical",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0029.html",
+          "summary": "The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "The work of guarding is spread so thin that real faults are missed.",
+            "People stop taking the word seriously."
+          ],
+          "remediation": [
+            "Write the use and the harm behind each element. Remove those for which nobody can.",
+            "Let whoever adds one also name its owner and its check.",
+            "Set a limit for each use, for example ten."
+          ]
+        }
+      ]
+    },
+    "critical": {
+      "label": "Critical: give this element full care",
+      "next": null,
+      "options": [
+        {
+          "id": "DA-PAT-0151",
+          "title": "Full Care for Critical Data",
+          "status": "proposed",
+          "href": "knowledge/da-pat-0151.html",
+          "summary": "Give a critical data element an owner, a limit, a known origin and checks from the source to its use.",
+          "trust": "Pattern, medium confidence, not reviewed yet, 2 sources",
+          "disadvantages": [
+            "It is work that never ends."
+          ],
+          "risks": [
+            "The list gets too long → Everything Is Critical.",
+            "The owner has no time → Ownership in Name Only."
+          ]
+        }
+      ],
+      "avoid": [
+        {
+          "id": "DA-APT-0029",
+          "title": "Everything Is Critical",
+          "status": "proposed",
+          "href": "knowledge/da-apt-0029.html",
+          "summary": "The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.",
+          "trust": "Anti-pattern, medium confidence, not reviewed yet, 2 sources",
+          "consequences": [
+            "The work of guarding is spread so thin that real faults are missed.",
+            "People stop taking the word seriously."
+          ],
+          "remediation": [
+            "Write the use and the harm behind each element. Remove those for which nobody can.",
+            "Let whoever adds one also name its owner and its check.",
+            "Set a limit for each use, for example ten."
+          ]
+        }
+      ]
+    }
+  }
+}

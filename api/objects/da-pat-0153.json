@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0153",
+  "type": "pattern",
+  "title": "Basic Rules for All Data",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Give all data the same few simple rules, and keep extra care for the data that can do harm.",
+  "aliases": [
+    "Basic Data Care",
+    "Minimum Data Quality"
+  ],
+  "path": "19-architecture-patterns/Basic Rules for All Data.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0021",
+      "title": "Data Quality"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0029",
+      "title": "Everything Is Critical"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0036",
+      "title": "Level of Care for a Data Element Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0036",
+      "title": "Level of Care for a Data Element Scoring Model"
+    }
+  ],
+  "sources": [
+    "UK Government, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance",
+    "Microsoft, Critical data elements in Unified Catalog, https://learn.microsoft.com/en-us/purview/unified-catalog-critical-data-elements"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "UK Government, guidance, identify your critical data",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Microsoft, Critical data elements",
+      "date": "2026-12-31",
+      "note": "Grade C, a supplier about its own product, which it is ending. Supports: one critical data element stands for columns with different names in several tables, and guarding the quality of all data alike is impractical and costly. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Basic Rules for All Data\n\n## Problem\n\nMost data does no serious harm when something is wrong with it. Without any rules it still becomes a mess.\n\n## Context\n\nAll data that is not critical. That is nearly everything.\n\n## Forces\n\n- Order for everybody vs. no more work than it is worth.\n\n## Solution\n\nA few rules that hold for everything, and that ask hardly any work:\n\n- every set of data has an owner and a short description;\n- programs refuse values that cannot exist, such as a date in month 13;\n- it is known how confidential the data is, and how long it is kept;\n- somebody who sees a fault knows where to report it.\n\n## Architecture\n\n```text\nall data: owner, description, simple checks at entry, confidentiality, period\n   \u2514 a few elements: extra care\n```\n\n## Advantages\n\n- Cheap, and the same everywhere.\n- Leaves time for what matters most.\n\n## Disadvantages\n\n- Faults stay in the data until somebody stumbles over them.\n\n## Risks\n\n- The use changes, and the data has become critical without anybody noticing. Ask again with each new use.\n\n## When to Use\n\n- Nothing important depends on it, or a fault does little harm.\n\n## When Not to Use\n\n- A fault does serious harm \u2192 [[Full Care for Critical Data]] or [[Check Where the Data Is Used]].\n\n## Alternatives\n\n[[Check Where the Data Is Used]], [[Full Care for Critical Data]].\n\n## Examples\n\n- The preferred language for a newsletter. When it is wrong, the reader changes it.\n\n## Related Decisions\n\n- [[Select Level of Care for a Data Element]]\n"
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Critical Data Elements · Architecture Knowledge Graph</title>
+<meta name="description" content="The questions to detect, recognise, register and manage critical data elements, working back from an important use to the fields behind it.">
+<link rel="canonical" href="https://archknowledge.github.io/knowledge/da-mth-0012.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Knowledge Graph">
+<meta property="og:title" content="Finding Critical Data Elements">
+<meta property="og:description" content="The questions to detect, recognise, register and manage critical data elements, working back from an important use to the fields behind it.">
+<meta property="og:url" content="https://archknowledge.github.io/knowledge/da-mth-0012.html">
+<meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Architecture Knowledge Graph: open, connected knowledge for data, information and enterprise architecture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="akg-root" content="../">
+<script src="../assets/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Architecture Knowledge Graph — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 16 8l10 16M6 24h20M16 8v16" /><circle cx="16" cy="8" r="3"/><circle cx="6" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><circle cx="16" cy="24" r="2.2"/></svg>
+      <span>Architecture<br>Knowledge Graph</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+<li><a href="../why.html">Why</a></li>
+<li><a href="../knowledge-graph.html">Knowledge Graph</a></li>
+<li><a href="../explore.html" aria-current="page">Explore</a></li>
+<li><a href="../decide.html">Decide</a></li>
+<li><a href="../governance.html">Governance</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../search.html">Search</a></li>
+        <li><a class="gh" href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 496 of the 507 topics, and approved 0.</p>
+
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-tool"></span>Method · <a href="../explore/data-governance.html">Data Governance</a></p>
+  <h1>Finding Critical Data Elements</h1>
+  <p class="lead">The questions to detect, recognise, register and manage critical data elements, working back from an important use to the fields behind it.</p>
+  
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <div class="object-grid">
+    <div class="object-body"><h2>Purpose</h2>
+<p>Find the few pieces of data that really must be right, in one or two meetings. Do not start with a list of all fields: start with what may not go wrong.</p>
+<h2>Steps</h2>
+<h3>1. Detect: where can wrong data do harm?</h3>
+<p>Ask people who decide, pay, report or help customers:</p>
+<ol>
+<li>Which decision, report or payment may really not go wrong?</li>
+<li>What did it cost the last time that a figure was wrong?</li>
+<li>Which figures do a supervisor, a court, the board or the public hold us to?</li>
+<li>For what would we have to stop the work, if the data was not there tomorrow?</li>
+<li>Which figure do you check again yourself, because you do not trust it?</li>
+</ol>
+<p>Take <strong>one</strong> answer, and work back: from which fields is it made, and where do they come from?</p>
+<p>Systems can give hints as well: a field that is used in many reports, that is in a legal report, or that often causes faults. A hint is not proof. A program or an AI assistant may propose, and a person decides.</p>
+<h3>2. Recognise: is this one really critical?</h3>
+<p>Ask for each field:</p>
+<ol>
+<li>For which use is it needed?</li>
+<li>What happens when it is wrong? And when it is missing, or a day late?</li>
+<li>Would somebody notice in time? How?</li>
+<li>Is there another field that could be used instead?</li>
+<li>Is it calculated? Then ask the same about what it is made of.</li>
+</ol>
+<p><a class="ref t-decision" href="../knowledge/da-adr-0049.html">Select Level of Care for a Data Element</a> leads from these answers to an advice. If more than about one in ten fields passes, the questions were answered too mildly.</p>
+<h3>3. Register: what must we know about it?</h3>
+<ol>
+<li>What does it mean, in one sentence that everybody understands?</li>
+<li>Who decides what is right, and who solves a fault?</li>
+<li>In which systems is it stored, and which one leads?</li>
+<li>How does it get from there to its use? Where does somebody change it by hand?</li>
+<li>When is it good enough? For example: filled in for 99 of 100 customers, and not older than a day.</li>
+</ol>
+<p>Write the answers in the <a class="ref t-tool" href="../knowledge/da-tpl-0005.html">Critical Data Element Register</a>.</p>
+<h3>4. Manage: does it stay right?</h3>
+<ol>
+<li>Which check runs, how often, and who sees the result?</li>
+<li>What do we do when a check fails: warn, or stop the use?</li>
+<li>How soon must a fault be solved?</li>
+<li>Who hears it before the field changes?</li>
+<li>When do we look again whether it is still critical?</li>
+</ol>
+<h2>Inputs</h2>
+<p>One important use, somebody who answers for it, somebody who knows the systems, and the known faults.</p>
+<h2>Outputs</h2>
+<p>A list of at most ten elements for each use, each with a reason, an owner, a limit and one check.</p>
+<h2>When to Use</h2>
+<ul>
+<li>With a new report, law or system, after a serious fault, and when nobody knows where to begin with data quality.</li>
+</ul>
+<p>The numbers of ten elements and one in ten fields are our own rule of thumb.</p></div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-MTH-0012</code></dd><dt>Type</dt><dd>Method</dd><dt>Domain</dt><dd><a href="../explore/data-governance.html">Data Governance</a></dd><dt>Layer</dt><dd>business, logical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/06-data-governance/methods/Finding%20Critical%20Data%20Elements.md">06-data-governance/methods/Finding Critical Data Elements.md</a></dd></dl>
+      <h2>Relationships</h2>
+      <table class='rels'><tbody><tr><td><code>related-to</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0053.html">Critical Data Element</a><span class="muted">Concept</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0021.html">Data Quality</a><span class="muted">Concept</span></td></tr></tbody></table>
+      <h2>Sources</h2><ul><li>UK Government, The Government Data Quality Framework: guidance, <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance</a></li><li>European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf">https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf</a></li></ul>
+      <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-MTH-0012%20-%20Finding%20Critical%20Data%20Elements">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
+    </aside>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">Architecture Knowledge Graph</p>
+      <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+    </div>
+    <div>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 507 objects, 1278 typed relationships.</p>
+      <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
+      <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
+      <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

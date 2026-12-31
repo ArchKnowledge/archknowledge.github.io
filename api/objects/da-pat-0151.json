@@ -1,0 +1,79 @@
+{
+  "id": "DA-PAT-0151",
+  "type": "pattern",
+  "title": "Full Care for Critical Data",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "logical"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "common-practice",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "Give a critical data element an owner, a limit, a known origin and checks from the source to its use.",
+  "aliases": [
+    "Critical Data Element Management",
+    "CDE Controls"
+  ],
+  "path": "19-architecture-patterns/Full Care for Critical Data.md",
+  "relationships": [
+    {
+      "type": "realizes",
+      "direction": "out",
+      "target": "DA-CON-0053",
+      "title": "Critical Data Element"
+    },
+    {
+      "type": "mitigates",
+      "direction": "out",
+      "target": "DA-APT-0029",
+      "title": "Everything Is Critical"
+    },
+    {
+      "type": "recommended-by",
+      "direction": "in",
+      "target": "DA-DTR-0036",
+      "title": "Level of Care for a Data Element Decision Tree"
+    },
+    {
+      "type": "assessed-by",
+      "direction": "in",
+      "target": "DA-SCM-0036",
+      "title": "Level of Care for a Data Element Scoring Model"
+    }
+  ],
+  "sources": [
+    "European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf",
+    "UK Government, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "ECB 2024, sections 3.3 to 3.5",
+      "date": "2026-12-31",
+      "note": "Grade A for what this supervisor expects of large banks. Supports: owners for critical data elements from beginning to end, uniform definitions, the origin of data down to the field, checks from the first system to the report, tolerances, and control over work by hand. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "UK Government, guidance, identify your critical data",
+      "date": "2026-12-31",
+      "note": "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic",
+      "data-architecture"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Full Care for Critical Data\n\n## Problem\n\nA fault in this piece of data does serious harm, and nobody would notice it in time.\n\n## Context\n\nA few elements on which payments, legal reports, safety or large decisions depend.\n\n## Forces\n\n- Being sure that it is right vs. the work that this asks, every month.\n\n## Solution\n\nPut the element in the [[Critical Data Element Register]], and arrange six things:\n\n1. **One owner**, with time, who decides what is right.\n2. **One meaning**, for all systems in which it is stored.\n3. **A known origin**: each step from the first entry to the use, also the steps by hand.\n4. **A limit**: when is it good enough?\n5. **Two checks**: where it is entered, and just before its use. Agree what happens when it fails.\n6. **Notice of changes** to everybody who uses it.\n\nFor a calculated element, do the same for the elements from which it is made.\n\n## Architecture\n\n```text\nentry \u2192 check \u2192 system \u2192 ... each step known ... \u2192 check \u2192 use\n          \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 faults \u2192 owner \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n## Advantages\n\n- Faults are found before they do harm.\n- You can show others how a figure came about.\n\n## Disadvantages\n\n- It is work that never ends.\n\n## Risks\n\n- The list gets too long \u2192 [[Everything Is Critical]].\n- The owner has no time \u2192 [[Ownership in Name Only]].\n\n## When to Use\n\n- A fault does serious harm, and is not noticed in time by itself.\n\n## When Not to Use\n\n- Somebody always notices and repairs it before it does harm \u2192 [[Check Where the Data Is Used]].\n\n## Alternatives\n\n[[Check Where the Data Is Used]], [[Basic Rules for All Data]].\n\n## Examples\n\n- A hospital guards the weight of children, because the dose of a medicine depends on it. The value is checked at entry, and again when a medicine is ordered.\n\n## Related Decisions\n\n- [[Select Level of Care for a Data Element]]\n- [[Select Where Data Quality Is Checked]]\n"
+}
