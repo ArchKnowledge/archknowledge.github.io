@@ -9,15 +9,15 @@
   "confidence": "low",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-12-23",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.",
   "last_review": {
     "by": "DaLuSt",
-    "date": "2026-12-30",
-    "version": "0.2.0",
-    "next": "2028-12-30",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
     "covers_this_version": true
   },
   "path": "25-decision-intelligence/scoring-models/Migration Approach Scoring Model.md",
@@ -39,6 +39,12 @@
       "direction": "out",
       "target": "DA-PAT-0134",
       "title": "Migration with a Running Copy"
+    },
+    {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0139",
+      "title": "Small Job by Hand"
     },
     {
       "type": "part-of",
@@ -70,6 +76,14 @@
       "version": "0.2.0",
       "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197",
       "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The scores were shown to the reviewer, without the reasons."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251",
+      "note": "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."
     }
   ],
   "governance": {
@@ -80,7 +94,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Migration Approach Scoring Model\n\n## Purpose\n\nMake the trade-offs between migration approaches explicit. The [[Data Migration Approach Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Short interruption (w1) | Small impact when something goes wrong (w1) | Learning along the way (w1) | Few temporary interfaces (w1) | Short total duration (w1) | Works for data that cannot be split (w1) | Weighted |\n|---|---|---|---|---|---|---|---|\n| [[Big Bang Data Migration]] | 1 | 1 | 2 | 5 | 4 | 5 | 60.0% |\n| [[Phased Data Migration]] | 4 | 4 | 5 | 1 | 2 | 1 | 56.7% |\n| [[Migration with a Running Copy]] | 5 | 2 | 3 | 2 | 3 | 5 | 66.7% |\n\nWhy these scores:\n\n- **[[Big Bang Data Migration]]**\n    - Short interruption, 1: The systems stop during the whole switch.\n    - Small impact when something goes wrong, 1: All risk comes together in one moment, and going back is hard once people work in the new system.\n    - Learning along the way, 2: Only rehearsals show what will go wrong.\n    - Few temporary interfaces, 5: Old and new never have to run side by side.\n    - Short total duration, 4: There is one switch, although rehearsals take time.\n    - Works for data that cannot be split, 5: Everything moves at once, so nothing has to be split.\n- **[[Phased Data Migration]]**\n    - Short interruption, 4: Each wave needs only a short stop.\n    - Small impact when something goes wrong, 4: A problem affects one wave, not everyone.\n    - Learning along the way, 5: Every wave improves the next one.\n    - Few temporary interfaces, 1: Old and new must be kept in step until the last wave.\n    - Short total duration, 2: Several waves together take longer.\n    - Works for data that cannot be split, 1: Needs boundaries that do not cut through shared data.\n- **[[Migration with a Running Copy]]**\n    - Short interruption, 5: People wait only a few minutes, during the switch.\n    - Small impact when something goes wrong, 2: Everybody still switches at once, although the comparison beforehand finds many problems.\n    - Learning along the way, 3: You can compare with real data for weeks, but nobody works in the new system yet.\n    - Few temporary interfaces, 2: The stream of changes has to be built, and is thrown away afterwards.\n    - Short total duration, 3: One switch, after the time that is needed to build and compare the copy.\n    - Works for data that cannot be split, 5: Everything is copied and switched together, so nothing has to be split.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Migration Approach Scoring Model\" --weight downtime=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "body_markdown": "# Migration Approach Scoring Model\n\n## Purpose\n\nMake the trade-offs between migration approaches explicit. The [[Data Migration Approach Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Short interruption (w1) | Small impact when something goes wrong (w1) | Learning along the way (w1) | Few temporary interfaces (w1) | Short total duration (w1) | Works for data that cannot be split (w1) | Weighted |\n|---|---|---|---|---|---|---|---|\n| [[Big Bang Data Migration]] | 1 | 1 | 2 | 5 | 4 | 5 | 60.0% |\n| [[Phased Data Migration]] | 4 | 4 | 5 | 1 | 2 | 1 | 56.7% |\n| [[Migration with a Running Copy]] | 5 | 2 | 3 | 2 | 3 | 5 | 66.7% |\n| [[Small Job by Hand]] | 3 | 4 | 4 | 5 | 3 | 4 | 76.7% |\n\nWhy these scores:\n\n- **[[Big Bang Data Migration]]**\n    - Short interruption, 1: The systems stop during the whole switch.\n    - Small impact when something goes wrong, 1: All risk comes together in one moment, and going back is hard once people work in the new system.\n    - Learning along the way, 2: Only rehearsals show what will go wrong.\n    - Few temporary interfaces, 5: Old and new never have to run side by side.\n    - Short total duration, 4: There is one switch, although rehearsals take time.\n    - Works for data that cannot be split, 5: Everything moves at once, so nothing has to be split.\n- **[[Phased Data Migration]]**\n    - Short interruption, 4: Each wave needs only a short stop.\n    - Small impact when something goes wrong, 4: A problem affects one wave, not everyone.\n    - Learning along the way, 5: Every wave improves the next one.\n    - Few temporary interfaces, 1: Old and new must be kept in step until the last wave.\n    - Short total duration, 2: Several waves together take longer.\n    - Works for data that cannot be split, 1: Needs boundaries that do not cut through shared data.\n- **[[Migration with a Running Copy]]**\n    - Short interruption, 5: People wait only a few minutes, during the switch.\n    - Small impact when something goes wrong, 2: Everybody still switches at once, although the comparison beforehand finds many problems.\n    - Learning along the way, 3: You can compare with real data for weeks, but nobody works in the new system yet.\n    - Few temporary interfaces, 2: The stream of changes has to be built, and is thrown away afterwards.\n    - Short total duration, 3: One switch, after the time that is needed to build and compare the copy.\n    - Works for data that cannot be split, 5: Everything is copied and switched together, so nothing has to be split.\n- **[[Small Job by Hand]]**\n    - Short interruption, 3: People can go on, but changes in those days have to be made in both systems.\n    - Small impact when something goes wrong, 4: Every record is checked, and the old data stays as it was.\n    - Learning along the way, 4: People see each strange record while they move it.\n    - Few temporary interfaces, 5: Nothing is built between old and new.\n    - Short total duration, 3: A few days for little data, and not possible for much.\n    - Works for data that cannot be split, 4: Everything moves in the same few days, so nothing has to be split.\n\nOnly in some situations:\n\n- **[[Small Job by Hand]]** takes part only when: Is it so little data that people can move it with their own hands and check every record within a few days? \u2192 yes\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Migration Approach Scoring Model\" --weight downtime=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
   "scoring_model": {
     "scale": {
       "min": 1,
@@ -174,6 +188,31 @@
           "interfaces": "The stream of changes has to be built, and is thrown away afterwards.",
           "duration": "One switch, after the time that is needed to build and compare the copy.",
           "inseparable": "Everything is copied and switched together, so nothing has to be split."
+        }
+      },
+      {
+        "option": "[[Small Job by Hand]]",
+        "only_when": [
+          {
+            "fact": "migration.few_records",
+            "equals": true
+          }
+        ],
+        "scores": {
+          "downtime": 3,
+          "impact": 4,
+          "learning": 4,
+          "interfaces": 5,
+          "duration": 3,
+          "inseparable": 4
+        },
+        "because": {
+          "downtime": "People can go on, but changes in those days have to be made in both systems.",
+          "impact": "Every record is checked, and the old data stays as it was.",
+          "learning": "People see each strange record while they move it.",
+          "interfaces": "Nothing is built between old and new.",
+          "duration": "A few days for little data, and not possible for much.",
+          "inseparable": "Everything moves in the same few days, so nothing has to be split."
         }
       }
     ]

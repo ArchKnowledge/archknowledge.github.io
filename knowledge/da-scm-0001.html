@@ -54,7 +54,7 @@
   <h1>History Strategy Scoring Model</h1>
   <p class="lead">Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-30. Nobody has approved it yet.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Compare history patterns once the <a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a> has narrowed the options, making the trade-offs explicit and adjustable.</p>
@@ -109,6 +109,15 @@
 <td>2</td>
 <td>56.0%</td>
 </tr>
+<tr>
+<td><a class="ref t-pattern" href="../knowledge/da-pat-0141.html">Dated Copy</a></td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+<td>5</td>
+<td>5</td>
+<td>68.0%</td>
+</tr>
 </tbody>
 </table></div>
 <p>Why these scores:</p>
@@ -145,6 +154,18 @@
 <li>Tool and platform support, 2: Needs an event store and its own projections.</li>
 </ul>
 </li>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0141.html">Dated Copy</a></strong><ul>
+<li>Retroactive corrections, 1: A copy stays as it was, so a later correction is not in it.</li>
+<li>Query simplicity, 5: One date is one list.</li>
+<li>Change intent captured, 1: Does not even show when a value changed.</li>
+<li>Low implementation effort, 5: One copy at each fixed moment, and the daily system does not change.</li>
+<li>Tool and platform support, 5: Every database and spreadsheet can copy a table.</li>
+</ul>
+</li>
+</ul>
+<p>Only in some situations:</p>
+<ul>
+<li><strong><a class="ref t-pattern" href="../knowledge/da-pat-0141.html">Dated Copy</a></strong> takes part only when: Is it enough to know how the data was at a few fixed moments, such as the end of each year? → yes</li>
 </ul>
 <p>Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).</p>
 <!-- END GENERATED -->
@@ -157,9 +178,9 @@
 <h2>Limitations</h2>
 <p>Scores are not measurements. The model does not replace the requirement analysis in <a class="ref t-principle" href="../knowledge/da-pri-0010.html">Historical Requirements Are Explicit</a>; it helps compare options that already satisfy it.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0001</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-30</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/History%20Strategy%20Scoring%20Model.md">25-decision-intelligence/scoring-models/History Strategy Scoring Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-SCM-0001</code></dd><dt>Type</dt><dd>Scoring model</dd><dt>Domain</dt><dd><a href="../explore/decision-intelligence.html">Decision Intelligence</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>low</dd><dt>Epistemic status</dt><dd>expert-interpretation</dd><dt>Version</dt><dd>0.4.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/25-decision-intelligence/scoring-models/History%20Strategy%20Scoring%20Model.md">25-decision-intelligence/scoring-models/History Strategy Scoring Model.md</a></dd></dl>
       <h2>Relationships</h2>
-      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0003.html">Slowly Changing Dimension Type 2</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0001.html">Insurance Policy History Example</a><span class="muted">Example</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a><span class="muted">Decision</span></td></tr></tbody></table>
+      <table class='rels'><tbody><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0001.html">Bitemporal Data Model</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0141.html">Dated Copy</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0004.html">Event Sourcing</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0003.html">Slowly Changing Dimension Type 2</a><span class="muted">Pattern</span></td></tr><tr><td><code>assesses</code></td><td><a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a><span class="muted">Pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-decision" href="../knowledge/da-fwk-0001.html">Architecture Decision Framework</a><span class="muted">Framework</span></td></tr><tr><td><code>consumed-by</code></td><td><a class="ref t-concept" href="../knowledge/da-exa-0001.html">Insurance Policy History Example</a><span class="muted">Example</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>
       <h2>Feedback</h2><p><a href="https://tally.so/r/0QN1YP?page=DA-SCM-0001%20-%20History%20Strategy%20Scoring%20Model">Give feedback on this page</a> — report an error, something unclear or missing, or a source.</p>
     </aside>
@@ -173,7 +194,7 @@
       <p class="muted">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
     </div>
     <div>
-      <p class="muted">Generated from the knowledge graph on 2026-12-31: 461 objects, 1166 typed relationships.</p>
+      <p class="muted">Generated from the knowledge graph on 2026-12-31: 461 objects, 1173 typed relationships.</p>
       <p class="muted"><a href="https://tally.so/r/0QN1YP?page=">Send feedback</a> · <a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph">Source repository</a></p>
       <p class="muted">© 2026 Architecture Knowledge Graph project. Knowledge under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Referenced standards belong to their issuing organisations.</p>
       <p class="muted"><a href="../review.html">Review</a> · <a href="../privacy.html">Privacy</a></p>

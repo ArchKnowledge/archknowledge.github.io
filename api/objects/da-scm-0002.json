@@ -9,15 +9,15 @@
   "confidence": "low",
   "epistemic_status": "expert-interpretation",
   "owner": "unassigned",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "created": "2026-12-23",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "summary": "Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.",
   "last_review": {
     "by": "DaLuSt",
-    "date": "2026-12-30",
-    "version": "0.3.0",
-    "next": "2028-12-30",
+    "date": "2026-12-31",
+    "version": "0.4.0",
+    "next": "2028-12-31",
     "covers_this_version": true
   },
   "path": "25-decision-intelligence/scoring-models/Integration Style Scoring Model.md",
@@ -53,6 +53,12 @@
       "title": "Data Virtualization"
     },
     {
+      "type": "assesses",
+      "direction": "out",
+      "target": "DA-PAT-0139",
+      "title": "Small Job by Hand"
+    },
+    {
       "type": "part-of",
       "direction": "out",
       "target": "DA-FWK-0001",
@@ -74,6 +80,14 @@
       "version": "0.3.0",
       "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231",
       "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the new scores and two totals."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.4.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251",
+      "note": "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."
     }
   ],
   "governance": {
@@ -84,7 +98,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Integration Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between integration styles explicit. The [[Data Integration Pattern Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Fresh data (w1) | Low load on the source (w1) | Keeps history (w1) | Carries business meaning (w1) | No change to the source application (w1) | Low effort to build and run (w1) | Works when the source is down (w1) | Weighted |\n|---|---|---|---|---|---|---|---|---|\n| [[Batch Extract-Transform-Load]] | 1 | 3 | 3 | 2 | 4 | 4 | 4 | 60.0% |\n| [[Micro-Batch Processing]] | 3 | 2 | 3 | 2 | 4 | 3 | 4 | 60.0% |\n| [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 4 | 68.6% |\n| [[Event-Driven Integration]] | 5 | 4 | 3 | 5 | 2 | 2 | 4 | 71.4% |\n| [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 1 | 54.3% |\n\nWhy these scores:\n\n- **[[Batch Extract-Transform-Load]]**\n    - Fresh data, 1: The data is as old as the last run.\n    - Low load on the source, 3: Reads large sets, but outside busy hours.\n    - Keeps history, 3: Every load can be kept; changes between two loads are lost.\n    - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 4: Simple, easy to restart and to reconcile.\n    - Works when the source is down, 4: The receiver has its own copy, as old as the last run.\n- **[[Micro-Batch Processing]]**\n    - Fresh data, 3: The data is some minutes old.\n    - Low load on the source, 2: Reads the source every few minutes, also in busy hours.\n    - Keeps history, 3: Every load can be kept; changes between two loads are lost.\n    - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 3: Works like batch, but each run has to be finished before the next one starts.\n    - Works when the source is down, 4: The receiver has its own copy, some minutes old.\n- **[[Change Data Capture]]**\n    - Fresh data, 5: Changes arrive shortly after they happen.\n    - Low load on the source, 4: Reads the log instead of the tables.\n    - Keeps history, 4: Passes on every row change, including deletes; the target has to keep them.\n    - Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.\n    - No change to the source application, 4: The application stays as it is, but the database must give access to its log.\n    - Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.\n    - Works when the source is down, 4: The receiver has its own copy; changes wait until the source is back.\n- **[[Event-Driven Integration]]**\n    - Fresh data, 5: Events are passed on as they happen.\n    - Low load on the source, 4: Consumers read the channel, not the operational tables.\n    - Keeps history, 3: A log keeps events for as long as it is set up to; the receiver has to keep them for longer.\n    - Carries business meaning, 5: An event says what happened in business terms.\n    - No change to the source application, 2: The application has to publish the events.\n    - Low effort to build and run, 2: Needs a channel, agreements on events, and receivers that can handle a message twice.\n    - Works when the source is down, 4: The receiver works on with what it has kept; new events wait until the source is back.\n- **[[Data Virtualization]]**\n    - Fresh data, 5: Reads the source at the moment of the question.\n    - Low load on the source, 1: Every question runs on the source systems.\n    - Keeps history, 1: Shows only what the source still has.\n    - Carries business meaning, 3: The view can add shared names and definitions.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 4: Quick to set up; there are no copies to manage.\n    - Works when the source is down, 1: Without the source there is no answer.\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Integration Style Scoring Model\" --weight freshness=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
+  "body_markdown": "# Integration Style Scoring Model\n\n## Purpose\n\nMake the trade-offs between integration styles explicit. The [[Data Integration Pattern Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.\n\n## Criteria\n\n<!-- BEGIN GENERATED -->\n| Option | Fresh data (w1) | Low load on the source (w1) | Keeps history (w1) | Carries business meaning (w1) | No change to the source application (w1) | Low effort to build and run (w1) | Works when the source is down (w1) | Weighted |\n|---|---|---|---|---|---|---|---|---|\n| [[Batch Extract-Transform-Load]] | 1 | 3 | 3 | 2 | 4 | 4 | 4 | 60.0% |\n| [[Micro-Batch Processing]] | 3 | 2 | 3 | 2 | 4 | 3 | 4 | 60.0% |\n| [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 4 | 68.6% |\n| [[Event-Driven Integration]] | 5 | 4 | 3 | 5 | 2 | 2 | 4 | 71.4% |\n| [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 1 | 54.3% |\n| [[Small Job by Hand]] | 1 | 5 | 2 | 3 | 5 | 4 | 4 | 68.6% |\n\nWhy these scores:\n\n- **[[Batch Extract-Transform-Load]]**\n    - Fresh data, 1: The data is as old as the last run.\n    - Low load on the source, 3: Reads large sets, but outside busy hours.\n    - Keeps history, 3: Every load can be kept; changes between two loads are lost.\n    - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 4: Simple, easy to restart and to reconcile.\n    - Works when the source is down, 4: The receiver has its own copy, as old as the last run.\n- **[[Micro-Batch Processing]]**\n    - Fresh data, 3: The data is some minutes old.\n    - Low load on the source, 2: Reads the source every few minutes, also in busy hours.\n    - Keeps history, 3: Every load can be kept; changes between two loads are lost.\n    - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 3: Works like batch, but each run has to be finished before the next one starts.\n    - Works when the source is down, 4: The receiver has its own copy, some minutes old.\n- **[[Change Data Capture]]**\n    - Fresh data, 5: Changes arrive shortly after they happen.\n    - Low load on the source, 4: Reads the log instead of the tables.\n    - Keeps history, 4: Passes on every row change, including deletes; the target has to keep them.\n    - Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.\n    - No change to the source application, 4: The application stays as it is, but the database must give access to its log.\n    - Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.\n    - Works when the source is down, 4: The receiver has its own copy; changes wait until the source is back.\n- **[[Event-Driven Integration]]**\n    - Fresh data, 5: Events are passed on as they happen.\n    - Low load on the source, 4: Consumers read the channel, not the operational tables.\n    - Keeps history, 3: A log keeps events for as long as it is set up to; the receiver has to keep them for longer.\n    - Carries business meaning, 5: An event says what happened in business terms.\n    - No change to the source application, 2: The application has to publish the events.\n    - Low effort to build and run, 2: Needs a channel, agreements on events, and receivers that can handle a message twice.\n    - Works when the source is down, 4: The receiver works on with what it has kept; new events wait until the source is back.\n- **[[Data Virtualization]]**\n    - Fresh data, 5: Reads the source at the moment of the question.\n    - Low load on the source, 1: Every question runs on the source systems.\n    - Keeps history, 1: Shows only what the source still has.\n    - Carries business meaning, 3: The view can add shared names and definitions.\n    - No change to the source application, 4: Needs read access only.\n    - Low effort to build and run, 4: Quick to set up; there are no copies to manage.\n    - Works when the source is down, 1: Without the source there is no answer.\n- **[[Small Job by Hand]]**\n    - Fresh data, 1: As old as the last time that somebody did it.\n    - Low load on the source, 5: One small export, a few times a year.\n    - Keeps history, 2: Only if each export is kept, with its date.\n    - Carries business meaning, 3: The person can explain the figures and add a note.\n    - No change to the source application, 5: Uses the screens and exports that are already there.\n    - Low effort to build and run, 4: Nothing to build or run, but the same work again each time.\n    - Works when the source is down, 4: The receiver has its own copy, as old as the last time.\n\nOnly in some situations:\n\n- **[[Small Job by Hand]]** takes part only when: Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two? \u2192 yes\n\nScale 1\u20135. Weighted score = \u03a3(weight \u00d7 score) / (\u03a3 weights \u00d7 max).\n<!-- END GENERATED -->\n\n## Options\n\nEvery score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.\n\n## How to Use\n\nAll weights start at 1, because the situation decides what matters. Set your own, for example:\n\n`python 00-system/validation/dakb.py score \"Integration Style Scoring Model\" --weight freshness=3`\n\nUse the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.\n\n## Limitations\n\nScores are not measurements. An option with a high total can still fail a requirement that the tree asks about.\n",
   "scoring_model": {
     "scale": {
       "min": 1,
@@ -231,6 +245,33 @@
           "source_change": "Needs read access only.",
           "effort": "Quick to set up; there are no copies to manage.",
           "independence": "Without the source there is no answer."
+        }
+      },
+      {
+        "option": "[[Small Job by Hand]]",
+        "only_when": [
+          {
+            "fact": "integration.rare_and_small",
+            "equals": true
+          }
+        ],
+        "scores": {
+          "freshness": 1,
+          "source_load": 5,
+          "history": 2,
+          "meaning": 3,
+          "source_change": 5,
+          "effort": 4,
+          "independence": 4
+        },
+        "because": {
+          "freshness": "As old as the last time that somebody did it.",
+          "source_load": "One small export, a few times a year.",
+          "history": "Only if each export is kept, with its date.",
+          "meaning": "The person can explain the figures and add a note.",
+          "source_change": "Uses the screens and exports that are already there.",
+          "effort": "Nothing to build or run, but the same work again each time.",
+          "independence": "The receiver has its own copy, as old as the last time."
         }
       }
     ]
