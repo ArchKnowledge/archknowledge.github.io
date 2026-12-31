@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knowledge Change Review Process · Architecture Knowledge Graph</title>
-<meta name="description" content="The pull-request based process by which a proposed change to the knowledge graph is validated, reviewed, decided per governance level, recorded, merged and published.">
+<meta name="description" content="The process by which a proposed change to the knowledge graph is checked, merged and shown on the website, and by which it can later be reviewed and approved in separate steps.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-prc-0001.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Knowledge Change Review Process">
-<meta property="og:description" content="The pull-request based process by which a proposed change to the knowledge graph is validated, reviewed, decided per governance level, recorded, merged and published.">
+<meta property="og:description" content="The process by which a proposed change to the knowledge graph is checked, merged and shown on the website, and by which it can later be reviewed and approved in separate steps.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-prc-0001.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,38 +47,48 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-gov"></span>Process · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
   <h1>Knowledge Change Review Process</h1>
-  <p class="lead">The pull-request based process by which a proposed change to the knowledge graph is validated, reviewed, decided per governance level, recorded, merged and published.</p>
+  <p class="lead">The process by which a proposed change to the knowledge graph is checked, merged and shown on the website, and by which it can later be reviewed and approved in separate steps.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
-<p>Turn "a proposed change to the governed architecture knowledge graph" (a pull request) into an audited decision. Machine-readable: <code>00-system/governance/review-process.yaml</code>.</p>
+<p>Bring a change into the knowledge graph through a pull request, and keep clear what a computer checked, what a person reviewed and what is approved. Machine-readable: <code>00-system/governance/review-process.yaml</code>.</p>
 <h2>Trigger</h2>
 <p>A pull request from a <code>feature/</code>, <code>fix/</code>, <code>schema/</code>, <code>taxonomy/</code> or <code>governance/</code> branch.</p>
 <h2>Steps</h2>
+<p>A change is merged first. Review and approval are separate steps, which can come later.</p>
+<p><strong>Every change</strong></p>
 <ol>
-<li><strong>Submit</strong> — contributor opens the PR with the template; discloses AI assistance.</li>
-<li><strong>Validate</strong> — workflows ci and governance-check; report in the job summary.</li>
-<li><strong>Triage</strong> — domain owner assigns a reviewer, confirms required governance levels.</li>
-<li><strong>Content review</strong> — reviewer applies the <a class="ref t-gov" href="../knowledge/da-gov-0006.html">Knowledge Quality Model</a>.</li>
-<li><strong>Level decisions</strong> — semantic → information model → data architecture → technical (<a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>).</li>
-<li><strong>Record</strong> — governance record added in the same PR.</li>
-<li><strong>Merge</strong> — after code-owner review and green checks.</li>
-<li><strong>Publish</strong> — release tag and publication record.</li>
+<li><strong>Submit</strong> — the contributor opens a pull request with the template, and says whether AI helped.</li>
+<li><strong>Validate</strong> — the workflows ci and governance-check run; the report is in the job summary.</li>
+<li><strong>Merge</strong> — the pull request merges when all required checks pass. It waits for the owner of the repository when somebody else opened it, when it names a person in a role, when it records a person's review, or when it moves a topic beyond <code>proposed</code>.</li>
+<li><strong>Show</strong> — the website follows after every merge. A topic on the website is still <code>proposed</code>: being on the website does not mean that it is approved.</li>
 </ol>
+<p><strong>Review by a person</strong></p>
+<ol start="5">
+<li><strong>Content review</strong> — a reviewer judges the topic with the <a class="ref t-gov" href="../knowledge/da-gov-0006.html">Knowledge Quality Model</a>. The review is recorded in <code>evidence</code> and repeated after two years.</li>
+</ol>
+<p><strong>Approval</strong></p>
+<ol start="6">
+<li><strong>Triage</strong> — the domain owner confirms the governance levels that are needed.</li>
+<li><strong>Level decisions</strong> — semantic → information model → data architecture → technical (<a class="ref t-gov" href="../knowledge/da-gov-0002.html">Decision Rights Model</a>).</li>
+<li><strong>Record</strong> — the governance record is added in the same pull request as the new status.</li>
+<li><strong>Release</strong> — the publisher adds a publication record and tags a release.</li>
+</ol>
+<p>On 31 December 2026, steps 6 to 9 have not been used yet: nothing is approved.</p>
 <h2>Inputs</h2>
 <p>Pull request, validation report, governance levels required.</p>
 <h2>Outputs</h2>
-<p>Merged change, governance record, audit trail.</p>
+<p>A merged change and its history in Git. After a review: a record in <code>evidence</code>. After an approval: a governance record.</p>
 <h2>Roles</h2>
-<p>Contributor, reviewer, domain owner, approvers per level, code owners, publisher — see <code>00-system/governance/roles.yaml</code>.</p></div>
+<p>Contributor, repository owner, reviewer, domain owner, approvers per level, publisher — see <code>00-system/governance/roles.yaml</code>.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRC-0001</code></dd><dt>Type</dt><dd>Process</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/decision-making/Knowledge%20Change%20Review%20Process.md">16-architecture-governance/decision-making/Knowledge Change Review Process.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-PRC-0001</code></dd><dt>Type</dt><dd>Process</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/decision-making/Knowledge%20Change%20Review%20Process.md">16-architecture-governance/decision-making/Knowledge Change Review Process.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0002.html">Separate Decision per Governance Level</a><span class="muted">Governance rule</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0003.html">Separation of Duties in Approval</a><span class="muted">Governance rule</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0001.html">Status Change Requires Governance Record</a><span class="muted">Governance rule</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a><span class="muted">Governance model</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

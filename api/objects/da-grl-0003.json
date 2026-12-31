@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Nobody approves a change they proposed or an object they own.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "16-architecture-governance/decision-making/Separation of Duties in Approval.md",
   "relationships": [
     {
@@ -38,7 +45,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -47,5 +63,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Separation of Duties in Approval\n\n## Rule\n\nA decider in a governance record is neither the record's `proposed_by` nor the object's `owner` (or a member of the owner role).\n\n## Rationale\n\nFour-eyes principle; prevents self-approval.\n\n## Scope\n\nAll governance records.\n\n## Enforcement\n\nAutomated: E096. Machine definition: AR-003.\n\n## Exceptions\n\nNone.\n"
+  "body_markdown": "# Separation of Duties in Approval\n\n## Rule\n\nA decider in a governance record is neither the record's `proposed_by` nor the object's `owner` (or a member of the owner role).\n\n## Rationale\n\nFour-eyes principle; prevents self-approval.\n\n## Scope\n\nAll governance records.\n\n## Enforcement\n\nAutomated: E096. Machine definition: AR-003.\n\n## Exceptions\n\nNone. In a project with one person, that person is also the one who proposes. Reviews are possible then, but nothing can be approved until a second person joins.\n"
 }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Separate Lifecycle Status from Knowledge Quality · Architecture Knowledge Graph</title>
-<meta name="description" content="Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec&#x27;s Draft/Proposed ambiguity with two initial states, and treat the spec&#x27;s `approval_status` as derived from `status`.">
+<meta name="description" content="Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, start at `draft` or `proposed`, and derive the approval status from `status`.">
 <link rel="canonical" href="https://archknowledge.github.io/knowledge/da-adr-0004.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Knowledge Graph">
 <meta property="og:title" content="Separate Lifecycle Status from Knowledge Quality">
-<meta property="og:description" content="Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec&#x27;s Draft/Proposed ambiguity with two initial states, and treat the spec&#x27;s `approval_status` as derived from `status`.">
+<meta property="og:description" content="Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, start at `draft` or `proposed`, and derive the approval status from `status`.">
 <meta property="og:url" content="https://archknowledge.github.io/knowledge/da-adr-0004.html">
 <meta property="og:image" content="https://archknowledge.github.io/assets/link-preview.png">
 <meta property="og:image:width" content="1200">
@@ -47,27 +47,27 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
   <h1>Separate Lifecycle Status from Knowledge Quality</h1>
-  <p class="lead">Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec&#x27;s Draft/Proposed ambiguity with two initial states, and treat the spec&#x27;s `approval_status` as derived from `status`.</p>
+  <p class="lead">Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, start at `draft` or `proposed`, and derive the approval status from `status`.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
-<p>The spec defines a governance lifecycle (§13: Proposed … Retired), a quality status (§17: Draft … Superseded), and an <code>approval_status</code> field (§16). The §13 transition example starts at "Draft → Review" while the lifecycle list starts at "Proposed".</p>
+<p>The first design had three fields: a governance lifecycle (Proposed … Retired), a quality status (Draft … Superseded) and an <code>approval_status</code>. It was not clear whether the lifecycle starts at "Draft" or at "Proposed".</p>
 <h2>Problem</h2>
 <p>How to represent these without redundant, contradictory fields?</p>
 <h2>Options</h2>
 <ol>
 <li>One combined status field.</li>
 <li>Two fields: <code>status</code> (governance lifecycle) and <code>quality</code> (content trust); <code>approval_status</code> derived.</li>
-<li>Three fields as listed in the spec.</li>
+<li>Three fields, as in the first design.</li>
 </ol>
 <h2>Evaluation Criteria</h2>
-<p>Non-redundancy, expressiveness, validator enforceability, fidelity to spec.</p>
+<p>Non-redundancy, expressiveness, validator enforceability, closeness to the first design.</p>
 <h2>Trade-offs</h2>
 <ul>
 <li>Option 1 loses information (a published object can still be of limited quality).</li>
@@ -97,7 +97,7 @@
 <li><a class="ref t-gov" href="../knowledge/da-gov-0006.html">Knowledge Quality Model</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0004</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Separate%20Lifecycle%20Status%20from%20Knowledge%20Quality.md">20-architecture-decisions/records/Separate Lifecycle Status from Knowledge Quality.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0004</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.2</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Separate%20Lifecycle%20Status%20from%20Knowledge%20Quality.md">20-architecture-decisions/records/Separate Lifecycle Status from Knowledge Quality.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decides</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0004.html">Governance Lifecycle</a><span class="muted">Governance model</span></td></tr><tr><td><code>decides</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0006.html">Knowledge Quality Model</a><span class="muted">Governance model</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

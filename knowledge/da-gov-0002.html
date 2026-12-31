@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-gov"></span>Governance model · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
   <h1>Decision Rights Model</h1>
   <p class="lead">Defines the governance decision hierarchy — semantic, information model, data architecture, technical/formal governance — and the decision rights, approvers and evidence per level.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Make explicit <strong>who may decide what at which layer</strong>, so that meaning, representation, realization and implementation are decided by the right roles and in the right order.</p>
@@ -125,13 +125,14 @@ IMPLEMENTATION
 </tr>
 </tbody>
 </table></div>
+<p>Nobody approves their own proposal (<a class="ref t-gov" href="../knowledge/da-grl-0003.html">Separation of Duties in Approval</a>). When the same role proposes and approves, these are two different people.</p>
 <p>"Threshold" (e.g. cross-domain impact, regulatory impact, cost) is organisation-specific and must be set by the <a class="ref t-gov" href="../knowledge/da-rol-0010.html">Enterprise Architect</a>.</p>
 <h2>Escalation</h2>
 <p>Conflicts between levels escalate upward; conflicts between domains at the same level escalate to the <a class="ref t-gov" href="../knowledge/da-rol-0015.html">Architecture Board</a>. Contradictions are flagged and recorded, never silently resolved.</p>
 <h2>Human Decision Rights</h2>
 <p>Automated tools and LLM assistants have <strong>no</strong> decision rights. They may propose, classify, link and validate; approval is always by a human role (<a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a>).</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0002</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.0</dd><dt>Updated</dt><dd>2026-09-29</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/06-data-governance/decision-rights/Decision%20Rights%20Model.md">06-data-governance/decision-rights/Decision Rights Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0002</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/06-data-governance/decision-rights/Decision%20Rights%20Model.md">06-data-governance/decision-rights/Decision Rights Model.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>mitigates</code></td><td><a class="ref t-anti" href="../knowledge/da-apt-0009.html">Data Silos by Design</a><span class="muted">Anti-pattern</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0018.html">Data Governance</a><span class="muted">Concept</span></td></tr><tr><td><code>realizes</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0003.html">Decisions Belong to Their Layer</a><span class="muted">Principle</span></td></tr><tr><td><code>applicable-to</code></td><td><a class="ref t-gov" href="../knowledge/da-grl-0002.html">Separate Decision per Governance Level</a><span class="muted">Governance rule</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0005.html">Architecture Change Process</a><span class="muted">Governance model</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0004.html">Architecture Decision</a><span class="muted">Concept</span></td></tr><tr><td><code>governs</code></td><td><a class="ref t-concept" href="../knowledge/da-con-0003.html">Architecture Layer</a><span class="muted">Concept</span></td></tr><tr><td><code>source-of</code></td><td><a class="ref t-tool" href="../knowledge/da-tpl-0002.html">Governance RACI Matrix</a><span class="muted">Template</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

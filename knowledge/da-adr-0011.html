@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/foundations.html">Foundations</a></p>
   <h1>Search by Keyword Before Adding Embeddings</h1>
   <p class="lead">Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>An AI assistant searches the graph through the MCP server. People ask questions in other words than the graph uses, so a search on words alone misses some of them.</p>
@@ -247,6 +247,32 @@
 </tbody>
 </table></div>
 <p>On the new questions the gain is only one, so most of it comes from questions that were already known. The 60 questions from Stack Exchange stayed at 41 with option 2. A stronger reason is what happens while the graph grows. With only the first 8 decisions in the graph, 128 of the 163 questions were right before the change; with all 22 it was 118. After the change this is 129 and 125.</p>
+<p>On 31 December 2026, with 461 topics and 298 questions, both options were measured again:</p>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table: Trade-offs"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>To explain something</th>
+<th>To decide something</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Keyword</td>
+<td>159 of 217</td>
+<td>67 of 81</td>
+<td>226 of 298</td>
+</tr>
+<tr>
+<td>3. With embeddings</td>
+<td>181 of 217</td>
+<td>62 of 81</td>
+<td>243 of 298</td>
+</tr>
+</tbody>
+</table></div>
+<p>Searching by meaning helps most when somebody wants an explanation. For questions about a decision, keyword search does better.</p>
 <p>Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.</p>
 <h2>Decision</h2>
 <p>Proposed: option 2 for everyone, and option 3 as an optional extra for people who run the MCP server.</p>
@@ -281,7 +307,7 @@
 <li>Measure again when there are real questions from users, or when the graph has grown to several hundred objects.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.5.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0011</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.6.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Search%20by%20Keyword%20Before%20Adding%20Embeddings.md">20-architecture-decisions/records/Search by Keyword Before Adding Embeddings.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>depends-on</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0001.html">Use Markdown and Git as the Initial Knowledge Store</a><span class="muted">Decision</span></td></tr><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a><span class="muted">Governance model</span></td></tr><tr><td><code>related-to</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a><span class="muted">Decision</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

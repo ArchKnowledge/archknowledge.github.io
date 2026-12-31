@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-gov"></span>Governance model · <a href="../explore/architecture-governance.html">Architecture Governance</a></p>
   <h1>Knowledge Quality Model</h1>
   <p class="lead">Quality criteria and quality statuses for knowledge objects, and how quality relates to lifecycle status, confidence and epistemic status.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Purpose</h2>
 <p>Make knowledge trustworthiness explicit and assessable. Machine-readable in <code>00-system/governance/quality-model.yaml</code>.</p>
@@ -164,10 +164,12 @@
 </tr>
 </tbody>
 </table></div>
+<h2>Review by a Person</h2>
+<p>A review is recorded in <code>evidence</code>, with who did it, on which date and for which version. It counts until the content changes (a new major or minor version), and is repeated after two years. A review does not change <code>quality</code> or <code>status</code>: a topic with a review can still be <code>draft</code> and <code>proposed</code>. The label <code>reviewed</code> only comes with the status <code>under-review</code> or later.</p>
 <h2>Epistemic Status and Confidence</h2>
 <p>Every object also declares <code>epistemic_status</code> (verified-fact, external-standard, common-practice, expert-interpretation, recommendation, hypothesis, experimental) and <code>confidence</code> (high/medium/low). See <a class="ref t-decision" href="../knowledge/da-adr-0005.html">Declare Epistemic Status on Every Object</a>.</p></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0006</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/Knowledge%20Quality%20Model.md">16-architecture-governance/Knowledge Quality Model.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-GOV-0006</code></dd><dt>Type</dt><dd>Governance model</dd><dt>Domain</dt><dd><a href="../explore/architecture-governance.html">Architecture Governance</a></dd><dt>Layer</dt><dd>cross-layer</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/16-architecture-governance/Knowledge%20Quality%20Model.md">16-architecture-governance/Knowledge Quality Model.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0005.html">Declare Epistemic Status on Every Object</a><span class="muted">Decision</span></td></tr><tr><td><code>decided-by</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0004.html">Separate Lifecycle Status from Knowledge Quality</a><span class="muted">Decision</span></td></tr><tr><td><code>part-of</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0001.html">Architecture Governance Model</a><span class="muted">Governance model</span></td></tr><tr><td><code>assessed-by</code></td><td><a class="ref t-tool" href="../knowledge/da-asm-0001.html">Knowledge Base Maturity Model</a><span class="muted">Assessment</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

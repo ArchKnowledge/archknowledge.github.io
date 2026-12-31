@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 461 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-decision"></span>Decision · <a href="../explore/foundations.html">Foundations</a></p>
   <h1>Use Markdown and Git as the Initial Knowledge Store</h1>
   <p class="lead">Implement the knowledge graph initially as Markdown files with YAML front matter in a Git repository, navigable in Obsidian, validated by a script.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p>The knowledge base must be personally usable now, governed, and transformable later into another knowledge-store technology.</p>
@@ -100,7 +100,8 @@
 <h2>Consequences</h2>
 <ul>
 <li>Validation is implemented as a script and CI workflow.</li>
-<li>Query capability is limited until export targets are used.</li>
+<li>The tooling answers questions about decisions (<code>dakb.py advise</code>), searches by words, and serves AI assistants through an MCP server.</li>
+<li>For free queries over all relationships, the export to a graph database is still needed.</li>
 </ul>
 <h2>Assumptions</h2>
 <ul>
@@ -116,7 +117,7 @@
 <li><a class="ref t-decision" href="../knowledge/da-adr-0002.html">Use Title-Based File Names for Knowledge Objects</a></li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0001</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.1.1</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Use%20Markdown%20and%20Git%20as%20the%20Initial%20Knowledge%20Store.md">20-architecture-decisions/records/Use Markdown and Git as the Initial Knowledge Store.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-ADR-0001</code></dd><dt>Type</dt><dd>Decision</dd><dt>Domain</dt><dd><a href="../explore/foundations.html">Foundations</a></dd><dt>Layer</dt><dd>technical</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>high</dd><dt>Epistemic status</dt><dd>recommendation</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/20-architecture-decisions/records/Use%20Markdown%20and%20Git%20as%20the%20Initial%20Knowledge%20Store.md">20-architecture-decisions/records/Use Markdown and Git as the Initial Knowledge Store.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>governed-by</code></td><td><a class="ref t-gov" href="../knowledge/da-gov-0007.html">Knowledge Repository Governance</a><span class="muted">Governance model</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0040.html">Keep a Small Format for Architecture Rules</a><span class="muted">Decision</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0035.html">Run the MCP Server Locally</a><span class="muted">Decision</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0011.html">Search by Keyword Before Adding Embeddings</a><span class="muted">Decision</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0003.html">Store Typed Relationships as Front-Matter Keys</a><span class="muted">Decision</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0002.html">Use Title-Based File Names for Knowledge Objects</a><span class="muted">Decision</span></td></tr><tr><td><code>dependency-of</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0043.html">Use w3id.org for Permanent Addresses</a><span class="muted">Decision</span></td></tr><tr><td><code>supports</code></td><td><a class="ref t-principle" href="../knowledge/da-pri-0009.html">Governance Is Embedded in Delivery</a><span class="muted">Principle</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

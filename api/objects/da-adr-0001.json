@@ -12,10 +12,17 @@
   "confidence": "high",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
   "updated": "2026-12-31",
   "summary": "Implement the knowledge graph initially as Markdown files with YAML front matter in a Git repository, navigable in Obsidian, validated by a script.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "20-architecture-decisions/records/Use Markdown and Git as the Initial Knowledge Store.md",
   "relationships": [
     {
@@ -68,7 +75,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -77,5 +93,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Use Markdown and Git as the Initial Knowledge Store\n\n## Context\n\nThe knowledge base must be personally usable now, governed, and transformable later into another knowledge-store technology.\n\n## Problem\n\nWhich storage and change-management mechanism to use for version 0.1?\n\n## Options\n\n1. Markdown + YAML front matter + Git (+ Obsidian as viewer).\n2. A graph database (property graph or RDF triple store) from the start.\n3. A wiki or document-management system.\n\n## Evaluation Criteria\n\nHuman readability, machine readability, change governance, tooling cost, portability, graph navigation.\n\n## Trade-offs\n\n| Option | Gains | Losses |\n|---|---|---|\n| Markdown + Git | readable, diffable, PR-based governance, free, portable | no query language, validation must be built |\n| Graph database | queries, constraints | lower readability, no PR review, lock-in early |\n| Wiki | easy editing | weak structure and validation |\n\n## Decision\n\nProposed: option 1. Typed relationships live in front matter so the files can be exported to a graph (`dakb.py export` produces JSON, CSV and RDF Turtle).\n\n## Consequences\n\n- Validation is implemented as a script and CI workflow.\n- Query capability is limited until export targets are used.\n\n## Assumptions\n\n- Repository stays below a few thousand objects for the Markdown phase.\n\n## Constraints\n\n- Must open in Obsidian.\n\n## Related Architecture\n\n- [[Store Typed Relationships as Front-Matter Keys]]\n- [[Use Title-Based File Names for Knowledge Objects]]\n"
+  "body_markdown": "# Use Markdown and Git as the Initial Knowledge Store\n\n## Context\n\nThe knowledge base must be personally usable now, governed, and transformable later into another knowledge-store technology.\n\n## Problem\n\nWhich storage and change-management mechanism to use for version 0.1?\n\n## Options\n\n1. Markdown + YAML front matter + Git (+ Obsidian as viewer).\n2. A graph database (property graph or RDF triple store) from the start.\n3. A wiki or document-management system.\n\n## Evaluation Criteria\n\nHuman readability, machine readability, change governance, tooling cost, portability, graph navigation.\n\n## Trade-offs\n\n| Option | Gains | Losses |\n|---|---|---|\n| Markdown + Git | readable, diffable, PR-based governance, free, portable | no query language, validation must be built |\n| Graph database | queries, constraints | lower readability, no PR review, lock-in early |\n| Wiki | easy editing | weak structure and validation |\n\n## Decision\n\nProposed: option 1. Typed relationships live in front matter so the files can be exported to a graph (`dakb.py export` produces JSON, CSV and RDF Turtle).\n\n## Consequences\n\n- Validation is implemented as a script and CI workflow.\n- The tooling answers questions about decisions (`dakb.py advise`), searches by words, and serves AI assistants through an MCP server.\n- For free queries over all relationships, the export to a graph database is still needed.\n\n## Assumptions\n\n- Repository stays below a few thousand objects for the Markdown phase.\n\n## Constraints\n\n- Must open in Obsidian.\n\n## Related Architecture\n\n- [[Store Typed Relationships as Front-Matter Keys]]\n- [[Use Title-Based File Names for Knowledge Objects]]\n"
 }

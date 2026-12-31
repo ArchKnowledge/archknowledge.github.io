@@ -12,10 +12,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Quality criteria and quality statuses for knowledge objects, and how quality relates to lifecycle status, confidence and epistemic status.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "16-architecture-governance/Knowledge Quality Model.md",
   "relationships": [
     {
@@ -44,7 +51,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -53,5 +69,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Knowledge Quality Model\n\n## Purpose\n\nMake knowledge trustworthiness explicit and assessable. Machine-readable in `00-system/governance/quality-model.yaml`.\n\n## Scope\n\nAll knowledge objects.\n\n## Quality Criteria\n\n| Criterion | Question | Automatable check |\n|---|---|---|\n| Accuracy | Is it correct? | \u2014 (review) |\n| Completeness | Are required sections and metadata present? | yes: required fields/sections |\n| Consistency | Consistent terminology and relationships? | partly: terminology, link resolution |\n| Traceability | Traceable to sources and related objects? | partly: sources, relationships |\n| Currency | Up to date? | partly: the date of the last review |\n| Applicability | Context and limits stated? | partly: \"When not to use\", \"Exceptions\" sections |\n| Clarity | Understandable? | \u2014 (review) |\n| Reusability | Reusable across contexts? | \u2014 (review) |\n| Authority | Backed by source or authorized approval? | partly: sources, status |\n| Confidence | Declared confidence matches evidence? | \u2014 (review) |\n\n## Quality Statuses\n\n| Quality | Meaning | Compatible lifecycle status |\n|---|---|---|\n| draft | unreviewed | any |\n| reviewed | read by reviewer | under-review or later |\n| validated | checked against criteria and sources | validated or later |\n| authoritative | approved reference knowledge; not to be overwritten without explicit approval | approved, published, implemented |\n| deprecated | no longer recommended | deprecated, retired |\n| superseded | replaced; requires `superseded-by` | deprecated, retired |\n\n## Epistemic Status and Confidence\n\nEvery object also declares `epistemic_status` (verified-fact, external-standard, common-practice, expert-interpretation, recommendation, hypothesis, experimental) and `confidence` (high/medium/low). See [[Declare Epistemic Status on Every Object]].\n"
+  "body_markdown": "# Knowledge Quality Model\n\n## Purpose\n\nMake knowledge trustworthiness explicit and assessable. Machine-readable in `00-system/governance/quality-model.yaml`.\n\n## Scope\n\nAll knowledge objects.\n\n## Quality Criteria\n\n| Criterion | Question | Automatable check |\n|---|---|---|\n| Accuracy | Is it correct? | \u2014 (review) |\n| Completeness | Are required sections and metadata present? | yes: required fields/sections |\n| Consistency | Consistent terminology and relationships? | partly: terminology, link resolution |\n| Traceability | Traceable to sources and related objects? | partly: sources, relationships |\n| Currency | Up to date? | partly: the date of the last review |\n| Applicability | Context and limits stated? | partly: \"When not to use\", \"Exceptions\" sections |\n| Clarity | Understandable? | \u2014 (review) |\n| Reusability | Reusable across contexts? | \u2014 (review) |\n| Authority | Backed by source or authorized approval? | partly: sources, status |\n| Confidence | Declared confidence matches evidence? | \u2014 (review) |\n\n## Quality Statuses\n\n| Quality | Meaning | Compatible lifecycle status |\n|---|---|---|\n| draft | unreviewed | any |\n| reviewed | read by reviewer | under-review or later |\n| validated | checked against criteria and sources | validated or later |\n| authoritative | approved reference knowledge; not to be overwritten without explicit approval | approved, published, implemented |\n| deprecated | no longer recommended | deprecated, retired |\n| superseded | replaced; requires `superseded-by` | deprecated, retired |\n\n## Review by a Person\n\nA review is recorded in `evidence`, with who did it, on which date and for which version. It counts until the content changes (a new major or minor version), and is repeated after two years. A review does not change `quality` or `status`: a topic with a review can still be `draft` and `proposed`. The label `reviewed` only comes with the status `under-review` or later.\n\n## Epistemic Status and Confidence\n\nEvery object also declares `epistemic_status` (verified-fact, external-standard, common-practice, expert-interpretation, recommendation, hypothesis, experimental) and `confidence` (high/medium/low). See [[Declare Epistemic Status on Every Object]].\n"
 }
