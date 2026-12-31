@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Checklist for reviewing a data model at its layer, derived from the principles, patterns and anti-patterns in this knowledge base.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "22-templates/Data Model Review Checklist.md",
   "relationships": [
     {
@@ -46,8 +53,25 @@
       "title": "Architecture Review Control"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Regulation (EU) 2016/679, article 5, https://gdpr-info.eu/art-5-gdpr/"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Regulation (EU) 2016/679, article 5, read at gdpr-info.eu",
+      "date": "2026-12-31",
+      "note": "Grade A for the text of the law, on a site that is not of the EU. Supports check 9: personal data is limited to what is necessary for the purpose. The other checks are our own. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -56,5 +80,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Data Model Review Checklist\n\n## Purpose\n\nStructured review of a [[Data Model]] submission.\n\n## Template\n\n| # | Check | Source knowledge | Result (yes/no/n.a.) | Note |\n|---|---|---|---|---|\n| 1 | The model states its layer (conceptual / information / logical / physical). | [[Architecture Layer]] | | |\n| 2 | Every entity/class links to a governed concept. | [[Concept-to-Model Traceability]] | | |\n| 3 | No attribute carries more than one meaning. | [[Overloaded Attribute]] | | |\n| 4 | History requirements are stated per entity and the mechanism is justified. | [[Historical Requirements Are Explicit]] | | |\n| 5 | Authoritative source is identified for shared entities. | [[Each Data Element Has an Authoritative Source]] | | |\n| 6 | Reference data uses governed code lists. | [[Reference Data]] | | |\n| 7 | Quality rules are specified for critical attributes. | [[Data Quality Rule Specification]] | | |\n| 8 | Classification is set for sensitive data. | [[Security Classification Control]] | | |\n| 9 | Decisions taken are recorded as ADRs. | [[Architecture Decisions Are Traceable]] | | |\n| 10 | No decisions belonging to another layer are made implicitly. | [[Decisions Belong to Their Layer]] | | |\n\n## Usage Guidance\n\nBinary results are intentional: the checklist gates approval; maturity is assessed separately.\n"
+  "body_markdown": "# Data Model Review Checklist\n\n## Purpose\n\nStructured review of a [[Data Model]] submission.\n\n## Template\n\n| # | Check | Source knowledge | Result (yes/no/n.a.) | Note |\n|---|---|---|---|---|\n| 1 | The model states its layer (conceptual / information / logical / physical). | [[Architecture Layer]] | | |\n| 2 | Every entity/class links to a governed concept. | [[Concept-to-Model Traceability]] | | |\n| 3 | No attribute carries more than one meaning. | [[Overloaded Attribute]] | | |\n| 4 | History requirements are stated per entity and the mechanism is justified. | [[Historical Requirements Are Explicit]] | | |\n| 5 | Authoritative source is identified for shared entities. | [[Each Data Element Has an Authoritative Source]] | | |\n| 6 | Reference data uses governed code lists. | [[Reference Data]] | | |\n| 7 | Quality rules are specified for critical attributes. | [[Data Quality Rule Specification]] | | |\n| 8 | Classification is set for sensitive data. | [[Security Classification Control]] | | |\n| 9 | All personal data in the model is needed for its purpose. | [[Data Protection by Design]] | | |\n| 10 | Decisions taken are recorded as ADRs. | [[Architecture Decisions Are Traceable]] | | |\n| 11 | No decisions belonging to another layer are made implicitly. | [[Decisions Belong to Their Layer]] | | |\n\n## Usage Guidance\n\nBinary results are intentional: the checklist gates approval; maturity is assessed separately.\n"
 }

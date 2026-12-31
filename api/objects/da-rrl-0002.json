@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "summary": "If a data interface is used across teams or by several consumers, recommend governing it with a data contract.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "25-decision-intelligence/recommendation-rules/Cross-Team Interfaces Need a Data Contract.md",
   "relationships": [
     {
@@ -40,8 +47,25 @@
       "title": "Select Data Integration Style"
     }
   ],
-  "sources": [],
-  "evidence": [],
+  "sources": [
+    "Harrer & Wider, Data Contracts, martinfowler.com, 2026-11-18, https://martinfowler.com/articles/data-contracts.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Harrer & Wider 2026, Data-first vs. Contract-first, and The Story of Versioning and Breaking Changes",
+      "date": "2026-12-31",
+      "note": "Grade C; one author helps to steer a standard for this. Supports: data that is shared with other teams can be put under contract, to make promises explicit and to find breaking changes early. Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -50,7 +74,7 @@
     ],
     "records": []
   },
-  "body_markdown": "# Cross-Team Interfaces Need a Data Contract\n\n## Rule\n\n<!-- BEGIN GENERATED -->\n- **IF** all of:\n  - `integration.cross_team` equals `True`\n- **THEN** recommend: [[Data Contract]]\n- **BECAUSE**: [[Quality Is Managed at the Source]]\n<!-- END GENERATED -->\n\n## Rationale\n\nCross-team interfaces change without notice unless producer obligations are explicit and enforced.\n\n## Evidence\n\nCommon practice; no verified source attached yet.\n\n## Limitations\n\nContracts covering schema only, without semantics, give false assurance.\n",
+  "body_markdown": "# Cross-Team Interfaces Need a Data Contract\n\n## Rule\n\n<!-- BEGIN GENERATED -->\n- **IF** all of:\n  - `integration.cross_team` equals `True`\n- **THEN** recommend: [[Data Contract]]\n- **BECAUSE**: [[Quality Is Managed at the Source]]\n<!-- END GENERATED -->\n\n## Rationale\n\nCross-team interfaces change without notice unless producer obligations are explicit and enforced.\n\n## Evidence\n\nHarrer and Wider describe the same: when data is already shared with other teams, a contract makes the promises of the provider explicit, and helps to find a breaking change before users are affected.\n\n## Limitations\n\nContracts covering schema only, without semantics, give false assurance.\n",
   "rule": {
     "when": [
       {

@@ -47,14 +47,14 @@
   </div>
 </header>
 <main id="main">
-<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 403 of the 461 topics, and approved 0.</p>
+<p class="preview-bar wrap" role="note">Early preview · Phase 2 of the roadmap · Written with AI assistance: a person has reviewed 430 of the 461 topics, and approved 0.</p>
 
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-concept"></span>Example · <a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></p>
   <h1>Insurance Policy History Example</h1>
   <p class="lead">Fictitious worked example: taking a history-strategy decision for policy data from requirement to recommendation, using the decision tree, a recommendation rule and a scoring model.</p>
   
-  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. Not yet reviewed or approved by a human architect.</p>
+  <p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>proposed</code>, quality <code>draft</code>. DaLuSt reviewed it on 2026-12-31. Nobody has approved it yet.</p>
   <div class="object-grid">
     <div class="object-body"><h2>Context</h2>
 <p><strong>Fictitious.</strong> An insurer replaces its policy administration. Requirement: <a class="ref t-concept" href="../knowledge/da-req-0001.html">Policy State Is Reproducible As Known At Any Past Date</a>. No real organisation, data or outcome is described.</p>
@@ -73,7 +73,7 @@
 <p>Two questions are enough. Three things support the answer or put it in doubt:</p>
 <ul>
 <li><strong>The rule.</strong> <a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a> gives the same advice when the past must also be reproducible, as it must here.</li>
-<li><strong>The scores.</strong> In the <a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a> with its normal weights, the bitemporal model is not first: <a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a> is, because it takes less effort. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.</li>
+<li><strong>The scores.</strong> In the <a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a> with its normal weights, the bitemporal model comes last. Three options that take less effort share the first place: <a class="ref t-pattern" href="../knowledge/da-pat-0002.html">System-Versioned History Table</a>, <a class="ref t-pattern" href="../knowledge/da-pat-0003.html">Slowly Changing Dimension Type 2</a> and <a class="ref t-pattern" href="../knowledge/da-pat-0141.html">Dated Copy</a>. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.</li>
 <li><strong>The downsides.</strong> Writing and asking questions become harder, and more has to be stored. The insurer therefore uses it for policies only, and not for every table.</li>
 </ul>
 <p>The whole answer:</p>
@@ -89,7 +89,7 @@
 <li>A person decides, and writes down why.</li>
 </ul></div>
     <aside class="object-meta" aria-label="Metadata and relationships">
-      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0001</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.2.0</dd><dt>Updated</dt><dd>2026-12-24</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Insurance%20Policy%20History%20Example.md">23-examples/Insurance Policy History Example.md</a></dd></dl>
+      <h2>Metadata</h2><dl><dt>ID</dt><dd><code>DA-EXA-0001</code></dd><dt>Type</dt><dd>Example</dd><dt>Domain</dt><dd><a href="../explore/examples-case-studies.html">Examples &amp; Case Studies</a></dd><dt>Layer</dt><dd>—</dd><dt>Status</dt><dd>proposed</dd><dt>Quality</dt><dd>draft</dd><dt>Confidence</dt><dd>medium</dd><dt>Epistemic status</dt><dd>hypothesis</dd><dt>Version</dt><dd>0.3.0</dd><dt>Updated</dt><dd>2026-12-31</dd><dt>Source file</dt><dd><a href="https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/blob/HEAD/23-examples/Insurance%20Policy%20History%20Example.md">23-examples/Insurance Policy History Example.md</a></dd></dl>
       <h2>Relationships</h2>
       <table class='rels'><tbody><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-dtr-0001.html">Database History Pattern Decision Tree</a><span class="muted">Decision tree</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-scm-0001.html">History Strategy Scoring Model</a><span class="muted">Scoring model</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-rrl-0001.html">Retroactive Corrections Call for Bitemporal History</a><span class="muted">Recommendation rule</span></td></tr><tr><td><code>consumes</code></td><td><a class="ref t-decision" href="../knowledge/da-adr-0006.html">Select Historical Data Strategy</a><span class="muted">Decision</span></td></tr><tr><td><code>depends-on</code></td><td><a class="ref t-concept" href="../knowledge/da-req-0001.html">Policy State Is Reproducible As Known At Any Past Date</a><span class="muted">Requirement</span></td></tr></tbody></table>
       <h2>Sources</h2><p class="muted">No verified source attached yet.</p>

@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-09-29",
+  "updated": "2026-12-31",
   "summary": "Is exactly one authoritative source designated for each shared data element?",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "21-assessments/criteria/Authoritative Sources Are Designated.md",
   "relationships": [
     {
@@ -35,7 +42,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -44,5 +60,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Authoritative Sources Are Designated\n\n## Question\n\nIs exactly one authoritative source designated for each shared data element?\n\n## Criterion\n\nAuthoritative sources are registered for shared data; copies are derived and traceable.\n\n## Evidence\n\nRegister of authoritative sources; integration inventory.\n\n## Scoring Mechanism\n\n1 unknown \u00b7 2 known informally \u00b7 3 registered for master/reference data \u00b7 4 enforced in integration design \u00b7 5 validated automatically\n\n## Interpretation\n\nLow scores coincide with [[Point-to-Point Integration Sprawl]] and conflicting reports.\n\n## Recommended Actions\n\nApply [[Each Data Element Has an Authoritative Source]]; evaluate [[Master Data Hub]] / [[Reference Data Hub]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
+  "body_markdown": "# Authoritative Sources Are Designated\n\n## Question\n\nIs exactly one authoritative source designated for each shared data element?\n\n## Criterion\n\nAuthoritative sources are registered for shared data; copies are derived and traceable.\n\n## Evidence\n\nRegister of authoritative sources; integration inventory.\n\n## Scoring Mechanism\n\n1 unknown \u00b7 2 known informally \u00b7 3 registered for master/reference data \u00b7 4 enforced in integration design \u00b7 5 validated automatically\n\n## Interpretation\n\nLow scores coincide with [[Point-to-Point Integration Sprawl]] and conflicting reports.\n\n## Recommended Actions\n\nApply [[Each Data Element Has an Authoritative Source]]; look first whether [[One Existing System Leads]] is enough; otherwise evaluate [[Master Data Hub]] / [[Reference Data Hub]].\n\n## Related Maturity Level\n\nEvidences level 4 of the practice maturity scale (see [[Data Architecture Practice Assessment]]).\n"
 }

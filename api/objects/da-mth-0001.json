@@ -15,10 +15,17 @@
   "confidence": "medium",
   "epistemic_status": "recommendation",
   "owner": "unassigned",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "created": "2026-09-29",
-  "updated": "2026-12-26",
+  "updated": "2026-12-31",
   "summary": "Derive models layer by layer - governed concepts, then information model, then logical, then physical - keeping a traceability link at every step.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.2.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "02-architecture/methods/Layered Model Derivation.md",
   "relationships": [
     {
@@ -61,6 +68,14 @@
       "ref": "FIPS 184, annex A2.2 and A2.3",
       "date": "2026-12-26",
       "note": "Grade B. Supports in part: first make a data model that does not depend on an application, let users validate it, then transform it into a physical design for the chosen database. Not covered: the step from governed concepts, an information model, and links between the steps. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."
+    },
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.2.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
     }
   ],
   "governance": {
@@ -74,5 +89,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Layered Model Derivation\n\n## Purpose\n\nA repeatable way to go from business meaning to implementation without taking decisions at the wrong layer.\n\n## Steps\n\n1. Identify and govern the [[Business Concept|business concepts]] in scope (semantic layer).\n2. Represent them in an [[Information Model]], stating history and quality requirements.\n3. Realize the information model in a [[Logical Data Model]] for the chosen paradigm; record paradigm and history decisions as ADRs.\n4. Realize the logical model in a [[Physical Data Model]] for the chosen store.\n5. At each step, link every element to the element it realizes ([[Concept-to-Model Traceability]]) and run model validation ([[Model Validation Control]]).\n\n## Inputs\n\nGoverned concepts, requirements, principles, platform constraints.\n\n## Outputs\n\nInformation, logical and physical models with traceability links; ADRs per layer.\n\n## When to Use\n\nShared, governed or regulated data. For throw-away prototypes, steps may be compressed but concepts are backfilled.\n"
+  "body_markdown": "# Layered Model Derivation\n\n## Purpose\n\nA repeatable way to go from business meaning to implementation without taking decisions at the wrong layer.\n\n## Steps\n\n1. Identify and govern the [[Business Concept|business concepts]] in scope (semantic layer).\n2. Represent them in an [[Information Model]], stating history and quality requirements.\n3. Realize the information model in a [[Logical Data Model]] for the chosen paradigm; record paradigm and history decisions as ADRs.\n4. Realize the logical model in a [[Physical Data Model]] for the chosen store.\n5. At each step, link every element to the element it realizes ([[Concept-to-Model Traceability]]) and run model validation ([[Model Validation Control]]).\n\n## Inputs\n\nGoverned concepts, requirements, principles, platform constraints.\n\n## Outputs\n\nInformation, logical and physical models with traceability links; ADRs per layer.\n\n## When to Use\n\nShared, governed or regulated data. In a small project, one model can cover several steps, as long as the questions of each layer get an answer; see [[Architecture Layer]]. For throw-away prototypes, steps may be compressed but concepts are backfilled.\n"
 }

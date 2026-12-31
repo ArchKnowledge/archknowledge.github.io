@@ -9,10 +9,17 @@
   "confidence": "medium",
   "epistemic_status": "hypothesis",
   "owner": "unassigned",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created": "2026-09-29",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "summary": "Fictitious worked example: taking a history-strategy decision for policy data from requirement to recommendation, using the decision tree, a recommendation rule and a scoring model.",
+  "last_review": {
+    "by": "DaLuSt",
+    "date": "2026-12-31",
+    "version": "0.3.0",
+    "next": "2028-12-31",
+    "covers_this_version": true
+  },
   "path": "23-examples/Insurance Policy History Example.md",
   "relationships": [
     {
@@ -47,7 +54,16 @@
     }
   ],
   "sources": [],
-  "evidence": [],
+  "evidence": [
+    {
+      "type": "review",
+      "by": "DaLuSt",
+      "date": "2026-12-31",
+      "version": "0.3.0",
+      "ref": "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264",
+      "note": "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."
+    }
+  ],
   "governance": {
     "status": "proposed",
     "authority": "unreviewed",
@@ -56,5 +72,5 @@
     ],
     "records": []
   },
-  "body_markdown": "# Insurance Policy History Example\n\n## Context\n\n**Fictitious.** An insurer replaces its policy administration. Requirement: [[Policy State Is Reproducible As Known At Any Past Date]]. No real organisation, data or outcome is described.\n\n## Illustration\n\n<!-- BEGIN GENERATED -->\n1. **[[Select Historical Data Strategy]]**. The insurer must be able to show a policy as it was known on any date. Changes are often entered late, and count from an earlier date.\n    - Must historical states of this data be reconstructable? **Yes**\n    - Must backdated business corrections be reconstructable 'as known at' a past time? **Yes**\n    - Advice: [[Bitemporal Data Model]]\n<!-- END GENERATED -->\n\nTwo questions are enough. Three things support the answer or put it in doubt:\n\n- **The rule.** [[Retroactive Corrections Call for Bitemporal History]] gives the same advice when the past must also be reproducible, as it must here.\n- **The scores.** In the [[History Strategy Scoring Model]] with its normal weights, the bitemporal model is not first: [[System-Versioned History Table]] is, because it takes less effort. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.\n- **The downsides.** Writing and asking questions become harder, and more has to be stored. The insurer therefore uses it for policies only, and not for every table.\n\nThe whole answer:\n\n```bash\npython 00-system/validation/dakb.py advise \"Select Historical Data Strategy\" \\\n  --fact history.required=true --fact history.retroactive_corrections=true \\\n  --fact history.reproducibility_required=true --weight retroactive=5\n```\n\nThe [[Data Architect]] takes the decision and records it. `advise` can write a draft of that record with `--adr`.\n\n## Lessons\n\n- The questions remove options, the rule gives a reason, and the scores show what an option costs.\n- An option that scores well can still miss the requirement.\n- A person decides, and writes down why.\n"
+  "body_markdown": "# Insurance Policy History Example\n\n## Context\n\n**Fictitious.** An insurer replaces its policy administration. Requirement: [[Policy State Is Reproducible As Known At Any Past Date]]. No real organisation, data or outcome is described.\n\n## Illustration\n\n<!-- BEGIN GENERATED -->\n1. **[[Select Historical Data Strategy]]**. The insurer must be able to show a policy as it was known on any date. Changes are often entered late, and count from an earlier date.\n    - Must historical states of this data be reconstructable? **Yes**\n    - Must backdated business corrections be reconstructable 'as known at' a past time? **Yes**\n    - Advice: [[Bitemporal Data Model]]\n<!-- END GENERATED -->\n\nTwo questions are enough. Three things support the answer or put it in doubt:\n\n- **The rule.** [[Retroactive Corrections Call for Bitemporal History]] gives the same advice when the past must also be reproducible, as it must here.\n- **The scores.** In the [[History Strategy Scoring Model]] with its normal weights, the bitemporal model comes last. Three options that take less effort share the first place: [[System-Versioned History Table]], [[Slowly Changing Dimension Type 2]] and [[Dated Copy]]. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.\n- **The downsides.** Writing and asking questions become harder, and more has to be stored. The insurer therefore uses it for policies only, and not for every table.\n\nThe whole answer:\n\n```bash\npython 00-system/validation/dakb.py advise \"Select Historical Data Strategy\" \\\n  --fact history.required=true --fact history.retroactive_corrections=true \\\n  --fact history.reproducibility_required=true --weight retroactive=5\n```\n\nThe [[Data Architect]] takes the decision and records it. `advise` can write a draft of that record with `--adr`.\n\n## Lessons\n\n- The questions remove options, the rule gives a reason, and the scores show what an option costs.\n- An option that scores well can still miss the requirement.\n- A person decides, and writes down why.\n"
 }
