@@ -1,0 +1,75 @@
+{
+  "id": "DA-PRC-0002",
+  "type": "process",
+  "title": "Settling a Disagreement about Shared Data",
+  "domain": "Data Governance",
+  "layer": [
+    "business",
+    "semantic"
+  ],
+  "status": "proposed",
+  "authority": "unreviewed",
+  "quality": "draft",
+  "confidence": "medium",
+  "epistemic_status": "recommendation",
+  "owner": "unassigned",
+  "version": "0.1.0",
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "How two domains settle a disagreement about shared data, such as a definition - who decides, by when, and what holds when nobody decides.",
+  "aliases": [
+    "Who Decides When Data Owners Disagree",
+    "Escalation of Data Disagreements",
+    "Departments Disagree about a Definition"
+  ],
+  "path": "06-data-governance/processes/Settling a Disagreement about Shared Data.md",
+  "relationships": [
+    {
+      "type": "part-of",
+      "direction": "out",
+      "target": "DA-GOV-0002",
+      "title": "Decision Rights Model"
+    }
+  ],
+  "sources": [
+    "Apache Software Foundation, Decision making, https://community.apache.org/committers/decisionMaking.html",
+    "Bezos, 2016 Letter to Shareholders, Amazon, 2017, https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders",
+    "GitLab, Directly Responsible Individuals, https://handbook.gitlab.com/handbook/people-group/directly-responsible-individuals/",
+    "Resnick, On Consensus and Humming in the IETF, RFC 7282, 2014, https://www.rfc-editor.org/rfc/rfc7282.html"
+  ],
+  "evidence": [
+    {
+      "type": "source-check",
+      "ref": "Apache, section Lazy consensus",
+      "date": "2026-12-31",
+      "note": "Grade C, how one community works. Supports: announce a plan, wait a fixed time, usually 72 hours, and go on when nobody objects. An objection needs a reason. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "Bezos 2016",
+      "date": "2026-12-31",
+      "note": "Grade C, the opinion of one manager. Supports: when views really differ, more meetings do not help. Bring it to somebody higher quickly, otherwise whoever has the most stamina wins. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "GitLab handbook",
+      "date": "2026-12-31",
+      "note": "Grade C, how one company works. Supports: one named person has the final say, and listens to others first. Checked by an AI assistant."
+    },
+    {
+      "type": "source-check",
+      "ref": "RFC 7282, section 3",
+      "date": "2026-12-31",
+      "note": "Grade C, how one standards body works. Supports: a group can decide when every objection has been looked at, even if not everybody agrees, and the chair judges that. Checked by an AI assistant."
+    }
+  ],
+  "governance": {
+    "status": "proposed",
+    "authority": "unreviewed",
+    "required_levels": [
+      "semantic"
+    ],
+    "records": []
+  },
+  "body_markdown": "# Settling a Disagreement about Shared Data\n\n## Purpose\n\nTwo domains disagree about data that both use, such as what \"customer\" means. This process makes sure that somebody decides, by an agreed day, and that everybody knows what holds until then.\n\nIt is for [[Federated Data Governance]], and for any other place where domains share data.\n\n## Trigger\n\nTwo owners do not agree about a shared definition, name, number or quality rule.\n\nFirst ask whether it has to be settled at all. When each domain can keep its own meaning under its own name, do that; see [[Bounded Context]]. Only settle what must be the same.\n\n## Steps\n\n1. **Write it down.** One page: the options, what each one costs both sides, and what goes wrong today. The experts of both domains write it together.\n2. **The owners try to agree**, by a fixed day.\n3. **Somebody decides**, by a fixed day. Choose in advance who that is; see the ways below.\n4. **Nobody decided in time?** Then the fallback holds; see below.\n5. **Record the decision**, with the reason and who took it. Everybody follows it, also those who disagreed.\n6. **Open it again only for new facts**, not because somebody still disagrees.\n\n### Ways to Decide\n\n| Way | Fits when | Watch out for |\n|---|---|---|\n| Nobody objects before the deadline | The change is small and easy to undo | Silence can also mean that nobody read it |\n| The manager above both owners | There is a clear line of managers | In a large organisation that person sits high, and knows little of the subject |\n| One named person for each subject | The same subject comes back often | It needs somebody whom both sides trust |\n| A group with somebody from every domain, and a chair who decides | The rule touches many domains | It takes the most time |\n| The experts of the domains | The question is about facts or technique, not about interests | They come from the same domains, so give one of them the final say |\n\nYou can combine them, for example the manager first and the experts when the deadline has passed.\n\n### What Holds When Nobody Decides\n\n| Fallback | Fits when |\n|---|---|\n| Each domain keeps its own meaning, under its own name | The safest start, because nothing breaks |\n| The experts decide | A choice is needed, and either answer would work |\n| The proposal holds for now, with a date to look again | Waiting costs more than a wrong choice |\n| It goes one level higher | The damage of a wrong choice is large |\n\nA fallback is not for rules about privacy, security or the law. Those need a decision by somebody who may take it.\n\n### Deadlines\n\nChoose short ones, and name the day instead of \"soon\". A start that you can adjust: ten working days for the owners, and five for whoever decides after them.\n\n## Inputs\n\n- The two definitions or rules, and where each is used.\n- The list of rules that hold for all domains.\n\n## Outputs\n\n- One decision with its reason, kept where people look up the definition, such as the [[Business Glossary]].\n- A change of the [[Data Contract]], when shared data changes.\n\n## Roles\n\n- [[Data Owner]]: tries to agree first, and follows the decision.\n- [[Domain Expert]]: writes down the options and their costs. Decides only when that was agreed in advance.\n- Whoever decides: chosen in advance, with the right to do so; see [[Decision Rights Model]].\n\n## Open Questions\n\n- The deadlines and the choice of a way for each situation are our own advice. The sources describe how single organisations work, not what works best.\n"
+}

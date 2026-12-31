@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31-b2404f4a62",
+  "version": "2026-12-31-c0f57ce0ee",
   "nodes": [
     {
       "id": "DA-CON-0003",
@@ -1500,6 +1500,32 @@
       "path": "06-data-governance/principles/Data Has an Accountable Owner.md"
     },
     {
+      "id": "DA-PRC-0002",
+      "type": "process",
+      "title": "Settling a Disagreement about Shared Data",
+      "domain": "Data Governance",
+      "layer": [
+        "business",
+        "semantic"
+      ],
+      "status": "proposed",
+      "authority": "unreviewed",
+      "quality": "draft",
+      "confidence": "medium",
+      "epistemic_status": "recommendation",
+      "owner": "unassigned",
+      "version": "0.1.0",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "summary": "How two domains settle a disagreement about shared data, such as a definition - who decides, by when, and what holds when nobody decides.",
+      "aliases": [
+        "Who Decides When Data Owners Disagree",
+        "Escalation of Data Disagreements",
+        "Departments Disagree about a Definition"
+      ],
+      "path": "06-data-governance/processes/Settling a Disagreement about Shared Data.md"
+    },
+    {
       "id": "DA-ROL-0015",
       "type": "role",
       "title": "Architecture Board",
@@ -1597,7 +1623,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "created": "2026-09-29",
       "updated": "2026-12-31",
       "summary": "Business role accountable for a defined set of data: its meaning, quality requirements, access and lifecycle.",
@@ -5931,7 +5957,7 @@
       "confidence": "medium",
       "epistemic_status": "common-practice",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-31",
       "updated": "2026-12-31",
       "summary": "The domains decide about their own data, and together they set a short list of rules that all must follow.",
@@ -9991,7 +10017,7 @@
       "confidence": "medium",
       "epistemic_status": "recommendation",
       "owner": "unassigned",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "created": "2026-12-31",
       "updated": "2026-12-31",
       "summary": "Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, or each domain with agreements only where data is exchanged.",
@@ -14533,6 +14559,11 @@
       "source": "DA-ACR-0001",
       "type": "assesses",
       "target": "DA-PRI-0001"
+    },
+    {
+      "source": "DA-PRC-0002",
+      "type": "part-of",
+      "target": "DA-GOV-0002"
     },
     {
       "source": "DA-CON-0004",
